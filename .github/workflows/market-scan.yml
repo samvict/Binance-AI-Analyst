@@ -1,0 +1,41 @@
+name: Binance Market Scan
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: binance-market-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Scan Binance markets
+        run: python analyst.py
+
+      - name: Save latest reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/latest.json reports/latest.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Binance market snapshot"
+            git push
+          else
+            echo "No report changes to commit."
+          fi
