@@ -798,6 +798,9 @@ def main():
     futures = futures_scan()
     add_indicators(spot, "Spot", scan_state)
     add_indicators(futures, "USD-M Futures", scan_state)
+    # Full universe is used for ranking but is not duplicated into the report.
+    spot.pop("all_pairs", None)
+    futures.pop("all_pairs", None)
     scan_state_path.write_text(
         json.dumps(scan_state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
@@ -829,6 +832,7 @@ def main():
         lines += [
             f"## {market['market']}",
             f"- USDT pairs scanned: **{market['pairs_count']}**",
+            f"- Deep technical rotation: **{market.get('deep_scan', {}).get('batch_size', 0)} / {market.get('deep_scan', {}).get('total_pairs', market['pairs_count'])}** (batch {market.get('deep_scan', {}).get('batch_number', 0)}/{market.get('deep_scan', {}).get('batch_count', 0)})",
             f"- Advancers / decliners / unchanged: **{market['advancers']} / {market['decliners']} / {market['unchanged']}**",
             f"- Average 24h change: **{market['average_change_pct']}%**",
             f"- Median 24h change: **{market['median_change_pct']}%**",
