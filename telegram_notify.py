@@ -10,6 +10,8 @@ from pathlib import Path
 token = os.environ["TELEGRAM_BOT_TOKEN"]
 chat_id = os.environ["TELEGRAM_CHAT_ID"]
 report = json.loads(Path("reports/latest.json").read_text(encoding="utf-8"))
+journal_path = Path("reports/signal_journal.json")
+journal = json.loads(journal_path.read_text(encoding="utf-8")) if journal_path.exists() else {}
 markets = report.get("markets", [])
 if len(markets) < 2:
     raise RuntimeError("Market report must contain Spot and USD-M Futures")
@@ -156,6 +158,20 @@ for item in futures.get("technical_indicators", []):
             f"опір {fmt_price(st['resistance_48h'])}"
         )
 
+performance_lines = ["📚 <b>Статистика підтверджених сигналів</b>"]
+performance = journal.get("summary", {})
+for horizon in ("1h", "4h", "12h", "24h"):
+    item = performance.get(horizon, {})
+    evaluated = int(item.get("evaluated", 0))
+    rate = item.get("win_rate_pct")
+    rate_text = f"{rate:.1f}%" if rate is not None else "ще немає вибірки"
+    performance_lines.append(
+        f"{horizon}: TP1/TP2 {item.get('wins', 0)} · SL {item.get('stops', 0)} "
+        f"· відкриті {item.get('open', 0)} · результативність {rate_text} "
+        f"(оцінено {evaluated})"
+    )
+performance_lines.append("Лише підтверджені сигнали; оцінка може затримуватися до публікації архівних свічок Binance.")
+
 message = (
     f"{build_forecast(futures)}\n\n" +
     "🤖 <b>Binance AI Analyst — новий звіт</b>\n"
@@ -166,6 +182,7 @@ message = (
     + ("\n".join(opportunity_lines) if opportunity_lines else "Поки немає монет із достатньою технічною узгодженістю.")
     + "\n\n📐 <b>Підтримка / опір (48h)</b>\n"
     + ("\n".join(structure_lines[:5]) if structure_lines else "Рівні поки недоступні.")
+    + "\n\n" + "\n".join(performance_lines)
     + "\n\n🎯 <b>Сценарії Futures</b>\n"
     + ("\n".join(setup_lines) if setup_lines else
        "Немає підтвердженого якісного сценарію. Зараз — без входу.")
