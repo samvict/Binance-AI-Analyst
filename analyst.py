@@ -395,12 +395,158 @@ def add_futures_positioning(futures_market):
         futures_market["positioning_errors"] = errors[:8]
 
 
+
+def futures_15m_snapshot(symbols):
+    """Read current 15m Futures kline snapshots for selected liquid contracts."""
+    import websocket
+    streams = "/".join(f"{symbol.lower()}@kline_15m" for symbol in symbols)
+    ws = websocket.create_connection(
+        f"wss://fstream.binance.com/stream?streams={streams}",
+        timeout=10,
+        origin="https://www.binance.com",
+    )
+    snapshots = {}
+    deadline = time.time() + 10
+    try:
+        while time.time() < deadline and len(snapshots) < len(symbols):
+            try:
+                payload = json.loads(ws.recv())
+            except websocket.WebSocketTimeoutException:
+                continue
+            row = payload.get("data", {}).get("k", {})
+            symbol = row.get("s")
+            if symbol in symbols:
+                try:
+                    snapshots[symbol] = {
+                        "open": float(row["o"]),
+                        "close": float(row["c"]),
+                        "high": float(row["h"]),
+                        "low": float(row["l"]),
+                        "volume": float(row["v"]),
+                        "is_closed": bool(row["x"]),
+                        "candle_open_time": int(row["t"]),
+                    }
+                except (KeyError, TypeError, ValueError):
+                    continue
+    finally:
+        ws.close()
+    return snapshots
+
+
+def build_entry_setups(futures_market):
+    """Create conservative setups; an unfinished 15m candle is WATCH, never an entry."""
+    coins = {item["symbol"]: item for item in futures_market.get("highest_volume", [])}
+    indicators = {item["symbol"]: item for item in futures_market.get("technical_indicators", [])}
+    symbols = list(indicators.keys())
+    try:
+        candles_15m = futures_15m_snapshot(symbols)
+    except Exception as exc:
+        futures_market["entry_setups_status"] = f"15m unavailable: {type(exc).__name__}: {exc}"
+        futures_market["entry_setups"] = []
+        return
+
+    metrics = {item["symbol"]: item for item in futures_market.get("positioning_metrics", [])}
+    setups = []
+    for symbol in symbols:
+        ind = indicators[symbol]
+        ticker = coins.get(symbol, {})
+        candle = candles_15m.get(symbol)
+        if not candle:
+            continue
+
+        price = ticker.get("last_price") or candle["close"]
+        ema20, ema50, ema200 = ind["ema_20"], ind["ema_50"], ind["ema_200"]
+        rsi, vol = ind["rsi_14"], ind["volume_vs_20h_avg"]
+        macd = ind["macd_histogram"]
+        if not ema20 or not price or vol < 0.60:
+            continue
+        distance_to_ema20_pct = abs(price / ema20 - 1) * 100
+        if distance_to_ema20_pct > 1.5:
+            continue
+
+        direction = None
+        reasons = []
+        if price > ema20 > ema50 > ema200 and macd > 0 and 48 <= rsi <= 67:
+            if candle["close"] > candle["open"]:
+                direction = "LONG"
+                reasons = [
+                    "1h price/EMA structure bullish",
+                    "1h MACD positive; RSI is not overheated",
+                    "15m candle currently moving upward",
+                ]
+        elif price < ema20 < ema50 < ema200 and macd < 0 and 33 <= rsi <= 52:
+            if candle["close"] < candle["open"]:
+                direction = "SHORT"
+                reasons = [
+                    "1h price/EMA structure bearish",
+                    "1h MACD negative; RSI is not deeply oversold",
+                    "15m candle currently moving downward",
+                ]
+        if not direction:
+            continue
+
+        metric = metrics.get(symbol, {})
+        funding = metric.get("funding_rate_pct")
+        if direction == "LONG" and funding is not None and funding >= 0.05:
+            continue
+        if direction == "SHORT" and funding is not None and funding <= -0.05:
+            continue
+
+        entry, stop = price, ema50
+        if direction == "LONG" and stop < entry:
+            risk = entry - stop
+            tp1, tp2 = entry + risk, entry + 2 * risk
+        elif direction == "SHORT" and stop > entry:
+            risk = stop - entry
+            tp1, tp2 = entry - risk, entry - 2 * risk
+        else:
+            continue
+        risk_pct = risk / entry * 100 if entry else 999
+        if not 0.25 <= risk_pct <= 4.0:
+            continue
+
+        confirmed = candle["is_closed"]
+        setups.append({
+            "symbol": symbol,
+            "signal": direction if confirmed else "WATCH",
+            "direction": direction,
+            "status": (
+                "15m candle closed — momentum confirmed by current rules"
+                if confirmed else
+                "15m candle is still forming — wait for its close"
+            ),
+            "price": round(price, 8),
+            "entry_reference": round(entry, 8),
+            "entry_zone_low": round(min(entry, ema20), 8),
+            "entry_zone_high": round(max(entry, ema20), 8),
+            "stop_loss": round(stop, 8),
+            "take_profit_1": round(tp1, 8),
+            "take_profit_2": round(tp2, 8),
+            "risk_pct": round(risk_pct, 2),
+            "risk_reward_tp1": "1:1",
+            "risk_reward_tp2": "1:2",
+            "distance_to_ema20_pct": round(distance_to_ema20_pct, 2),
+            "rsi_1h": rsi,
+            "volume_vs_20h_avg": vol,
+            "funding_rate_pct": funding,
+            "open_interest_change_24h_pct": metric.get("open_interest_change_24h_pct"),
+            "reasons": reasons,
+            "candle_15m_open_time": candle["candle_open_time"],
+            "candle_15m_closed": confirmed,
+        })
+
+    futures_market["entry_setups"] = setups
+    futures_market["entry_setups_status"] = (
+        "available" if setups else "No high-quality setup confirmed by current rules"
+    )
+
 def main():
     spot = spot_scan()
     futures = futures_scan()
     add_indicators(spot, "Spot")
     add_indicators(futures, "USD-M Futures")
     add_futures_positioning(futures)
+    build_entry_setups(futures)
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source": (
@@ -412,7 +558,7 @@ def main():
             "24h market snapshot. Technical indicators use 1h candles for selected "
             "liquid pairs and movers, not every listed coin. Futures indicators use "
             "the latest 220 available hourly candles from public daily archives. "
-            "Funding Rate is streamed live; Open Interest uses the latest available Binance public daily metrics archive snapshot and its approximate 24h change for up to eight liquid Futures pairs. Indicators are descriptive, not guaranteed trading signals."
+            "Funding Rate is streamed live; Open Interest uses the latest available Binance public daily metrics archive snapshot and its approximate 24h change for up to eight liquid Futures pairs. Entry scenarios use 1h trend/indicators plus the current 15m Futures candle for the eight most liquid contracts. An unfinished 15m candle is WATCH only; levels are rule-based scenarios, not guaranteed trading signals."
         ),
     }
     Path("reports").mkdir(exist_ok=True)
@@ -460,6 +606,16 @@ def main():
                     lines.append(f"- **{metric['symbol']}** — " + "; ".join(parts))
             if market.get("positioning_errors"):
                 lines += ["", "Positioning notes:"] + [f"- {e}" for e in market["positioning_errors"]]
+            lines += ["", f"### Entry setups — {market.get('entry_setups_status', 'not run')}"]
+            for setup in market.get("entry_setups", []):
+                lines.append(
+                    f"- **{setup['symbol']} — {setup['signal']} ({setup['direction']})**: "
+                    f"price {setup['price']}; entry zone {setup['entry_zone_low']}–{setup['entry_zone_high']}; "
+                    f"SL {setup['stop_loss']}; TP1 {setup['take_profit_1']}; TP2 {setup['take_profit_2']}; "
+                    f"risk {setup['risk_pct']}%; R:R {setup['risk_reward_tp1']} / {setup['risk_reward_tp2']}."
+                )
+                lines.append(f"  - {setup['status']}; RSI 1h {setup['rsi_1h']}; volume {setup['volume_vs_20h_avg']}x.")
+                lines += [f"  - {reason}" for reason in setup["reasons"]]
         lines += [""]
     lines += ["---", report["note"], ""]
     Path("reports/latest.md").write_text("\n".join(lines), encoding="utf-8")
