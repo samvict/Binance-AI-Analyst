@@ -3,6 +3,8 @@ name: Binance Market Scan
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'reports/**'
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
@@ -32,6 +34,12 @@ jobs:
 
       - name: Scan Binance markets
         run: python analyst.py
+
+      - name: Send market report to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python telegram_notify.py
 
       - name: Save latest reports
         run: |
