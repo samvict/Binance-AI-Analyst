@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "signals": [],
+  "updated_at": "2026-12-24T21:19:04.687062+00:00",
+  "summary": {
+    "1h": {
+      "evaluated": 0,
+      "wins": 0,
+      "stops": 0,
+      "open": 0,
+      "win_rate_pct": null
+    },
+    "4h": {
+      "evaluated": 0,
+      "wins": 0,
+      "stops": 0,
+      "open": 0,
+      "win_rate_pct": null
+    },
+    "12h": {
+      "evaluated": 0,
+      "wins": 0,
+      "stops": 0,
+      "open": 0,
+      "win_rate_pct": null
+    },
+    "24h": {
+      "evaluated": 0,
+      "wins": 0,
+      "stops": 0,
+      "open": 0,
+      "win_rate_pct": null
+    }
+  }
+}
