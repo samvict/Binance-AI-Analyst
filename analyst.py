@@ -173,26 +173,34 @@ def futures_scan():
     return summarize("USD-M Futures", list(latest.values()))
 
 
-def indicator_universe(market, market_type):
-    """
-    Select a broad, dynamically ranked technical-analysis batch from the
-    complete USDT universe. Every active USDT pair is scanned in the 24h
-    market-wide pass; this second pass balances liquidity and unusual moves.
-    """
+def indicator_universe(market, market_type, scan_state):
+    """Rotate deep analysis through every pair in the full USDT universe."""
     universe = market.get("all_pairs") or (
         market.get("highest_volume", []) + market.get("gainers", []) + market.get("losers", [])
     )
     unique = {item["symbol"]: item for item in universe}
     pairs = list(unique.values())
     if not pairs:
+        market["deep_scan"] = {"total_pairs": 0, "batch_size": 0, "batch_count": 0, "batch_number": 0}
         return []
     max_volume = max(float(x.get("quote_volume_usdt", 0)) for x in pairs) or 1.0
     for item in pairs:
         volume_score = min(1.0, float(item.get("quote_volume_usdt", 0)) / max_volume)
         move_score = min(1.0, abs(float(item.get("change_pct", 0))) / 15.0)
         item["_scan_priority"] = 0.55 * volume_score + 0.45 * move_score
+    ranked = sorted(pairs, key=lambda x: x["_scan_priority"], reverse=True)
     limit = FUTURES_INDICATOR_LIMIT if market_type == "USD-M Futures" else INDICATOR_LIMIT
-    selected = sorted(pairs, key=lambda x: x["_scan_priority"], reverse=True)[:limit]
+    batch_count = (len(ranked) + limit - 1) // limit
+    cursor = int(scan_state.get(market_type, 0)) % batch_count
+    start = cursor * limit
+    selected = ranked[start:start + limit]
+    market["deep_scan"] = {
+        "total_pairs": len(ranked), "batch_size": len(selected),
+        "batch_count": batch_count, "batch_number": cursor + 1,
+        "coverage_pct": round(len(selected) / len(ranked) * 100, 1),
+        "selection": "rotating liquidity + 24h momentum ranking",
+    }
+    scan_state[market_type] = (cursor + 1) % batch_count
     for item in selected:
         item.pop("_scan_priority", None)
     return selected
@@ -336,13 +344,13 @@ def calculate_market_structure(rows, current_price):
     }
 
 
-def add_indicators(market, market_type):
+def add_indicators(market, market_type, scan_state):
     results = []
     errors = []
     if market_type == "Spot":
         base = "https://data-api.binance.vision/api/v3/klines"
 
-    for coin in indicator_universe(market, market_type):
+    for coin in indicator_universe(market, market_type, scan_state):
         symbol = coin["symbol"]
         try:
             if market_type == "Spot":
@@ -780,10 +788,19 @@ def build_entry_setups(futures_market):
     )
 
 def main():
+    Path("reports").mkdir(exist_ok=True)
+    scan_state_path = Path("reports/scan_state.json")
+    try:
+        scan_state = json.loads(scan_state_path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        scan_state = {}
     spot = spot_scan()
     futures = futures_scan()
-    add_indicators(spot, "Spot")
-    add_indicators(futures, "USD-M Futures")
+    add_indicators(spot, "Spot", scan_state)
+    add_indicators(futures, "USD-M Futures", scan_state)
+    scan_state_path.write_text(
+        json.dumps(scan_state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     add_futures_positioning(futures)
     build_entry_setups(futures)
     report = {
