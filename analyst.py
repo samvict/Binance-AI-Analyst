@@ -14,8 +14,8 @@ from pathlib import Path
 
 TIMEOUT = 20
 TOP_N = 8
-INDICATOR_LIMIT = 18
-FUTURES_INDICATOR_LIMIT = 8
+INDICATOR_LIMIT = 40
+FUTURES_INDICATOR_LIMIT = 30
 KLINE_LIMIT = 220
 INTERVAL = "1h"
 
@@ -105,6 +105,7 @@ def summarize(label, coins):
     return {
         "market": label,
         "pairs_count": len(coins),
+        "all_pairs": sorted(coins, key=lambda x: x["quote_volume_usdt"], reverse=True),
         "advancers": up,
         "decliners": down,
         "unchanged": len(coins) - up - down,
@@ -173,13 +174,28 @@ def futures_scan():
 
 
 def indicator_universe(market, market_type):
-    if market_type == "USD-M Futures":
-        # Keep archive traffic modest; use the eight most liquid contracts.
-        return market["highest_volume"][:FUTURES_INDICATOR_LIMIT]
-    selected = {}
-    for item in market["highest_volume"][:10] + market["gainers"][:4] + market["losers"][:4]:
-        selected[item["symbol"]] = item
-    return list(selected.values())[:INDICATOR_LIMIT]
+    """
+    Select a broad, dynamically ranked technical-analysis batch from the
+    complete USDT universe. Every active USDT pair is scanned in the 24h
+    market-wide pass; this second pass balances liquidity and unusual moves.
+    """
+    universe = market.get("all_pairs") or (
+        market.get("highest_volume", []) + market.get("gainers", []) + market.get("losers", [])
+    )
+    unique = {item["symbol"]: item for item in universe}
+    pairs = list(unique.values())
+    if not pairs:
+        return []
+    max_volume = max(float(x.get("quote_volume_usdt", 0)) for x in pairs) or 1.0
+    for item in pairs:
+        volume_score = min(1.0, float(item.get("quote_volume_usdt", 0)) / max_volume)
+        move_score = min(1.0, abs(float(item.get("change_pct", 0))) / 15.0)
+        item["_scan_priority"] = 0.55 * volume_score + 0.45 * move_score
+    limit = FUTURES_INDICATOR_LIMIT if market_type == "USD-M Futures" else INDICATOR_LIMIT
+    selected = sorted(pairs, key=lambda x: x["_scan_priority"], reverse=True)[:limit]
+    for item in selected:
+        item.pop("_scan_priority", None)
+    return selected
 
 
 def download_futures_day(symbol, day):
@@ -778,9 +794,12 @@ def main():
         ),
         "markets": [spot, futures],
         "note": (
-            "24h market snapshot. Technical indicators use 1h candles for selected "
-            "liquid pairs and movers, not every listed coin. Futures indicators use "
-            "the latest 220 available hourly candles from public daily archives. "
+            "The 24h scan covers every active Binance USDT pair returned by the Spot "
+            "and USD-M Futures market feeds. Deep 1h/4h technical analysis is run on "
+            "a dynamically ranked broad batch (up to 40 Spot and 30 Futures pairs), "
+            "prioritizing both liquidity and unusually large moves so smaller-cap "
+            "movers are considered. Futures indicators use the latest 220 available "
+            "hourly candles from public daily archives. "
             "Funding Rate is streamed live; Open Interest uses the latest available Binance public daily metrics archive snapshot and its approximate 24h change for up to eight liquid Futures pairs. 4h trend is aggregated from available closed 1h candles; support/resistance and breakout/retest checks use rolling hourly ranges. Entry scenarios use 1h trend/indicators plus the current 15m Futures candle for the eight most liquid contracts. An unfinished 15m candle is WATCH only; confidence score measures technical confluence, not win probability; levels are rule-based scenarios, not guaranteed trading signals."
         ),
     }
