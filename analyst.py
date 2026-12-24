@@ -42,22 +42,19 @@ def calculate_indicators(rows):
 
     ema12 = ema_series(closes, 12)
     ema26 = ema_series(closes, 26)
-    macd_line = [a - b for a, b in zip(ema12, ema26)]
-    valid_macd = [x for x in macd_line if x is not None]
+    macd_line = [a - b for a, b in zip(ema12, ema26) if a is not None and b is not None]
+    valid_macd = macd_line
     signal_line = ema_series(valid_macd, 9)
     macd_value = valid_macd[-1]
     macd_signal = signal_line[-1]
     macd_hist = macd_value - macd_signal
 
-    gains, losses = [], []
-    for previous, current in zip(closes[-15:-1], closes[-14:]):
-        change = current - previous
-        gains.append(max(change, 0))
-        losses.append(max(-change, 0))
+    changes = [current - previous for previous, current in zip(closes, closes[1:])]
+    gains = [max(change, 0) for change in changes[:14]]
+    losses = [max(-change, 0) for change in changes[:14]]
     avg_gain = sum(gains) / 14
     avg_loss = sum(losses) / 14
-    for previous, current in zip(closes[-14:], closes[-13:]):
-        change = current - previous
+    for change in changes[14:]:
         avg_gain = (avg_gain * 13 + max(change, 0)) / 14
         avg_loss = (avg_loss * 13 + max(-change, 0)) / 14
     rsi = 100.0 if avg_loss == 0 else 100 - (100 / (1 + avg_gain / avg_loss))
