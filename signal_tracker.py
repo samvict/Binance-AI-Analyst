@@ -47,7 +47,7 @@ def download_15m_archive(symbol, day):
 
 
 def evaluate(signal, candles, horizon_hours):
-    signal_ms = int(signal["candle_15m_open_time"])
+    signal_ms = int(signal["signal_time"])
     end_ms = signal_ms + horizon_hours * 60 * 60 * 1000
     # Start immediately after the confirmed 15m signal candle to avoid counting price action
     # that occurred before the 15m signal candle closed.
@@ -72,7 +72,7 @@ def evaluate(signal, candles, horizon_hours):
             tp1_hit = candle["low"] <= tp1
             tp2_hit = candle["low"] <= tp2
 
-        # If stop and a target are both inside the same hourly candle,
+        # If stop and a target are both inside the same 15m candle,
         # assume the stop was hit first (conservative; intrahour order unknown).
         if stop_hit and not first_target_hit:
             return {"result": "SL", "evaluated_at": int(time.time() * 1000)}
@@ -161,7 +161,7 @@ def main():
             for day in dates:
                 cache_key = (signal["symbol"], day.isoformat())
                 if cache_key not in archive_cache:
-                    archive_cache[cache_key] = download_hourly_archive(signal["symbol"], day)
+                    archive_cache[cache_key] = download_15m_archive(signal["symbol"], day)
                     attempts += 1
                 rows = archive_cache[cache_key]
                 if rows is None:
