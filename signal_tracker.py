@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Track confirmed Futures setups against later 1h candles from Binance public archives."""
+"""Track confirmed Futures setups against later 15m candles from Binance public archives."""
 import csv
 import io
 import json
@@ -16,12 +16,12 @@ HORIZONS = (1, 4, 12, 24)
 TIMEOUT = 18
 
 
-def download_hourly_archive(symbol, day):
+def download_15m_archive(symbol, day):
     tag = day.strftime("%Y-%m-%d")
-    name = f"{symbol}-1h-{tag}.zip"
+    name = f"{symbol}-15m-{tag}.zip"
     url = (
         "https://data.binance.vision/data/futures/um/daily/klines/"
-        f"{symbol}/1h/{name}"
+        f"{symbol}/15m/{name}"
     )
     req = urllib.request.Request(url, headers={"User-Agent": "Binance-AI-Analyst/1.0"})
     try:
@@ -49,10 +49,10 @@ def download_hourly_archive(symbol, day):
 def evaluate(signal, candles, horizon_hours):
     signal_ms = int(signal["candle_15m_open_time"])
     end_ms = signal_ms + horizon_hours * 60 * 60 * 1000
-    # Start at the next complete hourly candle to avoid counting price action
+    # Start immediately after the confirmed 15m signal candle to avoid counting price action
     # that occurred before the 15m signal candle closed.
-    start_ms = ((signal_ms // 3_600_000) + 1) * 3_600_000
-    window = [c for c in candles if start_ms <= c["time"] < end_ms]
+    start_ms = signal_ms
+    window = [c for c in candles if start_ms <= c["time"] and c["time"] + 900_000 <= end_ms]
     if not window:
         return None
 
@@ -122,7 +122,7 @@ def main():
             "symbol": setup["symbol"],
             "direction": setup["direction"],
             "signal": setup["signal"],
-            "signal_time": int(setup["candle_15m_open_time"]),
+            "signal_time": int(setup["candle_15m_open_time"]) + 900_000,
             "candle_15m_open_time": int(setup["candle_15m_open_time"]),
             "entry_reference": float(setup["entry_reference"]),
             "stop_loss": float(setup["stop_loss"]),
@@ -149,7 +149,7 @@ def main():
             # Binance publishes complete daily archives after the UTC day ends.
             if horizon_end.date() >= today:
                 continue
-            first_day = (signal_dt + timedelta(hours=1)).date()
+            first_day = signal_dt.date()
             last_day = (horizon_end - timedelta(milliseconds=1)).date()
             dates = []
             day = first_day
