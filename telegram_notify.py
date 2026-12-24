@@ -22,7 +22,8 @@ def safe(value):
 def market_summary(market):
     lines = [
         f"<b>{safe(market.get('market', 'Market'))}</b>",
-        f"Пари: {market.get('pairs_count', 0)} | 🟢 {market.get('advancers', 0)} / 🔴 {market.get('decliners', 0)}",
+        f"Пари USDT у скануванні: {market.get('pairs_count', 0)} | 🟢 {market.get('advancers', 0)} / 🔴 {market.get('decliners', 0)}",
+        f"Поглиблений теханаліз: {len(market.get('technical_indicators', []))} монет із динамічного відбору всього ринку",
         f"Середня зміна: {market.get('average_change_pct', 0):+.2f}%"
     ]
     gainers = market.get("gainers", [])[:3]
