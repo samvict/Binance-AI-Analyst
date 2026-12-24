@@ -433,6 +433,64 @@ def futures_15m_snapshot(symbols):
     return snapshots
 
 
+def calculate_signal_score(direction, rsi, volume_ratio, ema_distance_pct, candle, funding_pct):
+    """Score technical confluence; this is not a statistical win probability."""
+    score = 25  # Full EMA trend alignment is a prerequisite for a setup.
+    score += 15  # MACD direction is also a prerequisite.
+
+    ideal_rsi = 57.5 if direction == "LONG" else 42.5
+    rsi_distance = abs(rsi - ideal_rsi)
+    score += max(4, round(10 * (1 - min(rsi_distance / 10, 1))))
+
+    if volume_ratio >= 2.0:
+        score += 15
+    elif volume_ratio >= 1.5:
+        score += 13
+    elif volume_ratio >= 1.0:
+        score += 11
+    elif volume_ratio >= 0.8:
+        score += 8
+    else:
+        score += 6
+
+    if ema_distance_pct <= 0.5:
+        score += 10
+    elif ema_distance_pct <= 1.0:
+        score += 8
+    else:
+        score += 6
+
+    candle_range = max(candle["high"] - candle["low"], 0)
+    body_ratio = (
+        abs(candle["close"] - candle["open"]) / candle_range
+        if candle_range else 0
+    )
+    if body_ratio >= 0.7:
+        score += 10
+    elif body_ratio >= 0.5:
+        score += 8
+    elif body_ratio >= 0.3:
+        score += 6
+    else:
+        score += 4
+
+    if funding_pct is None:
+        score += 2  # Missing funding data is neutral, not a positive confirmation.
+    elif direction == "LONG":
+        score += 5 if funding_pct <= 0.02 else 3
+    else:
+        score += 5 if funding_pct >= -0.02 else 3
+
+    score = round(score / 90 * 100)
+    if score >= 80:
+        label = "Висока узгодженість"
+    elif score >= 65:
+        label = "Хороша узгодженість"
+    else:
+        label = "Помірна узгодженість"
+    return score, label
+
+
 def build_entry_setups(futures_market):
     """Create conservative setups; an unfinished 15m candle is WATCH, never an entry."""
     coins = {item["symbol"]: item for item in futures_market.get("highest_volume", [])}
@@ -506,8 +564,13 @@ def build_entry_setups(futures_market):
             continue
 
         confirmed = candle["is_closed"]
+        confidence_score, confidence_label = calculate_signal_score(
+            direction, rsi, vol, distance_to_ema20_pct, candle, funding
+        )
         setups.append({
             "symbol": symbol,
+            "confidence_score": confidence_score,
+            "confidence_label": confidence_label,
             "signal": direction if confirmed else "WATCH",
             "direction": direction,
             "status": (
@@ -558,7 +621,7 @@ def main():
             "24h market snapshot. Technical indicators use 1h candles for selected "
             "liquid pairs and movers, not every listed coin. Futures indicators use "
             "the latest 220 available hourly candles from public daily archives. "
-            "Funding Rate is streamed live; Open Interest uses the latest available Binance public daily metrics archive snapshot and its approximate 24h change for up to eight liquid Futures pairs. Entry scenarios use 1h trend/indicators plus the current 15m Futures candle for the eight most liquid contracts. An unfinished 15m candle is WATCH only; levels are rule-based scenarios, not guaranteed trading signals."
+            "Funding Rate is streamed live; Open Interest uses the latest available Binance public daily metrics archive snapshot and its approximate 24h change for up to eight liquid Futures pairs. Entry scenarios use 1h trend/indicators plus the current 15m Futures candle for the eight most liquid contracts. An unfinished 15m candle is WATCH only; confidence score measures technical confluence, not win probability; levels are rule-based scenarios, not guaranteed trading signals."
         ),
     }
     Path("reports").mkdir(exist_ok=True)
