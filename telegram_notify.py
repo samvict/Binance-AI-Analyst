@@ -48,6 +48,7 @@ for item in setups[:5]:
         f"Вхід: {fmt_price(item['entry_zone_low'])}–{fmt_price(item['entry_zone_high'])}",
         f"SL: {fmt_price(item['stop_loss'])} | TP1: {fmt_price(item['take_profit_1'])} | TP2: {fmt_price(item['take_profit_2'])}",
         f"Ризик: {item['risk_pct']}% | R:R {safe(item['risk_reward_tp1'])}/{safe(item['risk_reward_tp2'])}",
+        f"Узгодженість: {item.get('confidence_score', '—')}/100 — {safe(item.get('confidence_label', 'не оцінено'))}",
         safe(item.get("status", "")),
     ])
 
