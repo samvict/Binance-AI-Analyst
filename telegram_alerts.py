@@ -63,6 +63,7 @@ for setup in futures.get("entry_setups", []):
         f"✅ Take Profit 1: <b>{fmt_price(setup['take_profit_1'])}</b>\n"
         f"✅ Take Profit 2: <b>{fmt_price(setup['take_profit_2'])}</b>\n"
         f"⚖️ Розрахунковий ризик: {setup['risk_pct']}% · R:R 1:1 / 1:2\n"
+        f"🧭 Узгодженість: <b>{setup.get('confidence_score', '—')}/100</b> — {safe(setup.get('confidence_label', 'не оцінено'))}\n"
         f"📊 RSI 1h: {setup.get('rsi_1h', '—')} · Обсяг: "
         f"{setup.get('volume_vs_20h_avg', '—')}x від середнього\n"
         f"Funding: {funding_text} · OI 24h: {oi_text}\n\n"
