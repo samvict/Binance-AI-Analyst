@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 """Public Binance Spot + USD-M Futures market snapshot and technical indicators."""
+import csv
+import io
 import json
 import statistics
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+import zipfile
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 TIMEOUT = 20
 TOP_N = 8
 INDICATOR_LIMIT = 18
+FUTURES_INDICATOR_LIMIT = 8
 KLINE_LIMIT = 220
 INTERVAL = "1h"
 
@@ -34,18 +39,16 @@ def ema_series(values, period):
 
 
 def calculate_indicators(rows):
-    # Binance kline fields: open time, open, high, low, close, base volume, ...
     closes = [float(row[4]) for row in rows]
     volumes = [float(row[5]) for row in rows]
     if len(closes) < 200:
-        raise ValueError("Not enough candles for EMA200")
+        raise ValueError(f"Need 200+ hourly candles, received {len(closes)}")
 
     ema12 = ema_series(closes, 12)
     ema26 = ema_series(closes, 26)
     macd_line = [a - b for a, b in zip(ema12, ema26) if a is not None and b is not None]
-    valid_macd = macd_line
-    signal_line = ema_series(valid_macd, 9)
-    macd_value = valid_macd[-1]
+    signal_line = ema_series(macd_line, 9)
+    macd_value = macd_line[-1]
     macd_signal = signal_line[-1]
     macd_hist = macd_value - macd_signal
 
@@ -169,11 +172,54 @@ def futures_scan():
     return summarize("USD-M Futures", list(latest.values()))
 
 
-def indicator_universe(market):
+def indicator_universe(market, market_type):
+    if market_type == "USD-M Futures":
+        # Keep archive traffic modest; use the eight most liquid contracts.
+        return market["highest_volume"][:FUTURES_INDICATOR_LIMIT]
     selected = {}
     for item in market["highest_volume"][:10] + market["gainers"][:4] + market["losers"][:4]:
         selected[item["symbol"]] = item
     return list(selected.values())[:INDICATOR_LIMIT]
+
+
+def download_futures_day(symbol, day):
+    date_tag = day.strftime("%Y-%m-%d")
+    filename = f"{symbol}-{INTERVAL}-{date_tag}.zip"
+    url = (
+        "https://data.binance.vision/data/futures/um/daily/klines/"
+        f"{symbol}/{INTERVAL}/{filename}"
+    )
+    request = urllib.request.Request(url, headers={"User-Agent": "Binance-AI-Analyst/1.0"})
+    try:
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+            archive = zipfile.ZipFile(io.BytesIO(response.read()))
+        with archive.open(archive.namelist()[0]) as csv_file:
+            return list(csv.reader(io.TextIOWrapper(csv_file, encoding="utf-8")))
+    except (urllib.error.HTTPError, urllib.error.URLError, zipfile.BadZipFile, OSError):
+        return []
+
+
+def futures_archive_klines(symbol):
+    # Daily public archives avoid the regional restriction affecting fapi REST.
+    today = datetime.now(timezone.utc).date()
+    days = [today - timedelta(days=offset) for offset in range(1, 15)]
+    rows = []
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures = [pool.submit(download_futures_day, symbol, day) for day in days]
+        for future in as_completed(futures):
+            rows.extend(future.result())
+    # CSV rows are ordered by open time; discard headers and malformed rows.
+    clean = []
+    for row in rows:
+        try:
+            if len(row) >= 6 and row[0].isdigit():
+                clean.append(row)
+        except (TypeError, IndexError):
+            continue
+    clean.sort(key=lambda row: int(row[0]))
+    # Remove duplicate candles if an archive is unexpectedly repeated.
+    unique = {int(row[0]): row for row in clean}
+    return [unique[key] for key in sorted(unique)][-KLINE_LIMIT:]
 
 
 def add_indicators(market, market_type):
@@ -181,32 +227,31 @@ def add_indicators(market, market_type):
     errors = []
     if market_type == "Spot":
         base = "https://data-api.binance.vision/api/v3/klines"
-    else:
-        base = "https://fapi.binance.com/fapi/v1/klines"
 
-    for coin in indicator_universe(market):
+    for coin in indicator_universe(market, market_type):
         symbol = coin["symbol"]
-        url = f"{base}?symbol={symbol}&interval={INTERVAL}&limit={KLINE_LIMIT}"
         try:
-            candles = get_json(url)
+            if market_type == "Spot":
+                url = f"{base}?symbol={symbol}&interval={INTERVAL}&limit={KLINE_LIMIT}"
+                candles = get_json(url)
+            else:
+                candles = futures_archive_klines(symbol)
             indicators = calculate_indicators(candles)
             results.append({"symbol": symbol, **indicators})
         except urllib.error.HTTPError as exc:
-            errors.append(f"HTTP {exc.code} fetching {market_type} klines")
-            # A region-level restriction affects every futures symbol; avoid repeated failures.
-            if exc.code in (403, 451):
-                break
+            errors.append(f"{symbol}: HTTP {exc.code}")
         except Exception as exc:
             errors.append(f"{symbol}: {type(exc).__name__}: {exc}")
-        time.sleep(0.08)
+        if market_type == "Spot":
+            time.sleep(0.08)
 
     market["technical_indicators"] = results
     market["indicators_status"] = (
         "available" if results else
-        ("unavailable: " + errors[0] if errors else "unavailable")
+        ("partial/unavailable: " + errors[0] if errors else "unavailable")
     )
     if errors:
-        market["indicator_errors"] = errors[:3]
+        market["indicator_errors"] = errors[:5]
 
 
 def main():
@@ -216,12 +261,16 @@ def main():
     add_indicators(futures, "USD-M Futures")
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "source": "Binance public Spot REST + USD-M Futures market WebSocket and public kline endpoints",
+        "source": (
+            "Binance public Spot REST + USD-M Futures market WebSocket; "
+            "Spot klines REST + USD-M Futures public daily data archives"
+        ),
         "markets": [spot, futures],
         "note": (
-            "24h market snapshot. Technical indicators use 1h candles for the most liquid "
-            "pairs and selected movers, not every listed coin. Indicators are descriptive, "
-            "not guaranteed trading signals."
+            "24h market snapshot. Technical indicators use 1h candles for selected "
+            "liquid pairs and movers, not every listed coin. Futures indicators use "
+            "the latest 220 available hourly candles from public daily archives. "
+            "Indicators are descriptive, not guaranteed trading signals."
         ),
     }
     Path("reports").mkdir(exist_ok=True)
@@ -252,7 +301,9 @@ def main():
                 for x in market["technical_indicators"]
             ]
         else:
-            lines += ["- Indicators unavailable from this runner/source; 24h market scan remains active."]
+            lines += ["- Indicators unavailable; 24h market scan remains active."]
+        if market.get("indicator_errors"):
+            lines += ["", "Indicator notes:"] + [f"- {e}" for e in market["indicator_errors"]]
         lines += [""]
     lines += ["---", report["note"], ""]
     Path("reports/latest.md").write_text("\n".join(lines), encoding="utf-8")
