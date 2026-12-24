@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-24T14:57:31.677104+00:00",
+  "generated_at": "2026-12-24T15:41:39.174982+00:00",
   "source": "Binance public Spot REST + USD-M Futures market WebSocket; Spot klines REST + USD-M Futures public daily data archives + public mark-price stream and OI endpoints",
   "markets": [
     {
       "market": "Spot",
       "pairs_count": 804,
-      "advancers": 515,
-      "decliners": 140,
+      "advancers": 521,
+      "decliners": 134,
       "unchanged": 149,
-      "average_change_pct": 0.774,
-      "median_change_pct": 1.617,
+      "average_change_pct": 1.027,
+      "median_change_pct": 2.011,
       "gainers": [
         {
           "symbol": "CREAMUSDT",
@@ -19,45 +19,45 @@
         },
         {
           "symbol": "GPROBUSDT",
-          "change_pct": 45.833,
-          "quote_volume_usdt": 555278.31,
-          "last_price": 0.7
+          "change_pct": 56.25,
+          "quote_volume_usdt": 581472.88,
+          "last_price": 0.75
         },
         {
           "symbol": "CYPHBUSDT",
-          "change_pct": 28.1,
-          "quote_volume_usdt": 162141.23,
-          "last_price": 12.81
-        },
-        {
-          "symbol": "BABYUSDT",
-          "change_pct": 21.957,
-          "quote_volume_usdt": 4031779.72,
-          "last_price": 0.00561
+          "change_pct": 28.008,
+          "quote_volume_usdt": 172536.37,
+          "last_price": 12.98
         },
         {
           "symbol": "ZILUSDT",
-          "change_pct": 21.616,
-          "quote_volume_usdt": 9093744.74,
-          "last_price": 0.001159
-        },
-        {
-          "symbol": "STRKUSDT",
-          "change_pct": 18.405,
-          "quote_volume_usdt": 25410161.12,
-          "last_price": 0.06311
+          "change_pct": 20.61,
+          "quote_volume_usdt": 9346592.26,
+          "last_price": 0.001147
         },
         {
           "symbol": "PUMPUSDT",
-          "change_pct": 18.057,
-          "quote_volume_usdt": 16808707.75,
-          "last_price": 0.003014
+          "change_pct": 18.968,
+          "quote_volume_usdt": 19692703.66,
+          "last_price": 0.003042
+        },
+        {
+          "symbol": "STRKUSDT",
+          "change_pct": 18.189,
+          "quote_volume_usdt": 27553166.33,
+          "last_price": 0.0642
         },
         {
           "symbol": "KDAUSDT",
           "change_pct": 17.647,
           "quote_volume_usdt": 343775.05,
           "last_price": 0.006
+        },
+        {
+          "symbol": "BABYUSDT",
+          "change_pct": 16.667,
+          "quote_volume_usdt": 4579503.33,
+          "last_price": 0.00532
         }
       ],
       "losers": [
@@ -113,164 +113,164 @@
       "highest_volume": [
         {
           "symbol": "USDCUSDT",
-          "change_pct": -0.025,
-          "quote_volume_usdt": 1332867343.68,
-          "last_price": 1.00077
+          "change_pct": -0.034,
+          "quote_volume_usdt": 1372001953.84,
+          "last_price": 1.00066
         },
         {
           "symbol": "BTCUSDT",
-          "change_pct": 5.197,
-          "quote_volume_usdt": 1073667896.04,
-          "last_price": 48992.53
+          "change_pct": 6.5,
+          "quote_volume_usdt": 1174620318.5,
+          "last_price": 49357.42
         },
         {
           "symbol": "ETHUSDT",
-          "change_pct": 5.277,
-          "quote_volume_usdt": 535723625.98,
-          "last_price": 1574.06
+          "change_pct": 6.072,
+          "quote_volume_usdt": 596756491.37,
+          "last_price": 1580.27
         },
         {
           "symbol": "SOLUSDT",
-          "change_pct": 4.601,
-          "quote_volume_usdt": 190838270.93,
-          "last_price": 61.15
+          "change_pct": 5.624,
+          "quote_volume_usdt": 210098517.04,
+          "last_price": 61.41
         },
         {
           "symbol": "ZECUSDT",
-          "change_pct": 12.008,
-          "quote_volume_usdt": 128458110.0,
-          "last_price": 774.2
+          "change_pct": 11.788,
+          "quote_volume_usdt": 133038974.38,
+          "last_price": 769.1
         },
         {
           "symbol": "XRPUSDT",
-          "change_pct": 7.381,
-          "quote_volume_usdt": 106402081.9,
-          "last_price": 0.8132
+          "change_pct": 7.8,
+          "quote_volume_usdt": 125573748.04,
+          "last_price": 0.8168
         },
         {
           "symbol": "UUSDT",
-          "change_pct": 0.035,
-          "quote_volume_usdt": 85938546.51,
-          "last_price": 1.00086
+          "change_pct": 0.02,
+          "quote_volume_usdt": 90140102.86,
+          "last_price": 1.00074
         },
         {
           "symbol": "USD1USDT",
-          "change_pct": 0.014,
-          "quote_volume_usdt": 71389100.81,
-          "last_price": 0.99972
+          "change_pct": 0.002,
+          "quote_volume_usdt": 77017864.15,
+          "last_price": 0.99969
         }
       ],
       "technical_indicators": [
         {
           "symbol": "USDCUSDT",
           "timeframe": "1h",
-          "close": 1.00077,
-          "rsi_14": 35.23,
-          "macd": -5.272e-05,
-          "macd_signal": -2.76e-05,
-          "macd_histogram": -2.512e-05,
-          "ema_20": 1.00090218,
-          "ema_50": 1.00092783,
-          "ema_200": 1.00089874,
-          "volume_vs_20h_avg": 1.15,
+          "close": 1.00069,
+          "rsi_14": 30.37,
+          "macd": -6.212e-05,
+          "macd_signal": -3.438e-05,
+          "macd_histogram": -2.774e-05,
+          "ema_20": 1.00088283,
+          "ema_50": 1.00091889,
+          "ema_200": 1.00089658,
+          "volume_vs_20h_avg": 1.57,
           "trend": "bearish / mixed"
         },
         {
           "symbol": "BTCUSDT",
           "timeframe": "1h",
-          "close": 49000.68,
-          "rsi_14": 79.52,
-          "macd": 465.26816817,
-          "macd_signal": 341.19933728,
-          "macd_histogram": 124.06883089,
-          "ema_20": 47851.60357225,
-          "ema_50": 47218.03873338,
-          "ema_200": 46077.6698689,
-          "volume_vs_20h_avg": 3.0,
+          "close": 49328.19,
+          "rsi_14": 82.08,
+          "macd": 527.72951534,
+          "macd_signal": 379.12580135,
+          "macd_histogram": 148.60371398,
+          "ema_20": 47996.41946788,
+          "ema_50": 47302.58443337,
+          "ema_200": 46106.46494513,
+          "volume_vs_20h_avg": 3.48,
           "trend": "strong bullish"
         },
         {
           "symbol": "ETHUSDT",
           "timeframe": "1h",
-          "close": 1574.64,
-          "rsi_14": 69.92,
-          "macd": 14.98244924,
-          "macd_signal": 12.40372623,
-          "macd_histogram": 2.57872301,
-          "ema_20": 1548.84720804,
-          "ema_50": 1530.08652675,
-          "ema_200": 1489.94871961,
-          "volume_vs_20h_avg": 1.9,
+          "close": 1578.5,
+          "rsi_14": 71.29,
+          "macd": 15.50779848,
+          "macd_signal": 13.03092204,
+          "macd_histogram": 2.47687643,
+          "ema_20": 1551.71436737,
+          "ema_50": 1532.00254033,
+          "ema_200": 1491.05454998,
+          "volume_vs_20h_avg": 3.6,
           "trend": "strong bullish"
         },
         {
           "symbol": "SOLUSDT",
           "timeframe": "1h",
-          "close": 61.16,
-          "rsi_14": 72.06,
-          "macd": 0.49357698,
-          "macd_signal": 0.35806036,
-          "macd_histogram": 0.13551662,
-          "ema_20": 59.89245685,
-          "ema_50": 59.30201705,
-          "ema_200": 58.04422209,
-          "volume_vs_20h_avg": 1.78,
+          "close": 61.38,
+          "rsi_14": 73.86,
+          "macd": 0.5432492,
+          "macd_signal": 0.39369413,
+          "macd_histogram": 0.14955507,
+          "ema_20": 60.02464917,
+          "ema_50": 59.37931795,
+          "ema_200": 58.07738566,
+          "volume_vs_20h_avg": 2.8,
           "trend": "strong bullish"
         },
         {
           "symbol": "ZECUSDT",
           "timeframe": "1h",
-          "close": 773.9,
-          "rsi_14": 70.85,
-          "macd": 15.40396585,
-          "macd_signal": 11.24023515,
-          "macd_histogram": 4.16373071,
-          "ema_20": 734.75132792,
-          "ema_50": 711.13874555,
-          "ema_200": 669.92152352,
-          "volume_vs_20h_avg": 1.99,
+          "close": 767.3,
+          "rsi_14": 68.3,
+          "macd": 15.81147721,
+          "macd_signal": 12.09832399,
+          "macd_histogram": 3.71315322,
+          "ema_20": 737.47206313,
+          "ema_50": 713.17473733,
+          "ema_200": 670.71691285,
+          "volume_vs_20h_avg": 1.86,
           "trend": "strong bullish"
         },
         {
           "symbol": "XRPUSDT",
           "timeframe": "1h",
-          "close": 0.8121,
-          "rsi_14": 79.33,
-          "macd": 0.00804951,
-          "macd_signal": 0.00623918,
-          "macd_histogram": 0.00181033,
-          "ema_20": 0.78478561,
-          "ema_50": 0.77492624,
-          "ema_200": 0.76715706,
-          "volume_vs_20h_avg": 2.94,
+          "close": 0.8167,
+          "rsi_14": 81.02,
+          "macd": 0.0095523,
+          "macd_signal": 0.00689414,
+          "macd_histogram": 0.00265816,
+          "ema_20": 0.78777338,
+          "ema_50": 0.77654126,
+          "ema_200": 0.76767402,
+          "volume_vs_20h_avg": 4.36,
           "trend": "strong bullish"
         },
         {
           "symbol": "UUSDT",
           "timeframe": "1h",
-          "close": 1.00087,
-          "rsi_14": 59.1,
-          "macd": 0.00011407,
-          "macd_signal": 0.00013881,
-          "macd_histogram": -2.474e-05,
-          "ema_20": 1.00077908,
-          "ema_50": 1.00061398,
-          "ema_200": 1.00071019,
-          "volume_vs_20h_avg": 3.37,
+          "close": 1.00077,
+          "rsi_14": 52.62,
+          "macd": 9.973e-05,
+          "macd_signal": 0.00013099,
+          "macd_histogram": -3.126e-05,
+          "ema_20": 1.00077822,
+          "ema_50": 1.00062009,
+          "ema_200": 1.00071049,
+          "volume_vs_20h_avg": 1.51,
           "trend": "bullish / mixed"
         },
         {
           "symbol": "USD1USDT",
           "timeframe": "1h",
-          "close": 0.99976,
-          "rsi_14": 47.8,
-          "macd": -1.482e-05,
-          "macd_signal": -1.147e-05,
-          "macd_histogram": -3.35e-06,
-          "ema_20": 0.9997807,
-          "ema_50": 0.99980217,
-          "ema_200": 0.99980581,
-          "volume_vs_20h_avg": 2.21,
+          "close": 0.99968,
+          "rsi_14": 42.44,
+          "macd": -2.355e-05,
+          "macd_signal": -1.44e-05,
+          "macd_histogram": -9.15e-06,
+          "ema_20": 0.99976767,
+          "ema_50": 0.99979588,
+          "ema_200": 0.99980551,
+          "volume_vs_20h_avg": 2.48,
           "trend": "strong bearish"
         },
         {
@@ -290,43 +290,43 @@
         {
           "symbol": "GPROBUSDT",
           "timeframe": "1h",
-          "close": 0.72,
-          "rsi_14": 64.39,
-          "macd": 0.04223106,
-          "macd_signal": 0.04523465,
-          "macd_histogram": -0.00300359,
-          "ema_20": 0.67183217,
-          "ema_50": 0.60079719,
-          "ema_200": 0.51243304,
-          "volume_vs_20h_avg": 1.61,
+          "close": 0.73,
+          "rsi_14": 65.72,
+          "macd": 0.0424252,
+          "macd_signal": 0.04480039,
+          "macd_histogram": -0.00237519,
+          "ema_20": 0.67823364,
+          "ema_50": 0.60624057,
+          "ema_200": 0.51402533,
+          "volume_vs_20h_avg": 2.13,
           "trend": "bullish / mixed"
         },
         {
           "symbol": "CYPHBUSDT",
           "timeframe": "1h",
-          "close": 12.81,
-          "rsi_14": 68.15,
-          "macd": 0.41136855,
-          "macd_signal": 0.40485358,
-          "macd_histogram": 0.00651497,
-          "ema_20": 11.99356378,
-          "ema_50": 11.32942561,
-          "ema_200": 10.41266692,
-          "volume_vs_20h_avg": 2.72,
+          "close": 12.98,
+          "rsi_14": 69.98,
+          "macd": 0.44082406,
+          "macd_signal": 0.41217531,
+          "macd_histogram": 0.02864875,
+          "ema_20": 12.08837177,
+          "ema_50": 11.39451979,
+          "ema_200": 10.43638947,
+          "volume_vs_20h_avg": 2.76,
           "trend": "strong bullish"
         },
         {
-          "symbol": "BABYUSDT",
+          "symbol": "ZILUSDT",
           "timeframe": "1h",
-          "close": 0.00563,
-          "rsi_14": 90.69,
-          "macd": 0.00014011,
-          "macd_signal": 6.636e-05,
-          "macd_histogram": 7.375e-05,
-          "ema_20": 0.00482025,
-          "ema_50": 0.0046798,
-          "ema_200": 0.00458045,
-          "volume_vs_20h_avg": 70.19,
+          "close": 0.001149,
+          "rsi_14": 56.15,
+          "macd": 6.751e-05,
+          "macd_signal": 6.638e-05,
+          "macd_histogram": 1.12e-06,
+          "ema_20": 0.00112442,
+          "ema_50": 0.00102897,
+          "ema_200": 0.00088512,
+          "volume_vs_20h_avg": 0.68,
           "trend": "strong bullish"
         },
         {
@@ -390,160 +390,160 @@
     },
     {
       "market": "USD-M Futures",
-      "pairs_count": 537,
-      "advancers": 459,
-      "decliners": 76,
-      "unchanged": 2,
-      "average_change_pct": 3.39,
-      "median_change_pct": 3.408,
+      "pairs_count": 581,
+      "advancers": 514,
+      "decliners": 67,
+      "unchanged": 0,
+      "average_change_pct": 3.84,
+      "median_change_pct": 3.718,
       "gainers": [
         {
           "symbol": "GPROUSDT",
-          "change_pct": 45.361,
-          "quote_volume_usdt": 108334066.11,
-          "last_price": 0.705
-        },
-        {
-          "symbol": "4USDT",
-          "change_pct": 26.77,
-          "quote_volume_usdt": 23691905.48,
-          "last_price": 0.008988
-        },
-        {
-          "symbol": "CYPHUSDT",
-          "change_pct": 26.723,
-          "quote_volume_usdt": 5448249.03,
-          "last_price": 12.709
+          "change_pct": 50.716,
+          "quote_volume_usdt": 118630233.62,
+          "last_price": 0.737
         },
         {
           "symbol": "BIRBUSDT",
-          "change_pct": 26.421,
-          "quote_volume_usdt": 93826616.3,
-          "last_price": 0.10187
+          "change_pct": 29.813,
+          "quote_volume_usdt": 106017405.7,
+          "last_price": 0.10472
+        },
+        {
+          "symbol": "CYPHUSDT",
+          "change_pct": 27.705,
+          "quote_volume_usdt": 6838556.69,
+          "last_price": 12.971
+        },
+        {
+          "symbol": "4USDT",
+          "change_pct": 26.23,
+          "quote_volume_usdt": 26085105.17,
+          "last_price": 0.008932
+        },
+        {
+          "symbol": "MSTUUSDT",
+          "change_pct": 20.395,
+          "quote_volume_usdt": 14487340.89,
+          "last_price": 5.49
         },
         {
           "symbol": "ZILUSDT",
-          "change_pct": 20.281,
-          "quote_volume_usdt": 151400602.44,
-          "last_price": 0.001147
+          "change_pct": 20.099,
+          "quote_volume_usdt": 158954927.05,
+          "last_price": 0.0011401
         },
         {
-          "symbol": "STRKUSDT",
-          "change_pct": 18.473,
-          "quote_volume_usdt": 144828650.11,
-          "last_price": 0.06317
+          "symbol": "OUSDT",
+          "change_pct": 19.003,
+          "quote_volume_usdt": 111979918.23,
+          "last_price": 0.2029
         },
         {
           "symbol": "PUMPUSDT",
-          "change_pct": 17.986,
-          "quote_volume_usdt": 140714179.19,
-          "last_price": 0.003011
-        },
-        {
-          "symbol": "VELVETUSDT",
-          "change_pct": 17.973,
-          "quote_volume_usdt": 5365129.11,
-          "last_price": 0.07148
+          "change_pct": 18.779,
+          "quote_volume_usdt": 161329008.37,
+          "last_price": 0.003036
         }
       ],
       "losers": [
         {
           "symbol": "SKYAIUSDT",
-          "change_pct": -26.213,
-          "quote_volume_usdt": 384800932.55,
-          "last_price": 0.08366
+          "change_pct": -21.105,
+          "quote_volume_usdt": 405320098.97,
+          "last_price": 0.08411
         },
         {
           "symbol": "ICNTUSDT",
-          "change_pct": -17.607,
-          "quote_volume_usdt": 13386135.62,
-          "last_price": 0.3271
+          "change_pct": -16.108,
+          "quote_volume_usdt": 14404838.35,
+          "last_price": 0.3302
+        },
+        {
+          "symbol": "GRIFFAINUSDT",
+          "change_pct": -14.002,
+          "quote_volume_usdt": 33856592.69,
+          "last_price": 0.008445
         },
         {
           "symbol": "JOEUSDT",
-          "change_pct": -15.359,
-          "quote_volume_usdt": 12884976.38,
-          "last_price": 0.0178
+          "change_pct": -13.849,
+          "quote_volume_usdt": 13101622.87,
+          "last_price": 0.01804
         },
         {
-          "symbol": "ANDDUSDT",
-          "change_pct": -14.97,
-          "quote_volume_usdt": 18020918.64,
-          "last_price": 3.442
-        },
-        {
-          "symbol": "USARUSDT",
-          "change_pct": -14.95,
-          "quote_volume_usdt": 72298606.03,
-          "last_price": 5.615
+          "symbol": "TOWNSUSDT",
+          "change_pct": -13.187,
+          "quote_volume_usdt": 16157003.08,
+          "last_price": 0.0006195
         },
         {
           "symbol": "LISTAUSDT",
-          "change_pct": -14.272,
-          "quote_volume_usdt": 8850641.9,
-          "last_price": 0.08746
-        },
-        {
-          "symbol": "MPUSDT",
-          "change_pct": -14.031,
-          "quote_volume_usdt": 7534411.86,
-          "last_price": 38.05
+          "change_pct": -13.056,
+          "quote_volume_usdt": 9730472.44,
+          "last_price": 0.08897
         },
         {
           "symbol": "CRMLUSDT",
-          "change_pct": -11.886,
-          "quote_volume_usdt": 24261976.91,
-          "last_price": 2.743
+          "change_pct": -12.444,
+          "quote_volume_usdt": 22663335.26,
+          "last_price": 2.723
+        },
+        {
+          "symbol": "ANDDUSDT",
+          "change_pct": -12.26,
+          "quote_volume_usdt": 17019628.16,
+          "last_price": 3.378
         }
       ],
       "highest_volume": [
         {
           "symbol": "BTCUSDT",
-          "change_pct": 5.34,
-          "quote_volume_usdt": 10693851721.33,
-          "last_price": 48999.9
+          "change_pct": 6.483,
+          "quote_volume_usdt": 11749747710.64,
+          "last_price": 49326.7
         },
         {
           "symbol": "ETHUSDT",
-          "change_pct": 5.34,
-          "quote_volume_usdt": 6703230766.49,
-          "last_price": 1574.22
+          "change_pct": 6.009,
+          "quote_volume_usdt": 7660536615.17,
+          "last_price": 1578.42
         },
         {
           "symbol": "SOXLUSDT",
-          "change_pct": 7.173,
-          "quote_volume_usdt": 2373071586.45,
-          "last_price": 40.49
+          "change_pct": 7.118,
+          "quote_volume_usdt": 2159965523.41,
+          "last_price": 39.88
         },
         {
           "symbol": "ANTUSDT",
-          "change_pct": 7.106,
-          "quote_volume_usdt": 2128901419.43,
-          "last_price": 157.82
+          "change_pct": 5.857,
+          "quote_volume_usdt": 1933638086.11,
+          "last_price": 159.22
         },
         {
           "symbol": "XAUUSDT",
-          "change_pct": 1.567,
-          "quote_volume_usdt": 1733711819.54,
-          "last_price": 3644.08
+          "change_pct": 1.656,
+          "quote_volume_usdt": 1665684755.62,
+          "last_price": 3644.06
         },
         {
           "symbol": "ZECUSDT",
-          "change_pct": 11.875,
-          "quote_volume_usdt": 1603341523.14,
-          "last_price": 774.2
+          "change_pct": 11.569,
+          "quote_volume_usdt": 1640483451.93,
+          "last_price": 767.36
         },
         {
           "symbol": "SOLUSDT",
-          "change_pct": 4.708,
-          "quote_volume_usdt": 980812806.61,
-          "last_price": 61.16
+          "change_pct": 5.61,
+          "quote_volume_usdt": 1086388234.37,
+          "last_price": 61.37
         },
         {
           "symbol": "SNDKUSDT",
-          "change_pct": 6.226,
-          "quote_volume_usdt": 722498387.08,
-          "last_price": 90.77
+          "change_pct": 5.056,
+          "quote_volume_usdt": 701120915.74,
+          "last_price": 89.14
         }
       ],
       "technical_indicators": [
@@ -666,8 +666,8 @@
           "symbol": "BTCUSDT",
           "funding_rate": 0.0001,
           "funding_rate_pct": 0.01,
-          "mark_price": 48982.9,
-          "index_price": 49002.05086957,
+          "mark_price": 49342.9,
+          "index_price": 49356.98543478,
           "next_funding_time": 1798128000000,
           "open_interest_contracts": 115532.591,
           "open_interest_value_usdt": 5433108675.29,
@@ -680,8 +680,8 @@
           "symbol": "ETHUSDT",
           "funding_rate": 0.0001,
           "funding_rate_pct": 0.01,
-          "mark_price": 1573.25044961,
-          "index_price": 1574.17348837,
+          "mark_price": 1579.39,
+          "index_price": 1579.59860465,
           "next_funding_time": 1798128000000,
           "open_interest_contracts": 2744517.283,
           "open_interest_value_usdt": 4186522193.3,
@@ -694,8 +694,8 @@
           "symbol": "SOXLUSDT",
           "funding_rate": 0.0,
           "funding_rate_pct": 0.0,
-          "mark_price": 40.50940562,
-          "index_price": 40.50940562,
+          "mark_price": 39.96,
+          "index_price": 39.97802816,
           "next_funding_time": 1798128000000,
           "open_interest_contracts": 5587514.26,
           "open_interest_value_usdt": 225070184.06,
@@ -708,8 +708,8 @@
           "symbol": "ANTUSDT",
           "funding_rate": 0.0,
           "funding_rate_pct": 0.0,
-          "mark_price": 157.65680484,
-          "index_price": 157.75976237,
+          "mark_price": 159.35,
+          "index_price": 159.38824538,
           "next_funding_time": 1798128000000,
           "open_interest_contracts": 5411816.1,
           "open_interest_value_usdt": 836125587.45,
@@ -720,10 +720,10 @@
         },
         {
           "symbol": "XAUUSDT",
-          "funding_rate": 4.112e-05,
-          "funding_rate_pct": 0.00411,
-          "mark_price": 3644.15541743,
-          "index_price": 3641.55376202,
+          "funding_rate": 6.421e-05,
+          "funding_rate_pct": 0.00642,
+          "mark_price": 3643.98,
+          "index_price": 3641.30891164,
           "next_funding_time": 1798128000000,
           "open_interest_contracts": 109555.602,
           "open_interest_value_usdt": 397068941.66,
@@ -736,8 +736,8 @@
           "symbol": "ZECUSDT",
           "funding_rate": 0.0001,
           "funding_rate_pct": 0.01,
-          "mark_price": 772.80683616,
-          "index_price": 773.17287278,
+          "mark_price": 769.01,
+          "index_price": 768.98170084,
           "next_funding_time": 1798128000000,
           "open_interest_contracts": 519973.129,
           "open_interest_value_usdt": 371933702.65,
@@ -750,8 +750,8 @@
           "symbol": "SOLUSDT",
           "funding_rate": 0.0001,
           "funding_rate_pct": 0.01,
-          "mark_price": 61.11,
-          "index_price": 61.12627134,
+          "mark_price": 61.41,
+          "index_price": 61.41157699,
           "next_funding_time": 1798128000000,
           "open_interest_contracts": 9546705.72,
           "open_interest_value_usdt": 565321872.34,
@@ -762,10 +762,10 @@
         },
         {
           "symbol": "SNDKUSDT",
-          "funding_rate": 7.432e-05,
-          "funding_rate_pct": 0.00743,
-          "mark_price": 90.79,
-          "index_price": 90.77890537,
+          "funding_rate": 2.183e-05,
+          "funding_rate_pct": 0.00218,
+          "mark_price": 89.29,
+          "index_price": 89.26888722,
           "next_funding_time": 1798128000000,
           "open_interest_contracts": 1368803.2,
           "open_interest_value_usdt": 119608372.55,
