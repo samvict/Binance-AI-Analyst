@@ -296,34 +296,71 @@ def futures_funding_stream():
     return latest
 
 
-def fetch_open_interest(symbol):
-    """Fetch current OI and the latest 24 hourly OI observations."""
-    current_url = f"https://fapi.binance.com/fapi/v1/openInterest?symbol={symbol}"
-    history_url = (
-        "https://fapi.binance.com/futures/data/openInterestHist"
-        f"?symbol={symbol}&period=1h&limit=24"
+def download_futures_metrics_day(symbol, day):
+    """Download Binance's public daily USD-M metrics archive for one symbol."""
+    date_tag = day.strftime("%Y-%m-%d")
+    filename = f"{symbol}-metrics-{date_tag}.zip"
+    url = (
+        "https://data.binance.vision/data/futures/um/daily/metrics/"
+        f"{symbol}/{filename}"
     )
-    current = get_json(current_url)
-    history = get_json(history_url)
-    latest = history[-1] if history else {}
-    first = history[0] if history else {}
-    oi_value = float(latest.get("sumOpenInterestValue", 0) or 0)
-    first_value = float(first.get("sumOpenInterestValue", 0) or 0)
+    request = urllib.request.Request(url, headers={"User-Agent": "Binance-AI-Analyst/1.0"})
+    try:
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+            archive = zipfile.ZipFile(io.BytesIO(response.read()))
+        with archive.open(archive.namelist()[0]) as csv_file:
+            return list(csv.DictReader(io.TextIOWrapper(csv_file, encoding="utf-8")))
+    except (urllib.error.HTTPError, urllib.error.URLError, zipfile.BadZipFile, OSError):
+        return []
+
+
+def fetch_open_interest(symbol):
+    """Use Binance's public daily metrics archive; OI REST is region-blocked."""
+    today = datetime.now(timezone.utc).date()
+    days = [today - timedelta(days=offset) for offset in (1, 2)]
+    rows = []
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        jobs = [pool.submit(download_futures_metrics_day, symbol, day) for day in days]
+        for job in as_completed(jobs):
+            rows.extend(job.result())
+
+    parsed = []
+    for row in rows:
+        try:
+            timestamp = datetime.strptime(
+                row["create_time"], "%Y-%m-%d %H:%M:%S"
+            ).replace(tzinfo=timezone.utc)
+            parsed.append({
+                "timestamp": timestamp,
+                "open_interest": float(row["sum_open_interest"]),
+                "open_interest_value": float(row["sum_open_interest_value"]),
+            })
+        except (KeyError, TypeError, ValueError):
+            continue
+
+    parsed.sort(key=lambda item: item["timestamp"])
+    if not parsed:
+        raise RuntimeError("No OI metrics found in public daily archives")
+
+    latest = parsed[-1]
+    cutoff = latest["timestamp"] - timedelta(hours=24)
+    earlier = min(parsed, key=lambda item: abs((item["timestamp"] - cutoff).total_seconds()))
     change_pct = (
-        round((oi_value / first_value - 1) * 100, 3)
-        if oi_value > 0 and first_value > 0 else None
+        round((latest["open_interest_value"] / earlier["open_interest_value"] - 1) * 100, 3)
+        if earlier["open_interest_value"] > 0 else None
     )
     return {
-        "open_interest_contracts": float(current.get("openInterest", 0)),
-        "open_interest_value_usdt": round(oi_value, 2) if oi_value else None,
+        "open_interest_contracts": round(latest["open_interest"], 8),
+        "open_interest_value_usdt": round(latest["open_interest_value"], 2),
         "open_interest_change_24h_pct": change_pct,
-        "open_interest_history_points": len(history),
-        "open_interest_timestamp": int(current.get("time", 0) or 0),
+        "open_interest_history_points": len(parsed),
+        "open_interest_timestamp": int(latest["timestamp"].timestamp() * 1000),
+        "open_interest_source": "Binance public daily metrics archive (latest available snapshot)",
     }
 
 
 def add_futures_positioning(futures_market):
-    """Attach funding and OI metrics to the most liquid futures contracts."""
+    """Attach funding and archived OI metrics to the most liquid futures contracts."""
     errors = []
     try:
         funding = futures_funding_stream()
@@ -375,7 +412,7 @@ def main():
             "24h market snapshot. Technical indicators use 1h candles for selected "
             "liquid pairs and movers, not every listed coin. Futures indicators use "
             "the latest 220 available hourly candles from public daily archives. "
-            "Funding Rate and Open Interest are collected for the eight most liquid Futures pairs where public endpoints are reachable. Indicators are descriptive, not guaranteed trading signals."
+            "Funding Rate is streamed live; Open Interest uses the latest available Binance public daily metrics archive snapshot and its approximate 24h change for up to eight liquid Futures pairs. Indicators are descriptive, not guaranteed trading signals."
         ),
     }
     Path("reports").mkdir(exist_ok=True)
