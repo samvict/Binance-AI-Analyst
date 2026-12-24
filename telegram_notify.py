@@ -23,7 +23,7 @@ def market_summary(market):
     lines = [
         f"<b>{safe(market.get('market', 'Market'))}</b>",
         f"Пари USDT у скануванні: {market.get('pairs_count', 0)} | 🟢 {market.get('advancers', 0)} / 🔴 {market.get('decliners', 0)}",
-        f"Поглиблений теханаліз: {len(market.get('technical_indicators', []))} монет із динамічного відбору всього ринку",
+        f"Поглиблений аналіз: {market.get('deep_scan', {}).get('batch_size', len(market.get('technical_indicators', [])))} із {market.get('deep_scan', {}).get('total_pairs', market.get('pairs_count', 0))} пар; пакет {market.get('deep_scan', {}).get('batch_number', 0)}/{market.get('deep_scan', {}).get('batch_count', 0)}",
         f"Середня зміна: {market.get('average_change_pct', 0):+.2f}%"
     ]
     gainers = market.get("gainers", [])[:3]
