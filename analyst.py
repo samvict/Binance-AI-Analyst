@@ -254,23 +254,128 @@ def add_indicators(market, market_type):
         market["indicator_errors"] = errors[:5]
 
 
+
+def futures_funding_stream():
+    """Read current funding rate and mark/index prices from Binance's public stream."""
+    import websocket
+    ws = websocket.create_connection(
+        "wss://fstream.binance.com/market/ws/!markPrice@arr@1s",
+        timeout=10,
+        origin="https://www.binance.com",
+    )
+    latest = {}
+    deadline = time.time() + 8
+    try:
+        while time.time() < deadline:
+            try:
+                payload = json.loads(ws.recv())
+            except websocket.WebSocketTimeoutException:
+                continue
+            if isinstance(payload, dict) and "data" in payload:
+                payload = payload["data"]
+            if isinstance(payload, dict):
+                payload = [payload]
+            if not isinstance(payload, list):
+                continue
+            for row in payload:
+                symbol = row.get("s", "")
+                if not symbol.endswith("USDT") or row.get("st", 1) != 1:
+                    continue
+                try:
+                    latest[symbol] = {
+                        "funding_rate": float(row["r"]),
+                        "funding_rate_pct": round(float(row["r"]) * 100, 5),
+                        "mark_price": float(row["p"]),
+                        "index_price": float(row["i"]),
+                        "next_funding_time": int(row["T"]),
+                    }
+                except (KeyError, TypeError, ValueError):
+                    continue
+    finally:
+        ws.close()
+    return latest
+
+
+def fetch_open_interest(symbol):
+    """Fetch current OI and the latest 24 hourly OI observations."""
+    current_url = f"https://fapi.binance.com/fapi/v1/openInterest?symbol={symbol}"
+    history_url = (
+        "https://fapi.binance.com/futures/data/openInterestHist"
+        f"?symbol={symbol}&period=1h&limit=24"
+    )
+    current = get_json(current_url)
+    history = get_json(history_url)
+    latest = history[-1] if history else {}
+    first = history[0] if history else {}
+    oi_value = float(latest.get("sumOpenInterestValue", 0) or 0)
+    first_value = float(first.get("sumOpenInterestValue", 0) or 0)
+    change_pct = (
+        round((oi_value / first_value - 1) * 100, 3)
+        if oi_value > 0 and first_value > 0 else None
+    )
+    return {
+        "open_interest_contracts": float(current.get("openInterest", 0)),
+        "open_interest_value_usdt": round(oi_value, 2) if oi_value else None,
+        "open_interest_change_24h_pct": change_pct,
+        "open_interest_history_points": len(history),
+        "open_interest_timestamp": int(current.get("time", 0) or 0),
+    }
+
+
+def add_futures_positioning(futures_market):
+    """Attach funding and OI metrics to the most liquid futures contracts."""
+    errors = []
+    try:
+        funding = futures_funding_stream()
+    except Exception as exc:
+        funding = {}
+        errors.append(f"Funding stream: {type(exc).__name__}: {exc}")
+
+    targets = futures_market.get("highest_volume", [])[:FUTURES_INDICATOR_LIMIT]
+    oi_results = {}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        jobs = {pool.submit(fetch_open_interest, item["symbol"]): item["symbol"] for item in targets}
+        for job in as_completed(jobs):
+            symbol = jobs[job]
+            try:
+                oi_results[symbol] = job.result()
+            except Exception as exc:
+                errors.append(f"{symbol} OI: {type(exc).__name__}: {exc}")
+
+    metrics = []
+    for item in targets:
+        symbol = item["symbol"]
+        entry = {"symbol": symbol}
+        if symbol in funding:
+            entry.update(funding[symbol])
+        if symbol in oi_results:
+            entry.update(oi_results[symbol])
+        if len(entry) > 1:
+            metrics.append(entry)
+    futures_market["positioning_metrics"] = metrics
+    futures_market["positioning_status"] = "available" if metrics else "unavailable"
+    if errors:
+        futures_market["positioning_errors"] = errors[:8]
+
+
 def main():
     spot = spot_scan()
     futures = futures_scan()
     add_indicators(spot, "Spot")
     add_indicators(futures, "USD-M Futures")
+    add_futures_positioning(futures)
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source": (
             "Binance public Spot REST + USD-M Futures market WebSocket; "
-            "Spot klines REST + USD-M Futures public daily data archives"
+            "Spot klines REST + USD-M Futures public daily data archives + public mark-price stream and OI endpoints"
         ),
         "markets": [spot, futures],
         "note": (
             "24h market snapshot. Technical indicators use 1h candles for selected "
             "liquid pairs and movers, not every listed coin. Futures indicators use "
             "the latest 220 available hourly candles from public daily archives. "
-            "Indicators are descriptive, not guaranteed trading signals."
+            "Funding Rate and Open Interest are collected for the eight most liquid Futures pairs where public endpoints are reachable. Indicators are descriptive, not guaranteed trading signals."
         ),
     }
     Path("reports").mkdir(exist_ok=True)
@@ -304,6 +409,20 @@ def main():
             lines += ["- Indicators unavailable; 24h market scan remains active."]
         if market.get("indicator_errors"):
             lines += ["", "Indicator notes:"] + [f"- {e}" for e in market["indicator_errors"]]
+        if market["market"] == "USD-M Futures":
+            lines += ["", f"### Funding Rate & Open Interest — {market.get('positioning_status', 'not run')}"]
+            for metric in market.get("positioning_metrics", []):
+                parts = []
+                if "funding_rate_pct" in metric:
+                    parts.append(f"Funding: {metric['funding_rate_pct']}%")
+                if "open_interest_value_usdt" in metric and metric["open_interest_value_usdt"] is not None:
+                    parts.append(f"OI value: {metric['open_interest_value_usdt']:,.0f} USDT")
+                if metric.get("open_interest_change_24h_pct") is not None:
+                    parts.append(f"OI 24h: {metric['open_interest_change_24h_pct']:+.3f}%")
+                if parts:
+                    lines.append(f"- **{metric['symbol']}** — " + "; ".join(parts))
+            if market.get("positioning_errors"):
+                lines += ["", "Positioning notes:"] + [f"- {e}" for e in market["positioning_errors"]]
         lines += [""]
     lines += ["---", report["note"], ""]
     Path("reports/latest.md").write_text("\n".join(lines), encoding="utf-8")
