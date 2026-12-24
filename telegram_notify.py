@@ -52,7 +52,73 @@ for item in setups[:5]:
         safe(item.get("status", "")),
     ])
 
+
+def build_forecast(futures_market):
+    """Create a concise, rule-based 1-4h outlook from the current scan."""
+    indicators = {x.get("symbol"): x for x in futures_market.get("technical_indicators", [])}
+    btc = indicators.get("BTCUSDT")
+    eth = indicators.get("ETHUSDT")
+    sol = indicators.get("SOLUSDT")
+    adv = int(futures_market.get("advancers", 0))
+    dec = int(futures_market.get("decliners", 0))
+    avg = float(futures_market.get("average_change_pct", 0))
+    lines = ["🧭 <b>Мій сценарний прогноз на 1–4 години</b>"]
+
+    if adv > dec * 1.5 and avg > 0:
+        lines.append("Ринок: перевага покупців, короткостроковий фон позитивний.")
+    elif dec > adv * 1.5 and avg < 0:
+        lines.append("Ринок: перевага продавців, короткостроковий фон негативний.")
+    else:
+        lines.append("Ринок: змішаний стан; краще чекати підтвердження напрямку.")
+
+    if btc:
+        price, e20, e50, e200 = (float(btc.get(k, 0)) for k in ("close", "ema_20", "ema_50", "ema_200"))
+        hist = float(btc.get("macd_histogram", 0))
+        rsi = float(btc.get("rsi_14", 50))
+        vol = float(btc.get("volume_vs_20h_avg", 0))
+        if price > e20 > e50 > e200:
+            if hist > 0:
+                lines.append(f"BTC: бичача структура; MACD підтверджує рух. Поки вище EMA20 ({fmt_price(e20)}), перевага сценарію продовження зростання.")
+            else:
+                lines.append(f"BTC: структура ще бичача, але MACD послабився. Базовий сценарій — консолідація/відкат; EMA20 {fmt_price(e20)} та EMA50 {fmt_price(e50)} — контрольні рівні, не готові точки входу.")
+        elif price < e20 < e50 < e200:
+            lines.append(f"BTC: ведмежа структура; опір для відскоку — EMA20 {fmt_price(e20)}.")
+        else:
+            lines.append(f"BTC: змішаний сигнал; ціна {fmt_price(price)}, RSI {rsi:.1f}, обсяг {vol:.2f}x. Чекаємо чіткого закріплення над/під EMA20.")
+        if rsi >= 75:
+            lines.append("BTC RSI у зоні перегріву — не варто переслідувати різкий рух.")
+
+    for symbol, item in (("ETH", eth), ("SOL", sol)):
+        if not item:
+            continue
+        price, e20, e50, e200 = (float(item.get(k, 0)) for k in ("close", "ema_20", "ema_50", "ema_200"))
+        hist = float(item.get("macd_histogram", 0))
+        rsi = float(item.get("rsi_14", 50))
+        vol = float(item.get("volume_vs_20h_avg", 0))
+        aligned_up = price > e20 > e50 > e200
+        aligned_down = price < e20 < e50 < e200
+        if aligned_up and hist > 0 and 45 <= rsi <= 68:
+            view = "помірно бичачий; цікавий на відкаті до EMA20"
+        elif aligned_up:
+            view = "позитивна структура, але імпульс/обсяг ще потребує підтвердження"
+        elif aligned_down:
+            view = "ведмежий; не поспішати з LONG"
+        else:
+            view = "змішаний; чекати підтвердження"
+        lines.append(f"{symbol}: {view} (EMA20 {fmt_price(e20)}, обсяг {vol:.2f}x).")
+
+    setups = futures_market.get("entry_setups", [])
+    confirmed = [x for x in setups if x.get("signal") in ("LONG", "SHORT")]
+    if confirmed:
+        lines.append("Підтверджені сценарії є нижче в блоці точок входу.")
+    else:
+        lines.append("Зараз немає підтвердженої точки входу за нашими правилами — прогноз не є сигналом відкривати угоду.")
+    lines.append("Умови перегляду сценарію: закриття 15m у напрямку руху та зростання обсягу; при втраті ключових EMA бичачий сценарій слабшає.")
+    return "\n".join(lines)
+
+
 message = (
+    f"{build_forecast(futures)}\n\n" +
     "🤖 <b>Binance AI Analyst — новий звіт</b>\n"
     f"🕒 {safe(report.get('generated_at', 'час невідомий'))}\n\n"
     f"{market_summary(spot)}\n\n"
