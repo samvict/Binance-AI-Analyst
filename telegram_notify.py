@@ -176,7 +176,7 @@ performance_lines.append("Лише підтверджені сигнали; оц
 message = (
     f"{build_forecast(futures)}\n\n" +
     ("🌅 <b>Binance AI Analyst — РАНКОВИЙ ЗВІТ</b>\n" if os.getenv("MORNING_REPORT") == "1" else "🤖 <b>Binance AI Analyst — новий звіт</b>\n")
-    f"🕒 {safe(report.get('generated_at', 'час невідомий'))}\n\n"
+    + f"🕒 {safe(report.get('generated_at', 'час невідомий'))}\n\n"
     f"{market_summary(spot)}\n\n"
     f"{market_summary(futures)}\n\n"
     "🏆 <b>TOP монет для спостереження (не сигнали)</b>\n"
