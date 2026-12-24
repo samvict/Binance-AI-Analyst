@@ -222,6 +222,104 @@ def futures_archive_klines(symbol):
     return [unique[key] for key in sorted(unique)][-KLINE_LIMIT:]
 
 
+
+def aggregate_ohlcv(rows, hours=4):
+    """Aggregate hourly candles into closed higher-timeframe candles."""
+    bucket_ms = hours * 60 * 60 * 1000
+    grouped = {}
+    now_ms = int(time.time() * 1000)
+    for row in rows:
+        try:
+            ts = int(row[0])
+            bucket = (ts // bucket_ms) * bucket_ms
+            if bucket + bucket_ms > now_ms:
+                continue
+            item = grouped.setdefault(bucket, {
+                "open": float(row[1]), "high": float(row[2]),
+                "low": float(row[3]), "close": float(row[4]),
+                "volume": 0.0,
+            })
+            item["high"] = max(item["high"], float(row[2]))
+            item["low"] = min(item["low"], float(row[3]))
+            item["close"] = float(row[4])
+            item["volume"] += float(row[5])
+        except (IndexError, TypeError, ValueError):
+            continue
+    return [
+        [str(ts), str(x["open"]), str(x["high"]), str(x["low"]),
+         str(x["close"]), str(x["volume"])]
+        for ts, x in sorted(grouped.items())
+    ]
+
+
+def calculate_compact_trend(rows, timeframe):
+    """A compact trend snapshot for timeframes with fewer than 200 candles."""
+    closes = [float(row[4]) for row in rows]
+    if len(closes) < 50:
+        return {"timeframe": timeframe, "status": "insufficient_history", "candles": len(closes)}
+    e12, e26 = ema_series(closes, 12), ema_series(closes, 26)
+    macd_line = [a - b for a, b in zip(e12, e26) if a is not None and b is not None]
+    signal = ema_series(macd_line, 9)
+    hist = macd_line[-1] - signal[-1]
+    e20, e50 = ema_series(closes, 20)[-1], ema_series(closes, 50)[-1]
+    changes = [b-a for a, b in zip(closes, closes[1:])]
+    gains = [max(x, 0) for x in changes[-14:]]
+    losses = [max(-x, 0) for x in changes[-14:]]
+    avg_gain, avg_loss = sum(gains)/14, sum(losses)/14
+    rsi = 100.0 if avg_loss == 0 else 100 - 100/(1 + avg_gain/avg_loss)
+    price = closes[-1]
+    trend = "bullish" if price > e20 > e50 and hist > 0 else (
+        "bearish" if price < e20 < e50 and hist < 0 else "mixed"
+    )
+    return {
+        "timeframe": timeframe, "status": "available", "candles": len(closes),
+        "close": round(price, 8), "ema_20": round(e20, 8),
+        "ema_50": round(e50, 8), "rsi_14": round(rsi, 2),
+        "macd_histogram": round(hist, 8), "trend": trend,
+    }
+
+
+def calculate_market_structure(rows, current_price):
+    """Find rolling 24h/48h levels and conservative breakout/retest states."""
+    clean = []
+    for row in rows:
+        try:
+            clean.append({
+                "high": float(row[2]), "low": float(row[3]),
+                "close": float(row[4]), "volume": float(row[5]),
+            })
+        except (IndexError, TypeError, ValueError):
+            continue
+    if len(clean) < 26 or not current_price:
+        return {"status": "insufficient_history"}
+    recent = clean[-48:]
+    prior = clean[-25:-1]
+    support = min(x["low"] for x in recent)
+    resistance = max(x["high"] for x in recent)
+    prior_high = max(x["high"] for x in prior)
+    prior_low = min(x["low"] for x in prior)
+    avg_vol = sum(x["volume"] for x in clean[-21:-1]) / 20
+    last_vol_ratio = clean[-1]["volume"] / avg_vol if avg_vol else 0
+    breakout = clean[-1]["close"] > prior_high and last_vol_ratio >= 1.3
+    breakdown = clean[-1]["close"] < prior_low and last_vol_ratio >= 1.3
+    retest_high = abs(current_price / prior_high - 1) * 100 <= 0.35
+    retest_low = abs(current_price / prior_low - 1) * 100 <= 0.35
+    return {
+        "status": "available",
+        "support_48h": round(support, 8),
+        "resistance_48h": round(resistance, 8),
+        "range_high_24h": round(prior_high, 8),
+        "range_low_24h": round(prior_low, 8),
+        "distance_to_support_pct": round((current_price / support - 1) * 100, 2) if support else None,
+        "distance_to_resistance_pct": round((resistance / current_price - 1) * 100, 2) if current_price else None,
+        "breakout_24h": bool(breakout),
+        "breakdown_24h": bool(breakdown),
+        "retest_resistance": bool(retest_high),
+        "retest_support": bool(retest_low),
+        "last_hour_volume_ratio": round(last_vol_ratio, 2),
+    }
+
+
 def add_indicators(market, market_type):
     results = []
     errors = []
@@ -237,7 +335,15 @@ def add_indicators(market, market_type):
             else:
                 candles = futures_archive_klines(symbol)
             indicators = calculate_indicators(candles)
-            results.append({"symbol": symbol, **indicators})
+            four_hour_rows = aggregate_ohlcv(candles, 4)
+            four_hour = calculate_compact_trend(four_hour_rows, "4h")
+            price = float(coin.get("last_price") or indicators["close"])
+            structure = calculate_market_structure(candles, price)
+            results.append({
+                "symbol": symbol, **indicators,
+                "multi_timeframe": {"1h": indicators.get("trend"), "4h": four_hour},
+                "market_structure": structure,
+            })
         except urllib.error.HTTPError as exc:
             errors.append(f"{symbol}: HTTP {exc.code}")
         except Exception as exc:
@@ -603,6 +709,60 @@ def build_entry_setups(futures_market):
         "available" if setups else "No high-quality setup confirmed by current rules"
     )
 
+    # Market-wide shortlist: rank liquid contracts by 1h/4h alignment,
+    # momentum and volume. This is a watchlist, never an entry signal.
+    opportunities = []
+    for symbol, ind in indicators.items():
+        mtf = ind.get("multi_timeframe", {}).get("4h", {})
+        structure = ind.get("market_structure", {})
+        price = float(coins.get(symbol, {}).get("last_price") or ind.get("close", 0))
+        score = 0
+        direction = "NEUTRAL"
+        if ind.get("trend") == "strong bullish":
+            score += 25
+            direction = "LONG WATCH"
+        elif ind.get("trend") == "strong bearish":
+            score += 25
+            direction = "SHORT WATCH"
+        if mtf.get("trend") == "bullish" and direction == "LONG WATCH":
+            score += 25
+        elif mtf.get("trend") == "bearish" and direction == "SHORT WATCH":
+            score += 25
+        elif mtf.get("trend") in ("bullish", "bearish"):
+            score += 8
+        if ind.get("volume_vs_20h_avg", 0) >= 1.5:
+            score += 15
+        elif ind.get("volume_vs_20h_avg", 0) >= 1.0:
+            score += 8
+        if structure.get("breakout_24h") and direction == "LONG WATCH":
+            score += 20
+        if structure.get("breakdown_24h") and direction == "SHORT WATCH":
+            score += 20
+        if structure.get("retest_resistance") and direction == "LONG WATCH":
+            score += 10
+        if structure.get("retest_support") and direction == "SHORT WATCH":
+            score += 10
+        if ind.get("rsi_14", 50) >= 75 or ind.get("rsi_14", 50) <= 25:
+            score -= 10
+        if score:
+            opportunities.append({
+                "symbol": symbol, "direction": direction,
+                "score": max(0, min(100, score)),
+                "trend_1h": ind.get("trend"),
+                "trend_4h": mtf.get("trend", "unavailable"),
+                "rsi_1h": ind.get("rsi_14"),
+                "volume_ratio": ind.get("volume_vs_20h_avg"),
+                "breakout": structure.get("breakout_24h", False),
+                "breakdown": structure.get("breakdown_24h", False),
+                "price": round(price, 8),
+            })
+    futures_market["market_opportunities"] = sorted(
+        opportunities, key=lambda x: x["score"], reverse=True
+    )[:10]
+    futures_market["market_opportunities_note"] = (
+        "Technical watchlist ranking, not a confirmed trading signal or win probability."
+    )
+
 def main():
     spot = spot_scan()
     futures = futures_scan()
@@ -621,7 +781,7 @@ def main():
             "24h market snapshot. Technical indicators use 1h candles for selected "
             "liquid pairs and movers, not every listed coin. Futures indicators use "
             "the latest 220 available hourly candles from public daily archives. "
-            "Funding Rate is streamed live; Open Interest uses the latest available Binance public daily metrics archive snapshot and its approximate 24h change for up to eight liquid Futures pairs. Entry scenarios use 1h trend/indicators plus the current 15m Futures candle for the eight most liquid contracts. An unfinished 15m candle is WATCH only; confidence score measures technical confluence, not win probability; levels are rule-based scenarios, not guaranteed trading signals."
+            "Funding Rate is streamed live; Open Interest uses the latest available Binance public daily metrics archive snapshot and its approximate 24h change for up to eight liquid Futures pairs. 4h trend is aggregated from available closed 1h candles; support/resistance and breakout/retest checks use rolling hourly ranges. Entry scenarios use 1h trend/indicators plus the current 15m Futures candle for the eight most liquid contracts. An unfinished 15m candle is WATCH only; confidence score measures technical confluence, not win probability; levels are rule-based scenarios, not guaranteed trading signals."
         ),
     }
     Path("reports").mkdir(exist_ok=True)
