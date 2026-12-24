@@ -88,6 +88,21 @@ def build_forecast(futures_market):
         if rsi >= 75:
             lines.append("BTC RSI у зоні перегріву — не варто переслідувати різкий рух.")
 
+        four_hour = btc.get("multi_timeframe", {}).get("4h", {})
+        if four_hour.get("status") == "available":
+            lines.append(
+                f"BTC 4h: {four_hour.get('trend', 'mixed')}; "
+                f"RSI {four_hour.get('rsi_14', '—')}; "
+                f"EMA20 {fmt_price(four_hour.get('ema_20', 0))}."
+            )
+        structure = btc.get("market_structure", {})
+        if structure.get("status") == "available":
+            lines.append(
+                f"BTC рівні 48h: підтримка {fmt_price(structure['support_48h'])}; "
+                f"опір {fmt_price(structure['resistance_48h'])}."
+            )
+
+
     for symbol, item in (("ETH", eth), ("SOL", sol)):
         if not item:
             continue
@@ -117,13 +132,41 @@ def build_forecast(futures_market):
     return "\n".join(lines)
 
 
+opportunities = futures.get("market_opportunities", [])
+opportunity_lines = []
+for item in opportunities[:5]:
+    tags = []
+    if item.get("breakout"):
+        tags.append("пробій 24h")
+    if item.get("breakdown"):
+        tags.append("пробій вниз 24h")
+    opportunity_lines.append(
+        f"• <b>{safe(item['symbol'])}</b> — {safe(item['direction'])}, "
+        f"{item['score']}/100 | 1h: {safe(item.get('trend_1h'))}, "
+        f"4h: {safe(item.get('trend_4h'))}, RSI {item.get('rsi_1h', '—')}"
+        + (f" | {safe(', '.join(tags))}" if tags else "")
+    )
+
+structure_lines = []
+for item in futures.get("technical_indicators", []):
+    st = item.get("market_structure", {})
+    if st.get("status") == "available":
+        structure_lines.append(
+            f"• {safe(item['symbol'])}: підтримка {fmt_price(st['support_48h'])}, "
+            f"опір {fmt_price(st['resistance_48h'])}"
+        )
+
 message = (
     f"{build_forecast(futures)}\n\n" +
     "🤖 <b>Binance AI Analyst — новий звіт</b>\n"
     f"🕒 {safe(report.get('generated_at', 'час невідомий'))}\n\n"
     f"{market_summary(spot)}\n\n"
     f"{market_summary(futures)}\n\n"
-    "🎯 <b>Сценарії Futures</b>\n"
+    "🏆 <b>TOP монет для спостереження (не сигнали)</b>\n"
+    + ("\n".join(opportunity_lines) if opportunity_lines else "Поки немає монет із достатньою технічною узгодженістю.")
+    + "\n\n📐 <b>Підтримка / опір (48h)</b>\n"
+    + ("\n".join(structure_lines[:5]) if structure_lines else "Рівні поки недоступні.")
+    + "\n\n🎯 <b>Сценарії Futures</b>\n"
     + ("\n".join(setup_lines) if setup_lines else
        "Немає підтвердженого якісного сценарію. Зараз — без входу.")
     + "\n\nℹ️ Це автоматичний технічний огляд, не гарантія результату. "
