@@ -183,12 +183,8 @@ def indicator_universe(market, market_type, scan_state):
     if not pairs:
         market["deep_scan"] = {"total_pairs": 0, "batch_size": 0, "batch_count": 0, "batch_number": 0}
         return []
-    max_volume = max(float(x.get("quote_volume_usdt", 0)) for x in pairs) or 1.0
-    for item in pairs:
-        volume_score = min(1.0, float(item.get("quote_volume_usdt", 0)) / max_volume)
-        move_score = min(1.0, abs(float(item.get("change_pct", 0))) / 15.0)
-        item["_scan_priority"] = 0.55 * volume_score + 0.45 * move_score
-    ranked = sorted(pairs, key=lambda x: x["_scan_priority"], reverse=True)
+    # Stable ordering prevents changing market ranks from skipping symbols.
+    ranked = sorted(pairs, key=lambda x: x["symbol"])
     limit = FUTURES_INDICATOR_LIMIT if market_type == "USD-M Futures" else INDICATOR_LIMIT
     batch_count = (len(ranked) + limit - 1) // limit
     cursor = int(scan_state.get(market_type, 0)) % batch_count
@@ -198,7 +194,7 @@ def indicator_universe(market, market_type, scan_state):
         "total_pairs": len(ranked), "batch_size": len(selected),
         "batch_count": batch_count, "batch_number": cursor + 1,
         "coverage_pct": round(len(selected) / len(ranked) * 100, 1),
-        "selection": "rotating liquidity + 24h momentum ranking",
+        "selection": "stable alphabetical round-robin; all eligible symbols covered",
     }
     scan_state[market_type] = (cursor + 1) % batch_count
     for item in selected:
@@ -815,12 +811,12 @@ def main():
         "markets": [spot, futures],
         "note": (
             "The 24h scan covers every active Binance USDT pair returned by the Spot "
-            "and USD-M Futures market feeds. Deep 1h/4h technical analysis is run on "
-            "a dynamically ranked broad batch (up to 40 Spot and 30 Futures pairs), "
-            "prioritizing both liquidity and unusually large moves so smaller-cap "
-            "movers are considered. Futures indicators use the latest 220 available "
-            "hourly candles from public daily archives. "
-            "Funding Rate is streamed live; Open Interest uses the latest available Binance public daily metrics archive snapshot and its approximate 24h change for up to eight liquid Futures pairs. 4h trend is aggregated from available closed 1h candles; support/resistance and breakout/retest checks use rolling hourly ranges. Entry scenarios use 1h trend/indicators plus the current 15m Futures candle for the eight most liquid contracts. An unfinished 15m candle is WATCH only; confidence score measures technical confluence, not win probability; levels are rule-based scenarios, not guaranteed trading signals."
+            "and USD-M Futures market feeds. Deep 1h/4h technical analysis rotates "
+            "through the entire eligible universe in stable batches (up to 40 Spot "
+            "and 30 Futures pairs per run); the saved cursor prevents pairs being "
+            "skipped when market rankings change. Every pair receives deep analysis "
+            "over successive scheduled runs. Futures indicators use the latest 220 available hourly candles from public daily archives. "
+            "Funding Rate is streamed live; Open Interest uses the latest available Binance public daily metrics archive snapshot and its approximate 24h change for up to 30 liquid Futures pairs. 4h trend is aggregated from available closed 1h candles; support/resistance and breakout/retest checks use rolling hourly ranges. Entry scenarios use 1h trend/indicators plus the current 15m Futures candle for the current rotating batch of up to 30 contracts. An unfinished 15m candle is WATCH only; confidence score measures technical confluence, not win probability; levels are rule-based scenarios, not guaranteed trading signals."
         ),
     }
     Path("reports").mkdir(exist_ok=True)
