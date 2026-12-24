@@ -35,6 +35,9 @@ jobs:
       - name: Scan Binance markets
         run: python analyst.py
 
+      - name: Track confirmed signal outcomes
+        run: python signal_tracker.py
+
       - name: Send market report to Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -51,7 +54,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/latest.json reports/latest.md
+          git add reports/latest.json reports/latest.md reports/signal_journal.json
           if [ -f reports/alert_state.json ]; then git add reports/alert_state.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Update Binance market snapshot"
