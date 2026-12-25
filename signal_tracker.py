@@ -256,12 +256,17 @@ def main():
         evaluated = [s["evaluations"][key]["result"] for s in state["signals"] if key in s.get("evaluations", {})]
         wins = sum(1 for result in evaluated if result in ("TP1", "TP2"))
         losses = evaluated.count("SL")
+        partial_stopouts = evaluated.count("TP1+SL")
+        closed_decisions = wins + losses + partial_stopouts
         summary[key] = {
             "evaluated": len(evaluated),
             "wins": wins,
             "stops": losses,
+            "partial_stopouts": partial_stopouts,
             "open": evaluated.count("OPEN"),
-            "win_rate_pct": round(wins / (wins + losses) * 100, 1) if wins + losses else None,
+            # Mixed TP1 + original-SL outcomes are included in the denominator,
+            # but are not mislabeled as full wins or full losses.
+            "win_rate_pct": round(wins / closed_decisions * 100, 1) if closed_decisions else None,
         }
     state["summary"] = summary
     JOURNAL.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
