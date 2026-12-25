@@ -102,83 +102,87 @@ def calculate_indicators(rows):
     }
 
 
-def summarize(label, coins):
+def summarize(label, coins, universe_audit=None):
     if not coins:
         raise RuntimeError(f"No USDT pairs received for {label}")
-    gainers = sorted(coins, key=lambda x: x["change_pct"], reverse=True)[:TOP_N]
-    losers = sorted(coins, key=lambda x: x["change_pct"])[:TOP_N]
-    volume = sorted(coins, key=lambda x: x["quote_volume_usdt"], reverse=True)[:TOP_N]
-    up = sum(1 for x in coins if x["change_pct"] > 0)
-    down = sum(1 for x in coins if x["change_pct"] < 0)
-    return {
-        "market": label,
-        "pairs_count": len(coins),
+    valid = [x for x in coins if x.get("ticker_status", "available") == "available"]
+    if not valid:
+        raise RuntimeError(f"No valid ticker data received for {label}")
+    gainers = sorted(valid, key=lambda x: x["change_pct"], reverse=True)[:TOP_N]
+    losers = sorted(valid, key=lambda x: x["change_pct"])[:TOP_N]
+    volume = sorted(valid, key=lambda x: x["quote_volume_usdt"], reverse=True)[:TOP_N]
+    up = sum(1 for x in valid if x["change_pct"] > 0)
+    down = sum(1 for x in valid if x["change_pct"] < 0)
+    result = {
+        "market": label, "pairs_count": len(coins), "ticker_pairs_count": len(valid),
+        "advancers": up, "decliners": down, "unchanged": len(valid) - up - down,
+        "average_change_pct": round(statistics.mean(x["change_pct"] for x in valid), 3),
+        "median_change_pct": round(statistics.median(x["change_pct"] for x in valid), 3),
+        "gainers": gainers, "losers": losers, "highest_volume": volume,
         "all_pairs": sorted(coins, key=lambda x: x["quote_volume_usdt"], reverse=True),
-        "advancers": up,
-        "decliners": down,
-        "unchanged": len(coins) - up - down,
-        "average_change_pct": round(statistics.mean(x["change_pct"] for x in coins), 3),
-        "median_change_pct": round(statistics.median(x["change_pct"] for x in coins), 3),
-        "gainers": gainers,
-        "losers": losers,
-        "highest_volume": volume,
     }
+    if universe_audit:
+        result["universe_audit"] = universe_audit
+    return result
 
 
 def spot_scan():
-    rows = get_json("https://data-api.binance.vision/api/v3/ticker/24hr")
-    coins = []
-    for row in rows:
-        symbol = row.get("symbol", "")
-        if not symbol.endswith("USDT"):
-            continue
-        try:
-            coins.append({
-                "symbol": symbol,
-                "change_pct": round(float(row.get("priceChangePercent", 0)), 3),
-                "quote_volume_usdt": round(float(row.get("quoteVolume", 0)), 2),
-                "last_price": float(row.get("lastPrice", 0)),
-            })
-        except (TypeError, ValueError):
-            continue
-    return summarize("Spot", coins)
+    from market_universe import load_market_metadata, build_market_snapshot
+    metadata, metadata_source = load_market_metadata("Spot")
+    tickers = get_json("https://data-api.binance.vision/api/v3/ticker/24hr")
+    snapshot = build_market_snapshot("Spot", metadata, tickers)
+    audit = {
+        "verified": True, "metadata_source": metadata_source,
+        "universe_pairs": snapshot["universe_count"],
+        "ticker_pairs": snapshot["ticker_count"],
+        "missing_ticker_count": len(snapshot["missing_ticker_symbols"]),
+        "coverage_pct": snapshot["coverage_pct"],
+        "missing_ticker_symbols": snapshot["missing_ticker_symbols"][:50],
+    }
+    return summarize("Spot", snapshot["pairs"], audit)
 
 
 def futures_scan():
+    from market_universe import load_market_metadata, build_market_snapshot, load_futures_tickers
     import websocket
-    ws = websocket.create_connection(
-        "wss://fstream.binance.com/market/ws/!ticker@arr",
-        timeout=12,
-        origin="https://www.binance.com",
-    )
-    latest = {}
-    deadline = time.time() + 8
+    metadata, metadata_source = load_market_metadata("USD-M Futures")
+    ticker_source = None
     try:
-        while time.time() < deadline:
-            try:
-                payload = json.loads(ws.recv())
-            except websocket.WebSocketTimeoutException:
-                continue
-            if isinstance(payload, dict) and "data" in payload:
-                payload = payload["data"]
-            if not isinstance(payload, list):
-                payload = [payload]
-            for row in payload:
-                symbol = row.get("s", "")
-                if not symbol.endswith("USDT") or row.get("st", 1) != 1:
-                    continue
+        tickers, ticker_source = load_futures_tickers()
+    except Exception:
+        ws = websocket.create_connection(
+            "wss://fstream.binance.com/market/ws/!ticker@arr",
+            timeout=12, origin="https://www.binance.com",
+        )
+        latest = {}
+        deadline = time.time() + 8
+        try:
+            while time.time() < deadline:
                 try:
-                    latest[symbol] = {
-                        "symbol": symbol,
-                        "change_pct": round(float(row.get("P", 0)), 3),
-                        "quote_volume_usdt": round(float(row.get("q", 0)), 2),
-                        "last_price": float(row.get("c", 0)),
-                    }
-                except (TypeError, ValueError):
+                    payload = json.loads(ws.recv())
+                except websocket.WebSocketTimeoutException:
                     continue
-    finally:
-        ws.close()
-    return summarize("USD-M Futures", list(latest.values()))
+                if isinstance(payload, dict) and "data" in payload:
+                    payload = payload["data"]
+                rows = payload if isinstance(payload, list) else [payload]
+                for row in rows:
+                    symbol = row.get("s", "")
+                    if symbol:
+                        latest[symbol] = row
+        finally:
+            ws.close()
+        tickers = list(latest.values())
+        ticker_source = "USD-M Futures !ticker@arr WebSocket fallback"
+    snapshot = build_market_snapshot("USD-M Futures", metadata, tickers)
+    audit = {
+        "verified": True, "metadata_source": metadata_source, "ticker_source": ticker_source,
+        "universe_pairs": snapshot["universe_count"],
+        "ticker_pairs": snapshot["ticker_count"],
+        "missing_ticker_count": len(snapshot["missing_ticker_symbols"]),
+        "coverage_pct": snapshot["coverage_pct"],
+        "missing_ticker_symbols": snapshot["missing_ticker_symbols"][:50],
+    }
+    return summarize("USD-M Futures", snapshot["pairs"], audit)
 
 
 def indicator_universe(market, market_type, scan_state):
@@ -187,7 +191,7 @@ def indicator_universe(market, market_type, scan_state):
         market.get("highest_volume", []) + market.get("gainers", []) + market.get("losers", [])
     )
     unique = {item["symbol"]: item for item in universe}
-    pairs = list(unique.values())
+    pairs = [item for item in unique.values() if item.get("ticker_status", "available") == "available"]
     if not pairs:
         market["deep_scan"] = {"total_pairs": 0, "batch_size": 0, "batch_count": 0, "batch_number": 0}
         return []
@@ -408,7 +412,7 @@ def add_indicators(market, market_type, scan_state):
         item["symbol"]: float(item.get("last_price") or 0)
         for item in market.get("all_pairs", [])
     }
-    listed = set(latest_prices)
+    listed = {item["symbol"] for item in market.get("all_pairs", []) if item.get("ticker_status", "available") == "available"}
     fresh = []
     for symbol, entry in list(cache.items()):
         if symbol not in listed:
