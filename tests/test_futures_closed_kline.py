@@ -1,6 +1,6 @@
 import unittest
 
-from analyst import latest_closed_kline
+from analyst import latest_closed_kline, futures_15m_snapshot
 
 
 class FuturesClosedKlineTests(unittest.TestCase):
@@ -26,6 +26,13 @@ class FuturesClosedKlineTests(unittest.TestCase):
 
     def test_ignores_malformed_rows(self):
         self.assertEqual(latest_closed_kline([["bad"], self.row(0, 899999)], now_ms=900000)[0], "0")
+
+    def test_empty_snapshot_request_returns_diagnostics_without_network(self):
+        snapshots, diagnostics = futures_15m_snapshot([], include_diagnostics=True)
+        self.assertEqual(snapshots, {})
+        self.assertEqual(diagnostics["requested"], 0)
+        self.assertEqual(diagnostics["rest_received"], 0)
+        self.assertEqual(diagnostics["websocket_requested"], 0)
 
 
 if __name__ == "__main__":
