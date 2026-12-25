@@ -28,6 +28,13 @@ class LongShortRatioTests(unittest.TestCase):
         self.assertAlmostEqual(result["global_account_long_short_ratio_change_1h_pct"], 25.0)
         self.assertEqual(result["comparison_window_hours"], 1.0)
 
+    def test_marks_old_archive_snapshot_as_stale(self):
+        result = calculate_long_short_ratios([
+            {"create_time": "2020-01-01 00:00:00", "count_long_short_ratio": "1.4"}
+        ])
+        self.assertEqual(result["status"], "stale")
+        self.assertGreater(result["age_minutes"], result["max_fresh_age_minutes"])
+
     def test_ignores_invalid_rows_and_missing_fields(self):
         rows = [
             {"create_time": "bad", "count_long_short_ratio": "2"},
