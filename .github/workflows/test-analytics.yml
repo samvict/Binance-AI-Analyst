@@ -6,6 +6,7 @@ on:
       - "analyst.py"
       - "volume_profile.py"
       - "candle_delta.py"
+      - "order_flow.py"
       - "tests/**"
       - ".github/workflows/test-analytics.yml"
   push:
@@ -32,3 +33,5 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_volume_profile.py' -v
       - name: Run candle Delta tests
         run: python -m unittest discover -s tests -p 'test_candle_delta.py' -v
+      - name: Run sampled Footprint tests
+        run: python -m unittest discover -s tests -p 'test_footprint.py' -v
