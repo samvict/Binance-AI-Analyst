@@ -51,6 +51,7 @@ def score_factors_text(item):
         "open_interest": "OI",
         "funding_positioning": "Funding",
         "historical_edge": "історія",
+        "learned_factor_feedback": "адаптація за статистикою",
     }
     factors = item.get("adaptive_score_adjustments", {})
     visible = [
