@@ -1122,9 +1122,11 @@ def build_manipulation_watch(futures_market):
         if wick_ratio >= 0.60:
             tags.append("довга тінь свічки — можливе відхилення ціни")
         structure = ind.get("market_structure", {})
-        if structure.get("breakout_24h") and close < float(structure.get("range_high_24h", close)):
+        range_high = float(structure.get("range_high_24h", 0) or 0)
+        range_low = float(structure.get("range_low_24h", 0) or 0)
+        if range_high and high > range_high and close <= range_high and wick_ratio >= 0.45:
             tags.append("можливий хибний пробій угору")
-        if structure.get("breakdown_24h") and close > float(structure.get("range_low_24h", close)):
+        if range_low and low < range_low and close >= range_low and wick_ratio >= 0.45:
             tags.append("можливий хибний пробій униз")
         if len(tags) >= 2:
             flags.append({
