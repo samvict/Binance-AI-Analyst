@@ -12,6 +12,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 
 BASE_URL = "https://data.binance.vision/data/futures/um/daily/metrics"
+MAX_FRESH_AGE_MINUTES = 90
+
 FIELDS = {
     "global_account_long_short_ratio": "count_long_short_ratio",
     "top_trader_account_long_short_ratio": "count_toptrader_long_short_ratio",
@@ -64,11 +66,13 @@ def calculate_long_short_ratios(rows):
     latest = parsed[-1]
     target_time = latest["timestamp"] - timedelta(hours=1)
     earlier = min(parsed[:-1], key=lambda item: abs((item["timestamp"] - target_time).total_seconds())) if len(parsed) > 1 else None
+    age_minutes = round(max(0, (datetime.now(timezone.utc) - latest["timestamp"]).total_seconds() / 60), 1)
     result = {
-        "status": "available",
+        "status": "available" if age_minutes <= MAX_FRESH_AGE_MINUTES else "stale",
+        "max_fresh_age_minutes": MAX_FRESH_AGE_MINUTES,
         **latest["values"],
         "timestamp": latest["timestamp"].isoformat(),
-        "age_minutes": round(max(0, (datetime.now(timezone.utc) - latest["timestamp"]).total_seconds() / 60), 1),
+        "age_minutes": age_minutes,
         "source": "Binance USD-M public daily metrics archive",
         "history_points": len(parsed),
     }
@@ -116,15 +120,22 @@ def add_long_short_ratios(futures_market, max_symbols=8):
         except Exception as exc:
             errors.append(f"{symbol}: {type(exc).__name__}: {exc}")
     futures_market["long_short_ratio_metrics"] = results
-    futures_market["long_short_ratio_status"] = "available" if results else "unavailable"
+    fresh_count = sum(1 for item in results if item.get("status") == "available")
+    stale_count = sum(1 for item in results if item.get("status") == "stale")
+    futures_market["long_short_ratio_status"] = (
+        "available" if fresh_count else ("stale" if stale_count else "unavailable")
+    )
     futures_market["long_short_ratio_coverage"] = {
         "requested_symbols": len(targets),
-        "available_symbols": len(results),
+        "available_symbols": fresh_count,
+        "stale_symbols": stale_count,
         "scope": "top 24h quote-volume USD-M Futures pairs",
     }
     if errors:
         futures_market["long_short_ratio_errors"] = errors[:8]
     futures_market["long_short_ratio_note"] = (
         "Global account, top-trader account, top-trader position and taker volume ratios "
-        "are separate metrics. Public daily archive snapshots; not standalone trade signals."
+        "are separate metrics. Public daily archive snapshots; values older than "
+        + str(MAX_FRESH_AGE_MINUTES) + " minutes are marked stale and must not be treated as current. "
+        "Not standalone trade signals."
     )
