@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-25T06:30:05.942129+00:00",
+  "generated_at": "2026-12-25T06:32:32.458442+00:00",
   "source": "Binance public Spot REST + USD-M Futures market WebSocket; Spot klines REST + USD-M Futures public daily data archives + public mark-price stream and OI endpoints",
   "markets": [
     {
       "market": "Spot",
       "pairs_count": 804,
-      "advancers": 428,
+      "advancers": 432,
       "decliners": 213,
-      "unchanged": 163,
-      "average_change_pct": -0.356,
-      "median_change_pct": 0.286,
+      "unchanged": 159,
+      "average_change_pct": -0.351,
+      "median_change_pct": 0.28,
       "gainers": [
         {
           "symbol": "CREAMUSDT",
@@ -19,20 +19,20 @@
         },
         {
           "symbol": "SUPERUSDT",
-          "change_pct": 30.286,
-          "quote_volume_usdt": 3196266.86,
-          "last_price": 0.114
+          "change_pct": 27.46,
+          "quote_volume_usdt": 3342282.62,
+          "last_price": 0.1114
         },
         {
           "symbol": "CATIUSDT",
-          "change_pct": 22.806,
-          "quote_volume_usdt": 1343762.57,
-          "last_price": 0.04604
+          "change_pct": 21.926,
+          "quote_volume_usdt": 1360460.61,
+          "last_price": 0.04571
         },
         {
           "symbol": "USARBUSDT",
-          "change_pct": 20.677,
-          "quote_volume_usdt": 862238.82,
+          "change_pct": 20.45,
+          "quote_volume_usdt": 862126.9,
           "last_price": 6.42
         },
         {
@@ -43,21 +43,21 @@
         },
         {
           "symbol": "FRAXUSDT",
-          "change_pct": 17.06,
-          "quote_volume_usdt": 2709373.42,
-          "last_price": 0.3623
-        },
-        {
-          "symbol": "POWRUSDT",
-          "change_pct": 15.461,
-          "quote_volume_usdt": 1708066.36,
-          "last_price": 0.0463
+          "change_pct": 17.341,
+          "quote_volume_usdt": 2704628.22,
+          "last_price": 0.3627
         },
         {
           "symbol": "REDUSDT",
-          "change_pct": 15.227,
-          "quote_volume_usdt": 1284904.82,
-          "last_price": 0.0902
+          "change_pct": 15.442,
+          "quote_volume_usdt": 1401038.56,
+          "last_price": 0.09016
+        },
+        {
+          "symbol": "POWRUSDT",
+          "change_pct": 15.174,
+          "quote_volume_usdt": 1708231.91,
+          "last_price": 0.0463
         }
       ],
       "losers": [
@@ -113,63 +113,63 @@
       "highest_volume": [
         {
           "symbol": "BTCUSDT",
-          "change_pct": 4.031,
-          "quote_volume_usdt": 1549701079.72,
-          "last_price": 49769.15
+          "change_pct": 4.083,
+          "quote_volume_usdt": 1549596405.79,
+          "last_price": 49795.14
         },
         {
           "symbol": "USDCUSDT",
-          "change_pct": -0.057,
-          "quote_volume_usdt": 1341409426.15,
-          "last_price": 1.00042
+          "change_pct": -0.054,
+          "quote_volume_usdt": 1341896018.57,
+          "last_price": 1.00044
         },
         {
           "symbol": "ETHUSDT",
-          "change_pct": 1.838,
-          "quote_volume_usdt": 661769618.73,
-          "last_price": 1575.02
+          "change_pct": 1.819,
+          "quote_volume_usdt": 661383653.88,
+          "last_price": 1575.58
         },
         {
           "symbol": "SOLUSDT",
-          "change_pct": 3.552,
-          "quote_volume_usdt": 223899039.43,
-          "last_price": 61.81
+          "change_pct": 3.516,
+          "quote_volume_usdt": 223353931.44,
+          "last_price": 61.82
         },
         {
           "symbol": "ZECUSDT",
-          "change_pct": 12.207,
-          "quote_volume_usdt": 173183149.86,
-          "last_price": 813.5
+          "change_pct": 12.307,
+          "quote_volume_usdt": 173262065.6,
+          "last_price": 813.1
         },
         {
           "symbol": "XRPUSDT",
-          "change_pct": 3.685,
-          "quote_volume_usdt": 156476541.99,
-          "last_price": 0.8188
+          "change_pct": 3.777,
+          "quote_volume_usdt": 156105450.09,
+          "last_price": 0.8187
         },
         {
           "symbol": "USD1USDT",
-          "change_pct": 0.017,
-          "quote_volume_usdt": 100101348.62,
-          "last_price": 0.99996
+          "change_pct": 0.019,
+          "quote_volume_usdt": 100658898.16,
+          "last_price": 0.99998
         },
         {
           "symbol": "UUSDT",
-          "change_pct": -0.056,
-          "quote_volume_usdt": 85919074.01,
-          "last_price": 1.00052
+          "change_pct": -0.057,
+          "quote_volume_usdt": 85874609.43,
+          "last_price": 1.00053
         }
       ],
       "deep_scan": {
         "total_pairs": 804,
         "batch_size": 40,
         "batch_count": 21,
-        "batch_number": 2,
+        "batch_number": 3,
         "coverage_pct": 5.0,
         "selection": "priority-ranked stable round-robin; full-universe coverage",
         "priority_basis": "24h absolute move and quote-volume weighting",
-        "cycle_progress_pct": 10.0,
-        "cached_fresh_pairs": 80,
+        "cycle_progress_pct": 14.9,
+        "cached_fresh_pairs": 120,
         "cache_max_age_minutes": 120
       },
       "technical_indicators": [
@@ -214,7 +214,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 2.1
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "BETAUSDT",
@@ -257,7 +257,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.98
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "VIBUSDT",
@@ -300,7 +300,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 2.49
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "PNUTUSDT",
@@ -343,7 +343,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.4
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "PHBUSDT",
@@ -386,7 +386,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 4.94
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "ACAUSDT",
@@ -429,7 +429,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.8
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "PYRUSDT",
@@ -472,7 +472,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.54
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "ATAUSDT",
@@ -515,7 +515,7 @@
             "retest_support": true,
             "last_hour_volume_ratio": 1.36
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "HARDUSDT",
@@ -558,7 +558,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.96
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "SXPUSDT",
@@ -601,7 +601,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 2.59
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "GNSUSDT",
@@ -644,7 +644,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.57
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "DEGOUSDT",
@@ -687,7 +687,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 3.13
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "HEIUSDT",
@@ -730,7 +730,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 2.18
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "MOVRUSDT",
@@ -773,7 +773,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 2.89
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "DATAUSDT",
@@ -816,7 +816,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.15
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "BURGERUSDT",
@@ -859,7 +859,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.37
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "QUICKUSDT",
@@ -902,7 +902,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 2.03
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "PROSUSDT",
@@ -945,7 +945,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.54
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "FIROUSDT",
@@ -988,7 +988,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 2.88
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "VITEUSDT",
@@ -1031,7 +1031,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.88
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "DIAUSDT",
@@ -1074,7 +1074,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.23
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "NTRNUSDT",
@@ -1117,7 +1117,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 6.2
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "WINGUSDT",
@@ -1160,7 +1160,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 2.73
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "TROYUSDT",
@@ -1203,7 +1203,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.49
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "UFTUSDT",
@@ -1246,7 +1246,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.48
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "USARBUSDT",
@@ -1289,7 +1289,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.11
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "STRKUSDT",
@@ -1332,7 +1332,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.19
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "OAXUSDT",
@@ -1375,7 +1375,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.92
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "VANRYUSDT",
@@ -1418,7 +1418,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 2.07
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "FORTHUSDT",
@@ -1461,7 +1461,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 14.74
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "SYSUSDT",
@@ -1504,7 +1504,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.19
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "BMTUSDT",
@@ -1547,7 +1547,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.73
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "VIDTUSDT",
@@ -1590,7 +1590,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.35
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "KDAUSDT",
@@ -1633,7 +1633,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.99
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "POWRUSDT",
@@ -1676,7 +1676,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.09
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "DFUSDT",
@@ -1719,7 +1719,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.43
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "LEVERUSDT",
@@ -1762,7 +1762,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 3.03
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "PIVXUSDT",
@@ -1805,7 +1805,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.39
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "CHESSUSDT",
@@ -1848,7 +1848,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.76
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "CATIUSDT",
@@ -1891,7 +1891,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.24
           },
-          "indicator_age_minutes": 107.2
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "ZECUSDT",
@@ -1934,7 +1934,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.19
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "COMBOUSDT",
@@ -1977,7 +1977,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.94
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "MBOXUSDT",
@@ -2020,7 +2020,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 4.24
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "FRAXUSDT",
@@ -2063,7 +2063,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.27
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "TRUUSDT",
@@ -2106,7 +2106,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 2.82
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "GFTUSDT",
@@ -2149,7 +2149,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 2.75
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "GALAUSDT",
@@ -2192,7 +2192,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.53
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "PUMPUSDT",
@@ -2235,7 +2235,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.08
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "CLVUSDT",
@@ -2278,7 +2278,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 5.83
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "COOKIEUSDT",
@@ -2321,7 +2321,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.89
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "IDEXUSDT",
@@ -2364,7 +2364,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 2.07
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "LISTAUSDT",
@@ -2407,7 +2407,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.27
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "BIFIUSDT",
@@ -2450,7 +2450,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 3.51
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "HIGHUSDT",
@@ -2493,7 +2493,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.18
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "SLFUSDT",
@@ -2536,7 +2536,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.87
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "FARMUSDT",
@@ -2579,7 +2579,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.9
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "SCRTUSDT",
@@ -2622,7 +2622,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.96
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "AMBUSDT",
@@ -2665,7 +2665,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 2.74
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "CYPHBUSDT",
@@ -2708,7 +2708,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.01
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "CVCUSDT",
@@ -2751,7 +2751,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.53
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "CUSDT",
@@ -2794,7 +2794,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.34
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "FUNUSDT",
@@ -2837,7 +2837,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.22
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "AKROUSDT",
@@ -2880,7 +2880,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.1
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "BROCCOLI714USDT",
@@ -2923,7 +2923,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.34
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "PROMUSDT",
@@ -2966,7 +2966,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.33
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "FLOWUSDT",
@@ -3009,7 +3009,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.12
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "HOOKUSDT",
@@ -3052,7 +3052,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.86
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "JTOUSDT",
@@ -3095,7 +3095,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.43
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "DENTUSDT",
@@ -3138,7 +3138,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 3.35
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "ZBTUSDT",
@@ -3181,7 +3181,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.54
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "BABYUSDT",
@@ -3224,7 +3224,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.06
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "TNSRUSDT",
@@ -3267,7 +3267,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.18
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "BSWUSDT",
@@ -3310,7 +3310,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 3.47
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "BREVUSDT",
@@ -3353,7 +3353,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.15
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "ELFUSDT",
@@ -3396,7 +3396,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.5
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "CHIPUSDT",
@@ -3439,7 +3439,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.09
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "GUSDT",
@@ -3482,7 +3482,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.38
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "RENUSDT",
@@ -3525,7 +3525,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 2.57
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "IRENBUSDT",
@@ -3568,7 +3568,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.01
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "AEROUSDT",
@@ -3611,6 +3611,1726 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.36
           },
+          "indicator_age_minutes": 2.5
+        },
+        {
+          "symbol": "ENAUSDT",
+          "timeframe": "1h",
+          "close": 0.1343,
+          "rsi_14": 65.16,
+          "macd": 0.00176172,
+          "macd_signal": 0.00153858,
+          "macd_histogram": 0.00022313,
+          "ema_20": 0.13141974,
+          "ema_50": 0.12834647,
+          "ema_200": 0.12122207,
+          "volume_vs_20h_avg": 0.2,
+          "trend": "strong bullish",
+          "multi_timeframe": {
+            "1h": "strong bullish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.1334,
+              "ema_20": 0.12605715,
+              "ema_50": 0.12085476,
+              "rsi_14": 69.98,
+              "macd_histogram": 0.00072028,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.1185,
+            "resistance_48h": 0.1368,
+            "range_high_24h": 0.1368,
+            "range_low_24h": 0.1255,
+            "distance_to_support_pct": 13.33,
+            "distance_to_resistance_pct": 1.86,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.2
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "GLMRUSDT",
+          "timeframe": "1h",
+          "close": 0.001828,
+          "rsi_14": 47.54,
+          "macd": -4.867e-05,
+          "macd_signal": -5.852e-05,
+          "macd_histogram": 9.85e-06,
+          "ema_20": 0.00181774,
+          "ema_50": 0.0019202,
+          "ema_200": 0.00222164,
+          "volume_vs_20h_avg": 1.6,
+          "trend": "bearish / mixed",
+          "multi_timeframe": {
+            "1h": "bearish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 56,
+              "close": 0.001828,
+              "ema_20": 0.00198191,
+              "ema_50": 0.00220798,
+              "rsi_14": 22.69,
+              "macd_histogram": -1.441e-05,
+              "trend": "bearish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.001706,
+            "resistance_48h": 0.002317,
+            "range_high_24h": 0.0021,
+            "range_low_24h": 0.001706,
+            "distance_to_support_pct": 7.15,
+            "distance_to_resistance_pct": 26.75,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 1.6
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "NFPUSDT",
+          "timeframe": "1h",
+          "close": 0.00181,
+          "rsi_14": 14.16,
+          "macd": -0.00078984,
+          "macd_signal": -0.00050007,
+          "macd_histogram": -0.00028976,
+          "ema_20": 0.00381124,
+          "ema_50": 0.00465271,
+          "ema_200": 0.00688718,
+          "volume_vs_20h_avg": 3.06,
+          "trend": "strong bearish",
+          "multi_timeframe": {
+            "1h": "strong bearish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 56,
+              "close": 0.00181,
+              "ema_20": 0.0049596,
+              "ema_50": 0.00688216,
+              "rsi_14": 12.03,
+              "macd_histogram": -0.00019135,
+              "trend": "bearish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.00168,
+            "resistance_48h": 0.00675,
+            "range_high_24h": 0.0057,
+            "range_low_24h": 0.00201,
+            "distance_to_support_pct": 7.74,
+            "distance_to_resistance_pct": 272.93,
+            "breakout_24h": false,
+            "breakdown_24h": true,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 3.06
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "FLMUSDT",
+          "timeframe": "1h",
+          "close": 0.0167,
+          "rsi_14": 44.1,
+          "macd": -0.00075977,
+          "macd_signal": -0.00078437,
+          "macd_histogram": 2.46e-05,
+          "ema_20": 0.01695118,
+          "ema_50": 0.01829852,
+          "ema_200": 0.02046,
+          "volume_vs_20h_avg": 3.15,
+          "trend": "bearish / mixed",
+          "multi_timeframe": {
+            "1h": "bearish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 56,
+              "close": 0.0167,
+              "ema_20": 0.01897918,
+              "ema_50": 0.02037491,
+              "rsi_14": 20.65,
+              "macd_histogram": -0.00038594,
+              "trend": "bearish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.015,
+            "resistance_48h": 0.0205,
+            "range_high_24h": 0.0202,
+            "range_low_24h": 0.015,
+            "distance_to_support_pct": 11.33,
+            "distance_to_resistance_pct": 22.75,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 3.15
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "VICUSDT",
+          "timeframe": "1h",
+          "close": 0.0077,
+          "rsi_14": 23.86,
+          "macd": -0.00176946,
+          "macd_signal": -0.00146471,
+          "macd_histogram": -0.00030475,
+          "ema_20": 0.01087635,
+          "ema_50": 0.01386537,
+          "ema_200": 0.02264968,
+          "volume_vs_20h_avg": 3.82,
+          "trend": "strong bearish",
+          "multi_timeframe": {
+            "1h": "strong bearish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 56,
+              "close": 0.0077,
+              "ema_20": 0.01555273,
+              "ema_50": 0.02220784,
+              "rsi_14": 6.08,
+              "macd_histogram": -0.00065792,
+              "trend": "bearish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.0064,
+            "resistance_48h": 0.0207,
+            "range_high_24h": 0.0145,
+            "range_low_24h": 0.0073,
+            "distance_to_support_pct": 20.31,
+            "distance_to_resistance_pct": 168.83,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 3.82
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "ZROUSDT",
+          "timeframe": "1h",
+          "close": 0.652,
+          "rsi_14": 59.11,
+          "macd": 0.0082949,
+          "macd_signal": 0.00635496,
+          "macd_histogram": 0.00193995,
+          "ema_20": 0.64148456,
+          "ema_50": 0.63521087,
+          "ema_200": 0.65710458,
+          "volume_vs_20h_avg": 0.42,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.661,
+              "ema_20": 0.6387681,
+              "ema_50": 0.6573522,
+              "rsi_14": 58.21,
+              "macd_histogram": 0.00421624,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.601,
+            "resistance_48h": 0.664,
+            "range_high_24h": 0.664,
+            "range_low_24h": 0.61,
+            "distance_to_support_pct": 8.49,
+            "distance_to_resistance_pct": 1.84,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.42
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "FORMUSDT",
+          "timeframe": "1h",
+          "close": 0.1215,
+          "rsi_14": 30.0,
+          "macd": 0.00145037,
+          "macd_signal": 0.00245484,
+          "macd_histogram": -0.00100447,
+          "ema_20": 0.13485009,
+          "ema_50": 0.1308776,
+          "ema_200": 0.12412336,
+          "volume_vs_20h_avg": 25.75,
+          "trend": "bearish / mixed",
+          "multi_timeframe": {
+            "1h": "bearish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.139,
+              "ema_20": 0.12809443,
+              "ema_50": 0.12408358,
+              "rsi_14": 91.72,
+              "macd_histogram": 0.00167556,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.1178,
+            "resistance_48h": 0.144,
+            "range_high_24h": 0.1421,
+            "range_low_24h": 0.1283,
+            "distance_to_support_pct": 2.97,
+            "distance_to_resistance_pct": 18.71,
+            "breakout_24h": false,
+            "breakdown_24h": true,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 25.75
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "CELOUSDT",
+          "timeframe": "1h",
+          "close": 0.05177,
+          "rsi_14": 51.97,
+          "macd": 0.00059025,
+          "macd_signal": 0.00088246,
+          "macd_histogram": -0.0002922,
+          "ema_20": 0.05193694,
+          "ema_50": 0.05044171,
+          "ema_200": 0.04852426,
+          "volume_vs_20h_avg": 0.12,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.0519,
+              "ema_20": 0.0494718,
+              "ema_50": 0.04851231,
+              "rsi_14": 81.38,
+              "macd_histogram": 0.00061344,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.047,
+            "resistance_48h": 0.05698,
+            "range_high_24h": 0.05698,
+            "range_low_24h": 0.04886,
+            "distance_to_support_pct": 10.15,
+            "distance_to_resistance_pct": 10.06,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.12
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "MSTRBUSDT",
+          "timeframe": "1h",
+          "close": 66.53,
+          "rsi_14": 70.67,
+          "macd": 0.93549972,
+          "macd_signal": 0.94109879,
+          "macd_histogram": -0.00559906,
+          "ema_20": 65.17417975,
+          "ema_50": 63.60299494,
+          "ema_200": 60.41248197,
+          "volume_vs_20h_avg": 0.16,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 65.79,
+              "ema_20": 62.40589002,
+              "ema_50": 60.29215374,
+              "rsi_14": 70.83,
+              "macd_histogram": 0.41649792,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 58.51,
+            "resistance_48h": 66.65,
+            "range_high_24h": 66.65,
+            "range_low_24h": 62.16,
+            "distance_to_support_pct": 13.71,
+            "distance_to_resistance_pct": 0.18,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": true,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.16
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "METUSDT",
+          "timeframe": "1h",
+          "close": 0.1675,
+          "rsi_14": 66.0,
+          "macd": 0.0017828,
+          "macd_signal": 0.00213265,
+          "macd_histogram": -0.00034985,
+          "ema_20": 0.16502994,
+          "ema_50": 0.16165738,
+          "ema_200": 0.15850219,
+          "volume_vs_20h_avg": 0.29,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.1656,
+              "ema_20": 0.15986505,
+              "ema_50": 0.15846122,
+              "rsi_14": 67.31,
+              "macd_histogram": 0.00128683,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.1514,
+            "resistance_48h": 0.1723,
+            "range_high_24h": 0.1723,
+            "range_low_24h": 0.1563,
+            "distance_to_support_pct": 10.63,
+            "distance_to_resistance_pct": 2.87,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.29
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "PLUMEUSDT",
+          "timeframe": "1h",
+          "close": 0.00887,
+          "rsi_14": 57.67,
+          "macd": 0.00011188,
+          "macd_signal": 0.0001476,
+          "macd_histogram": -3.572e-05,
+          "ema_20": 0.00878977,
+          "ema_50": 0.00850759,
+          "ema_200": 0.00815784,
+          "volume_vs_20h_avg": 0.16,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.0088,
+              "ema_20": 0.00832288,
+              "ema_50": 0.00814517,
+              "rsi_14": 73.02,
+              "macd_histogram": 0.00010933,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.00765,
+            "resistance_48h": 0.00925,
+            "range_high_24h": 0.00925,
+            "range_low_24h": 0.00835,
+            "distance_to_support_pct": 15.95,
+            "distance_to_resistance_pct": 4.28,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.16
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "RAYUSDT",
+          "timeframe": "1h",
+          "close": 1.3521,
+          "rsi_14": 73.37,
+          "macd": 0.02218874,
+          "macd_signal": 0.01708307,
+          "macd_histogram": 0.00510567,
+          "ema_20": 1.30207289,
+          "ema_50": 1.27133802,
+          "ema_200": 1.22994873,
+          "volume_vs_20h_avg": 0.7,
+          "trend": "strong bullish",
+          "multi_timeframe": {
+            "1h": "strong bullish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 1.3148,
+              "ema_20": 1.2507468,
+              "ema_50": 1.22681836,
+              "rsi_14": 68.86,
+              "macd_histogram": 0.00797258,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 1.1903,
+            "resistance_48h": 1.3808,
+            "range_high_24h": 1.3808,
+            "range_low_24h": 1.2375,
+            "distance_to_support_pct": 13.51,
+            "distance_to_resistance_pct": 2.2,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.7
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "XTZUSDT",
+          "timeframe": "1h",
+          "close": 0.1977,
+          "rsi_14": 67.59,
+          "macd": 0.00284907,
+          "macd_signal": 0.00286832,
+          "macd_histogram": -1.926e-05,
+          "ema_20": 0.1941568,
+          "ema_50": 0.1900452,
+          "ema_200": 0.18526839,
+          "volume_vs_20h_avg": 0.14,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.1972,
+              "ema_20": 0.1880446,
+              "ema_50": 0.1851636,
+              "rsi_14": 75.62,
+              "macd_histogram": 0.00142113,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.1801,
+            "resistance_48h": 0.1996,
+            "range_high_24h": 0.1996,
+            "range_low_24h": 0.1841,
+            "distance_to_support_pct": 9.77,
+            "distance_to_resistance_pct": 0.96,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.14
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "VETUSDT",
+          "timeframe": "1h",
+          "close": 0.004554,
+          "rsi_14": 60.75,
+          "macd": 5.954e-05,
+          "macd_signal": 6.61e-05,
+          "macd_histogram": -6.55e-06,
+          "ema_20": 0.00450517,
+          "ema_50": 0.00441994,
+          "ema_200": 0.00426715,
+          "volume_vs_20h_avg": 0.1,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.004547,
+              "ema_20": 0.00437719,
+              "ema_50": 0.00425678,
+              "rsi_14": 70.29,
+              "macd_histogram": 2.553e-05,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.004201,
+            "resistance_48h": 0.004684,
+            "range_high_24h": 0.004684,
+            "range_low_24h": 0.004258,
+            "distance_to_support_pct": 8.36,
+            "distance_to_resistance_pct": 2.9,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.1
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "USUALUSDT",
+          "timeframe": "1h",
+          "close": 0.01045,
+          "rsi_14": 35.17,
+          "macd": -0.00028178,
+          "macd_signal": -0.00015766,
+          "macd_histogram": -0.00012412,
+          "ema_20": 0.01097077,
+          "ema_50": 0.01120607,
+          "ema_200": 0.0111323,
+          "volume_vs_20h_avg": 0.06,
+          "trend": "bearish / mixed",
+          "multi_timeframe": {
+            "1h": "bearish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.0106,
+              "ema_20": 0.0112871,
+              "ema_50": 0.01112083,
+              "rsi_14": 41.39,
+              "macd_histogram": -0.0001105,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.0099,
+            "resistance_48h": 0.01206,
+            "range_high_24h": 0.01206,
+            "range_low_24h": 0.0099,
+            "distance_to_support_pct": 5.56,
+            "distance_to_resistance_pct": 15.41,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.06
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "BTCUSDT",
+          "timeframe": "1h",
+          "close": 49801.98,
+          "rsi_14": 68.75,
+          "macd": 475.6881212,
+          "macd_signal": 467.00025871,
+          "macd_histogram": 8.68786249,
+          "ema_20": 49028.99758707,
+          "ema_50": 48187.86829081,
+          "ema_200": 46488.10752323,
+          "volume_vs_20h_avg": 0.36,
+          "trend": "strong bullish",
+          "multi_timeframe": {
+            "1h": "strong bullish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 49372.75,
+              "ema_20": 47530.10345029,
+              "ema_50": 46431.53704191,
+              "rsi_14": 70.72,
+              "macd_histogram": 225.21437617,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 46132.61,
+            "resistance_48h": 49964.84,
+            "range_high_24h": 49964.84,
+            "range_low_24h": 47546.5,
+            "distance_to_support_pct": 7.94,
+            "distance_to_resistance_pct": 0.34,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": true,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.36
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "BADGERUSDT",
+          "timeframe": "1h",
+          "close": 0.762,
+          "rsi_14": 20.04,
+          "macd": -0.02550856,
+          "macd_signal": -0.0178222,
+          "macd_histogram": -0.00768636,
+          "ema_20": 0.82553909,
+          "ema_50": 0.84913082,
+          "ema_200": 0.88997473,
+          "volume_vs_20h_avg": 1.91,
+          "trend": "strong bearish",
+          "multi_timeframe": {
+            "1h": "strong bearish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 56,
+              "close": 0.762,
+              "ema_20": 0.85157187,
+              "ema_50": 0.88591688,
+              "rsi_14": 44.0,
+              "macd_histogram": -0.00807478,
+              "trend": "bearish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.74,
+            "resistance_48h": 1.05,
+            "range_high_24h": 0.92,
+            "range_low_24h": 0.769,
+            "distance_to_support_pct": 2.97,
+            "distance_to_resistance_pct": 37.8,
+            "breakout_24h": false,
+            "breakdown_24h": true,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 1.91
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "0GUSDT",
+          "timeframe": "1h",
+          "close": 0.0726,
+          "rsi_14": 66.89,
+          "macd": 0.00086966,
+          "macd_signal": 0.00096661,
+          "macd_histogram": -9.696e-05,
+          "ema_20": 0.07149646,
+          "ema_50": 0.06999954,
+          "ema_200": 0.07006345,
+          "volume_vs_20h_avg": 0.19,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.0721,
+              "ema_20": 0.06934303,
+              "ema_50": 0.06999597,
+              "rsi_14": 68.39,
+              "macd_histogram": 0.00070754,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.0652,
+            "resistance_48h": 0.0738,
+            "range_high_24h": 0.0738,
+            "range_low_24h": 0.0684,
+            "distance_to_support_pct": 11.35,
+            "distance_to_resistance_pct": 1.65,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.19
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "AEVOUSDT",
+          "timeframe": "1h",
+          "close": 0.01457,
+          "rsi_14": 55.91,
+          "macd": 0.00021463,
+          "macd_signal": 0.00021692,
+          "macd_histogram": -2.28e-06,
+          "ema_20": 0.01446562,
+          "ema_50": 0.01415987,
+          "ema_200": 0.01404597,
+          "volume_vs_20h_avg": 0.23,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.01473,
+              "ema_20": 0.01401329,
+              "ema_50": 0.01402818,
+              "rsi_14": 75.32,
+              "macd_histogram": 0.00012661,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.01359,
+            "resistance_48h": 0.01547,
+            "range_high_24h": 0.01547,
+            "range_low_24h": 0.01378,
+            "distance_to_support_pct": 7.21,
+            "distance_to_resistance_pct": 6.18,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.23
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "PROVEUSDT",
+          "timeframe": "1h",
+          "close": 0.1053,
+          "rsi_14": 54.13,
+          "macd": 0.00082151,
+          "macd_signal": 0.00120588,
+          "macd_histogram": -0.00038437,
+          "ema_20": 0.10521438,
+          "ema_50": 0.10331055,
+          "ema_200": 0.10335775,
+          "volume_vs_20h_avg": 0.25,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.1054,
+              "ema_20": 0.10249377,
+              "ema_50": 0.10331599,
+              "rsi_14": 67.58,
+              "macd_histogram": 0.0010165,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.0957,
+            "resistance_48h": 0.1102,
+            "range_high_24h": 0.1102,
+            "range_low_24h": 0.0998,
+            "distance_to_support_pct": 10.03,
+            "distance_to_resistance_pct": 4.65,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.25
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "BBUSDT",
+          "timeframe": "1h",
+          "close": 0.00356,
+          "rsi_14": 43.71,
+          "macd": -2.731e-05,
+          "macd_signal": -4.133e-05,
+          "macd_histogram": 1.402e-05,
+          "ema_20": 0.00360814,
+          "ema_50": 0.00368509,
+          "ema_200": 0.00380931,
+          "volume_vs_20h_avg": 0.38,
+          "trend": "bearish / mixed",
+          "multi_timeframe": {
+            "1h": "bearish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.00369,
+              "ema_20": 0.00375265,
+              "ema_50": 0.00381362,
+              "rsi_14": 44.19,
+              "macd_histogram": -2.96e-05,
+              "trend": "bearish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.00329,
+            "resistance_48h": 0.00401,
+            "range_high_24h": 0.00379,
+            "range_low_24h": 0.00329,
+            "distance_to_support_pct": 8.21,
+            "distance_to_resistance_pct": 12.64,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.38
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "NULSUSDT",
+          "timeframe": "1h",
+          "close": 0.0258,
+          "rsi_14": 43.97,
+          "macd": -0.00120706,
+          "macd_signal": -0.00121931,
+          "macd_histogram": 1.225e-05,
+          "ema_20": 0.02661672,
+          "ema_50": 0.02941432,
+          "ema_200": 0.04414924,
+          "volume_vs_20h_avg": 0.58,
+          "trend": "bearish / mixed",
+          "multi_timeframe": {
+            "1h": "bearish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 56,
+              "close": 0.0258,
+              "ema_20": 0.03185504,
+              "ema_50": 0.04356883,
+              "rsi_14": 23.73,
+              "macd_histogram": 7.926e-05,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.0227,
+            "resistance_48h": 0.037,
+            "range_high_24h": 0.035,
+            "range_low_24h": 0.0227,
+            "distance_to_support_pct": 13.66,
+            "distance_to_resistance_pct": 43.41,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.58
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "IMXUSDT",
+          "timeframe": "1h",
+          "close": 0.0743,
+          "rsi_14": 71.07,
+          "macd": 0.00117564,
+          "macd_signal": 0.00118879,
+          "macd_histogram": -1.314e-05,
+          "ema_20": 0.07219079,
+          "ema_50": 0.07035778,
+          "ema_200": 0.071146,
+          "volume_vs_20h_avg": 0.61,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.0727,
+              "ema_20": 0.06961597,
+              "ema_50": 0.0710269,
+              "rsi_14": 80.12,
+              "macd_histogram": 0.00091318,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.0652,
+            "resistance_48h": 0.0745,
+            "range_high_24h": 0.074,
+            "range_low_24h": 0.0688,
+            "distance_to_support_pct": 13.96,
+            "distance_to_resistance_pct": 0.27,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.61
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "OMNIUSDT",
+          "timeframe": "1h",
+          "close": 3.88,
+          "rsi_14": 47.44,
+          "macd": 0.03252324,
+          "macd_signal": 0.05684236,
+          "macd_histogram": -0.02431912,
+          "ema_20": 3.9407206,
+          "ema_50": 3.87384393,
+          "ema_200": 4.02783619,
+          "volume_vs_20h_avg": 0.89,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 56,
+              "close": 3.88,
+              "ema_20": 3.89464578,
+              "ema_50": 4.03322927,
+              "rsi_14": 59.17,
+              "macd_histogram": 0.04594215,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 3.53,
+            "resistance_48h": 4.5,
+            "range_high_24h": 4.5,
+            "range_low_24h": 3.56,
+            "distance_to_support_pct": 9.92,
+            "distance_to_resistance_pct": 15.98,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.89
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "BATUSDT",
+          "timeframe": "1h",
+          "close": 0.0673,
+          "rsi_14": 66.08,
+          "macd": 0.00104145,
+          "macd_signal": 0.00060674,
+          "macd_histogram": 0.00043471,
+          "ema_20": 0.06475237,
+          "ema_50": 0.06364106,
+          "ema_200": 0.06268565,
+          "volume_vs_20h_avg": 0.2,
+          "trend": "strong bullish",
+          "multi_timeframe": {
+            "1h": "strong bullish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.0668,
+              "ema_20": 0.06296117,
+              "ema_50": 0.06252168,
+              "rsi_14": 67.04,
+              "macd_histogram": 0.00026197,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.0611,
+            "resistance_48h": 0.0725,
+            "range_high_24h": 0.0725,
+            "range_low_24h": 0.0611,
+            "distance_to_support_pct": 9.98,
+            "distance_to_resistance_pct": 7.89,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.2
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "WLFIUSDT",
+          "timeframe": "1h",
+          "close": 0.007,
+          "rsi_14": 57.84,
+          "macd": 9.208e-05,
+          "macd_signal": 9.997e-05,
+          "macd_histogram": -7.89e-06,
+          "ema_20": 0.00691654,
+          "ema_50": 0.00675061,
+          "ema_200": 0.00658778,
+          "volume_vs_20h_avg": 0.04,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.007,
+              "ema_20": 0.00665406,
+              "ema_50": 0.00658498,
+              "rsi_14": 68.0,
+              "macd_histogram": 6.223e-05,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.0063,
+            "resistance_48h": 0.0075,
+            "range_high_24h": 0.0072,
+            "range_low_24h": 0.0065,
+            "distance_to_support_pct": 11.11,
+            "distance_to_resistance_pct": 7.14,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.04
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "VIRTUALUSDT",
+          "timeframe": "1h",
+          "close": 0.3277,
+          "rsi_14": 58.32,
+          "macd": 0.0038218,
+          "macd_signal": 0.00469274,
+          "macd_histogram": -0.00087094,
+          "ema_20": 0.32574005,
+          "ema_50": 0.31691427,
+          "ema_200": 0.29730274,
+          "volume_vs_20h_avg": 0.21,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.3289,
+              "ema_20": 0.31018541,
+              "ema_50": 0.29657449,
+              "rsi_14": 80.35,
+              "macd_histogram": 0.00256304,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.2892,
+            "resistance_48h": 0.3409,
+            "range_high_24h": 0.3409,
+            "range_low_24h": 0.3126,
+            "distance_to_support_pct": 13.31,
+            "distance_to_resistance_pct": 4.03,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.21
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "BANDUSDT",
+          "timeframe": "1h",
+          "close": 0.1345,
+          "rsi_14": 67.36,
+          "macd": 0.0016946,
+          "macd_signal": 0.00151697,
+          "macd_histogram": 0.00017762,
+          "ema_20": 0.13212602,
+          "ema_50": 0.12947994,
+          "ema_200": 0.1242321,
+          "volume_vs_20h_avg": 12.97,
+          "trend": "strong bullish",
+          "multi_timeframe": {
+            "1h": "strong bullish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.133,
+              "ema_20": 0.12757175,
+              "ema_50": 0.12405906,
+              "rsi_14": 74.6,
+              "macd_histogram": 0.00061638,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.1249,
+            "resistance_48h": 0.1385,
+            "range_high_24h": 0.1364,
+            "range_low_24h": 0.1261,
+            "distance_to_support_pct": 7.69,
+            "distance_to_resistance_pct": 2.97,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 12.97
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "PONDUSDT",
+          "timeframe": "1h",
+          "close": 0.00081,
+          "rsi_14": 30.79,
+          "macd": -4.013e-05,
+          "macd_signal": -3.771e-05,
+          "macd_histogram": -2.43e-06,
+          "ema_20": 0.00086484,
+          "ema_50": 0.00092995,
+          "ema_200": 0.00109997,
+          "volume_vs_20h_avg": 1.66,
+          "trend": "strong bearish",
+          "multi_timeframe": {
+            "1h": "strong bearish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 56,
+              "close": 0.00081,
+              "ema_20": 0.00096328,
+              "ema_50": 0.00109544,
+              "rsi_14": 18.92,
+              "macd_histogram": -1.545e-05,
+              "trend": "bearish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.00076,
+            "resistance_48h": 0.00108,
+            "range_high_24h": 0.00101,
+            "range_low_24h": 0.00076,
+            "distance_to_support_pct": 6.58,
+            "distance_to_resistance_pct": 33.33,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 1.66
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "ARKUSDT",
+          "timeframe": "1h",
+          "close": 0.1325,
+          "rsi_14": 58.48,
+          "macd": 0.00179119,
+          "macd_signal": 0.00159538,
+          "macd_histogram": 0.00019581,
+          "ema_20": 0.13116502,
+          "ema_50": 0.12841357,
+          "ema_200": 0.12894797,
+          "volume_vs_20h_avg": 0.7,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.1364,
+              "ema_20": 0.12709975,
+              "ema_50": 0.12906911,
+              "rsi_14": 88.69,
+              "macd_histogram": 0.00149654,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.1224,
+            "resistance_48h": 0.1371,
+            "range_high_24h": 0.1371,
+            "range_low_24h": 0.1266,
+            "distance_to_support_pct": 8.25,
+            "distance_to_resistance_pct": 3.47,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.7
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "IRISUSDT",
+          "timeframe": "1h",
+          "close": 0.00521,
+          "rsi_14": 19.92,
+          "macd": -0.00096403,
+          "macd_signal": -0.00068651,
+          "macd_histogram": -0.00027752,
+          "ema_20": 0.00772801,
+          "ema_50": 0.00877958,
+          "ema_200": 0.01001184,
+          "volume_vs_20h_avg": 1.94,
+          "trend": "strong bearish",
+          "multi_timeframe": {
+            "1h": "strong bearish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 56,
+              "close": 0.00521,
+              "ema_20": 0.00894639,
+              "ema_50": 0.00989877,
+              "rsi_14": 16.51,
+              "macd_histogram": -0.00041157,
+              "trend": "bearish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.005,
+            "resistance_48h": 0.0123,
+            "range_high_24h": 0.01068,
+            "range_low_24h": 0.00541,
+            "distance_to_support_pct": 4.2,
+            "distance_to_resistance_pct": 136.08,
+            "breakout_24h": false,
+            "breakdown_24h": true,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 1.94
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "HIFIUSDT",
+          "timeframe": "1h",
+          "close": 0.127,
+          "rsi_14": 40.23,
+          "macd": -0.02032136,
+          "macd_signal": -0.02661279,
+          "macd_histogram": 0.00629143,
+          "ema_20": 0.13213301,
+          "ema_50": 0.19427829,
+          "ema_200": 0.19864405,
+          "volume_vs_20h_avg": 1.06,
+          "trend": "bearish / mixed",
+          "multi_timeframe": {
+            "1h": "bearish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 56,
+              "close": 0.127,
+              "ema_20": 0.22475527,
+              "ema_50": 0.19588454,
+              "rsi_14": 15.64,
+              "macd_histogram": -0.02828142,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.1065,
+            "resistance_48h": 0.436,
+            "range_high_24h": 0.1768,
+            "range_low_24h": 0.1065,
+            "distance_to_support_pct": 19.25,
+            "distance_to_resistance_pct": 243.31,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 1.06
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "ALLOUSDT",
+          "timeframe": "1h",
+          "close": 0.1692,
+          "rsi_14": 42.0,
+          "macd": -0.00163691,
+          "macd_signal": -0.0014864,
+          "macd_histogram": -0.00015051,
+          "ema_20": 0.17347153,
+          "ema_50": 0.17582268,
+          "ema_200": 0.16953324,
+          "volume_vs_20h_avg": 0.07,
+          "trend": "bearish / mixed",
+          "multi_timeframe": {
+            "1h": "bearish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.1728,
+              "ema_20": 0.17671686,
+              "ema_50": 0.16958511,
+              "rsi_14": 48.19,
+              "macd_histogram": -0.00173723,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.1551,
+            "resistance_48h": 0.2012,
+            "range_high_24h": 0.1809,
+            "range_low_24h": 0.1551,
+            "distance_to_support_pct": 9.41,
+            "distance_to_resistance_pct": 18.56,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.07
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "CHZUSDT",
+          "timeframe": "1h",
+          "close": 0.00671,
+          "rsi_14": 55.11,
+          "macd": 5.476e-05,
+          "macd_signal": 6.533e-05,
+          "macd_histogram": -1.056e-05,
+          "ema_20": 0.00668674,
+          "ema_50": 0.00659028,
+          "ema_200": 0.00658042,
+          "volume_vs_20h_avg": 0.11,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.00671,
+              "ema_20": 0.00654397,
+              "ema_50": 0.00657516,
+              "rsi_14": 62.05,
+              "macd_histogram": 4.737e-05,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.00611,
+            "resistance_48h": 0.00682,
+            "range_high_24h": 0.00682,
+            "range_low_24h": 0.00638,
+            "distance_to_support_pct": 10.15,
+            "distance_to_resistance_pct": 1.34,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.11
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "SENTUSDT",
+          "timeframe": "1h",
+          "close": 0.02844,
+          "rsi_14": 60.21,
+          "macd": 0.00028135,
+          "macd_signal": 0.00036053,
+          "macd_histogram": -7.918e-05,
+          "ema_20": 0.02825655,
+          "ema_50": 0.02760224,
+          "ema_200": 0.02666779,
+          "volume_vs_20h_avg": 0.27,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.02833,
+              "ema_20": 0.02715269,
+              "ema_50": 0.02661565,
+              "rsi_14": 66.4,
+              "macd_histogram": 0.00022875,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.02514,
+            "resistance_48h": 0.02916,
+            "range_high_24h": 0.02916,
+            "range_low_24h": 0.02687,
+            "distance_to_support_pct": 13.13,
+            "distance_to_resistance_pct": 2.53,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.27
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "VTHOUSDT",
+          "timeframe": "1h",
+          "close": 0.000383,
+          "rsi_14": 64.18,
+          "macd": 4.36e-06,
+          "macd_signal": 4.58e-06,
+          "macd_histogram": -2.2e-07,
+          "ema_20": 0.0003784,
+          "ema_50": 0.00037092,
+          "ema_200": 0.0003648,
+          "volume_vs_20h_avg": 0.45,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.000381,
+              "ema_20": 0.00036701,
+              "ema_50": 0.00036465,
+              "rsi_14": 72.97,
+              "macd_histogram": 2.99e-06,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.000352,
+            "resistance_48h": 0.000388,
+            "range_high_24h": 0.000388,
+            "range_low_24h": 0.000364,
+            "distance_to_support_pct": 9.09,
+            "distance_to_resistance_pct": 1.04,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.45
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "MARSCOINUSDT",
+          "timeframe": "1h",
+          "close": 0.0436,
+          "rsi_14": 62.31,
+          "macd": 0.00041636,
+          "macd_signal": 0.00047039,
+          "macd_histogram": -5.402e-05,
+          "ema_20": 0.04269471,
+          "ema_50": 0.04179827,
+          "ema_200": 0.03981396,
+          "volume_vs_20h_avg": 0.58,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.0427,
+              "ema_20": 0.04110927,
+              "ema_50": 0.03974414,
+              "rsi_14": 64.96,
+              "macd_histogram": 0.00024015,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.0385,
+            "resistance_48h": 0.0447,
+            "range_high_24h": 0.0447,
+            "range_low_24h": 0.041,
+            "distance_to_support_pct": 13.25,
+            "distance_to_resistance_pct": 2.52,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.58
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "HBARUSDT",
+          "timeframe": "1h",
+          "close": 0.04827,
+          "rsi_14": 66.5,
+          "macd": 0.00049761,
+          "macd_signal": 0.00049644,
+          "macd_histogram": 1.17e-06,
+          "ema_20": 0.04753123,
+          "ema_50": 0.04675984,
+          "ema_200": 0.0465262,
+          "volume_vs_20h_avg": 0.29,
+          "trend": "strong bullish",
+          "multi_timeframe": {
+            "1h": "strong bullish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.04798,
+              "ema_20": 0.04642066,
+              "ema_50": 0.04649906,
+              "rsi_14": 65.51,
+              "macd_histogram": 0.00033376,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.04423,
+            "resistance_48h": 0.04862,
+            "range_high_24h": 0.04862,
+            "range_low_24h": 0.04598,
+            "distance_to_support_pct": 9.09,
+            "distance_to_resistance_pct": 0.77,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.29
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "XLMUSDT",
+          "timeframe": "1h",
+          "close": 0.1209,
+          "rsi_14": 64.48,
+          "macd": 0.00118586,
+          "macd_signal": 0.00115784,
+          "macd_histogram": 2.802e-05,
+          "ema_20": 0.11900532,
+          "ema_50": 0.11708966,
+          "ema_200": 0.11647963,
+          "volume_vs_20h_avg": 0.22,
+          "trend": "strong bullish",
+          "multi_timeframe": {
+            "1h": "strong bullish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.1199,
+              "ema_20": 0.11613448,
+              "ema_50": 0.11643925,
+              "rsi_14": 67.98,
+              "macd_histogram": 0.00083402,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.1124,
+            "resistance_48h": 0.1216,
+            "range_high_24h": 0.1216,
+            "range_low_24h": 0.1153,
+            "distance_to_support_pct": 7.56,
+            "distance_to_resistance_pct": 0.58,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.22
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "DASHUSDT",
+          "timeframe": "1h",
+          "close": 30.41,
+          "rsi_14": 65.36,
+          "macd": 0.31426173,
+          "macd_signal": 0.26855455,
+          "macd_histogram": 0.04570718,
+          "ema_20": 29.88160322,
+          "ema_50": 29.42335162,
+          "ema_200": 28.58864221,
+          "volume_vs_20h_avg": 0.23,
+          "trend": "strong bullish",
+          "multi_timeframe": {
+            "1h": "strong bullish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 30.45,
+              "ema_20": 29.11610548,
+              "ema_50": 28.55347205,
+              "rsi_14": 65.98,
+              "macd_histogram": 0.12714126,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 28.39,
+            "resistance_48h": 30.61,
+            "range_high_24h": 30.61,
+            "range_low_24h": 29.03,
+            "distance_to_support_pct": 7.01,
+            "distance_to_resistance_pct": 0.76,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.23
+          },
           "indicator_age_minutes": 0
         }
       ],
@@ -3618,172 +5338,172 @@
     },
     {
       "market": "USD-M Futures",
-      "pairs_count": 374,
-      "advancers": 290,
-      "decliners": 82,
+      "pairs_count": 352,
+      "advancers": 272,
+      "decliners": 78,
       "unchanged": 2,
-      "average_change_pct": 2.275,
-      "median_change_pct": 1.981,
+      "average_change_pct": 2.145,
+      "median_change_pct": 1.947,
       "gainers": [
         {
           "symbol": "4USDT",
-          "change_pct": 34.333,
-          "quote_volume_usdt": 131664632.34,
-          "last_price": 0.010709
+          "change_pct": 34.907,
+          "quote_volume_usdt": 132099604.88,
+          "last_price": 0.010744
         },
         {
           "symbol": "SUPERUSDT",
-          "change_pct": 28.779,
-          "quote_volume_usdt": 33222857.67,
-          "last_price": 0.11236
+          "change_pct": 25.1,
+          "quote_volume_usdt": 36287122.99,
+          "last_price": 0.1092
         },
         {
           "symbol": "CATIUSDT",
-          "change_pct": 22.817,
-          "quote_volume_usdt": 14792392.82,
-          "last_price": 0.04613
+          "change_pct": 21.725,
+          "quote_volume_usdt": 15013202.33,
+          "last_price": 0.04572
         },
         {
           "symbol": "USARUSDT",
-          "change_pct": 20.882,
-          "quote_volume_usdt": 51357398.19,
-          "last_price": 6.443
+          "change_pct": 20.937,
+          "quote_volume_usdt": 51371001.09,
+          "last_price": 6.452
         },
         {
           "symbol": "PLAYUSDT",
-          "change_pct": 17.763,
-          "quote_volume_usdt": 13670683.81,
-          "last_price": 0.006895
+          "change_pct": 18.4,
+          "quote_volume_usdt": 13756831.74,
+          "last_price": 0.006943
         },
         {
           "symbol": "FRAXUSDT",
-          "change_pct": 17.017,
-          "quote_volume_usdt": 43591331.84,
-          "last_price": 0.3617
+          "change_pct": 17.168,
+          "quote_volume_usdt": 43604648.35,
+          "last_price": 0.3624
         },
         {
           "symbol": "STRKUSDT",
-          "change_pct": 14.848,
-          "quote_volume_usdt": 300345255.13,
-          "last_price": 0.06327
+          "change_pct": 14.027,
+          "quote_volume_usdt": 300571137.43,
+          "last_price": 0.06308
         },
         {
-          "symbol": "REDUSDT",
-          "change_pct": 12.778,
-          "quote_volume_usdt": 4179668.07,
-          "last_price": 0.08808
+          "symbol": "BROCCOLI714USDT",
+          "change_pct": 13.043,
+          "quote_volume_usdt": 2093051.9,
+          "last_price": 0.01352
         }
       ],
       "losers": [
         {
           "symbol": "SKYAIUSDT",
-          "change_pct": -27.772,
-          "quote_volume_usdt": 420927343.67,
-          "last_price": 0.07217
+          "change_pct": -27.065,
+          "quote_volume_usdt": 421303118.44,
+          "last_price": 0.07198
         },
         {
           "symbol": "DIAUSDT",
-          "change_pct": -19.928,
-          "quote_volume_usdt": 129609784.22,
-          "last_price": 0.1567
+          "change_pct": -20.111,
+          "quote_volume_usdt": 129468619.44,
+          "last_price": 0.1577
         },
         {
           "symbol": "ICNTUSDT",
-          "change_pct": -18.239,
-          "quote_volume_usdt": 20834489.67,
-          "last_price": 0.3129
+          "change_pct": -18.101,
+          "quote_volume_usdt": 20856444.16,
+          "last_price": 0.3131
         },
         {
           "symbol": "BTWUSDT",
-          "change_pct": -16.805,
-          "quote_volume_usdt": 281479378.04,
-          "last_price": 0.8644
+          "change_pct": -16.427,
+          "quote_volume_usdt": 281462407.72,
+          "last_price": 0.873
+        },
+        {
+          "symbol": "AIOTUSDT",
+          "change_pct": -12.102,
+          "quote_volume_usdt": 3314463.92,
+          "last_price": 0.04198
+        },
+        {
+          "symbol": "龙虾USDT",
+          "change_pct": -11.961,
+          "quote_volume_usdt": 16423363.95,
+          "last_price": 0.012424
         },
         {
           "symbol": "LISTAUSDT",
-          "change_pct": -9.59,
-          "quote_volume_usdt": 16028773.02,
-          "last_price": 0.09022
+          "change_pct": -9.837,
+          "quote_volume_usdt": 16072001.73,
+          "last_price": 0.0901
         },
         {
           "symbol": "ZILUSDT",
-          "change_pct": -8.453,
-          "quote_volume_usdt": 175932917.63,
-          "last_price": 0.0010245
-        },
-        {
-          "symbol": "POWERUSDT",
-          "change_pct": -8.044,
-          "quote_volume_usdt": 12763104.55,
-          "last_price": 0.1358
-        },
-        {
-          "symbol": "RESOLVUSDT",
-          "change_pct": -7.774,
-          "quote_volume_usdt": 4073173.04,
-          "last_price": 0.00783
+          "change_pct": -8.055,
+          "quote_volume_usdt": 175840153.31,
+          "last_price": 0.0010307
         }
       ],
       "highest_volume": [
         {
           "symbol": "BTCUSDT",
-          "change_pct": 4.042,
-          "quote_volume_usdt": 14717093474.64,
-          "last_price": 49736.7
+          "change_pct": 4.065,
+          "quote_volume_usdt": 14716720434.73,
+          "last_price": 49779.0
         },
         {
           "symbol": "ETHUSDT",
-          "change_pct": 1.836,
-          "quote_volume_usdt": 9088443461.83,
-          "last_price": 1573.98
+          "change_pct": 1.781,
+          "quote_volume_usdt": 9087848427.53,
+          "last_price": 1574.75
         },
         {
           "symbol": "ZECUSDT",
-          "change_pct": 12.399,
-          "quote_volume_usdt": 2182242423.0,
-          "last_price": 814.03
+          "change_pct": 12.326,
+          "quote_volume_usdt": 2183380316.4,
+          "last_price": 813.9
         },
         {
           "symbol": "ANTUSDT",
-          "change_pct": 1.599,
-          "quote_volume_usdt": 1736226995.6,
-          "last_price": 157.61
+          "change_pct": 1.442,
+          "quote_volume_usdt": 1733830106.72,
+          "last_price": 157.57
         },
         {
           "symbol": "SOXLUSDT",
-          "change_pct": -2.209,
-          "quote_volume_usdt": 1590547993.63,
-          "last_price": 38.51
+          "change_pct": -2.285,
+          "quote_volume_usdt": 1589201468.03,
+          "last_price": 38.48
         },
         {
           "symbol": "SOLUSDT",
-          "change_pct": 3.554,
-          "quote_volume_usdt": 1271821219.88,
-          "last_price": 61.77
+          "change_pct": 3.466,
+          "quote_volume_usdt": 1271142026.38,
+          "last_price": 61.8
         },
         {
           "symbol": "XAUUSDT",
-          "change_pct": -0.576,
-          "quote_volume_usdt": 1022768601.24,
-          "last_price": 3641.3
+          "change_pct": -0.545,
+          "quote_volume_usdt": 1019376596.59,
+          "last_price": 3641.32
         },
         {
           "symbol": "XRPUSDT",
-          "change_pct": 3.674,
-          "quote_volume_usdt": 774827773.72,
-          "last_price": 0.8184
+          "change_pct": 3.752,
+          "quote_volume_usdt": 774056322.36,
+          "last_price": 0.8186
         }
       ],
       "deep_scan": {
-        "total_pairs": 374,
+        "total_pairs": 352,
         "batch_size": 30,
-        "batch_count": 13,
-        "batch_number": 2,
-        "coverage_pct": 8.0,
+        "batch_count": 12,
+        "batch_number": 3,
+        "coverage_pct": 8.5,
         "selection": "priority-ranked stable round-robin; full-universe coverage",
         "priority_basis": "24h absolute move and quote-volume weighting",
-        "cycle_progress_pct": 16.0,
-        "cached_fresh_pairs": 56,
+        "cycle_progress_pct": 25.6,
+        "cached_fresh_pairs": 80,
         "cache_max_age_minutes": 120
       },
       "technical_indicators": [
@@ -3828,7 +5548,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 10.41
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "USARUSDT",
@@ -3871,7 +5591,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.41
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "STRKUSDT",
@@ -3914,7 +5634,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.42
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "PLAYUSDT",
@@ -3957,7 +5677,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.63
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "DIAUSDT",
@@ -4000,7 +5720,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.32
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "SKYAIUSDT",
@@ -4043,7 +5763,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.04
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "BMTUSDT",
@@ -4086,7 +5806,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.57
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "ICNTUSDT",
@@ -4129,7 +5849,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.29
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "CATIUSDT",
@@ -4172,7 +5892,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.35
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "ZECUSDT",
@@ -4215,7 +5935,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.67
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "BTWUSDT",
@@ -4258,7 +5978,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.52
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "FRAXUSDT",
@@ -4301,7 +6021,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.84
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "GWEIUSDT",
@@ -4344,7 +6064,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.44
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "POWRUSDT",
@@ -4387,7 +6107,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.55
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "PUMPUSDT",
@@ -4430,7 +6150,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.96
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "MSTUUSDT",
@@ -4473,7 +6193,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.25
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "GALAUSDT",
@@ -4516,7 +6236,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.61
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "COOKIEUSDT",
@@ -4559,7 +6279,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.35
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "LISTAUSDT",
@@ -4602,7 +6322,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.45
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "OUSDT",
@@ -4645,7 +6365,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.11
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "ESPORTSUSDT",
@@ -4688,7 +6408,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.24
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "LITUSDT",
@@ -4731,7 +6451,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.69
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "BIRBUSDT",
@@ -4774,7 +6494,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.81
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "CYSUSDT",
@@ -4817,7 +6537,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.47
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "KASUSDT",
@@ -4860,7 +6580,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.53
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "PROMUSDT",
@@ -4903,7 +6623,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.83
           },
-          "indicator_age_minutes": 107.1
+          "indicator_age_minutes": 109.6
         },
         {
           "symbol": "TACUSDT",
@@ -4946,7 +6666,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.38
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "ZBTUSDT",
@@ -4989,7 +6709,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.33
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "FLOCKUSDT",
@@ -5032,7 +6752,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.21
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "BABYUSDT",
@@ -5075,7 +6795,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.38
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "CVCUSDT",
@@ -5118,7 +6838,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.32
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "CHIPUSDT",
@@ -5161,7 +6881,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.92
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "ZROUSDT",
@@ -5204,7 +6924,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.43
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "MSTRUSDT",
@@ -5247,7 +6967,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.39
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "ENAUSDT",
@@ -5290,50 +7010,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.33
           },
-          "indicator_age_minutes": 0
-        },
-        {
-          "symbol": "AEROUSDT",
-          "timeframe": "1h",
-          "close": 0.3794,
-          "rsi_14": 51.52,
-          "macd": -0.00053635,
-          "macd_signal": -0.0013447,
-          "macd_histogram": 0.00080835,
-          "ema_20": 0.3776202,
-          "ema_50": 0.38086438,
-          "ema_200": 0.36710045,
-          "volume_vs_20h_avg": 0.74,
-          "trend": "bearish / mixed",
-          "multi_timeframe": {
-            "1h": "bearish / mixed",
-            "4h": {
-              "timeframe": "4h",
-              "status": "available",
-              "candles": 55,
-              "close": 0.3794,
-              "ema_20": 0.38213374,
-              "ema_50": 0.36756317,
-              "rsi_14": 41.97,
-              "macd_histogram": -0.00308829,
-              "trend": "mixed"
-            }
-          },
-          "market_structure": {
-            "status": "available",
-            "support_48h": 0.3702,
-            "resistance_48h": 0.4077,
-            "range_high_24h": 0.4021,
-            "range_low_24h": 0.3702,
-            "distance_to_support_pct": 10.78,
-            "distance_to_resistance_pct": -0.59,
-            "breakout_24h": false,
-            "breakdown_24h": false,
-            "retest_resistance": false,
-            "retest_support": false,
-            "last_hour_volume_ratio": 0.74
-          },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "FORMUSDT",
@@ -5376,7 +7053,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.4
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "WLFIUSDT",
@@ -5419,50 +7096,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.25
           },
-          "indicator_age_minutes": 0
-        },
-        {
-          "symbol": "ZORAUSDT",
-          "timeframe": "1h",
-          "close": 0.003569,
-          "rsi_14": 42.45,
-          "macd": -1.78e-05,
-          "macd_signal": -1.413e-05,
-          "macd_histogram": -3.67e-06,
-          "ema_20": 0.00359615,
-          "ema_50": 0.0035975,
-          "ema_200": 0.00350001,
-          "volume_vs_20h_avg": 0.27,
-          "trend": "bearish / mixed",
-          "multi_timeframe": {
-            "1h": "bearish / mixed",
-            "4h": {
-              "timeframe": "4h",
-              "status": "available",
-              "candles": 55,
-              "close": 0.003569,
-              "ema_20": 0.00358252,
-              "ema_50": 0.00349872,
-              "rsi_14": 54.68,
-              "macd_histogram": -8.78e-06,
-              "trend": "mixed"
-            }
-          },
-          "market_structure": {
-            "status": "available",
-            "support_48h": 0.003409,
-            "resistance_48h": 0.003831,
-            "range_high_24h": 0.003816,
-            "range_low_24h": 0.003534,
-            "distance_to_support_pct": 12.91,
-            "distance_to_resistance_pct": -0.47,
-            "breakout_24h": false,
-            "breakdown_24h": false,
-            "retest_resistance": false,
-            "retest_support": false,
-            "last_hour_volume_ratio": 0.27
-          },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "VELVETUSDT",
@@ -5505,7 +7139,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.43
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "PLUMEUSDT",
@@ -5548,7 +7182,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 5.06
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "RAYSOLUSDT",
@@ -5591,7 +7225,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.36
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "QUSDT",
@@ -5634,7 +7268,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 5.72
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "VETUSDT",
@@ -5677,7 +7311,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.96
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "USUALUSDT",
@@ -5720,7 +7354,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.8
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "BTCUSDT",
@@ -5763,50 +7397,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.43
           },
-          "indicator_age_minutes": 0
-        },
-        {
-          "symbol": "BBUSDT",
-          "timeframe": "1h",
-          "close": 0.003954,
-          "rsi_14": 56.19,
-          "macd": 1.715e-05,
-          "macd_signal": 1.794e-05,
-          "macd_histogram": -8e-07,
-          "ema_20": 0.0039268,
-          "ema_50": 0.00389779,
-          "ema_200": 0.00384209,
-          "volume_vs_20h_avg": 0.48,
-          "trend": "bullish / mixed",
-          "multi_timeframe": {
-            "1h": "bullish / mixed",
-            "4h": {
-              "timeframe": "4h",
-              "status": "available",
-              "candles": 55,
-              "close": 0.003954,
-              "ema_20": 0.00389029,
-              "ema_50": 0.00384309,
-              "rsi_14": 64.96,
-              "macd_histogram": 8.42e-06,
-              "trend": "bullish"
-            }
-          },
-          "market_structure": {
-            "status": "available",
-            "support_48h": 0.003672,
-            "resistance_48h": 0.004038,
-            "range_high_24h": 0.004013,
-            "range_low_24h": 0.003843,
-            "distance_to_support_pct": -3.0,
-            "distance_to_resistance_pct": 13.36,
-            "breakout_24h": false,
-            "breakdown_24h": false,
-            "retest_resistance": false,
-            "retest_support": false,
-            "last_hour_volume_ratio": 0.48
-          },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "PIEVERSEUSDT",
@@ -5849,7 +7440,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.45
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "FIGHTUSDT",
@@ -5892,7 +7483,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.09
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "BATUSDT",
@@ -5935,7 +7526,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 1.67
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "IMXUSDT",
@@ -5978,7 +7569,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.74
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "GRIFFAINUSDT",
@@ -6021,50 +7612,7 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.5
           },
-          "indicator_age_minutes": 0
-        },
-        {
-          "symbol": "1000000MOGUSDT",
-          "timeframe": "1h",
-          "close": 0.05249,
-          "rsi_14": 56.0,
-          "macd": 0.0001205,
-          "macd_signal": 0.00017755,
-          "macd_histogram": -5.705e-05,
-          "ema_20": 0.05217839,
-          "ema_50": 0.05212774,
-          "ema_200": 0.05476046,
-          "volume_vs_20h_avg": 0.75,
-          "trend": "bullish / mixed",
-          "multi_timeframe": {
-            "1h": "bullish / mixed",
-            "4h": {
-              "timeframe": "4h",
-              "status": "available",
-              "candles": 55,
-              "close": 0.05249,
-              "ema_20": 0.05259606,
-              "ema_50": 0.05467371,
-              "rsi_14": 55.09,
-              "macd_histogram": 0.00028,
-              "trend": "mixed"
-            }
-          },
-          "market_structure": {
-            "status": "available",
-            "support_48h": 0.0478,
-            "resistance_48h": 0.05384,
-            "range_high_24h": 0.05341,
-            "range_low_24h": 0.05138,
-            "distance_to_support_pct": 15.63,
-            "distance_to_resistance_pct": -2.59,
-            "breakout_24h": false,
-            "breakdown_24h": false,
-            "retest_resistance": false,
-            "retest_support": false,
-            "last_hour_volume_ratio": 0.75
-          },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
           "symbol": "AKEUSDT",
@@ -6107,63 +7655,20 @@
             "retest_support": false,
             "last_hour_volume_ratio": 0.32
           },
-          "indicator_age_minutes": 0
+          "indicator_age_minutes": 2.5
         },
         {
-          "symbol": "VTHOUSDT",
+          "symbol": "XMRUSDT",
           "timeframe": "1h",
-          "close": 0.000363,
-          "rsi_14": 61.5,
-          "macd": 2.12e-06,
-          "macd_signal": 1.87e-06,
-          "macd_histogram": 2.5e-07,
-          "ema_20": 0.00035867,
-          "ema_50": 0.00035661,
-          "ema_200": 0.00035507,
-          "volume_vs_20h_avg": 0.53,
-          "trend": "strong bullish",
-          "multi_timeframe": {
-            "1h": "strong bullish",
-            "4h": {
-              "timeframe": "4h",
-              "status": "available",
-              "candles": 55,
-              "close": 0.000363,
-              "ema_20": 0.00035671,
-              "ema_50": 0.00035501,
-              "rsi_14": 58.48,
-              "macd_histogram": 8.5e-07,
-              "trend": "bullish"
-            }
-          },
-          "market_structure": {
-            "status": "available",
-            "support_48h": 0.0003437,
-            "resistance_48h": 0.000367,
-            "range_high_24h": 0.0003665,
-            "range_low_24h": 0.0003468,
-            "distance_to_support_pct": 11.32,
-            "distance_to_resistance_pct": -4.08,
-            "breakout_24h": false,
-            "breakdown_24h": false,
-            "retest_resistance": false,
-            "retest_support": false,
-            "last_hour_volume_ratio": 0.53
-          },
-          "indicator_age_minutes": 0
-        },
-        {
-          "symbol": "SPXUSDT",
-          "timeframe": "1h",
-          "close": 0.2509,
-          "rsi_14": 52.27,
-          "macd": 7.89e-05,
-          "macd_signal": 9.038e-05,
-          "macd_histogram": -1.148e-05,
-          "ema_20": 0.25002639,
-          "ema_50": 0.24966883,
-          "ema_200": 0.24515001,
-          "volume_vs_20h_avg": 0.54,
+          "close": 378.16,
+          "rsi_14": 63.19,
+          "macd": 0.87743238,
+          "macd_signal": -1.89145546,
+          "macd_histogram": 2.76888785,
+          "ema_20": 365.97832512,
+          "ema_50": 367.51278501,
+          "ema_200": 363.47286537,
+          "volume_vs_20h_avg": 1.02,
           "trend": "bullish / mixed",
           "multi_timeframe": {
             "1h": "bullish / mixed",
@@ -6171,27 +7676,1274 @@
               "timeframe": "4h",
               "status": "available",
               "candles": 55,
-              "close": 0.2509,
-              "ema_20": 0.24929912,
-              "ema_50": 0.24529867,
-              "rsi_14": 54.93,
-              "macd_histogram": -0.00016155,
+              "close": 378.16,
+              "ema_20": 369.1396457,
+              "ema_50": 364.26414592,
+              "rsi_14": 56.84,
+              "macd_histogram": -0.77242499,
               "trend": "mixed"
             }
           },
           "market_structure": {
             "status": "available",
-            "support_48h": 0.2365,
-            "resistance_48h": 0.2691,
-            "range_high_24h": 0.2635,
-            "range_low_24h": 0.2423,
-            "distance_to_support_pct": 13.11,
-            "distance_to_resistance_pct": 0.6,
+            "support_48h": 350.28,
+            "resistance_48h": 391.57,
+            "range_high_24h": 387.14,
+            "range_low_24h": 350.28,
+            "distance_to_support_pct": 11.42,
+            "distance_to_resistance_pct": 0.33,
             "breakout_24h": false,
             "breakdown_24h": false,
             "retest_resistance": false,
             "retest_support": false,
-            "last_hour_volume_ratio": 0.54
+            "last_hour_volume_ratio": 1.02
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "HBARUSDT",
+          "timeframe": "1h",
+          "close": 0.0456,
+          "rsi_14": 57.08,
+          "macd": 5.75e-06,
+          "macd_signal": -4.91e-05,
+          "macd_histogram": 5.485e-05,
+          "ema_20": 0.04516597,
+          "ema_50": 0.04531005,
+          "ema_200": 0.04605309,
+          "volume_vs_20h_avg": 0.69,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.0456,
+              "ema_20": 0.04555808,
+              "ema_50": 0.04604968,
+              "rsi_14": 54.56,
+              "macd_histogram": 2.864e-05,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.04372,
+            "resistance_48h": 0.04752,
+            "range_high_24h": 0.04693,
+            "range_low_24h": 0.04419,
+            "distance_to_support_pct": 10.25,
+            "distance_to_resistance_pct": -1.41,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.69
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "DASHUSDT",
+          "timeframe": "1h",
+          "close": 28.99,
+          "rsi_14": 54.32,
+          "macd": 0.09239259,
+          "macd_signal": 0.11480915,
+          "macd_histogram": -0.02241656,
+          "ema_20": 28.8724395,
+          "ema_50": 28.67589758,
+          "ema_200": 28.12128127,
+          "volume_vs_20h_avg": 0.41,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 28.99,
+              "ema_20": 28.57948102,
+              "ema_50": 28.12119047,
+              "rsi_14": 59.82,
+              "macd_histogram": 0.04828882,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 27.12,
+            "resistance_48h": 31.16,
+            "range_high_24h": 30.19,
+            "range_low_24h": 28.42,
+            "distance_to_support_pct": 12.02,
+            "distance_to_resistance_pct": 2.57,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.41
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "XRPUSDT",
+          "timeframe": "1h",
+          "close": 0.775,
+          "rsi_14": 59.99,
+          "macd": 0.00308247,
+          "macd_signal": 0.00251448,
+          "macd_histogram": 0.000568,
+          "ema_20": 0.76749866,
+          "ema_50": 0.76414845,
+          "ema_200": 0.76269069,
+          "volume_vs_20h_avg": 0.49,
+          "trend": "strong bullish",
+          "multi_timeframe": {
+            "1h": "strong bullish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.775,
+              "ema_20": 0.76459938,
+              "ema_50": 0.76298192,
+              "rsi_14": 61.24,
+              "macd_histogram": 0.00162367,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.7349,
+            "resistance_48h": 0.8017,
+            "range_high_24h": 0.7902,
+            "range_low_24h": 0.7532,
+            "distance_to_support_pct": 11.39,
+            "distance_to_resistance_pct": -2.06,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.49
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "TRBUSDT",
+          "timeframe": "1h",
+          "close": 11.902,
+          "rsi_14": 58.35,
+          "macd": 0.06584108,
+          "macd_signal": 0.07558019,
+          "macd_histogram": -0.00973911,
+          "ema_20": 11.81474125,
+          "ema_50": 11.71978955,
+          "ema_200": 11.77075057,
+          "volume_vs_20h_avg": 0.44,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 11.902,
+              "ema_20": 11.71580038,
+              "ema_50": 11.77177918,
+              "rsi_14": 72.27,
+              "macd_histogram": 0.05380428,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 11.08,
+            "resistance_48h": 12.075,
+            "range_high_24h": 11.96,
+            "range_low_24h": 11.626,
+            "distance_to_support_pct": 12.82,
+            "distance_to_resistance_pct": -3.4,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.44
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "USUSDT",
+          "timeframe": "1h",
+          "close": 0.002142,
+          "rsi_14": 59.95,
+          "macd": 1.215e-05,
+          "macd_signal": 8.38e-06,
+          "macd_histogram": 3.77e-06,
+          "ema_20": 0.00210908,
+          "ema_50": 0.0020922,
+          "ema_200": 0.00208709,
+          "volume_vs_20h_avg": 0.46,
+          "trend": "strong bullish",
+          "multi_timeframe": {
+            "1h": "strong bullish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.002142,
+              "ema_20": 0.00209014,
+              "ema_50": 0.00208773,
+              "rsi_14": 64.63,
+              "macd_histogram": 7.62e-06,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.001967,
+            "resistance_48h": 0.002238,
+            "range_high_24h": 0.002194,
+            "range_low_24h": 0.002054,
+            "distance_to_support_pct": 15.51,
+            "distance_to_resistance_pct": -1.5,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.46
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "MONUSDT",
+          "timeframe": "1h",
+          "close": 0.008356,
+          "rsi_14": 58.19,
+          "macd": 0.00011634,
+          "macd_signal": 0.00014028,
+          "macd_histogram": -2.394e-05,
+          "ema_20": 0.00827576,
+          "ema_50": 0.00809623,
+          "ema_200": 0.00799392,
+          "volume_vs_20h_avg": 0.23,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.008356,
+              "ema_20": 0.00804589,
+              "ema_50": 0.00798838,
+              "rsi_14": 67.61,
+              "macd_histogram": 6.959e-05,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.007316,
+            "resistance_48h": 0.008739,
+            "range_high_24h": 0.008739,
+            "range_low_24h": 0.007924,
+            "distance_to_support_pct": 19.76,
+            "distance_to_resistance_pct": -0.26,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": true,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.23
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "CAPUSDT",
+          "timeframe": "1h",
+          "close": 0.0922,
+          "rsi_14": 43.44,
+          "macd": -0.00149571,
+          "macd_signal": -0.00124184,
+          "macd_histogram": -0.00025388,
+          "ema_20": 0.09337373,
+          "ema_50": 0.09451154,
+          "ema_200": 0.10136895,
+          "volume_vs_20h_avg": 0.27,
+          "trend": "strong bearish",
+          "multi_timeframe": {
+            "1h": "strong bearish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.0922,
+              "ema_20": 0.09533827,
+              "ema_50": 0.1014012,
+              "rsi_14": 51.7,
+              "macd_histogram": 0.00048326,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.08506,
+            "resistance_48h": 0.10382,
+            "range_high_24h": 0.09785,
+            "range_low_24h": 0.08506,
+            "distance_to_support_pct": 14.81,
+            "distance_to_resistance_pct": 6.31,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": true,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.27
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "ETHFIUSDT",
+          "timeframe": "1h",
+          "close": 0.3613,
+          "rsi_14": 66.3,
+          "macd": 0.00280306,
+          "macd_signal": 0.00012761,
+          "macd_histogram": 0.00267546,
+          "ema_20": 0.34887561,
+          "ema_50": 0.35083481,
+          "ema_200": 0.36060317,
+          "volume_vs_20h_avg": 0.69,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.3613,
+              "ema_20": 0.35518848,
+              "ema_50": 0.36079665,
+              "rsi_14": 50.95,
+              "macd_histogram": -0.00015868,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.3297,
+            "resistance_48h": 0.3743,
+            "range_high_24h": 0.3668,
+            "range_low_24h": 0.3297,
+            "distance_to_support_pct": 9.65,
+            "distance_to_resistance_pct": 3.54,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.69
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "TOWNSUSDT",
+          "timeframe": "1h",
+          "close": 0.0006575,
+          "rsi_14": 45.17,
+          "macd": 8.54e-06,
+          "macd_signal": 2.129e-05,
+          "macd_histogram": -1.275e-05,
+          "ema_20": 0.00068465,
+          "ema_50": 0.00064983,
+          "ema_200": 0.00062874,
+          "volume_vs_20h_avg": 0.14,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.0006575,
+              "ema_20": 0.00063271,
+              "ema_50": 0.0006279,
+              "rsi_14": 67.63,
+              "macd_histogram": 1.523e-05,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.0005231,
+            "resistance_48h": 0.0008494,
+            "range_high_24h": 0.0008494,
+            "range_low_24h": 0.0006077,
+            "distance_to_support_pct": 19.35,
+            "distance_to_resistance_pct": 36.06,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.14
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "MANTAUSDT",
+          "timeframe": "1h",
+          "close": 0.03,
+          "rsi_14": 56.63,
+          "macd": -0.00012317,
+          "macd_signal": -0.00021501,
+          "macd_histogram": 9.184e-05,
+          "ema_20": 0.02954105,
+          "ema_50": 0.02983075,
+          "ema_200": 0.02923649,
+          "volume_vs_20h_avg": 0.75,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.03,
+              "ema_20": 0.02991265,
+              "ema_50": 0.02923832,
+              "rsi_14": 51.32,
+              "macd_histogram": -0.00017152,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.02876,
+            "resistance_48h": 0.03171,
+            "range_high_24h": 0.03117,
+            "range_low_24h": 0.02876,
+            "distance_to_support_pct": 8.14,
+            "distance_to_resistance_pct": 1.96,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": true,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.75
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "TUTUSDT",
+          "timeframe": "1h",
+          "close": 0.00996,
+          "rsi_14": 58.84,
+          "macd": 5.806e-05,
+          "macd_signal": 4.999e-05,
+          "macd_histogram": 8.07e-06,
+          "ema_20": 0.00987065,
+          "ema_50": 0.00981149,
+          "ema_200": 0.00968943,
+          "volume_vs_20h_avg": 0.64,
+          "trend": "strong bullish",
+          "multi_timeframe": {
+            "1h": "strong bullish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.00996,
+              "ema_20": 0.00980529,
+              "ema_50": 0.00968729,
+              "rsi_14": 63.52,
+              "macd_histogram": 1.338e-05,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.00938,
+            "resistance_48h": 0.01018,
+            "range_high_24h": 0.01003,
+            "range_low_24h": 0.00962,
+            "distance_to_support_pct": 16.1,
+            "distance_to_resistance_pct": -6.52,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.64
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "BERAUSDT",
+          "timeframe": "1h",
+          "close": 0.06468,
+          "rsi_14": 62.47,
+          "macd": 0.00036059,
+          "macd_signal": 0.00036994,
+          "macd_histogram": -9.35e-06,
+          "ema_20": 0.06403012,
+          "ema_50": 0.06345585,
+          "ema_200": 0.06341836,
+          "volume_vs_20h_avg": 0.51,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.06468,
+              "ema_20": 0.06340252,
+              "ema_50": 0.06345417,
+              "rsi_14": 71.26,
+              "macd_histogram": 0.000301,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.06033,
+            "resistance_48h": 0.06618,
+            "range_high_24h": 0.06545,
+            "range_low_24h": 0.06306,
+            "distance_to_support_pct": 13.71,
+            "distance_to_resistance_pct": -3.53,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.51
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "UAIUSDT",
+          "timeframe": "1h",
+          "close": 0.02789,
+          "rsi_14": 66.3,
+          "macd": 0.00025534,
+          "macd_signal": 0.00015304,
+          "macd_histogram": 0.0001023,
+          "ema_20": 0.0271695,
+          "ema_50": 0.02700479,
+          "ema_200": 0.02733041,
+          "volume_vs_20h_avg": 1.18,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.02789,
+              "ema_20": 0.02709836,
+              "ema_50": 0.02731445,
+              "rsi_14": 59.16,
+              "macd_histogram": 0.00010488,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.02537,
+            "resistance_48h": 0.028,
+            "range_high_24h": 0.028,
+            "range_low_24h": 0.02638,
+            "distance_to_support_pct": 17.82,
+            "distance_to_resistance_pct": -6.32,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 1.18
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "SIRENUSDT",
+          "timeframe": "1h",
+          "close": 0.00981,
+          "rsi_14": 55.45,
+          "macd": 6.56e-06,
+          "macd_signal": -2.409e-05,
+          "macd_histogram": 3.064e-05,
+          "ema_20": 0.00969649,
+          "ema_50": 0.00981701,
+          "ema_200": 0.01266344,
+          "volume_vs_20h_avg": 0.45,
+          "trend": "bearish / mixed",
+          "multi_timeframe": {
+            "1h": "bearish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.00981,
+              "ema_20": 0.01012418,
+              "ema_50": 0.01255516,
+              "rsi_14": 31.51,
+              "macd_histogram": 0.00022979,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.00931,
+            "resistance_48h": 0.01049,
+            "range_high_24h": 0.0099,
+            "range_low_24h": 0.00941,
+            "distance_to_support_pct": 8.7,
+            "distance_to_resistance_pct": 3.66,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.45
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "EVAAUSDT",
+          "timeframe": "1h",
+          "close": 0.4536,
+          "rsi_14": 51.2,
+          "macd": 0.00050756,
+          "macd_signal": -0.00010829,
+          "macd_histogram": 0.00061585,
+          "ema_20": 0.45255563,
+          "ema_50": 0.45517116,
+          "ema_200": 0.49375407,
+          "volume_vs_20h_avg": 0.59,
+          "trend": "bearish / mixed",
+          "multi_timeframe": {
+            "1h": "bearish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.4536,
+              "ema_20": 0.46146773,
+              "ema_50": 0.49294255,
+              "rsi_14": 54.84,
+              "macd_histogram": 0.00234373,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.4235,
+            "resistance_48h": 0.4749,
+            "range_high_24h": 0.4742,
+            "range_low_24h": 0.4372,
+            "distance_to_support_pct": 14.99,
+            "distance_to_resistance_pct": -2.48,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.59
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "PONSUSDT",
+          "timeframe": "1h",
+          "close": 0.1358,
+          "rsi_14": 59.4,
+          "macd": 0.00069578,
+          "macd_signal": -0.00020278,
+          "macd_histogram": 0.00089856,
+          "ema_20": 0.13214968,
+          "ema_50": 0.13401857,
+          "ema_200": 0.14095344,
+          "volume_vs_20h_avg": 1.07,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.1358,
+              "ema_20": 0.13675816,
+              "ema_50": 0.14090536,
+              "rsi_14": 43.31,
+              "macd_histogram": -0.00030444,
+              "trend": "bearish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.1221,
+            "resistance_48h": 0.1432,
+            "range_high_24h": 0.1367,
+            "range_low_24h": 0.1264,
+            "distance_to_support_pct": 20.56,
+            "distance_to_resistance_pct": -2.72,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 1.07
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "MAGMAUSDT",
+          "timeframe": "1h",
+          "close": 0.20726,
+          "rsi_14": 52.75,
+          "macd": 0.00075142,
+          "macd_signal": 0.0005406,
+          "macd_histogram": 0.00021082,
+          "ema_20": 0.20636142,
+          "ema_50": 0.20452883,
+          "ema_200": 0.20238358,
+          "volume_vs_20h_avg": 0.32,
+          "trend": "strong bullish",
+          "multi_timeframe": {
+            "1h": "strong bullish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.20726,
+              "ema_20": 0.20359262,
+              "ema_50": 0.20250789,
+              "rsi_14": 56.91,
+              "macd_histogram": 0.00054243,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.19418,
+            "resistance_48h": 0.22746,
+            "range_high_24h": 0.22,
+            "range_low_24h": 0.2019,
+            "distance_to_support_pct": 12.87,
+            "distance_to_resistance_pct": 3.78,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.32
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "ARPAUSDT",
+          "timeframe": "1h",
+          "close": 0.006879,
+          "rsi_14": 57.38,
+          "macd": 3.796e-05,
+          "macd_signal": 3.727e-05,
+          "macd_histogram": 6.9e-07,
+          "ema_20": 0.00683968,
+          "ema_50": 0.00679564,
+          "ema_200": 0.00668376,
+          "volume_vs_20h_avg": 1.0,
+          "trend": "strong bullish",
+          "multi_timeframe": {
+            "1h": "strong bullish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.006879,
+              "ema_20": 0.00678324,
+              "ema_50": 0.00668601,
+              "rsi_14": 50.17,
+              "macd_histogram": 8.06e-06,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.006515,
+            "resistance_48h": 0.006999,
+            "range_high_24h": 0.006933,
+            "range_low_24h": 0.006662,
+            "distance_to_support_pct": 8.15,
+            "distance_to_resistance_pct": -0.67,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 1.0
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "OPGUSDT",
+          "timeframe": "1h",
+          "close": 0.1462,
+          "rsi_14": 49.7,
+          "macd": -0.00280226,
+          "macd_signal": -0.00371208,
+          "macd_histogram": 0.00090982,
+          "ema_20": 0.14502524,
+          "ema_50": 0.14905518,
+          "ema_200": 0.14976583,
+          "volume_vs_20h_avg": 0.3,
+          "trend": "bearish / mixed",
+          "multi_timeframe": {
+            "1h": "bearish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.1462,
+              "ema_20": 0.14980215,
+              "ema_50": 0.14945255,
+              "rsi_14": 44.85,
+              "macd_histogram": -0.00169244,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.1284,
+            "resistance_48h": 0.1634,
+            "range_high_24h": 0.1634,
+            "range_low_24h": 0.1284,
+            "distance_to_support_pct": 20.56,
+            "distance_to_resistance_pct": 5.56,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.3
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "ETHUSDT",
+          "timeframe": "1h",
+          "close": 1525.57,
+          "rsi_14": 57.5,
+          "macd": 3.39648878,
+          "macd_signal": 3.09703619,
+          "macd_histogram": 0.29945259,
+          "ema_20": 1514.71494142,
+          "ema_50": 1509.27879658,
+          "ema_200": 1476.07747028,
+          "volume_vs_20h_avg": 0.59,
+          "trend": "strong bullish",
+          "multi_timeframe": {
+            "1h": "strong bullish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 1525.57,
+              "ema_20": 1507.02132933,
+              "ema_50": 1476.66058581,
+              "rsi_14": 58.1,
+              "macd_histogram": -0.42565813,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 1445.1,
+            "resistance_48h": 1584.28,
+            "range_high_24h": 1567.07,
+            "range_low_24h": 1481.11,
+            "distance_to_support_pct": 8.97,
+            "distance_to_resistance_pct": 0.61,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.59
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "RIVERUSDT",
+          "timeframe": "1h",
+          "close": 1.2111,
+          "rsi_14": 57.33,
+          "macd": 0.03577765,
+          "macd_signal": 0.03640408,
+          "macd_histogram": -0.00062642,
+          "ema_20": 1.17513195,
+          "ema_50": 1.13266606,
+          "ema_200": 1.05702876,
+          "volume_vs_20h_avg": 0.23,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 1.2111,
+              "ema_20": 1.12244649,
+              "ema_50": 1.05721681,
+              "rsi_14": 57.64,
+              "macd_histogram": 0.01094678,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.9863,
+            "resistance_48h": 1.3137,
+            "range_high_24h": 1.3137,
+            "range_low_24h": 1.044,
+            "distance_to_support_pct": 29.35,
+            "distance_to_resistance_pct": 2.97,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.23
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "ONGUSDT",
+          "timeframe": "1h",
+          "close": 0.04844,
+          "rsi_14": 53.06,
+          "macd": 0.00019226,
+          "macd_signal": 0.00025612,
+          "macd_histogram": -6.386e-05,
+          "ema_20": 0.0483742,
+          "ema_50": 0.04797948,
+          "ema_200": 0.04778228,
+          "volume_vs_20h_avg": 0.76,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.04844,
+              "ema_20": 0.04785609,
+              "ema_50": 0.04774276,
+              "rsi_14": 66.87,
+              "macd_histogram": 0.00016687,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.04566,
+            "resistance_48h": 0.05018,
+            "range_high_24h": 0.04992,
+            "range_low_24h": 0.04791,
+            "distance_to_support_pct": 11.32,
+            "distance_to_resistance_pct": -1.28,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.76
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "INITUSDT",
+          "timeframe": "1h",
+          "close": 0.18401,
+          "rsi_14": 52.33,
+          "macd": 0.0004103,
+          "macd_signal": -0.00064902,
+          "macd_histogram": 0.00105933,
+          "ema_20": 0.17924903,
+          "ema_50": 0.1893599,
+          "ema_200": 0.21626357,
+          "volume_vs_20h_avg": 0.24,
+          "trend": "bearish / mixed",
+          "multi_timeframe": {
+            "1h": "bearish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.18401,
+              "ema_20": 0.20504339,
+              "ema_50": 0.21808545,
+              "rsi_14": 49.12,
+              "macd_histogram": -0.00374266,
+              "trend": "bearish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.10812,
+            "resistance_48h": 0.22644,
+            "range_high_24h": 0.19387,
+            "range_low_24h": 0.15002,
+            "distance_to_support_pct": 55.82,
+            "distance_to_resistance_pct": 34.41,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.24
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "AXSUSDT",
+          "timeframe": "1h",
+          "close": 0.5259,
+          "rsi_14": 58.31,
+          "macd": 0.00252702,
+          "macd_signal": 0.0026,
+          "macd_histogram": -7.298e-05,
+          "ema_20": 0.52189966,
+          "ema_50": 0.5186983,
+          "ema_200": 0.51890758,
+          "volume_vs_20h_avg": 0.43,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.5259,
+              "ema_20": 0.51920451,
+              "ema_50": 0.51916362,
+              "rsi_14": 64.86,
+              "macd_histogram": 0.00148499,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.4956,
+            "resistance_48h": 0.5354,
+            "range_high_24h": 0.5304,
+            "range_low_24h": 0.5132,
+            "distance_to_support_pct": 11.18,
+            "distance_to_resistance_pct": -2.83,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.43
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "CKBUSDT",
+          "timeframe": "1h",
+          "close": 0.0012464,
+          "rsi_14": 48.98,
+          "macd": -5.73e-06,
+          "macd_signal": -6.58e-06,
+          "macd_histogram": 8.5e-07,
+          "ema_20": 0.00124586,
+          "ema_50": 0.0012608,
+          "ema_200": 0.00130602,
+          "volume_vs_20h_avg": 1.07,
+          "trend": "bearish / mixed",
+          "multi_timeframe": {
+            "1h": "bearish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.0012464,
+              "ema_20": 0.00127451,
+              "ema_50": 0.0013054,
+              "rsi_14": 48.45,
+              "macd_histogram": -2.49e-06,
+              "trend": "bearish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.0011791,
+            "resistance_48h": 0.0013395,
+            "range_high_24h": 0.0013334,
+            "range_low_24h": 0.0012117,
+            "distance_to_support_pct": 9.34,
+            "distance_to_resistance_pct": 3.9,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 1.07
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "ALGOUSDT",
+          "timeframe": "1h",
+          "close": 0.10881,
+          "rsi_14": 58.23,
+          "macd": 0.00077895,
+          "macd_signal": 0.00077594,
+          "macd_histogram": 3.01e-06,
+          "ema_20": 0.10738983,
+          "ema_50": 0.10583625,
+          "ema_200": 0.10251484,
+          "volume_vs_20h_avg": 0.55,
+          "trend": "strong bullish",
+          "multi_timeframe": {
+            "1h": "strong bullish",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.10881,
+              "ema_20": 0.10508954,
+              "ema_50": 0.10264132,
+              "rsi_14": 69.89,
+              "macd_histogram": 0.00045156,
+              "trend": "bullish"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.09358,
+            "resistance_48h": 0.11149,
+            "range_high_24h": 0.11149,
+            "range_low_24h": 0.10552,
+            "distance_to_support_pct": 18.13,
+            "distance_to_resistance_pct": 0.85,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.55
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "PENGUUSDT",
+          "timeframe": "1h",
+          "close": 0.003263,
+          "rsi_14": 65.35,
+          "macd": 2.693e-05,
+          "macd_signal": 1.786e-05,
+          "macd_histogram": 9.07e-06,
+          "ema_20": 0.00319509,
+          "ema_50": 0.00318078,
+          "ema_200": 0.00320857,
+          "volume_vs_20h_avg": 0.9,
+          "trend": "bullish / mixed",
+          "multi_timeframe": {
+            "1h": "bullish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.003263,
+              "ema_20": 0.00319352,
+              "ema_50": 0.00321019,
+              "rsi_14": 59.7,
+              "macd_histogram": 1.019e-05,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.003009,
+            "resistance_48h": 0.003335,
+            "range_high_24h": 0.003292,
+            "range_low_24h": 0.003091,
+            "distance_to_support_pct": 12.43,
+            "distance_to_resistance_pct": -1.42,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.9
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "EDENUSDT",
+          "timeframe": "1h",
+          "close": 0.05814,
+          "rsi_14": 40.63,
+          "macd": -0.00062328,
+          "macd_signal": -0.00072693,
+          "macd_histogram": 0.00010365,
+          "ema_20": 0.0587925,
+          "ema_50": 0.06036415,
+          "ema_200": 0.06915441,
+          "volume_vs_20h_avg": 0.45,
+          "trend": "bearish / mixed",
+          "multi_timeframe": {
+            "1h": "bearish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.05814,
+              "ema_20": 0.06219798,
+              "ema_50": 0.06911868,
+              "rsi_14": 30.57,
+              "macd_histogram": 0.00013725,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.05639,
+            "resistance_48h": 0.06279,
+            "range_high_24h": 0.06197,
+            "range_low_24h": 0.05639,
+            "distance_to_support_pct": -2.16,
+            "distance_to_resistance_pct": 13.81,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.45
+          },
+          "indicator_age_minutes": 0
+        },
+        {
+          "symbol": "LAUSDT",
+          "timeframe": "1h",
+          "close": 0.03087,
+          "rsi_14": 46.56,
+          "macd": -9.819e-05,
+          "macd_signal": -9.34e-05,
+          "macd_histogram": -4.78e-06,
+          "ema_20": 0.03098263,
+          "ema_50": 0.03098322,
+          "ema_200": 0.03071541,
+          "volume_vs_20h_avg": 0.28,
+          "trend": "bearish / mixed",
+          "multi_timeframe": {
+            "1h": "bearish / mixed",
+            "4h": {
+              "timeframe": "4h",
+              "status": "available",
+              "candles": 55,
+              "close": 0.03087,
+              "ema_20": 0.03087602,
+              "ema_50": 0.03071063,
+              "rsi_14": 61.07,
+              "macd_histogram": -9.45e-06,
+              "trend": "mixed"
+            }
+          },
+          "market_structure": {
+            "status": "available",
+            "support_48h": 0.02975,
+            "resistance_48h": 0.03282,
+            "range_high_24h": 0.03254,
+            "range_low_24h": 0.0304,
+            "distance_to_support_pct": 10.49,
+            "distance_to_resistance_pct": -0.15,
+            "breakout_24h": false,
+            "breakdown_24h": false,
+            "retest_resistance": false,
+            "retest_support": false,
+            "last_hour_volume_ratio": 0.28
           },
           "indicator_age_minutes": 0
         }
@@ -6202,8 +8954,8 @@
           "symbol": "BTCUSDT",
           "funding_rate": 0.0001,
           "funding_rate_pct": 0.01,
-          "mark_price": 49708.23868841,
-          "index_price": 49736.59478261,
+          "mark_price": 49749.30571014,
+          "index_price": 49773.59565217,
           "next_funding_time": 1798185600000,
           "open_interest_contracts": 115532.591,
           "open_interest_value_usdt": 5433108675.29,
@@ -6214,10 +8966,10 @@
         },
         {
           "symbol": "ETHUSDT",
-          "funding_rate": 5.577e-05,
-          "funding_rate_pct": 0.00558,
-          "mark_price": 1572.84327132,
-          "index_price": 1574.04837209,
+          "funding_rate": 5.444e-05,
+          "funding_rate_pct": 0.00544,
+          "mark_price": 1574.03089922,
+          "index_price": 1575.0244186,
           "next_funding_time": 1798185600000,
           "open_interest_contracts": 2744517.283,
           "open_interest_value_usdt": 4186522193.3,
@@ -6230,8 +8982,8 @@
           "symbol": "ZECUSDT",
           "funding_rate": 0.0001,
           "funding_rate_pct": 0.01,
-          "mark_price": 812.60894094,
-          "index_price": 812.30761303,
+          "mark_price": 813.9316876,
+          "index_price": 813.53154146,
           "next_funding_time": 1798185600000,
           "open_interest_contracts": 519973.129,
           "open_interest_value_usdt": 371933702.65,
@@ -6244,8 +8996,8 @@
           "symbol": "ANTUSDT",
           "funding_rate": 0.0,
           "funding_rate_pct": 0.0,
-          "mark_price": 157.6,
-          "index_price": 157.57972748,
+          "mark_price": 157.58013,
+          "index_price": 157.58013,
           "next_funding_time": 1798185600000,
           "open_interest_contracts": 5411816.1,
           "open_interest_value_usdt": 836125587.45,
@@ -6258,8 +9010,8 @@
           "symbol": "SOXLUSDT",
           "funding_rate": 0.0,
           "funding_rate_pct": 0.0,
-          "mark_price": 38.49353672,
-          "index_price": 38.51124058,
+          "mark_price": 38.49,
+          "index_price": 38.50837137,
           "next_funding_time": 1798185600000,
           "open_interest_contracts": 5587514.26,
           "open_interest_value_usdt": 225070184.06,
@@ -6272,8 +9024,8 @@
           "symbol": "SOLUSDT",
           "funding_rate": 0.0001,
           "funding_rate_pct": 0.01,
-          "mark_price": 61.74223039,
-          "index_price": 61.77622456,
+          "mark_price": 61.76318835,
+          "index_price": 61.79632891,
           "next_funding_time": 1798185600000,
           "open_interest_contracts": 9546705.72,
           "open_interest_value_usdt": 565321872.34,
@@ -6286,8 +9038,8 @@
           "symbol": "XAUUSDT",
           "funding_rate": 0.0,
           "funding_rate_pct": 0.0,
-          "mark_price": 3641.30684294,
-          "index_price": 3641.24581338,
+          "mark_price": 3641.31687879,
+          "index_price": 3641.25463638,
           "next_funding_time": 1798185600000,
           "open_interest_contracts": 109555.602,
           "open_interest_value_usdt": 397068941.66,
@@ -6300,8 +9052,8 @@
           "symbol": "XRPUSDT",
           "funding_rate": 0.0001,
           "funding_rate_pct": 0.01,
-          "mark_price": 0.81812147,
-          "index_price": 0.81843253,
+          "mark_price": 0.81873954,
+          "index_price": 0.81907485,
           "next_funding_time": 1798185600000,
           "open_interest_contracts": 236233348.1,
           "open_interest_value_usdt": 183232723.92,
@@ -6325,7 +9077,7 @@
           "volume_ratio": 1.67,
           "breakout": false,
           "breakdown": false,
-          "price": 0.06674
+          "price": 0.06707
         },
         {
           "symbol": "ENAUSDT",
@@ -6337,7 +9089,7 @@
           "volume_ratio": 0.33,
           "breakout": false,
           "breakdown": false,
-          "price": 0.13403
+          "price": 0.13416
         },
         {
           "symbol": "FIGHTUSDT",
@@ -6349,7 +9101,19 @@
           "volume_ratio": 1.09,
           "breakout": false,
           "breakdown": false,
-          "price": 0.023065
+          "price": 0.022876
+        },
+        {
+          "symbol": "ARPAUSDT",
+          "direction": "LONG WATCH",
+          "score": 58,
+          "trend_1h": "strong bullish",
+          "trend_4h": "bullish",
+          "rsi_1h": 57.38,
+          "volume_ratio": 1.0,
+          "breakout": false,
+          "breakdown": false,
+          "price": 0.007046
         },
         {
           "symbol": "4USDT",
@@ -6361,7 +9125,7 @@
           "volume_ratio": 10.41,
           "breakout": false,
           "breakdown": false,
-          "price": 0.010709
+          "price": 0.010744
         },
         {
           "symbol": "PLAYUSDT",
@@ -6373,7 +9137,7 @@
           "volume_ratio": 0.63,
           "breakout": false,
           "breakdown": false,
-          "price": 0.006895
+          "price": 0.006943
         },
         {
           "symbol": "GWEIUSDT",
@@ -6385,7 +9149,7 @@
           "volume_ratio": 0.44,
           "breakout": false,
           "breakdown": false,
-          "price": 0.01425
+          "price": 0.01421
         },
         {
           "symbol": "PUMPUSDT",
@@ -6400,40 +9164,28 @@
           "price": 0.003117
         },
         {
-          "symbol": "VTHOUSDT",
+          "symbol": "XRPUSDT",
           "direction": "LONG WATCH",
           "score": 50,
           "trend_1h": "strong bullish",
           "trend_4h": "bullish",
-          "rsi_1h": 61.5,
-          "volume_ratio": 0.53,
+          "rsi_1h": 59.99,
+          "volume_ratio": 0.49,
           "breakout": false,
           "breakdown": false,
-          "price": 0.0003826
+          "price": 0.8186
         },
         {
-          "symbol": "ESPORTSUSDT",
-          "direction": "SHORT WATCH",
-          "score": 25,
-          "trend_1h": "strong bearish",
-          "trend_4h": "mixed",
-          "rsi_1h": 48.2,
-          "volume_ratio": 0.24,
-          "breakout": false,
-          "breakdown": false,
-          "price": 0.007234
-        },
-        {
-          "symbol": "BIRBUSDT",
+          "symbol": "USUSDT",
           "direction": "LONG WATCH",
-          "score": 25,
+          "score": 50,
           "trend_1h": "strong bullish",
-          "trend_4h": "mixed",
-          "rsi_1h": 68.02,
-          "volume_ratio": 0.81,
+          "trend_4h": "bullish",
+          "rsi_1h": 59.95,
+          "volume_ratio": 0.46,
           "breakout": false,
           "breakdown": false,
-          "price": 0.0995
+          "price": 0.002272
         }
       ],
       "market_opportunities_note": "Technical watchlist ranking, not a confirmed trading signal or win probability."
