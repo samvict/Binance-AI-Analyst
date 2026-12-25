@@ -51,6 +51,7 @@ def calculate_footprint(trades, mid_price, bin_pct=0.0005, max_levels=20):
     if not buckets:
         return {"status": "unavailable", "levels": [], "note": "No valid sampled trades."}
     levels = []
+    total_footprint_volume = sum(x["buy_usdt"] + x["sell_usdt"] for x in buckets.values())
     for price, values in sorted(buckets.items()):
         buy, sell = values["buy_usdt"], values["sell_usdt"]
         total = buy + sell
@@ -64,7 +65,7 @@ def calculate_footprint(trades, mid_price, bin_pct=0.0005, max_levels=20):
             "imbalance_ratio": round(ratio, 2) if ratio is not None else None,
             "dominant_side": "buy" if delta > 0 else ("sell" if delta < 0 else "balanced"),
             "trades": values["trades"],
-            "volume_share_pct": round(total / sum(x["buy_usdt"] + x["sell_usdt"] for x in buckets.values()) * 100, 2),
+            "volume_share_pct": round(total / total_footprint_volume * 100, 2),
         })
     poc = max(levels, key=lambda item: item["buy_usdt"] + item["sell_usdt"])
     imbalances = [
@@ -77,7 +78,7 @@ def calculate_footprint(trades, mid_price, bin_pct=0.0005, max_levels=20):
         "status": "available",
         "method": "sampled Binance aggTrades bucketed at 0.05% of mid-price",
         "bin_size": round(step, 10),
-        "levels": levels[-max_levels:],
+        "levels": sorted(sorted(levels, key=lambda item: item["buy_usdt"] + item["sell_usdt"], reverse=True)[:max_levels], key=lambda item: item["price"]),
         "poc_price": poc["price"],
         "poc_volume_usdt": round(poc["buy_usdt"] + poc["sell_usdt"], 2),
         "stacked_imbalance_candidates": imbalances[-10:],
