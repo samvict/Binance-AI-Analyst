@@ -61,6 +61,16 @@ def get_json_from_any(urls, timeout=15):
                 errors.append(f"{attempt_url}: {type(exc).__name__}: {exc}")
     raise RuntimeError("All Binance metadata/ticker endpoints failed: " + " | ".join(errors[-5:]))
 
+def _is_usdt_contract_symbol(symbol):
+    symbol = str(symbol or "").upper()
+    if symbol.endswith("USDT"):
+        return True
+    if "USDT_" in symbol:
+        suffix = symbol.rsplit("_", 1)[-1]
+        return suffix.isdigit() and len(suffix) == 6
+    return False
+
+
 def active_usdt_symbols(exchange_info, market_type):
     """Filter using exchange metadata, never symbol suffix alone."""
     result = set()
@@ -78,12 +88,7 @@ def active_usdt_symbols(exchange_info, market_type):
             ):
                 continue
             if contract_type == "STREAM_ACTIVE":
-                dated_usdt = (
-                    "USDT_" in symbol
-                    and symbol.rsplit("_", 1)[-1].isdigit()
-                    and len(symbol.rsplit("_", 1)[-1]) == 6
-                )
-                if not (symbol.endswith("USDT") or dated_usdt):
+                if not _is_usdt_contract_symbol(symbol):
                     continue
         else:
             raise ValueError(f"Unknown market type: {market_type}")
@@ -136,7 +141,7 @@ _FUTURES_STREAM_TICKERS = None
 
 
 def _load_futures_tickers_from_stream(timeout=12, capture_seconds=8):
-    """Discover the live USD-M symbol set from Binance's public all-market ticker stream."""
+    """Fallback 24h ticker sample; !ticker@arr contains changed symbols only."""
     global _FUTURES_STREAM_TICKERS
     import websocket
 
@@ -160,27 +165,58 @@ def _load_futures_tickers_from_stream(timeout=12, capture_seconds=8):
                 if not isinstance(row, dict):
                     continue
                 symbol = str(row.get("s") or "").upper()
-                # The all-market USD-M stream is the discovery source; retain
-                # USDT-quoted perpetual and dated delivery symbols.
-                if symbol.endswith("USDT") or (
-                    "USDT_" in symbol and symbol.rsplit("_", 1)[-1].replace(".", "").isdigit()
-                ):
+                if _is_usdt_contract_symbol(symbol) and row.get("st") not in (2, "2"):
                     latest[symbol] = row
     finally:
         ws.close()
     if not latest:
         raise RuntimeError("Binance USD-M all-market ticker stream returned no USDT symbols")
     _FUTURES_STREAM_TICKERS = list(latest.values())
-    symbols = sorted(latest)
-    # Stream-derived universe is explicitly labeled; contract metadata fields
-    # are placeholders and are not used to infer perpetual vs delivery type.
-    return {
-        "symbols": [
-            {"symbol": symbol, "status": "TRADING", "quoteAsset": "USDT",
-             "contractType": "PERPETUAL"}
-            for symbol in symbols
-        ]
-    }, "Binance USD-M public !ticker@arr stream (symbol discovery fallback)"
+    return _FUTURES_STREAM_TICKERS, "Binance USD-M public !ticker@arr stream (changed symbols only)"
+
+
+def _load_futures_universe_from_mark_price(timeout=12, capture_seconds=4):
+    """Discover active USD-M contracts from Binance's all-market mark-price stream."""
+    import websocket
+
+    ws = websocket.create_connection(
+        "wss://fstream.binance.com/market/ws/!markPrice@arr@1s",
+        timeout=timeout,
+        origin="https://www.binance.com",
+    )
+    latest = {}
+    deadline = time.time() + capture_seconds
+    try:
+        while time.time() < deadline:
+            try:
+                payload = json.loads(ws.recv())
+            except websocket.WebSocketTimeoutException:
+                continue
+            if isinstance(payload, dict) and "data" in payload:
+                payload = payload["data"]
+            rows = payload if isinstance(payload, list) else [payload]
+            for row in rows:
+                if not isinstance(row, dict):
+                    continue
+                symbol = str(row.get("s") or "").upper()
+                symbol_type = row.get("st")
+                # Binance merged UM + CM arrays: st=1 is USD-M, st=2 is COIN-M.
+                if symbol_type in (2, "2") or not _is_usdt_contract_symbol(symbol):
+                    continue
+                latest[symbol] = {
+                    "symbol": symbol,
+                    "status": "TRADING",
+                    "quoteAsset": "USDT",
+                    "contractType": "STREAM_ACTIVE",
+                    "stream_symbol_type": symbol_type,
+                }
+    finally:
+        ws.close()
+    if not latest:
+        raise RuntimeError("Binance USD-M all-market mark-price stream returned no USDT contracts")
+    return {"symbols": list(latest.values())}, (
+        "Binance USD-M public !markPrice@arr@1s stream (all-market live contract discovery)"
+    )
 
 
 def load_market_metadata(market_type):
@@ -188,10 +224,11 @@ def load_market_metadata(market_type):
     try:
         payload, source = get_json_from_any(endpoints)
         return payload, source
-    except Exception:
+    except Exception as exc:
         if market_type != "USD-M Futures":
             raise
-        return _load_futures_tickers_from_stream()
+        payload, source = _load_futures_universe_from_mark_price()
+        return payload, f"{source}; exchangeInfo unavailable: {type(exc).__name__}"
 
 
 def load_futures_tickers():
