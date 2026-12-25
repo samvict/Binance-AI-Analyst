@@ -74,11 +74,15 @@ def evaluate(signal, candles, horizon_hours):
 
         # If stop and a target are both inside the same 15m candle,
         # assume the stop was hit first (conservative; intrahour order unknown).
-        if stop_hit and not first_target_hit:
-            return {"result": "SL", "evaluated_at": int(time.time() * 1000)}
+        if stop_hit:
+            return {
+                "result": "TP1_SL" if first_target_hit else "SL",
+                "realized_gross_r": 0.0 if first_target_hit else -1.0,
+                "evaluated_at": int(time.time() * 1000),
+            }
         if tp2_hit:
-            return {"result": "TP2", "evaluated_at": int(time.time() * 1000)}
-        if tp1_hit:
+            return {"result": "TP2", "realized_gross_r": 1.5, "evaluated_at": int(time.time() * 1000)}
+        if tp1_hit and not first_target_hit:
             first_target_hit = True
 
     last = window[-1]["close"]
@@ -88,6 +92,7 @@ def evaluate(signal, candles, horizon_hours):
         move_pct = -move_pct
     return {
         "result": "TP1" if first_target_hit else "OPEN",
+        "realized_gross_r": 0.5 if first_target_hit else None,
         "price_at_horizon": last,
         "move_pct": round(move_pct, 4),
         "evaluated_at": int(time.time() * 1000),
@@ -253,12 +258,15 @@ def main():
         evaluated = [s["evaluations"][key]["result"] for s in state["signals"] if key in s.get("evaluations", {})]
         wins = sum(1 for result in evaluated if result in ("TP1", "TP2"))
         losses = evaluated.count("SL")
+        partial_stops = evaluated.count("TP1_SL")
         summary[key] = {
             "evaluated": len(evaluated),
             "wins": wins,
             "stops": losses,
+            "partial_tp1_then_stop": partial_stops,
             "open": evaluated.count("OPEN"),
-            "win_rate_pct": round(wins / (wins + losses) * 100, 1) if wins + losses else None,
+            "win_rate_pct": round(wins / (wins + losses + partial_stops) * 100, 1)
+            if wins + losses + partial_stops else None,
         }
     state["summary"] = summary
     JOURNAL.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
