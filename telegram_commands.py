@@ -123,14 +123,14 @@ def build_reply(command, report, journal, args=None):
             value = data.get(key)
             return "—" if value is None else f"{value}{suffix}"
         return (
-            "🧪 <b>Історичний тест core LONG/SHORT правил</b>\\n"
-            f"Період: {bt.get('lookback_days', '—')} днів · символів: {bt.get('symbols_requested', 0)}\\n"
-            f"Угод: {allp.get('trades', 0)} · win rate: {metric(allp, 'win_rate_pct', '%')}\\n"
-            f"Очікування: {metric(allp, 'expectancy_r', ' R')} · PF: {metric(allp, 'profit_factor')}\\n"
+            "🧪 <b>Історичний тест core LONG/SHORT правил</b>\n"
+            f"Період: {bt.get('lookback_days', '—')} днів · символів: {bt.get('symbols_requested', 0)}\n"
+            f"Угод: {allp.get('trades', 0)} · win rate: {metric(allp, 'win_rate_pct', '%')}\n"
+            f"Очікування: {metric(allp, 'expectancy_r', ' R')} · PF: {metric(allp, 'profit_factor')}\n"
             f"<b>Out-of-sample:</b> {oos.get('trades', 0)} угод · win rate {metric(oos, 'win_rate_pct', '%')} · "
-            f"expectancy {metric(oos, 'expectancy_r', ' R')} · PF {metric(oos, 'profit_factor')}\\n"
-            f"Стрес 2x витрат: expectancy {metric(stress, 'expectancy_r', ' R')} · PF {metric(stress, 'profit_factor')}\\n"
-            f"Статус: {safe(wf.get('status', 'невідомо'))}\\n"
+            f"expectancy {metric(oos, 'expectancy_r', ' R')} · PF {metric(oos, 'profit_factor')}\n"
+            f"Стрес 2x витрат: expectancy {metric(stress, 'expectancy_r', ' R')} · PF {metric(stress, 'profit_factor')}\n"
+            f"Статус: {safe(wf.get('status', 'невідомо'))}\n"
             "Не є прогнозом прибутку: funding не врахований, вибірка обмежена, адаптивний рейтинг окремо не перевірений."
         )
     if command == "/setups":
