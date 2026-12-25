@@ -212,6 +212,12 @@ message = (
         f"{safe(', '.join(x.get('tags', [])))}"
         for x in futures.get("early_impulses", [])[:4]
     ) if futures.get("early_impulses") else "Немає ранніх імпульсів за порогами.")
+    + "\n\n🚩 <b>Аномалії ринку — перевірка, не доказ маніпуляції</b>\n"
+    + ("\n".join(
+        f"• <b>{safe(x['symbol'])}</b> — {safe(x['severity'])}; обсяг {x['volume_ratio']:.2f}x; "
+        f"{safe(', '.join(x.get('tags', [])))}"
+        for x in futures.get("market_anomalies", [])[:4]
+    ) if futures.get("market_anomalies") else "Підозрілих комбінацій ознак не виявлено.")
     + "\n\n🐋 <b>Великі ліквідації Futures (коротка вибірка)</b>\n"
     + ("\n".join(
         f"• {safe(x['symbol'])}: {'ліквідація LONG' if x['type'] == 'LONG_LIQUIDATION' else 'ліквідація SHORT'} "
