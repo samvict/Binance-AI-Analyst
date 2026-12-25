@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from strategy_engine import analyze_methods
+from order_flow import add_order_flow
 
 TIMEOUT = 20
 TOP_N = 8
@@ -1238,6 +1239,7 @@ def main():
     add_indicators(spot, "Spot", scan_state)
     add_indicators(futures, "USD-M Futures", scan_state)
     add_futures_positioning(futures)
+    add_order_flow(futures, max_symbols=8)
     try:
         futures["large_liquidations"] = futures_liquidation_stream()
         futures["liquidations_status"] = "available"
