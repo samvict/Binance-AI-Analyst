@@ -7,6 +7,7 @@ Uses closed 1h + 15m candles, next-15m-open entries, EMA50 stop and staged
 import csv
 import io
 import json
+import os
 import urllib.request
 import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -14,8 +15,12 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 BASE = "https://data.binance.vision/data/futures/um/daily/klines"
-LOOKBACK_DAYS = 30
-MAX_SYMBOLS = 20
+LOOKBACK_DAYS = int(os.getenv("BACKTEST_LOOKBACK_DAYS", "30"))
+MAX_SYMBOLS = int(os.getenv("BACKTEST_MAX_SYMBOLS", "20"))
+if not 7 <= LOOKBACK_DAYS <= 180:
+    raise ValueError("BACKTEST_LOOKBACK_DAYS must be between 7 and 180")
+if not 10 <= MAX_SYMBOLS <= 100:
+    raise ValueError("BACKTEST_MAX_SYMBOLS must be between 10 and 100")
 FEE_PER_SIDE = 0.0005
 SLIPPAGE_PER_SIDE = 0.0003
 MAX_HOLD_15M_BARS = 96
