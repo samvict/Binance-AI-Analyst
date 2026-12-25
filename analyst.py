@@ -1111,6 +1111,15 @@ def build_early_impulses(futures_market):
                 tags.append("OI підтверджує напрямок")
             else:
                 tags.append("OI розходиться з ціною")
+        range_high = float(structure.get("range_high_24h", 0) or 0)
+        range_low = float(structure.get("range_low_24h", 0) or 0)
+        range_width_pct = ((range_high / range_low) - 1) * 100 if range_low > 0 else 999
+        if range_width_pct <= 2.5 and volume_ratio >= 1.5 and abs(change) < 2.5:
+            score += 15
+            tags.append("стиснення діапазону на підвищеному обсязі — можливе накопичення")
+        if oi_change is not None and float(oi_change) >= 2 and abs(change) < 2.5:
+            score += 10
+            tags.append("OI зростає при відносно стабільній ціні")
         if volume_24h < 250000:
             score -= 20
             tags.append("низька ліквідність")
