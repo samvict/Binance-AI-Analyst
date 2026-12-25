@@ -167,15 +167,25 @@ def active_symbols():
                     if m.get("market") == "USD-M Futures"), None)
     if not futures:
         raise RuntimeError("Latest report has no USD-M Futures market data")
-    pairs = futures.get("all_pairs", [])
-    ranked = []
+    # The live report intentionally omits its full ticker universe to keep the
+    # artifact small. Combine its published liquid/watchlist subsets instead.
+    pairs = []
+    for key in ("highest_volume", "gainers", "losers", "market_opportunities", "early_impulses"):
+        pairs.extend(futures.get(key, []))
+    unique = {}
     for item in pairs:
         symbol = item.get("symbol", "")
         if symbol.endswith("USDT"):
-            try:
-                ranked.append((float(item.get("quote_volume_usdt", 0)), symbol))
-            except (TypeError, ValueError):
-                pass
+            old = unique.get(symbol, {})
+            merged = dict(old)
+            merged.update(item)
+            unique[symbol] = merged
+    ranked = []
+    for symbol, item in unique.items():
+        try:
+            ranked.append((float(item.get("quote_volume_usdt", 0)), symbol))
+        except (TypeError, ValueError):
+            pass
     symbols = [s for _, s in sorted(ranked, reverse=True)[:MAX_SYMBOLS]]
     if not symbols:
         raise RuntimeError("No current USD-M USDT symbols found in latest scanner report")
@@ -266,7 +276,7 @@ def run_backtest():
         "trade_log": all_trades[-500:],
         "limitations": [
             "This benchmark is not the production scanner's signal logic and cannot validate its adaptive score.",
-            "Only the 12 highest-24h-volume currently active USDT perpetuals are sampled; this is not the full historical universe.",
+            "The sample is limited to symbols surfaced in the live report's highest-volume, gainers, losers, and watchlist subsets; it is not the full historical universe.",
             "Funding is excluded; fee and slippage assumptions are fixed approximations.",
             "Historical survivorship bias exists because the symbol list is selected from today's active contracts.",
             "Same-candle stop/target ambiguity is resolved conservatively in favor of the stop.",
