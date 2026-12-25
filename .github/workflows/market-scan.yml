@@ -72,8 +72,19 @@ jobs:
           if [ -f reports/lifecycle_alert_state.json ]; then git add reports/lifecycle_alert_state.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Update Binance market snapshot"
-            git pull --rebase -X theirs origin main
-            git push
+            for attempt in 1 2 3; do
+              git pull --rebase -X theirs origin main
+              if git push; then
+                echo "Report state pushed successfully."
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "Could not push report state after 3 attempts."
+                exit 1
+              fi
+              echo "Push raced with another commit; retrying..."
+              sleep 2
+            done
           else
             echo "No report changes to commit."
           fi
