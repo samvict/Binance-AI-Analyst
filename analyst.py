@@ -687,8 +687,6 @@ def futures_15m_snapshot(symbols):
                 continue
     finally:
         ws.close()
-    if errors:
-        snapshots["_source_errors"] = errors
     return snapshots
 
 
