@@ -1365,6 +1365,7 @@ def main():
                         change = ratio.get(key + "_change_1h_pct")
                         suffix = f" ({change:+.2f}% vs ~1h)" if change is not None else ""
                         parts.append(f"{label}: {ratio[key]:.4f}{suffix}")
+                parts.append(f"data age: {ratio.get('age_minutes', 'n/a')} min")
                 if parts:
                     lines.append(f"- **{ratio['symbol']}** — " + "; ".join(parts))
             if market.get("long_short_ratio_errors"):
