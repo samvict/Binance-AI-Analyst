@@ -31,16 +31,35 @@ FUTURES_TICKER_24H = [
 
 
 def get_json_from_any(urls, timeout=15):
+    """Fetch JSON defensively; Binance edges can occasionally return empty 200 bodies."""
     errors = []
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "Cache-Control": "no-cache",
+        "Pragma": "no-cache",
+        "Connection": "close",
+    }
     for url in urls:
-        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-        try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
-                return json.loads(response.read().decode("utf-8")), url
-        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError) as exc:
-            errors.append(f"{url}: {type(exc).__name__}: {exc}")
-    raise RuntimeError("All Binance metadata/ticker endpoints failed: " + " | ".join(errors[-3:]))
-
+        attempts = (url, url + ("&" if "?" in url else "?") + "_=" + str(int(time.time() * 1000)))
+        for attempt_url in attempts:
+            request = urllib.request.Request(attempt_url, headers=headers)
+            try:
+                with urllib.request.urlopen(request, timeout=timeout) as response:
+                    raw = response.read()
+                    if not raw:
+                        raise ValueError(
+                            f"empty response (HTTP {response.status}, "
+                            f"content-type={response.headers.get('Content-Type')!r})"
+                        )
+                    payload = json.loads(raw.decode("utf-8-sig"))
+                    if not isinstance(payload, (dict, list)):
+                        raise ValueError(f"unexpected JSON type: {type(payload).__name__}")
+                    return payload, url
+            except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError) as exc:
+                errors.append(f"{attempt_url}: {type(exc).__name__}: {exc}")
+    raise RuntimeError("All Binance metadata/ticker endpoints failed: " + " | ".join(errors[-5:]))
 
 def active_usdt_symbols(exchange_info, market_type):
     """Filter using exchange metadata, never symbol suffix alone."""
