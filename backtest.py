@@ -157,20 +157,29 @@ def fetch_json(url):
 
 
 def active_symbols():
-    info = fetch_json("https://fapi.binance.com/fapi/v1/exchangeInfo")
-    tickers = fetch_json("https://fapi.binance.com/fapi/v1/ticker/24hr")
-    active = {x["symbol"] for x in info.get("symbols", [])
-              if x.get("status") == "TRADING" and x.get("quoteAsset") == "USDT"
-              and x.get("contractType") == "PERPETUAL"}
+    # Reuse the live scanner's current USD-M universe. This avoids calling
+    # fapi.binance.com directly, which can return HTTP 451 in hosted runners.
+    report_path = Path("reports/latest.json")
+    if not report_path.exists():
+        raise RuntimeError("reports/latest.json is missing; run the market scanner first")
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    futures = next((m for m in report.get("markets", [])
+                    if m.get("market") == "USD-M Futures"), None)
+    if not futures:
+        raise RuntimeError("Latest report has no USD-M Futures market data")
+    pairs = futures.get("all_pairs", [])
     ranked = []
-    for t in tickers:
-        if t.get("symbol") in active:
+    for item in pairs:
+        symbol = item.get("symbol", "")
+        if symbol.endswith("USDT"):
             try:
-                ranked.append((float(t.get("quoteVolume", 0)), t["symbol"]))
+                ranked.append((float(item.get("quote_volume_usdt", 0)), symbol))
             except (TypeError, ValueError):
                 pass
-    return [s for _, s in sorted(ranked, reverse=True)[:MAX_SYMBOLS]]
-
+    symbols = [s for _, s in sorted(ranked, reverse=True)[:MAX_SYMBOLS]]
+    if not symbols:
+        raise RuntimeError("No current USD-M USDT symbols found in latest scanner report")
+    return symbols
 
 def download_day(symbol, day):
     tag = day.strftime("%Y-%m-%d")
