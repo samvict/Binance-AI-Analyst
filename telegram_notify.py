@@ -193,7 +193,8 @@ for horizon in ("1h", "4h", "12h", "24h"):
     rate_text = f"{rate:.1f}%" if rate is not None else "ще немає вибірки"
     performance_lines.append(
         f"{horizon}: TP1/TP2 {item.get('wins', 0)} · SL {item.get('stops', 0)} "
-        f"· відкриті {item.get('open', 0)} · результативність {rate_text} "
+        f"· TP1+SL {item.get('partial_stopouts', 0)} · відкриті {item.get('open', 0)} "
+        f"· результативність {rate_text} "
         f"(оцінено {evaluated})"
     )
 performance_lines.append("Лише підтверджені сигнали; оцінка може затримуватися до публікації архівних свічок Binance.")
