@@ -1289,7 +1289,8 @@ def main():
     for market in report["markets"]:
         lines += [
             f"## {market['market']}",
-            f"- Active USDT pairs (exchange metadata): **{market['pairs_count']}**; ticker data: **{market.get('ticker_pairs_count', market['pairs_count'])}**",
+            f"- Active USDT pairs (universe discovery): **{market['pairs_count']}**; ticker data: **{market.get('ticker_pairs_count', market['pairs_count'])}**",
+            f"- Universe source: **{market.get('universe_audit', {}).get('universe_source_type', 'unknown')}**; metadata independently verified: **{market.get('universe_audit', {}).get('verified', False)}**",
             f"- Ticker coverage: **{market.get('universe_audit', {}).get('coverage_pct', 0)}%**; missing ticker rows: **{market.get('universe_audit', {}).get('missing_ticker_count', 0)}**",
             f"- Deep technical rotation: **{market.get('deep_scan', {}).get('batch_size', 0)} / {market.get('deep_scan', {}).get('total_pairs', market['pairs_count'])}** (batch {market.get('deep_scan', {}).get('batch_number', 0)}/{market.get('deep_scan', {}).get('batch_count', 0)})",
             f"- Advancers / decliners / unchanged: **{market['advancers']} / {market['decliners']} / {market['unchanged']}**",
