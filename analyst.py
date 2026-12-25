@@ -650,7 +650,16 @@ def futures_15m_rest_snapshot(symbols):
             )
             try:
                 with urllib.request.urlopen(request, timeout=5) as response:
-                    rows = json.loads(response.read().decode("utf-8"))
+                    body = response.read()
+                    status = getattr(response, "status", response.getcode())
+                if not body:
+                    last_error = f"Empty response body (HTTP {status})"
+                    continue
+                try:
+                    rows = json.loads(body.decode("utf-8"))
+                except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                    last_error = f"Invalid JSON body (HTTP {status}): {type(exc).__name__}"
+                    continue
                 row = latest_closed_kline(rows)
                 if row is None:
                     last_error = "No fully closed 15m kline in REST response"
