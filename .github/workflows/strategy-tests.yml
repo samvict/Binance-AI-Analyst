@@ -17,6 +17,11 @@ on:
       - 'tests/test_strategy_engine.py'
       - 'tests/test_futures_closed_kline.py'
       - '.github/workflows/strategy-tests.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'analyst.py'
+      - 'tests/test_entry_setup_status.py'
   workflow_dispatch:
 
 permissions:
@@ -31,4 +36,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run strategy, market-universe, order-flow, Smart Money and long/short ratio tests
-        run: python -m unittest tests/test_strategy_engine.py tests/test_market_universe.py tests/test_order_flow.py tests/test_smart_money.py tests/test_long_short_ratio.py tests/test_futures_closed_kline.py -v
+        run: python -m unittest tests/test_strategy_engine.py tests/test_market_universe.py tests/test_order_flow.py tests/test_smart_money.py tests/test_long_short_ratio.py tests/test_futures_closed_kline.py tests/test_entry_setup_status.py -v
