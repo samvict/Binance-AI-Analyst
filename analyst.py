@@ -14,6 +14,7 @@ from pathlib import Path
 
 from strategy_engine import analyze_methods
 from order_flow import add_order_flow
+from smart_money import analyze_smart_money
 
 TIMEOUT = 20
 TOP_N = 8
@@ -399,6 +400,7 @@ def add_indicators(market, market_type, scan_state):
                 "symbol": symbol, "last_price": round(price, 8), **indicators,
                 "multi_timeframe": {"1h": indicators.get("trend"), "4h": four_hour},
                 "market_structure": calculate_market_structure(candles, price),
+                "smart_money": analyze_smart_money(candles),
                 "strategy_analysis": analyze_methods(candles, price),
             }
             cache[symbol] = {"updated_at": now.isoformat(), "data": record}
