@@ -109,20 +109,27 @@ def summarize(label, coins, universe_audit=None):
     if not coins:
         raise RuntimeError(f"No USDT pairs received for {label}")
     valid = [x for x in coins if x.get("ticker_status", "available") == "available"]
-    if not valid:
-        raise RuntimeError(f"No valid ticker data received for {label}")
+    scannable = [
+        x for x in coins
+        if x.get("ticker_status", "available") in ("available", "price_only")
+        and float(x.get("last_price") or 0) > 0
+    ]
+    if not scannable:
+        raise RuntimeError(f"No priced USDT pairs received for {label}")
     gainers = sorted(valid, key=lambda x: x["change_pct"], reverse=True)[:TOP_N]
     losers = sorted(valid, key=lambda x: x["change_pct"])[:TOP_N]
     volume = sorted(valid, key=lambda x: x["quote_volume_usdt"], reverse=True)[:TOP_N]
     up = sum(1 for x in valid if x["change_pct"] > 0)
     down = sum(1 for x in valid if x["change_pct"] < 0)
+    price_only_count = sum(1 for x in scannable if x.get("ticker_status") == "price_only")
     result = {
         "market": label, "pairs_count": len(coins), "ticker_pairs_count": len(valid),
+        "price_only_pairs_count": price_only_count, "scannable_pairs_count": len(scannable),
         "advancers": up, "decliners": down, "unchanged": len(valid) - up - down,
-        "average_change_pct": round(statistics.mean(x["change_pct"] for x in valid), 3),
-        "median_change_pct": round(statistics.median(x["change_pct"] for x in valid), 3),
+        "average_change_pct": round(statistics.mean(x["change_pct"] for x in valid), 3) if valid else 0.0,
+        "median_change_pct": round(statistics.median(x["change_pct"] for x in valid), 3) if valid else 0.0,
         "gainers": gainers, "losers": losers, "highest_volume": volume,
-        "all_pairs": sorted(coins, key=lambda x: x["quote_volume_usdt"], reverse=True),
+        "all_pairs": sorted(scannable, key=lambda x: x["quote_volume_usdt"], reverse=True),
     }
     if universe_audit:
         result["universe_audit"] = universe_audit
@@ -146,7 +153,10 @@ def spot_scan():
 
 
 def futures_scan():
-    from market_universe import load_market_metadata, build_market_snapshot, load_futures_tickers, is_authoritative_exchange_metadata
+    from market_universe import (
+        load_market_metadata, build_market_snapshot, load_futures_tickers,
+        load_futures_mark_prices_from_stream, is_authoritative_exchange_metadata,
+    )
     import websocket
     metadata, metadata_source = load_market_metadata("USD-M Futures")
     ticker_source = None
@@ -176,14 +186,43 @@ def futures_scan():
             ws.close()
         tickers = list(latest.values())
         ticker_source = "USD-M Futures !ticker@arr WebSocket fallback"
+    # !ticker@arr is a changed-symbol stream, not a full snapshot. Supplement
+    # symbols without a 24h ticker using mark prices so the deep-scan rotation can
+    # still cover the entire active universe without inventing volume or 24h change.
+    universe_symbols = {
+        str(item.get("symbol", "")).upper()
+        for item in metadata.get("symbols", [])
+    }
+    ticker_symbols = {
+        str(row.get("symbol") or row.get("s") or "").upper()
+        for row in tickers
+    }
+    mark_price_supplement_count = 0
+    if universe_symbols - ticker_symbols:
+        try:
+            mark_rows = load_futures_mark_prices_from_stream()
+            supplements = [
+                row for row in mark_rows
+                if row["symbol"] in universe_symbols and row["symbol"] not in ticker_symbols
+            ]
+            tickers.extend(supplements)
+            mark_price_supplement_count = len(supplements)
+        except Exception as exc:
+            ticker_source += f"; mark-price supplement unavailable: {type(exc).__name__}"
     snapshot = build_market_snapshot("USD-M Futures", metadata, tickers)
     audit = {
         "verified": is_authoritative_exchange_metadata(metadata_source), "universe_source_type": "public_mark_price_stream" if "!markPrice@arr@1s" in metadata_source else ("public_stream_discovery" if "symbol discovery fallback" in metadata_source else "exchange_metadata"), "metadata_source": metadata_source, "ticker_source": ticker_source,
         "universe_pairs": snapshot["universe_count"],
         "ticker_pairs": snapshot["ticker_count"],
+        "price_only_pairs": snapshot["price_only_count"],
+        "price_coverage_count": snapshot["price_count"],
+        "mark_price_supplement_count": mark_price_supplement_count,
         "missing_ticker_count": len(snapshot["missing_ticker_symbols"]),
+        "missing_price_count": len(snapshot["missing_price_symbols"]),
         "coverage_pct": snapshot["coverage_pct"],
+        "price_coverage_pct": snapshot["price_coverage_pct"],
         "missing_ticker_symbols": snapshot["missing_ticker_symbols"][:50],
+        "missing_price_symbols": snapshot["missing_price_symbols"][:50],
     }
     return summarize("USD-M Futures", snapshot["pairs"], audit)
 
@@ -194,7 +233,11 @@ def indicator_universe(market, market_type, scan_state):
         market.get("highest_volume", []) + market.get("gainers", []) + market.get("losers", [])
     )
     unique = {item["symbol"]: item for item in universe}
-    pairs = [item for item in unique.values() if item.get("ticker_status", "available") == "available"]
+    pairs = [
+        item for item in unique.values()
+        if item.get("ticker_status", "available") in ("available", "price_only")
+        and float(item.get("last_price") or 0) > 0
+    ]
     if not pairs:
         market["deep_scan"] = {"total_pairs": 0, "batch_size": 0, "batch_count": 0, "batch_number": 0}
         return []
