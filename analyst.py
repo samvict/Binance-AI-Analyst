@@ -838,19 +838,37 @@ def build_entry_setups(futures_market, journal=None):
     """Create conservative setups; an unfinished 15m candle is WATCH, never an entry."""
     coins = {item["symbol"]: item for item in futures_market.get("all_pairs", [])}
     indicators = {item["symbol"]: item for item in futures_market.get("technical_indicators", [])}
+    diagnostics = {
+        "indicators_total": len(indicators), "missing_price_or_ema": 0,
+        "trend_or_rsi_or_macd_rejected": 0, "volume_rejected": 0,
+        "ema_distance_rejected": 0, "aligned_candidates": 0,
+        "missing_15m_snapshot": 0, "15m_direction_rejected": 0,
+        "funding_rejected": 0, "invalid_stop_or_direction": 0,
+        "risk_outside_range": 0, "confirmed": 0, "watch": 0,
+    }
     symbols = []
     for symbol, ind in indicators.items():
         price = float(coins.get(symbol, {}).get("last_price") or ind.get("close", 0))
         e20, e50, e200 = ind.get("ema_20"), ind.get("ema_50"), ind.get("ema_200")
         rsi, volume, macd = ind.get("rsi_14", 50), ind.get("volume_vs_20h_avg", 0), ind.get("macd_histogram", 0)
         if not all((price, e20, e50, e200)):
+            diagnostics["missing_price_or_ema"] += 1
             continue
         aligned = (
             (price > e20 > e50 > e200 and macd > 0 and 48 <= rsi <= 67)
             or (price < e20 < e50 < e200 and macd < 0 and 33 <= rsi <= 52)
         )
-        if aligned and volume >= 0.60 and abs(price / e20 - 1) * 100 <= 1.5:
-            symbols.append(symbol)
+        if not aligned:
+            diagnostics["trend_or_rsi_or_macd_rejected"] += 1
+            continue
+        if volume < 0.60:
+            diagnostics["volume_rejected"] += 1
+            continue
+        if abs(price / e20 - 1) * 100 > 1.5:
+            diagnostics["ema_distance_rejected"] += 1
+            continue
+        symbols.append(symbol)
+    diagnostics["aligned_candidates"] = len(symbols)
     try:
         candles_15m = futures_15m_snapshot(symbols)
     except Exception as exc:
@@ -865,16 +883,22 @@ def build_entry_setups(futures_market, journal=None):
         ticker = coins.get(symbol, {})
         candle = candles_15m.get(symbol)
         if not candle:
+            diagnostics["missing_15m_snapshot"] += 1
             continue
 
         price = ticker.get("last_price") or candle["close"]
         ema20, ema50, ema200 = ind["ema_20"], ind["ema_50"], ind["ema_200"]
         rsi, vol = ind["rsi_14"], ind["volume_vs_20h_avg"]
         macd = ind["macd_histogram"]
-        if not ema20 or not price or vol < 0.60:
+        if not ema20 or not price:
+            diagnostics["missing_price_or_ema"] += 1
+            continue
+        if vol < 0.60:
+            diagnostics["volume_rejected"] += 1
             continue
         distance_to_ema20_pct = abs(price / ema20 - 1) * 100
         if distance_to_ema20_pct > 1.5:
+            diagnostics["ema_distance_rejected"] += 1
             continue
 
         direction = None
@@ -896,13 +920,16 @@ def build_entry_setups(futures_market, journal=None):
                     "15m candle currently moving downward",
                 ]
         if not direction:
+            diagnostics["15m_direction_rejected"] += 1
             continue
 
         metric = metrics.get(symbol, {})
         funding = metric.get("funding_rate_pct")
         if direction == "LONG" and funding is not None and funding >= 0.05:
+            diagnostics["funding_rejected"] += 1
             continue
         if direction == "SHORT" and funding is not None and funding <= -0.05:
+            diagnostics["funding_rejected"] += 1
             continue
 
         entry, stop = price, ema50
@@ -913,12 +940,15 @@ def build_entry_setups(futures_market, journal=None):
             risk = stop - entry
             tp1, tp2 = entry - risk, entry - 2 * risk
         else:
+            diagnostics["invalid_stop_or_direction"] += 1
             continue
         risk_pct = risk / entry * 100 if entry else 999
         if not 0.25 <= risk_pct <= 4.0:
+            diagnostics["risk_outside_range"] += 1
             continue
 
         confirmed = candle["is_closed"]
+        diagnostics["confirmed" if confirmed else "watch"] += 1
         base_score, _ = calculate_signal_score(
             direction, rsi, vol, distance_to_ema20_pct, candle, funding
         )
@@ -960,6 +990,9 @@ def build_entry_setups(futures_market, journal=None):
         })
 
     futures_market["entry_setups"] = setups
+    diagnostics["snapshots_received"] = len(candles_15m)
+    diagnostics["closed_15m_candles_received"] = sum(1 for x in candles_15m.values() if x.get("is_closed"))
+    futures_market["entry_diagnostics"] = diagnostics
     futures_market["entry_setups_status"] = (
         "available" if setups else "No high-quality setup confirmed by current rules"
     )
