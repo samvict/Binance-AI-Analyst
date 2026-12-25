@@ -4,7 +4,8 @@ from unittest.mock import Mock, patch
 
 from analyst import (
     latest_closed_kline, futures_15m_snapshot, futures_archive_klines_batch,
-    futures_ws_single_kline, futures_15m_rest_snapshot,\n)
+    futures_ws_single_kline, futures_15m_rest_snapshot,
+)
 
 
 class FuturesClosedKlineTests(unittest.TestCase):
