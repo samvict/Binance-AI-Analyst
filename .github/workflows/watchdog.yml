@@ -5,11 +5,11 @@ on:
     paths:
       - '.github/workflows/watchdog.yml'
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
-  actions: read
+  actions: write
   contents: read
 
 concurrency:
@@ -19,56 +19,61 @@ concurrency:
 jobs:
   check-market-scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 4
     steps:
-      - name: Check latest successful market scan
+      - name: Check scan health and recover when stale
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
-          curl -fsSL \
-            -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/market-scan.yml/runs?per_page=30" \
-            -o /tmp/runs.json
+
+          gh api "repos/${REPOSITORY}/actions/workflows/market-scan.yml/runs?per_page=100" > /tmp/runs.json
+
+          active="$(jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress")] | length' /tmp/runs.json)"
+          if [ "$active" -gt 0 ]; then
+            echo "A market scan is already queued or running; no recovery needed."
+            exit 0
+          fi
+
+          latest="$(jq -c '[.workflow_runs[]] | sort_by(.updated_at) | last // empty' /tmp/runs.json)"
+          if [ -z "$latest" ]; then
+            age_seconds=999999
+            latest_status="no previous scan"
+          else
+            latest_updated="$(jq -r '.updated_at' <<< "$latest")"
+            latest_status="$(jq -r '.conclusion // .status // "unknown"' <<< "$latest")"
+            latest_epoch="$(date -u -d "$latest_updated" +%s)"
+            now_epoch="$(date -u +%s)"
+            age_seconds=$((now_epoch - latest_epoch))
+          fi
+
+          echo "Latest market scan state: $latest_status; last update age: ${age_seconds}s."
+
+          if [ "$latest_status" = "success" ] && [ "$age_seconds" -lt 1200 ]; then
+            echo "Latest scan succeeded within 20 minutes; no recovery needed."
+            exit 0
+          fi
+
+          if [ "$latest_status" != "success" ] && [ "$age_seconds" -lt 600 ]; then
+            echo "A recent unsuccessful attempt exists; waiting 10 minutes before retry."
+            exit 0
+          fi
+
+          echo "Market scan is stale; dispatching a recovery run."
+          gh api --method POST "repos/${REPOSITORY}/actions/workflows/market-scan.yml/dispatches" -f ref=main
 
           python - <<'PY'
-          import json, os, sys
-          from datetime import datetime, timezone
+          import json, os, urllib.parse, urllib.request
 
-          with open("/tmp/runs.json", encoding="utf-8") as f:
-              runs = json.load(f).get("workflow_runs", [])
-
-          successful = [
-              r for r in runs
-              if r.get("conclusion") == "success"
-              and r.get("status") == "completed"
-          ]
-          if not successful:
-              age_minutes = 10**9
-              latest_text = "успішних запусків ще немає"
-          else:
-              latest = max(successful, key=lambda r: r["created_at"])
-              stamp = datetime.fromisoformat(latest["created_at"].replace("Z", "+00:00"))
-              age_minutes = int((datetime.now(timezone.utc) - stamp).total_seconds() / 60)
-              latest_text = stamp.strftime("%Y-%m-%d %H:%M UTC")
-
-          print(f"Останній успішний скан: {latest_text}; вік: {age_minutes} хв.")
-          if age_minutes <= 20:
-              print("Сканер працює в межах контрольного інтервалу.")
-              sys.exit(0)
-
-          import urllib.parse, urllib.request
           token = os.environ["TELEGRAM_BOT_TOKEN"]
           chat_id = os.environ["TELEGRAM_CHAT_ID"]
           message = (
-              "⚠️ Binance AI Analyst — ПОПЕРЕДЖЕННЯ\n"
-              f"Останній успішний скан: {latest_text}.\n"
-              f"Минуло приблизно {age_minutes} хвилин без успішного сканування.\n"
-              "Перевіряюча задача виявила затримку. Відкрий GitHub Actions для деталей."
+              "🔄 Binance AI Analyst — АВТОВІДНОВЛЕННЯ\n"
+              "Watchdog виявив затримку сканування та надіслав команду "
+              "на повторний запуск. Перевірка результату відбудеться автоматично."
           )
           data = urllib.parse.urlencode({"chat_id": chat_id, "text": message}).encode()
           request = urllib.request.Request(
@@ -79,6 +84,6 @@ jobs:
           with urllib.request.urlopen(request, timeout=15) as response:
               result = json.loads(response.read().decode())
           if not result.get("ok"):
-              raise RuntimeError("Telegram did not confirm the watchdog alert.")
-          print("Попередження надіслано в Telegram.")
+              raise RuntimeError("Telegram did not confirm the recovery notification.")
+          print("Recovery notification sent to Telegram.")
           PY
