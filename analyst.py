@@ -603,40 +603,48 @@ def latest_closed_kline(rows, now_ms=None):
 
 
 def futures_15m_rest_snapshot(symbols):
-    """Fetch last closed 15m candles through public USD-M REST endpoints."""
+    """Fetch last closed 15m candles concurrently through public USD-M REST endpoints."""
     endpoints = (
         "https://fapi.binance.com/fapi/v1/klines",
         "https://fapi1.binance.com/fapi/v1/klines",
         "https://fapi2.binance.com/fapi/v1/klines",
-        "https://fapi3.binance.com/fapi/v1/klines",
-        "https://fapi4.binance.com/fapi/v1/klines",
     )
-    snapshots = {}
-    errors = {}
-    for symbol in symbols:
+
+    def fetch_one(symbol):
         last_error = None
         for endpoint in endpoints:
+            url = f"{endpoint}?symbol={symbol}&interval=15m&limit=3"
+            request = urllib.request.Request(
+                url, headers={"User-Agent": "Binance-AI-Analyst/1.0"}
+            )
             try:
-                rows = get_json(
-                    f"{endpoint}?symbol={symbol}&interval=15m&limit=3"
-                )
+                with urllib.request.urlopen(request, timeout=5) as response:
+                    rows = json.loads(response.read().decode("utf-8"))
                 row = latest_closed_kline(rows)
                 if row is None:
                     last_error = "No fully closed 15m kline in REST response"
                     continue
-                snapshots[symbol] = {
+                return symbol, {
                     "open": float(row[1]), "high": float(row[2]),
                     "low": float(row[3]), "close": float(row[4]),
                     "volume": float(row[5]), "is_closed": True,
                     "candle_open_time": int(row[0]),
                     "candle_close_time": int(row[6]),
                     "data_source": endpoint,
-                }
-                break
+                }, None
             except Exception as exc:
                 last_error = f"{type(exc).__name__}: {exc}"
-        if symbol not in snapshots and last_error:
-            errors[symbol] = last_error
+        return symbol, None, last_error
+
+    snapshots, errors = {}, {}
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        jobs = [pool.submit(fetch_one, symbol) for symbol in symbols]
+        for job in as_completed(jobs):
+            symbol, snapshot, error = job.result()
+            if snapshot:
+                snapshots[symbol] = snapshot
+            elif error:
+                errors[symbol] = error
     return snapshots, errors
 
 
