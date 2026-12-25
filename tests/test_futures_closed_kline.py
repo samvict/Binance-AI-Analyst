@@ -1,7 +1,8 @@
+import json
 import unittest
 from unittest.mock import Mock, patch
 
-from analyst import (\n    latest_closed_kline, futures_15m_snapshot, futures_archive_klines_batch,\n)
+from analyst import (\n    latest_closed_kline, futures_15m_snapshot, futures_archive_klines_batch,\n    futures_ws_single_kline, futures_15m_rest_snapshot,\n)
 
 
 class FuturesClosedKlineTests(unittest.TestCase):
@@ -87,6 +88,41 @@ class FuturesClosedKlineTests(unittest.TestCase):
         with patch("analyst.download_futures_day") as download:
             self.assertEqual(futures_archive_klines_batch([]), {})
         download.assert_not_called()
+
+    def test_single_symbol_websocket_parses_kline_frame(self):
+        fake_ws = Mock()
+        fake_ws.recv.return_value = json.dumps({
+            "e": "kline", "k": {
+                "s": "BTCUSDT", "o": "100", "c": "101", "h": "102",
+                "l": "99", "v": "12", "x": False, "t": 900000, "T": 1799999,
+            }
+        })
+        fake_websocket = Mock()
+        fake_websocket.create_connection.return_value = fake_ws
+        fake_websocket.WebSocketTimeoutException = TimeoutError
+        with patch.dict("sys.modules", {"websocket": fake_websocket}):
+            snapshot, error = futures_ws_single_kline("BTCUSDT")
+        self.assertIsNone(error)
+        self.assertEqual(snapshot["close"], 101.0)
+        self.assertFalse(snapshot["is_closed"])
+        self.assertEqual(snapshot["data_source"], "USD-M Futures single-symbol kline WebSocket")
+        fake_ws.close.assert_called_once()
+
+    def test_rest_feed_reports_empty_http_response_body(self):
+        class EmptyResponse:
+            status = 200
+            def __enter__(self):
+                return self
+            def __exit__(self, *_args):
+                return False
+            def read(self):
+                return b""
+
+        with patch("analyst.urllib.request.urlopen", return_value=EmptyResponse()) as open_url:
+            snapshots, errors = futures_15m_rest_snapshot(["BTCUSDT"])
+        self.assertEqual(snapshots, {})
+        self.assertIn("Empty response body (HTTP 200)", errors["BTCUSDT"])
+        self.assertEqual(open_url.call_count, 3)
 
 
 if __name__ == "__main__":
