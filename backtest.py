@@ -166,11 +166,13 @@ def simulate_symbol(symbol, hourly, quarter_hourly):
         gross_r = exit_result["gross_r"]
         cost_r = cost_rate * (entry + exit_result["weighted_exit"]) / risk
         net_r = gross_r - cost_r
-        exit_idx = qidx + exit_result["bars_held"]
+        exit_idx = min(qidx + exit_result["bars_held"], len(quarter_hourly) - 1)
+        exit_row = quarter_hourly[exit_idx]
+        exit_time = int(exit_row[6]) if len(exit_row) > 6 else int(exit_row[0]) + 15 * 60 * 1000 - 1
         trades.append({
             "symbol": symbol, "direction": direction,
             "signal_time": int(hour[6]) if len(hour) > 6 else int(hour[0]) + 3600000 - 1,
-            "entry_time": int(entry_row[0]), "exit_time": int(quarter_hourly[min(exit_idx, len(quarter_hourly)-1)][0]),
+            "entry_time": int(entry_row[0]), "exit_time": exit_time,
             "entry": entry, "stop": stop, "exit_weighted": round(exit_result["weighted_exit"], 10),
             "exit_reason": exit_result["exit_reason"], "risk_pct": round(risk_pct, 3),
             "gross_r": round(gross_r, 4), "cost_r": round(cost_r, 4),
@@ -307,7 +309,19 @@ def run_backtest():
         symbol: metrics([t for t in all_trades if t["symbol"] == symbol])
         for symbol in symbols if any(t["symbol"] == symbol for t in all_trades)
     }
-    oos_status = "INSUFFICIENT_SAMPLE" if len(test) < MIN_OOS_TRADES else "MEASURABLE_NOT_GUARANTEED"
+    oos_metrics = metrics(test)
+    if len(test) < MIN_OOS_TRADES:
+        oos_status = "INSUFFICIENT_SAMPLE"
+        verdict = "INSUFFICIENT_OUT_OF_SAMPLE_SAMPLE"
+    elif oos_metrics["expectancy_r"] <= 0:
+        oos_status = "NEGATIVE_OUT_OF_SAMPLE_EDGE"
+        verdict = "NEGATIVE_OUT_OF_SAMPLE_EXPECTANCY_AFTER_COSTS"
+    elif oos_metrics["profit_factor"] != "infinite" and oos_metrics["profit_factor"] <= 1:
+        oos_status = "NO_POSITIVE_EDGE_AFTER_COSTS"
+        verdict = "NO_POSITIVE_EDGE_AFTER_COSTS"
+    else:
+        oos_status = "PROMISING_BUT_UNVALIDATED"
+        verdict = "PROMISING_REQUIRES_LONGER_OUT_OF_SAMPLE"
     result = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "engine": "live_core_rules_replay_v2",
@@ -327,10 +341,11 @@ def run_backtest():
             "funding": "excluded; live funding veto and historical funding are not replayed",
             "portfolio": "one position per symbol at a time; cross-symbol capital, correlation and concurrent risk are not simulated",
         },
+        "research_verdict": verdict,
         "walk_forward": {
             "method": "chronological 70% of elapsed time / 30% out-of-sample; training trades crossing split are purged",
             "split_time_ms": split_time, "purged_boundary_trades": purged,
-            "in_sample": metrics(train), "out_of_sample": metrics(test),
+            "in_sample": metrics(train), "out_of_sample": oos_metrics,
             "minimum_oos_trades_for_interpretation": MIN_OOS_TRADES,
             "status": oos_status,
             "out_of_sample_double_cost_stress": metrics(test, cost_multiplier=2),
