@@ -38,6 +38,12 @@ jobs:
       - name: Track confirmed signal outcomes
         run: python signal_tracker.py
 
+      - name: Process Telegram bot commands
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python telegram_commands.py
+
       - name: Send market report to Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
