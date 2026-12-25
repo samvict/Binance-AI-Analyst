@@ -74,8 +74,11 @@ def evaluate(signal, candles, horizon_hours):
 
         # If stop and a target are both inside the same 15m candle,
         # assume the stop was hit first (conservative; intrahour order unknown).
-        if stop_hit and not first_target_hit:
-            return {"result": "SL", "evaluated_at": int(time.time() * 1000)}
+        # If TP1 was reached on an earlier candle, the remaining half is still
+        # stopped at the original SL; report the mixed outcome, not a full TP1 win.
+        if stop_hit:
+            result = "TP1+SL" if first_target_hit else "SL"
+            return {"result": result, "evaluated_at": int(time.time() * 1000)}
         if tp2_hit:
             return {"result": "TP2", "evaluated_at": int(time.time() * 1000)}
         if tp1_hit:
@@ -253,12 +256,17 @@ def main():
         evaluated = [s["evaluations"][key]["result"] for s in state["signals"] if key in s.get("evaluations", {})]
         wins = sum(1 for result in evaluated if result in ("TP1", "TP2"))
         losses = evaluated.count("SL")
+        partial_stopouts = evaluated.count("TP1+SL")
+        closed_decisions = wins + losses + partial_stopouts
         summary[key] = {
             "evaluated": len(evaluated),
             "wins": wins,
             "stops": losses,
+            "partial_stopouts": partial_stopouts,
             "open": evaluated.count("OPEN"),
-            "win_rate_pct": round(wins / (wins + losses) * 100, 1) if wins + losses else None,
+            # Mixed TP1 + original-SL outcomes are included in the denominator,
+            # but are not mislabeled as full wins or full losses.
+            "win_rate_pct": round(wins / closed_decisions * 100, 1) if closed_decisions else None,
         }
     state["summary"] = summary
     JOURNAL.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
