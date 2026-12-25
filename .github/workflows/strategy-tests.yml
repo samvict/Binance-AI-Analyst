@@ -7,6 +7,8 @@ on:
       - 'strategy_engine.py'
       - 'market_universe.py'
       - 'tests/test_market_universe.py'
+      - 'order_flow.py'
+      - 'tests/test_order_flow.py'
       - 'analyst.py'
       - 'tests/test_strategy_engine.py'
       - '.github/workflows/strategy-tests.yml'
@@ -23,5 +25,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run strategy and market-universe tests
-        run: python -m unittest tests/test_strategy_engine.py tests/test_market_universe.py -v
+      - name: Run strategy, market-universe and order-flow tests
+        run: python -m unittest tests/test_strategy_engine.py tests/test_market_universe.py tests/test_order_flow.py -v
