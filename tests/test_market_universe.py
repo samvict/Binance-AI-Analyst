@@ -23,6 +23,18 @@ class MarketUniverseTests(unittest.TestCase):
         ]}
         self.assertEqual(active_usdt_symbols(info, "USD-M Futures"), {"BTCUSDT", "BTCUSDT_240628"})
 
+    def test_futures_accept_stream_discovered_active_usdt_perpetual_and_dated_contracts(self):
+        info = {"symbols": [
+            {"symbol": "BTCUSDT", "status": "TRADING", "quoteAsset": "USDT", "contractType": "STREAM_ACTIVE"},
+            {"symbol": "ETHUSDT_260626", "status": "TRADING", "quoteAsset": "USDT", "contractType": "STREAM_ACTIVE"},
+            {"symbol": "BTCUSD_PERP", "status": "TRADING", "quoteAsset": "USD", "contractType": "STREAM_ACTIVE"},
+            {"symbol": "OLDUSDT", "status": "BREAK", "quoteAsset": "USDT", "contractType": "STREAM_ACTIVE"},
+        ]}
+        self.assertEqual(
+            active_usdt_symbols(info, "USD-M Futures"),
+            {"BTCUSDT", "ETHUSDT_260626"},
+        )
+
     def test_missing_tickers_are_reported_not_silently_dropped(self):
         info = {"symbols": [
             {"symbol": "BTCUSDT", "status": "TRADING", "quoteAsset": "USDT", "isSpotTradingAllowed": True},
