@@ -151,8 +151,13 @@ def build_forecast(futures_market):
 
     setups = futures_market.get("entry_setups", [])
     confirmed = [x for x in setups if x.get("signal") in ("LONG", "SHORT")]
+    status_code = futures_market.get("entry_setups_status_code")
     if confirmed:
         lines.append("Підтверджені сценарії є нижче в блоці точок входу.")
+    elif status_code == "DATA_UNAVAILABLE":
+        lines.append("Не вдалося перевірити точку входу: Binance не надав придатні 15m-свічки. Це проблема даних, а не підтвердження відсутності сигналу.")
+    elif status_code == "WAITING_FOR_CLOSED_15M":
+        lines.append("Є кандидати, але очікуємо закриття 15m-свічки для підтвердження.")
     else:
         lines.append("Зараз немає підтвердженої точки входу за нашими правилами — прогноз не є сигналом відкривати угоду.")
     lines.append("Умови перегляду сценарію: закриття 15m у напрямку руху та зростання обсягу; при втраті ключових EMA бичачий сценарій слабшає.")
@@ -245,7 +250,7 @@ message = (
     + "\nWATCH — окремий аналіз, не команда відкривати угоду. Деталі: /methods"
     + "\n\n🎯 <b>Сценарії Futures</b>\n"
     + ("\n".join(setup_lines) if setup_lines else
-       "Немає підтвердженого якісного сценарію. Зараз — без входу.")
+       safe(futures.get("entry_setups_status", "Немає підтвердженого якісного сценарію.")))
     + "\n\nℹ️ Це автоматичний технічний огляд, не гарантія результату. "
       "OI у звіті може бути із затримкою; незакрита 15m-свічка позначається WATCH."
 )
