@@ -1,6 +1,9 @@
 name: Binance Analyst Watchdog
 
 on:
+  push:
+    paths:
+      - '.github/workflows/watchdog.yml'
   schedule:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
