@@ -29,4 +29,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run Volume Profile and candle Delta tests
-        run: python -m unittest -v tests.test_volume_profile tests.test_candle_delta
+        run: python -m unittest discover -s tests -p 'test_volume_profile.py' -v
+      - name: Run candle Delta tests
+        run: python -m unittest discover -s tests -p 'test_candle_delta.py' -v
