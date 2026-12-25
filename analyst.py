@@ -257,27 +257,53 @@ def download_futures_day(symbol, day):
         return []
 
 
-def futures_archive_klines(symbol):
-    # Daily public archives avoid the regional restriction affecting fapi REST.
+def futures_archive_klines_batch(symbols, max_workers=16):
+    """Fetch daily Futures archives for a whole indicator batch with one bounded pool.
+
+    The former per-symbol loop created 14 requests per symbol sequentially across
+    30 symbols. Scheduling all symbol/day pairs together avoids serial waits while
+    keeping total public-archive concurrency bounded.
+    """
+    symbols = list(dict.fromkeys(symbols))
+    if not symbols:
+        return {}
+
     today = datetime.now(timezone.utc).date()
     days = [today - timedelta(days=offset) for offset in range(1, 15)]
-    rows = []
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        futures = [pool.submit(download_futures_day, symbol, day) for day in days]
-        for future in as_completed(futures):
-            rows.extend(future.result())
-    # CSV rows are ordered by open time; discard headers and malformed rows.
-    clean = []
-    for row in rows:
-        try:
-            if len(row) >= 6 and row[0].isdigit():
-                clean.append(row)
-        except (TypeError, IndexError):
-            continue
-    clean.sort(key=lambda row: int(row[0]))
-    # Remove duplicate candles if an archive is unexpectedly repeated.
-    unique = {int(row[0]): row for row in clean}
-    return [unique[key] for key in sorted(unique)][-KLINE_LIMIT:]
+    requests = [(symbol, day) for symbol in symbols for day in days]
+    rows_by_symbol = {symbol: [] for symbol in symbols}
+
+    with ThreadPoolExecutor(max_workers=min(max_workers, len(requests))) as pool:
+        jobs = {
+            pool.submit(download_futures_day, symbol, day): symbol
+            for symbol, day in requests
+        }
+        for future in as_completed(jobs):
+            symbol = jobs[future]
+            try:
+                rows_by_symbol[symbol].extend(future.result() or [])
+            except Exception:
+                # One unavailable archive must not discard other days or symbols.
+                continue
+
+    result = {}
+    for symbol, rows in rows_by_symbol.items():
+        clean = []
+        for row in rows:
+            try:
+                if len(row) >= 6 and row[0].isdigit():
+                    clean.append(row)
+            except (TypeError, IndexError):
+                continue
+        clean.sort(key=lambda row: int(row[0]))
+        unique = {int(row[0]): row for row in clean}
+        result[symbol] = [unique[key] for key in sorted(unique)][-KLINE_LIMIT:]
+    return result
+
+
+def futures_archive_klines(symbol):
+    """Compatibility wrapper for callers requesting a single Futures symbol."""
+    return futures_archive_klines_batch([symbol]).get(symbol, [])
 
 
 
@@ -385,6 +411,11 @@ def add_indicators(market, market_type, scan_state):
     cache = scan_state.setdefault("technical_cache:" + market_type, {})
     now = datetime.now(timezone.utc)
     selected = indicator_universe(market, market_type, scan_state)
+    futures_candles = {}
+    if market_type == "USD-M Futures" and selected:
+        futures_candles = futures_archive_klines_batch(
+            [coin["symbol"] for coin in selected]
+        )
 
     for coin in selected:
         symbol = coin["symbol"]
@@ -393,7 +424,7 @@ def add_indicators(market, market_type, scan_state):
                 url = f"{base}?symbol={symbol}&interval={INTERVAL}&limit={KLINE_LIMIT}"
                 candles = get_json(url)
             else:
-                candles = futures_archive_klines(symbol)
+                candles = futures_candles.get(symbol, [])
             indicators = calculate_indicators(candles)
             four_hour = calculate_compact_trend(aggregate_ohlcv(candles, 4), "4h")
             price = float(coin.get("last_price") or indicators["close"])
