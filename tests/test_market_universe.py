@@ -1,9 +1,14 @@
 import unittest
 
-from market_universe import active_usdt_symbols, build_market_snapshot, _is_usdt_contract_symbol
+from market_universe import active_usdt_symbols, build_market_snapshot, _is_usdt_contract_symbol, is_authoritative_exchange_metadata
 
 
 class MarketUniverseTests(unittest.TestCase):
+    def test_stream_discovery_is_not_authoritative_exchange_metadata(self):
+        self.assertFalse(is_authoritative_exchange_metadata("Binance USD-M public !markPrice@arr@1s stream; exchangeInfo unavailable"))
+        self.assertFalse(is_authoritative_exchange_metadata("public stream discovery fallback"))
+        self.assertTrue(is_authoritative_exchange_metadata("https://fapi.binance.com/fapi/v1/exchangeInfo"))
+
     def test_usdt_symbol_parser_accepts_perpetual_and_dated_symbols_only(self):
         self.assertTrue(_is_usdt_contract_symbol("BTCUSDT"))
         self.assertTrue(_is_usdt_contract_symbol("ETHUSDT_260626"))
