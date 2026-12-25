@@ -43,7 +43,8 @@ def price(value):
         return "—"
 
 
-def build_reply(command, report, journal):
+def build_reply(command, report, journal, args=None):
+    args = args or []
     markets = report.get("markets", [])
     spot = next((m for m in markets if m.get("market") == "Spot"), {})
     futures = next((m for m in markets if m.get("market") == "USD-M Futures"), {})
@@ -55,8 +56,12 @@ def build_reply(command, report, journal):
             "/top — найсильніші монети для спостереження\n"
             "/long — підтверджені LONG-сценарії\n"
             "/short — підтверджені SHORT-сценарії\n"
-            "/watchlist — ранні імпульси (WATCH)\n"
-            "/stats — статистика TP/SL\n"
+            "/watchlist або /early — ранні імпульси (WATCH)\n"
+            "/best — найкращі можливості ринку\n"
+            "/setups — поточні сценарії\n"
+            "/performance — статистика результатів\n"
+            "/explain SYMBOL — пояснення оцінки\n"
+            "/risk SYMBOL ДЕПОЗИТ РИЗИК% [ПЛЕЧЕ] — розмір позиції\n"
             "/status — стан останнього сканування"
         )
     if command == "/market":
@@ -69,7 +74,7 @@ def build_reply(command, report, journal):
                 for m in (spot, futures)
             )
         )
-    if command == "/top":
+    if command in ("/top", "/best"):
         rows = futures.get("market_opportunities", [])[:7]
         return "🏆 <b>TOP WATCH</b>\n" + ("\n".join(
             f"• {safe(x['symbol'])} — {safe(x['direction'])}, {x.get('score', 0)}/100"
@@ -85,14 +90,14 @@ def build_reply(command, report, journal):
             f"оцінка {x.get('confidence_score', '—')}/100"
             for x in rows[:7]
         ) if rows else "Немає підтвердженого сценарію. Не форсуємо вхід.")
-    if command == "/watchlist":
+    if command in ("/watchlist", "/early"):
         rows = futures.get("early_impulses", [])[:7]
         return "⚡ <b>Радар ранніх імпульсів — WATCH</b>\n" + ("\n".join(
             f"• {safe(x['symbol'])} — {safe(x['direction'])}, {x['score']}/100; "
             f"24h {x['change_24h_pct']:+.2f}%; обсяг {x['volume_ratio_1h']:.2f}x"
             for x in rows
         ) if rows else "Немає кандидатів за поточними порогами.")
-    if command == "/stats":
+    if command in ("/stats", "/performance"):
         summary = journal.get("summary", {})
         return "📚 <b>Результати підтверджених сигналів</b>\n" + "\n".join(
             f"{h}: TP {summary.get(h, {}).get('wins', 0)} · "
@@ -100,6 +105,73 @@ def build_reply(command, report, journal):
             f"оцінено {summary.get(h, {}).get('evaluated', 0)} · "
             f"win rate {summary.get(h, {}).get('win_rate_pct', '—')}"
             for h in ("1h", "4h", "12h", "24h")
+        )
+    if command == "/setups":
+        rows = futures.get("entry_setups", [])[:10]
+        return "🎯 <b>Поточні сценарії Futures</b>\\n" + ("\\n".join(
+            f"• <b>{safe(x.get('symbol'))}</b> — {safe(x.get('signal'))}; "
+            f"вхід {price(x.get('entry_zone_low'))}–{price(x.get('entry_zone_high'))}; "
+            f"SL {price(x.get('stop_loss'))}; TP1 {price(x.get('take_profit_1'))}; "
+            f"TP2 {price(x.get('take_profit_2'))}; рейтинг {x.get('confidence_score', '—')}/100"
+            for x in rows
+        ) if rows else "Немає сценаріїв, що проходять поточні фільтри.")
+    if command == "/explain":
+        if not args:
+            return "Вкажіть монету: /explain BTCUSDT"
+        symbol = args[0].upper()
+        setup = next((x for x in futures.get("entry_setups", []) if x.get("symbol") == symbol), None)
+        opportunity = next((x for x in futures.get("market_opportunities", []) if x.get("symbol") == symbol), None)
+        impulse = next((x for x in futures.get("early_impulses", []) if x.get("symbol") == symbol), None)
+        ind = next((x for x in futures.get("technical_indicators", []) if x.get("symbol") == symbol), None)
+        if not any((setup, opportunity, impulse, ind)):
+            return f"Для {safe(symbol)} немає свіжих технічних даних у поточному кеші."
+        lines = [f"🔎 <b>Пояснення {safe(symbol)}</b>"]
+        if setup:
+            lines += [
+                f"Сценарій: {safe(setup.get('signal'))} ({safe(setup.get('status'))})",
+                f"Рейтинг: {setup.get('confidence_score', '—')}/100; базова оцінка {setup.get('base_technical_score', '—')}",
+                "Підстави: " + safe("; ".join(setup.get("reasons", []))),
+            ]
+        if opportunity:
+            lines.append(f"Рейтинг WATCH: {opportunity.get('score')}/100; напрямок {safe(opportunity.get('direction'))}; 1h {safe(opportunity.get('trend_1h'))}; 4h {safe(opportunity.get('trend_4h'))}.")
+            factors = opportunity.get("adaptive_score_adjustments", {})
+            if factors:
+                lines.append("Коригування: " + safe(", ".join(f"{k} {v:+d}" for k, v in factors.items())))
+        if impulse:
+            lines.append(f"Ранній імпульс: {impulse.get('score')}/100; " + safe(", ".join(impulse.get("tags", []))))
+        if ind:
+            lines.append(f"RSI 1h {ind.get('rsi_14')}; обсяг {ind.get('volume_vs_20h_avg')}x; тренд {safe(ind.get('trend'))}; вік індикатора {ind.get('indicator_age_minutes', '—')} хв.")
+        lines.append("Оцінка — технічний рейтинг, не ймовірність прибутку.")
+        return "\\n".join(lines)
+    if command == "/risk":
+        if len(args) < 3:
+            return "Формат: /risk BTCUSDT 1000 1 3\\nДепозит у USDT, ризик у %, плече необов'язкове (за замовчуванням 1x)."
+        symbol = args[0].upper()
+        try:
+            deposit, risk_pct = float(args[1]), float(args[2])
+            leverage = float(args[3]) if len(args) > 3 else 1.0
+            if deposit <= 0 or not 0 < risk_pct <= 5 or leverage < 1 or leverage > 125:
+                raise ValueError()
+        except ValueError:
+            return "Перевір параметри: депозит > 0, ризик 0–5%, плече 1–125."
+        setup = next((x for x in setups if x.get("symbol") == symbol), None)
+        if not setup:
+            return f"Немає підтвердженого сценарію для {safe(symbol)}. Розрахунок не виконано."
+        entry, stop = float(setup.get("entry_reference", 0)), float(setup.get("stop_loss", 0))
+        distance = abs(entry - stop)
+        if not entry or not distance:
+            return "Неможливо розрахувати розмір позиції: немає коректних entry/SL."
+        risk_usdt = deposit * risk_pct / 100
+        quantity = risk_usdt / distance
+        notional = quantity * entry
+        margin = notional / leverage
+        return (
+            f"🧮 <b>Розрахунок ризику — {safe(symbol)}</b>\\n"
+            f"Депозит: {deposit:.2f} USDT · ризик: {risk_pct:.2f}% = {risk_usdt:.2f} USDT\\n"
+            f"Entry: {price(entry)} · SL: {price(stop)} · відстань: {distance:.8f}\\n"
+            f"Розмір позиції: {quantity:.8f} {safe(symbol.replace('USDT', ''))}\\n"
+            f"Номінал: {notional:.2f} USDT · орієнтовна маржа при {leverage:g}x: {margin:.2f} USDT\\n"
+            "Без комісій, прослизання та funding; плече змінює маржу, а не грошовий ризик за заданим SL."
         )
     if command == "/status":
         generated = report.get("generated_at", "невідомо")
@@ -128,6 +200,12 @@ def main():
         {"command": "long", "description": "Підтверджені LONG-сценарії"},
         {"command": "short", "description": "Підтверджені SHORT-сценарії"},
         {"command": "watchlist", "description": "Ранні імпульси WATCH"},
+        {"command": "best", "description": "Найкращі можливості ринку"},
+        {"command": "early", "description": "Ранні імпульси WATCH"},
+        {"command": "setups", "description": "Поточні сценарії входу"},
+        {"command": "performance", "description": "Статистика результатів"},
+        {"command": "explain", "description": "Пояснення оцінки монети"},
+        {"command": "risk", "description": "Розрахунок розміру позиції"},
         {"command": "stats", "description": "Статистика TP/SL"},
         {"command": "status", "description": "Стан сканування"},
         {"command": "help", "description": "Список команд"},
@@ -144,8 +222,11 @@ def main():
         if not text:
             continue
         command = text[0].split("@")[0].lower()
-        if command in {"/start", "/help", "/market", "/top", "/long", "/short", "/watchlist", "/stats", "/status"}:
-            send(chat["id"], build_reply(command, report, journal))
+        args = text[1:]
+        if command in {"/start", "/help", "/market", "/top", "/best", "/long", "/short",
+                       "/watchlist", "/early", "/setups", "/stats", "/performance",
+                       "/explain", "/risk", "/status"}:
+            send(chat["id"], build_reply(command, report, journal, args))
             processed += 1
     state["offset"] = offset
     state["updated_at"] = report.get("generated_at")
