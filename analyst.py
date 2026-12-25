@@ -1078,10 +1078,13 @@ def adaptive_signal_rating(base_score, direction, symbol, ind, metric, futures_m
     return score, label, adjustments, history
 
 
-def classify_entry_setup_status(setup_count, aligned_candidates, snapshots_received, closed_15m_candles):
-    """Separate market-data failures from genuine no-signal outcomes."""
-    if setup_count:
+def classify_entry_setup_status(confirmed_setups, watch_setups, aligned_candidates,
+                                 snapshots_received, closed_15m_candles):
+    """Separate confirmed entries, WATCH candidates, data failures and true no-signal outcomes."""
+    if confirmed_setups:
         return "AVAILABLE", "available"
+    if watch_setups:
+        return "WAITING_FOR_CLOSED_15M", "WATCH candidates found — waiting for a closed 15m candle"
     if aligned_candidates <= 0:
         return "NO_TECHNICAL_CANDIDATES", "No candidates passed the initial technical filters"
     if snapshots_received <= 0:
@@ -1256,7 +1259,8 @@ def build_entry_setups(futures_market, journal=None):
     diagnostics["unfinished_15m_candles_received"] = sum(1 for x in candles_15m.values() if not x.get("is_closed"))
     futures_market["entry_diagnostics"] = diagnostics
     status_code, status_text = classify_entry_setup_status(
-        len(setups),
+        diagnostics["confirmed"],
+        diagnostics["watch"],
         diagnostics["aligned_candidates"],
         diagnostics["snapshots_received"],
         diagnostics["closed_15m_candles_received"],
