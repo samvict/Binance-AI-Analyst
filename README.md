@@ -15,7 +15,7 @@ After this change is merged:
    - `GITHUB_WORKFLOW_FILE` = `market-scan.yml`
    - `GITHUB_BRANCH` = `main`
    - `CHECK_INTERVAL_SECONDS` = `60`
-   - `MAX_SCAN_AGE_SECONDS` = `480`
+   - `MAX_SCAN_AGE_SECONDS` = `360`
 4. Restart/redeploy the Bothosting process and confirm logs show the watchdog started and reports recent or dispatched scans.
 
 The GitHub token is only used to read workflow run status and dispatch the workflow. No Binance API keys or Binance account permissions are needed on Bothosting.
