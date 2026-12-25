@@ -1,16 +1,19 @@
 """Conservative Binance USD-M order-flow snapshots.
 
-Sampled public observations, not full historical CVD or a complete order book.
+REST first, then public WebSocket market streams when REST is unavailable.
+Sampled observations are not full historical CVD or a complete order book.
 Never used as a standalone trade signal.
 """
 import json
 import statistics
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
 BASE_URL = "https://fapi.binance.com"
+WS_BASE = "wss://fstream.binance.com"
 
 
 def _get_json(path, params=None, timeout=12):
@@ -47,7 +50,6 @@ def calculate_order_flow(depth, trades, previous_close=None):
             if price <= 0 or qty <= 0:
                 continue
             notional = price * qty
-            # m=true means buyer is maker: seller was the taker/aggressor.
             is_sell_aggressor = bool(trade.get("m"))
             if is_sell_aggressor:
                 sell += notional
@@ -64,9 +66,6 @@ def calculate_order_flow(depth, trades, previous_close=None):
     large_threshold = median_trade * 5
     large_buy = sum(n for n, is_sell in valid_trades if n >= large_threshold and large_threshold > 0 and not is_sell)
     large_sell = sum(n for n, is_sell in valid_trades if n >= large_threshold and large_threshold > 0 and is_sell)
-
-    # Compare first and last prices within the same chronological aggTrades sample.
-    # Do not compare the latest trade with a current ticker price: that is not a prior close.
     price_change = ((prices[-1] / prices[0] - 1) * 100
                     if len(prices) >= 2 and prices[0] > 0 else None)
 
@@ -112,7 +111,7 @@ def calculate_order_flow(depth, trades, previous_close=None):
         "sampled_price_change_pct": round(price_change, 4) if price_change is not None else None,
         "absorption_hint": absorption, "tags": tags,
         "method_note": (
-            "Top 20 visible depth levels and latest aggregate trades only. "
+            "Top 20 visible depth levels and sampled aggregate trades only. "
             "Taker flow is a sampled proxy, not exchange-wide cumulative CVD. "
             "Sample price change compares first and last trades in the same sample. "
             "Large-trade threshold is 5x sample median, not an institutional-size label. "
@@ -121,10 +120,77 @@ def calculate_order_flow(depth, trades, previous_close=None):
     }
 
 
+def fetch_symbol_order_flow_websocket(symbol, sample_seconds=2.5):
+    """Sample Binance's routed public depth and market aggTrade streams."""
+    import websocket
+
+    lower = symbol.lower()
+    depth_ws = trade_ws = None
+    depth = None
+    trades = []
+    try:
+        depth_ws = websocket.create_connection(
+            f"{WS_BASE}/public/ws/{lower}@depth20@100ms",
+            timeout=1, origin="https://www.binance.com",
+        )
+        trade_ws = websocket.create_connection(
+            f"{WS_BASE}/market/ws/{lower}@aggTrade",
+            timeout=1, origin="https://www.binance.com",
+        )
+        depth_ws.settimeout(0.20)
+        trade_ws.settimeout(0.20)
+        deadline = time.monotonic() + sample_seconds
+        while time.monotonic() < deadline:
+            try:
+                payload = json.loads(depth_ws.recv())
+                if payload.get("e") == "depthUpdate" and payload.get("b") and payload.get("a"):
+                    depth = {"bids": payload["b"], "asks": payload["a"]}
+            except websocket.WebSocketTimeoutException:
+                pass
+            try:
+                payload = json.loads(trade_ws.recv())
+                if payload.get("e") == "aggTrade" and payload.get("p") and payload.get("q"):
+                    trades.append({
+                        "p": payload["p"], "q": payload["q"],
+                        "m": payload.get("m", False), "T": payload.get("T", 0),
+                    })
+            except websocket.WebSocketTimeoutException:
+                pass
+        if not depth:
+            raise RuntimeError("WebSocket returned no valid partial depth snapshot")
+        trades.sort(key=lambda item: item.get("T", 0))
+        if len(trades) < 2:
+            raise RuntimeError(f"WebSocket returned only {len(trades)} aggregate trade(s)")
+        result = calculate_order_flow(depth, trades)
+        result["data_source"] = "Binance USD-M public WebSocket (depth20@100ms + aggTrade)"
+        result["sample_window_seconds"] = sample_seconds
+        return result
+    finally:
+        for ws in (depth_ws, trade_ws):
+            if ws is not None:
+                try:
+                    ws.close()
+                except Exception:
+                    pass
+
+
 def fetch_symbol_order_flow(symbol, previous_close=None):
-    depth = _get_json("/fapi/v1/depth", {"symbol": symbol, "limit": 100})
-    trades = _get_json("/fapi/v1/aggTrades", {"symbol": symbol, "limit": 500})
-    return calculate_order_flow(depth, trades)
+    try:
+        depth = _get_json("/fapi/v1/depth", {"symbol": symbol, "limit": 100})
+        trades = _get_json("/fapi/v1/aggTrades", {"symbol": symbol, "limit": 500})
+        result = calculate_order_flow(depth, trades)
+        result["data_source"] = "Binance USD-M REST"
+        return result
+    except Exception as rest_error:
+        try:
+            result = fetch_symbol_order_flow_websocket(symbol)
+            result["rest_fallback_reason"] = f"{type(rest_error).__name__}: {rest_error}"
+            return result
+        except Exception as ws_error:
+            raise RuntimeError(
+                f"REST failed ({type(rest_error).__name__}: {rest_error}); "
+                f"WebSocket failed ({type(ws_error).__name__}: {ws_error})"
+            ) from ws_error
 
 
 def add_order_flow(futures_market, max_symbols=8):
@@ -151,6 +217,6 @@ def add_order_flow(futures_market, max_symbols=8):
     if errors:
         futures_market["order_flow_errors"] = errors[:8]
     futures_market["order_flow_note"] = (
-        "Order-book depth and aggregate trades sampled for the most liquid contracts. "
+        "REST first; public WebSocket fallback uses top-20 partial depth and a short aggTrade sample. "
         "Diagnostics are not standalone entry signals."
     )
