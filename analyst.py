@@ -1041,7 +1041,9 @@ def classify_entry_setups_status(diagnostics, setup_count):
         return "available"
     aligned = int(diagnostics.get("aligned_candidates", 0) or 0)
     feed = diagnostics.get("15m_feed", {}) or {}
-    received = int(feed.get("snapshots_received", 0) or 0)
+    received = int(
+        diagnostics.get("snapshots_received", feed.get("snapshots_received", 0)) or 0
+    )
     if aligned and received == 0:
         return (
             f"DATA_UNAVAILABLE: Binance USD-M Futures 15m feed unavailable "
@@ -1049,6 +1051,11 @@ def classify_entry_setups_status(diagnostics, setup_count):
         )
     if aligned and received < aligned:
         missing = aligned - received
+        if setup_count:
+            return (
+                f"PARTIAL_DATA_WITH_SETUPS: {setup_count} setup(s) found, but "
+                f"15m feed missing for {missing} of {aligned} aligned candidates"
+            )
         return (
             f"PARTIAL_DATA: Binance USD-M Futures 15m feed missing for "
             f"{missing} of {aligned} aligned candidates; remaining candidates "
