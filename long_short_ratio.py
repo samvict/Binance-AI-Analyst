@@ -5,7 +5,6 @@ kept separate. These are descriptive positioning data, not trade signals.
 """
 import csv
 import io
-import statistics
 import urllib.request
 import zipfile
 from datetime import datetime, timedelta, timezone
@@ -69,6 +68,7 @@ def calculate_long_short_ratios(rows):
         "status": "available",
         **latest["values"],
         "timestamp": latest["timestamp"].isoformat(),
+        "age_minutes": round(max(0, (datetime.now(timezone.utc) - latest["timestamp"]).total_seconds() / 60), 1),
         "source": "Binance USD-M public daily metrics archive",
         "history_points": len(parsed),
     }
