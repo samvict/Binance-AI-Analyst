@@ -183,6 +183,8 @@ def main():
                 status = "THESIS_WEAKENED"
             else:
                 status = "ACTIVE"
+        if old_status == "TP1_PRICE_TOUCHED" and status == "ACTIVE":
+            status = old_status
         signal["last_observed_price"] = price
         signal["last_observed_at"] = datetime.now(timezone.utc).isoformat()
         if status != old_status:
