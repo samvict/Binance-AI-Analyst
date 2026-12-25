@@ -42,6 +42,28 @@ def fmt_price(value):
     number = float(value)
     return f"{number:.8f}".rstrip("0").rstrip(".")
 
+
+def score_factors_text(item):
+    labels = {
+        "4h_confluence": "4h",
+        "btc_regime": "BTC",
+        "market_breadth": "ширина ринку",
+        "open_interest": "OI",
+        "funding_positioning": "Funding",
+        "historical_edge": "історія",
+    }
+    factors = item.get("adaptive_score_adjustments", {})
+    visible = [
+        f"{labels.get(key, key)} {value:+d}"
+        for key, value in factors.items() if value
+    ]
+    history = item.get("historical_performance", {})
+    if history.get("sample", 0):
+        visible.append(f"історія {history['sample']} угод")
+    elif history.get("source") == "insufficient_history":
+        visible.append("історичних даних поки мало")
+    return " · ".join(visible) if visible else "без додаткових коригувань"
+
 spot, futures = markets[0], markets[1]
 setups = futures.get("entry_setups", [])
 setup_lines = []
@@ -51,7 +73,8 @@ for item in setups[:5]:
         f"Вхід: {fmt_price(item['entry_zone_low'])}–{fmt_price(item['entry_zone_high'])}",
         f"SL: {fmt_price(item['stop_loss'])} | TP1: {fmt_price(item['take_profit_1'])} | TP2: {fmt_price(item['take_profit_2'])}",
         f"Ризик: {item['risk_pct']}% | R:R {safe(item['risk_reward_tp1'])}/{safe(item['risk_reward_tp2'])}",
-        f"Узгодженість: {item.get('confidence_score', '—')}/100 — {safe(item.get('confidence_label', 'не оцінено'))}",
+        f"Адаптивний рейтинг: {item.get('confidence_score', '—')}/100 — {safe(item.get('confidence_label', 'не оцінено'))}",
+        f"Фактори: {safe(score_factors_text(item))}",
         safe(item.get("status", "")),
     ])
 
