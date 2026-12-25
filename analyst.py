@@ -705,6 +705,36 @@ def historical_edge_adjustment(journal, direction, symbol):
     }
 
 
+def learned_factor_feedback(journal, direction, current_adjustments):
+    """Use sufficiently large resolved samples to nudge factors, not fit a black box."""
+    signals = journal.get("signals", []) if isinstance(journal, dict) else []
+    feedback = {}
+    for factor in ("4h_confluence", "btc_regime", "market_breadth",
+                   "open_interest", "funding_positioning"):
+        positive, negative = [], []
+        for item in signals:
+            if item.get("direction") != direction:
+                continue
+            outcome = item.get("evaluations", {}).get("4h", {}).get("result")
+            if outcome not in ("TP1", "TP2", "SL"):
+                continue
+            value = item.get("adaptive_score_adjustments", {}).get(factor, 0)
+            if value > 0:
+                positive.append(1 if outcome in ("TP1", "TP2") else 0)
+            elif value < 0:
+                negative.append(1 if outcome in ("TP1", "TP2") else 0)
+        current = current_adjustments.get(factor, 0)
+        learned = 0
+        if current and len(positive) >= 8 and len(negative) >= 8:
+            positive_rate = sum(positive) / len(positive)
+            negative_rate = sum(negative) / len(negative)
+            if abs(positive_rate - negative_rate) >= 0.10:
+                better_sign = 1 if positive_rate > negative_rate else -1
+                learned = 2 if (1 if current > 0 else -1) == better_sign else -2
+        feedback[factor] = learned
+    return feedback
+
+
 def adaptive_signal_rating(base_score, direction, symbol, ind, metric, futures_market, journal):
     """Blend technical, market-regime, positioning and proven historical evidence."""
     adjustments = {}
@@ -770,6 +800,8 @@ def adaptive_signal_rating(base_score, direction, symbol, ind, metric, futures_m
             funding_adjustment = 2
     adjustments["funding_positioning"] = funding_adjustment
 
+    learned = learned_factor_feedback(journal, direction, adjustments)
+    adjustments["learned_factor_feedback"] = sum(learned.values())
     history_adjustment, history = historical_edge_adjustment(journal, direction, symbol)
     adjustments["historical_edge"] = history_adjustment
 
