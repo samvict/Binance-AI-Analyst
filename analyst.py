@@ -1312,6 +1312,29 @@ def main():
             lines += ["- Indicators unavailable; 24h market scan remains active."]
         if market.get("indicator_errors"):
             lines += ["", "Indicator notes:"] + [f"- {e}" for e in market["indicator_errors"]]
+        if market.get("technical_indicators"):
+            lines += ["", "### Smart Money / market structure — heuristic watch"]
+            for item in market["technical_indicators"]:
+                sm = item.get("smart_money", {})
+                if sm.get("status") != "available":
+                    continue
+                event_labels = [
+                    f"{event.get('type')} {event.get('direction', '')} @ {event.get('level')}"
+                    for event in sm.get("events", [])
+                ]
+                zones = []
+                ob = sm.get("order_block")
+                fvg = sm.get("fair_value_gap")
+                if ob:
+                    zones.append(f"OB {ob['low']}–{ob['high']} ({ob['direction']})")
+                if fvg:
+                    zones.append(f"FVG {fvg['low']}–{fvg['high']} ({fvg['direction']})")
+                if event_labels or zones:
+                    lines.append(f"- **{item['symbol']}** — structure: {sm.get('structure', 'NEUTRAL')}; " +
+                                 ("; ".join(event_labels + zones) if event_labels or zones else "no event"))
+                if sm.get("liquidity_sweep"):
+                    lines.append(f"  - Liquidity sweep: {sm['liquidity_sweep']['type']}.")
+            lines.append("- Heuristic price-action zones only; not proof of institutional orders or standalone entries.")
         if market["market"] == "USD-M Futures":
             lines += ["", f"### Funding Rate & Open Interest — {market.get('positioning_status', 'not run')}"]
             for metric in market.get("positioning_metrics", []):
