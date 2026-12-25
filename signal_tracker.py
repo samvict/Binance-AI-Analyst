@@ -74,8 +74,11 @@ def evaluate(signal, candles, horizon_hours):
 
         # If stop and a target are both inside the same 15m candle,
         # assume the stop was hit first (conservative; intrahour order unknown).
-        if stop_hit and not first_target_hit:
-            return {"result": "SL", "evaluated_at": int(time.time() * 1000)}
+        # If TP1 was reached on an earlier candle, the remaining half is still
+        # stopped at the original SL; report the mixed outcome, not a full TP1 win.
+        if stop_hit:
+            result = "TP1+SL" if first_target_hit else "SL"
+            return {"result": result, "evaluated_at": int(time.time() * 1000)}
         if tp2_hit:
             return {"result": "TP2", "evaluated_at": int(time.time() * 1000)}
         if tp1_hit:
