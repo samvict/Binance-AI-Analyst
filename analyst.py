@@ -15,6 +15,7 @@ from pathlib import Path
 from strategy_engine import analyze_methods
 from order_flow import add_order_flow
 from smart_money import analyze_smart_money
+from long_short_ratio import add_long_short_ratios
 
 TIMEOUT = 20
 TOP_N = 8
@@ -1242,6 +1243,7 @@ def main():
     add_indicators(futures, "USD-M Futures", scan_state)
     add_futures_positioning(futures)
     add_order_flow(futures, max_symbols=8)
+    add_long_short_ratios(futures, max_symbols=8)
     try:
         futures["large_liquidations"] = futures_liquidation_stream()
         futures["liquidations_status"] = "available"
@@ -1349,6 +1351,25 @@ def main():
                     lines.append(f"- **{metric['symbol']}** — " + "; ".join(parts))
             if market.get("positioning_errors"):
                 lines += ["", "Positioning notes:"] + [f"- {e}" for e in market["positioning_errors"]]
+            lines += ["", f"### Long / Short positioning ratios — {market.get('long_short_ratio_status', 'not run')}"]
+            for ratio in market.get("long_short_ratio_metrics", []):
+                parts = []
+                labels = (
+                    ("global_account_long_short_ratio", "Global account L/S"),
+                    ("top_trader_account_long_short_ratio", "Top-trader account L/S"),
+                    ("top_trader_position_long_short_ratio", "Top-trader position L/S"),
+                    ("taker_buy_sell_volume_ratio", "Taker buy/sell volume"),
+                )
+                for key, label in labels:
+                    if ratio.get(key) is not None:
+                        change = ratio.get(key + "_change_1h_pct")
+                        suffix = f" ({change:+.2f}% vs ~1h)" if change is not None else ""
+                        parts.append(f"{label}: {ratio[key]:.4f}{suffix}")
+                if parts:
+                    lines.append(f"- **{ratio['symbol']}** — " + "; ".join(parts))
+            if market.get("long_short_ratio_errors"):
+                lines += ["", "Long/Short ratio notes:"] + [f"- {e}" for e in market["long_short_ratio_errors"]]
+            lines.append("- Account, top-trader position and taker-volume ratios are distinct; positioning context only, not a standalone signal.")
             lines += ["", f"### Order Flow snapshot — {market.get('order_flow_status', 'not run')}"]
             for flow in market.get("order_flow", []):
                 lines.append(
