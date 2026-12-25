@@ -168,8 +168,9 @@ for item in opportunities[:5]:
         tags.append("пробій вниз 24h")
     opportunity_lines.append(
         f"• <b>{safe(item['symbol'])}</b> — {safe(item['direction'])}, "
-        f"{item['score']}/100 | 1h: {safe(item.get('trend_1h'))}, "
-        f"4h: {safe(item.get('trend_4h'))}, RSI {item.get('rsi_1h', '—')}"
+        f"{item['score']}/100 ({safe(item.get('score_label', 'адаптивний рейтинг'))}) | "
+        f"1h: {safe(item.get('trend_1h'))}, 4h: {safe(item.get('trend_4h'))}, "
+        f"RSI {item.get('rsi_1h', '—')} | {safe(score_factors_text(item))}"
         + (f" | {safe(', '.join(tags))}" if tags else "")
     )
 
