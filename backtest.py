@@ -290,8 +290,14 @@ def run_backtest():
         hourly, quarter = history[(symbol, "1h")], history[(symbol, "15m")]
         trades = simulate_symbol(symbol, hourly, quarter)
         all_trades.extend(trades)
+        expected_1h = LOOKBACK_DAYS * 24
+        expected_15m = LOOKBACK_DAYS * 96
         coverage[symbol] = {
             "candles_1h": len(hourly), "candles_15m": len(quarter),
+            "coverage_1h_pct": round(min(100, len(hourly) / expected_1h * 100), 2),
+            "coverage_15m_pct": round(min(100, len(quarter) / expected_15m * 100), 2),
+            "history_start_utc": datetime.fromtimestamp(int(hourly[0][0]) / 1000, timezone.utc).isoformat() if hourly else None,
+            "history_end_utc": datetime.fromtimestamp(int(hourly[-1][0]) / 1000, timezone.utc).isoformat() if hourly else None,
             "missing_daily_archives": missing[symbol], "trades": len(trades),
         }
     all_trades.sort(key=lambda t: t["entry_time"])
@@ -315,6 +321,18 @@ def run_backtest():
         for symbol in symbols if any(t["symbol"] == symbol for t in all_trades)
     }
     oos_metrics = metrics(test)
+    oos_by_direction = {
+        side: metrics([t for t in test if t["direction"] == side])
+        for side in ("LONG", "SHORT")
+    }
+    oos_by_symbol = {
+        symbol: metrics([t for t in test if t["symbol"] == symbol])
+        for symbol in symbols if any(t["symbol"] == symbol for t in test)
+    }
+    train_by_direction = {
+        side: metrics([t for t in train if t["direction"] == side])
+        for side in ("LONG", "SHORT")
+    }
     if len(test) < MIN_OOS_TRADES:
         oos_status = "INSUFFICIENT_SAMPLE"
         verdict = "INSUFFICIENT_OUT_OF_SAMPLE_SAMPLE"
