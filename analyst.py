@@ -659,7 +659,127 @@ def calculate_signal_score(direction, rsi, volume_ratio, ema_distance_pct, candl
     return score, label
 
 
-def build_entry_setups(futures_market):
+def historical_edge_adjustment(journal, direction, symbol):
+    """Conservative 4h outcome adjustment; no learning claim before a useful sample."""
+    signals = journal.get("signals", []) if isinstance(journal, dict) else []
+    outcomes = []
+    for item in signals:
+        if item.get("direction") != direction:
+            continue
+        result = item.get("evaluations", {}).get("4h", {}).get("result")
+        if result in ("TP1", "TP2"):
+            outcomes.append(1)
+        elif result == "SL":
+            outcomes.append(0)
+
+    symbol_outcomes = []
+    for item in signals:
+        if item.get("symbol") != symbol or item.get("direction") != direction:
+            continue
+        result = item.get("evaluations", {}).get("4h", {}).get("result")
+        if result in ("TP1", "TP2"):
+            symbol_outcomes.append(1)
+        elif result == "SL":
+            symbol_outcomes.append(0)
+
+    # Use symbol-specific history only when it has enough observations;
+    # otherwise use the broader direction sample. OPEN/unresolved outcomes are excluded.
+    sample = symbol_outcomes if len(symbol_outcomes) >= 8 else outcomes
+    if len(sample) < 10:
+        return 0, {"sample": len(sample), "source": "insufficient_history", "win_rate_pct": None}
+
+    # Bayesian shrinkage toward 50% avoids overreacting to small samples.
+    wins = sum(sample)
+    smoothed_rate = (wins + 6) / (len(sample) + 12)
+    adjustment = round(max(-8, min(8, (smoothed_rate - 0.5) * 32)))
+    return adjustment, {
+        "sample": len(sample),
+        "source": "symbol_direction" if sample is symbol_outcomes else "market_direction",
+        "win_rate_pct": round(wins / len(sample) * 100, 1),
+    }
+
+
+def adaptive_signal_rating(base_score, direction, symbol, ind, metric, futures_market, journal):
+    """Blend technical, market-regime, positioning and proven historical evidence."""
+    adjustments = {}
+    mtf = ind.get("multi_timeframe", {}).get("4h", {})
+    trend_4h = mtf.get("trend", "unavailable")
+    aligned_4h = trend_4h == ("bullish" if direction == "LONG" else "bearish")
+    opposed_4h = trend_4h == ("bearish" if direction == "LONG" else "bullish")
+    adjustments["4h_confluence"] = 7 if aligned_4h else (-5 if opposed_4h else 0)
+
+    indicators = futures_market.get("technical_indicators", [])
+    btc = next((x for x in indicators if x.get("symbol") == "BTCUSDT"), None)
+    btc_adjustment = 0
+    if btc:
+        btc_1h = btc.get("trend", "")
+        btc_4h = btc.get("multi_timeframe", {}).get("4h", {}).get("trend", "")
+        bullish_btc = btc_1h == "strong bullish" and btc_4h == "bullish"
+        bearish_btc = btc_1h == "strong bearish" and btc_4h == "bearish"
+        if direction == "LONG":
+            btc_adjustment = 5 if bullish_btc else (-7 if bearish_btc else 0)
+        else:
+            btc_adjustment = 5 if bearish_btc else (-7 if bullish_btc else 0)
+    adjustments["btc_regime"] = btc_adjustment
+
+    total = int(futures_market.get("advancers", 0)) + int(futures_market.get("decliners", 0))
+    breadth = int(futures_market.get("advancers", 0)) / total if total else 0.5
+    if direction == "LONG":
+        breadth_adjustment = 4 if breadth >= 0.60 else (-4 if breadth <= 0.40 else 0)
+    else:
+        breadth_adjustment = 4 if breadth <= 0.40 else (-4 if breadth >= 0.60 else 0)
+    adjustments["market_breadth"] = breadth_adjustment
+
+    oi = metric.get("open_interest_change_24h_pct")
+    price_change = None
+    for ticker in futures_market.get("all_pairs", []):
+        if ticker.get("symbol") == symbol:
+            price_change = float(ticker.get("change_pct", 0) or 0)
+            break
+    oi_adjustment = 0
+    if oi is not None and price_change is not None:
+        oi = float(oi)
+        if abs(oi) >= 2 and abs(price_change) >= 0.5:
+            if (oi > 0 and price_change > 0 and direction == "LONG") or (
+                oi > 0 and price_change < 0 and direction == "SHORT"
+            ):
+                oi_adjustment = 5
+            elif (oi > 0 and price_change < 0 and direction == "LONG") or (
+                oi > 0 and price_change > 0 and direction == "SHORT"
+            ):
+                oi_adjustment = -4
+    adjustments["open_interest"] = oi_adjustment
+
+    funding = metric.get("funding_rate_pct")
+    funding_adjustment = 0
+    if funding is not None:
+        funding = float(funding)
+        if direction == "LONG" and funding >= 0.02:
+            funding_adjustment = -3
+        elif direction == "SHORT" and funding <= -0.02:
+            funding_adjustment = -3
+        elif direction == "LONG" and funding < 0:
+            funding_adjustment = 2
+        elif direction == "SHORT" and funding > 0:
+            funding_adjustment = 2
+    adjustments["funding_positioning"] = funding_adjustment
+
+    history_adjustment, history = historical_edge_adjustment(journal, direction, symbol)
+    adjustments["historical_edge"] = history_adjustment
+
+    score = max(0, min(100, int(base_score) + sum(adjustments.values())))
+    if score >= 82:
+        label = "Дуже сильна узгодженість"
+    elif score >= 72:
+        label = "Висока узгодженість"
+    elif score >= 60:
+        label = "Помірна узгодженість"
+    else:
+        label = "Слабка узгодженість"
+    return score, label, adjustments, history
+
+
+def build_entry_setups(futures_market, journal=None):
     """Create conservative setups; an unfinished 15m candle is WATCH, never an entry."""
     coins = {item["symbol"]: item for item in futures_market.get("all_pairs", [])}
     indicators = {item["symbol"]: item for item in futures_market.get("technical_indicators", [])}
@@ -744,13 +864,19 @@ def build_entry_setups(futures_market):
             continue
 
         confirmed = candle["is_closed"]
-        confidence_score, confidence_label = calculate_signal_score(
+        base_score, _ = calculate_signal_score(
             direction, rsi, vol, distance_to_ema20_pct, candle, funding
+        )
+        confidence_score, confidence_label, score_factors, history_evidence = adaptive_signal_rating(
+            base_score, direction, symbol, ind, metric, futures_market, journal or {}
         )
         setups.append({
             "symbol": symbol,
             "confidence_score": confidence_score,
             "confidence_label": confidence_label,
+            "base_technical_score": base_score,
+            "adaptive_score_adjustments": score_factors,
+            "historical_performance": history_evidence,
             "signal": direction if confirmed else "WATCH",
             "direction": direction,
             "status": (
@@ -969,7 +1095,11 @@ def main():
         futures["large_liquidations"] = []
         futures["liquidations_status"] = f"unavailable: {type(exc).__name__}: {exc}"
     build_early_impulses(futures)
-    build_entry_setups(futures)
+    try:
+        journal = json.loads(Path("reports/signal_journal.json").read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        journal = {"signals": []}
+    build_entry_setups(futures, journal)
     # Persist rotation cursors and the two-hour indicator cache for the next run.
     scan_state_path.write_text(
         json.dumps(scan_state, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
@@ -991,7 +1121,7 @@ def main():
             "while a saved queue/cursor guarantees eventual coverage of every eligible pair. "
             "Fresh indicators are cached across runs for up to 2 hours, so Futures setup screening "
             "uses the full fresh cached technical universe rather than only the current batch. "
-            "Funding Rate is streamed live; Open Interest uses the latest available Binance public daily metrics archive snapshot and its approximate 24h change for up to 30 liquid Futures pairs. Large liquidations are sampled from Binance public force-order stream during each scan; the early-impulse radar ranks fresh cached technical candidates and never creates entry signals. 4h trend is aggregated from available closed 1h candles; support/resistance and breakout/retest checks use rolling hourly ranges. Entry scenarios use fresh cached 1h indicators plus current 15m Futures confirmation for every technically aligned candidate in the cached universe. Indicators older than 2 hours are excluded from setup screening. An unfinished 15m candle is WATCH only; confidence score measures technical confluence, not win probability; levels are rule-based scenarios, not guaranteed trading signals."
+            "Funding Rate is streamed live; Open Interest uses the latest available Binance public daily metrics archive snapshot and its approximate 24h change for up to 30 liquid Futures pairs. Large liquidations are sampled from Binance public force-order stream during each scan; the early-impulse radar ranks fresh cached technical candidates and never creates entry signals. 4h trend is aggregated from available closed 1h candles; support/resistance and breakout/retest checks use rolling hourly ranges. Entry scenarios use fresh cached 1h indicators plus current 15m Futures confirmation for every technically aligned candidate in the cached universe. Indicators older than 2 hours are excluded from setup screening. An unfinished 15m candle is WATCH only; adaptive confidence score blends 1h/4h confluence, BTC regime, market breadth, OI/funding positioning and (only after at least 10 resolved 4h outcomes) a shrinkage-adjusted historical edge; it is not a win probability. Historical scoring is neutral until enough journal data exists; levels are rule-based scenarios, not guaranteed trading signals."
         ),
     }
     Path("reports").mkdir(exist_ok=True)
