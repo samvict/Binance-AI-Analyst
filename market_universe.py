@@ -54,11 +54,6 @@ def active_usdt_symbols(exchange_info, market_type):
         if market_type == "Spot":
             if item.get("isSpotTradingAllowed") is False:
                 continue
-            permissions = item.get("permissions")
-            if isinstance(permissions, list) and permissions and not (
-                "SPOT" in permissions or "TRD_GRP_ SPOT" in permissions
-            ):
-                continue
         elif market_type == "USD-M Futures":
             if item.get("contractType") not in (
                 "PERPETUAL", "CURRENT_QUARTER", "NEXT_QUARTER"
