@@ -64,8 +64,9 @@ def indicators(rows):
         if avg_gain is not None:
             rsi[i] = 100.0 if avg_loss == 0 else 100 - 100 / (1 + avg_gain / avg_loss)
     volume_ratio = [None] * len(rows)
-    for i in range(19, len(rows)):
-        average = sum(volumes[i - 19:i + 1]) / 20
+    for i in range(20, len(rows)):
+        # Match the live scanner: current candle volume / previous 20 closed hours.
+        average = sum(volumes[i - 20:i]) / 20
         volume_ratio[i] = volumes[i] / average if average else 0
     return e20, e50, e200, hist, rsi, volume_ratio
 
