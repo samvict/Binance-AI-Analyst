@@ -12,6 +12,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from strategy_engine import analyze_methods
+
 TIMEOUT = 20
 TOP_N = 8
 INDICATOR_LIMIT = 40
@@ -392,6 +394,7 @@ def add_indicators(market, market_type, scan_state):
                 "symbol": symbol, "last_price": round(price, 8), **indicators,
                 "multi_timeframe": {"1h": indicators.get("trend"), "4h": four_hour},
                 "market_structure": calculate_market_structure(candles, price),
+                "strategy_analysis": analyze_methods(candles, price),
             }
             cache[symbol] = {"updated_at": now.isoformat(), "data": record}
         except urllib.error.HTTPError as exc:
@@ -1019,6 +1022,33 @@ def build_entry_setups(futures_market, journal=None):
     )[:10]
     futures_market["market_opportunities_note"] = (
         "Technical watchlist ranking, not a confirmed trading signal or win probability."
+    )
+
+    # Independent multi-method engine. These are separate research signals;
+    # they do not override the existing production entry filters.
+    method_rows = []
+    for symbol, ind in indicators.items():
+        analysis = ind.get("strategy_analysis", {})
+        if analysis.get("status") != "available" or not analysis.get("qualifies"):
+            continue
+        method_rows.append({
+            "symbol": symbol,
+            "direction": analysis.get("direction"),
+            "score": analysis.get("score", 0),
+            "independent_votes": analysis.get("independent_votes", 0),
+            "long_votes": analysis.get("long_votes", 0),
+            "short_votes": analysis.get("short_votes", 0),
+            "conflicts": analysis.get("conflicts", []),
+            "families": analysis.get("families", {}),
+            "indicators": analysis.get("indicators", {}),
+            "status": "METHODS_WATCH — окремий консенсус методик; потрібне підтвердження на молодшому ТФ",
+        })
+    futures_market["strategy_opportunities"] = sorted(
+        method_rows, key=lambda x: (x["independent_votes"], x["score"]), reverse=True
+    )[:15]
+    futures_market["strategy_opportunities_note"] = (
+        "Independent methodology confluence; not an execution trigger or win probability. "
+        "Existing production setup filters remain unchanged."
     )
 
 
