@@ -26,6 +26,65 @@ def _get_json(path, params=None, timeout=12):
         return json.loads(response.read().decode("utf-8"))
 
 
+def calculate_footprint(trades, mid_price, bin_pct=0.0005, max_levels=20):
+    """Aggregate sampled aggTrades into approximate price buckets.
+
+    This is a sampled trade footprint, not a complete historical exchange footprint.
+    """
+    if not mid_price or mid_price <= 0 or bin_pct <= 0:
+        return {"status": "unavailable", "levels": [], "note": "Invalid price/bin size."}
+    step = mid_price * bin_pct
+    buckets = {}
+    for trade in trades or []:
+        try:
+            price, qty = float(trade["p"]), float(trade["q"])
+            if price <= 0 or qty <= 0:
+                continue
+            key = round(price / step) * step
+            notional = price * qty
+            bucket = buckets.setdefault(key, {"buy_usdt": 0.0, "sell_usdt": 0.0, "trades": 0})
+            side = "sell_usdt" if bool(trade.get("m")) else "buy_usdt"
+            bucket[side] += notional
+            bucket["trades"] += 1
+        except (KeyError, TypeError, ValueError):
+            continue
+    if not buckets:
+        return {"status": "unavailable", "levels": [], "note": "No valid sampled trades."}
+    levels = []
+    for price, values in sorted(buckets.items()):
+        buy, sell = values["buy_usdt"], values["sell_usdt"]
+        total = buy + sell
+        delta = buy - sell
+        ratio = max(buy, sell) / min(buy, sell) if min(buy, sell) > 0 else None
+        levels.append({
+            "price": round(price, 10),
+            "buy_usdt": round(buy, 2),
+            "sell_usdt": round(sell, 2),
+            "delta_usdt": round(delta, 2),
+            "imbalance_ratio": round(ratio, 2) if ratio is not None else None,
+            "dominant_side": "buy" if delta > 0 else ("sell" if delta < 0 else "balanced"),
+            "trades": values["trades"],
+            "volume_share_pct": round(total / sum(x["buy_usdt"] + x["sell_usdt"] for x in buckets.values()) * 100, 2),
+        })
+    poc = max(levels, key=lambda item: item["buy_usdt"] + item["sell_usdt"])
+    imbalances = [
+        level for level in levels
+        if level["imbalance_ratio"] is not None
+        and level["imbalance_ratio"] >= 3.0
+        and max(level["buy_usdt"], level["sell_usdt"]) >= 1000
+    ]
+    return {
+        "status": "available",
+        "method": "sampled Binance aggTrades bucketed at 0.05% of mid-price",
+        "bin_size": round(step, 10),
+        "levels": levels[-max_levels:],
+        "poc_price": poc["price"],
+        "poc_volume_usdt": round(poc["buy_usdt"] + poc["sell_usdt"], 2),
+        "stacked_imbalance_candidates": imbalances[-10:],
+        "note": "Short sampled trade window only; not a full-session footprint. Imbalance threshold is heuristic.",
+    }
+
+
 def calculate_order_flow(depth, trades, previous_close=None):
     bids, asks = depth.get("bids") or [], depth.get("asks") or []
     if not bids or not asks:
@@ -110,6 +169,7 @@ def calculate_order_flow(depth, trades, previous_close=None):
         "sampled_trade_count": len(notionals),
         "sampled_price_change_pct": round(price_change, 4) if price_change is not None else None,
         "absorption_hint": absorption, "tags": tags,
+        "footprint": calculate_footprint(trades, mid),
         "method_note": (
             "Top 20 visible depth levels and sampled aggregate trades only. "
             "Taker flow is a sampled proxy, not exchange-wide cumulative CVD. "
