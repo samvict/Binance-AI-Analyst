@@ -129,7 +129,11 @@ def main():
             "take_profit_1": float(setup["take_profit_1"]),
             "take_profit_2": float(setup["take_profit_2"]),
             "confidence_score": setup.get("confidence_score"),
+            "base_technical_score": setup.get("base_technical_score"),
             "adaptive_score_adjustments": setup.get("adaptive_score_adjustments", {}),
+            "historical_performance": setup.get("historical_performance", {}),
+            "rsi_1h": setup.get("rsi_1h"),
+            "volume_vs_20h_avg": setup.get("volume_vs_20h_avg"),
             "reasons": setup.get("reasons", []),
             "evaluations": {},
             "lifecycle": "ACTIVE",
@@ -151,6 +155,8 @@ def main():
         price = float(price)
         direction = signal.get("direction")
         old_status = signal.get("lifecycle", "ACTIVE")
+        if old_status in ("TP2_PRICE_TOUCHED", "SL_PRICE_TOUCHED"):
+            continue
         stop = float(signal["stop_loss"])
         tp1 = float(signal["take_profit_1"])
         tp2 = float(signal["take_profit_2"])
