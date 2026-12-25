@@ -72,9 +72,12 @@ def active_usdt_symbols(exchange_info, market_type):
             if not symbol.endswith("USDT") or item.get("isSpotTradingAllowed") is False:
                 continue
         elif market_type == "USD-M Futures":
-            if item.get("contractType") not in (
-                "PERPETUAL", "CURRENT_QUARTER", "NEXT_QUARTER"
+            contract_type = item.get("contractType")
+            if contract_type not in (
+                "PERPETUAL", "CURRENT_QUARTER", "NEXT_QUARTER", "STREAM_ACTIVE"
             ):
+                continue
+            if contract_type == "STREAM_ACTIVE" and not _is_usdt_contract_symbol(symbol):
                 continue
         else:
             raise ValueError(f"Unknown market type: {market_type}")
