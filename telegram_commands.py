@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Answer lightweight Telegram commands from the latest saved Binance report."""
+import html
+import json
+import os
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
+CHAT_ID = str(os.environ["TELEGRAM_CHAT_ID"])
+STATE_PATH = Path("reports/bot_commands_state.json")
+REPORT_PATH = Path("reports/latest.json")
+JOURNAL_PATH = Path("reports/signal_journal.json")
+API = f"https://api.telegram.org/bot{TOKEN}/"
+
+
+def api(method, params=None):
+    data = urllib.parse.urlencode(params or {}).encode()
+    request = urllib.request.Request(API + method, data=data, method="POST")
+    with urllib.request.urlopen(request, timeout=15) as response:
+        result = json.loads(response.read().decode("utf-8"))
+    if not result.get("ok"):
+        raise RuntimeError(f"Telegram API error: {method}")
+    return result.get("result")
+
+
+def send(chat_id, message):
+    api("sendMessage", {
+        "chat_id": str(chat_id), "text": message,
+        "parse_mode": "HTML", "disable_web_page_preview": "true",
+    })
+
+
+def safe(value):
+    return html.escape(str(value))
+
+
+def price(value):
+    try:
+        return f"{float(value):.8f}".rstrip("0").rstrip(".")
+    except (TypeError, ValueError):
+        return "—"
+
+
+def build_reply(command, report, journal):
+    markets = report.get("markets", [])
+    spot = next((m for m in markets if m.get("market") == "Spot"), {})
+    futures = next((m for m in markets if m.get("market") == "USD-M Futures"), {})
+    setups = [x for x in futures.get("entry_setups", []) if x.get("signal") in ("LONG", "SHORT")]
+    if command in ("/start", "/help"):
+        return (
+            "🤖 <b>Binance AI Analyst — команди</b>\n"
+            "/market — стан ринку Spot і Futures\n"
+            "/top — найсильніші монети для спостереження\n"
+            "/long — підтверджені LONG-сценарії\n"
+            "/short — підтверджені SHORT-сценарії\n"
+            "/watchlist — ранні імпульси (WATCH)\n"
+            "/stats — статистика TP/SL\n"
+            "/status — стан останнього сканування"
+        )
+    if command == "/market":
+        return (
+            "🌐 <b>Ринок Binance</b>\n"
+            + "\n".join(
+                f"<b>{safe(m.get('market'))}</b>: {m.get('pairs_count', 0)} пар; "
+                f"🟢 {m.get('advancers', 0)} / 🔴 {m.get('decliners', 0)}; "
+                f"середня зміна {m.get('average_change_pct', 0):+.2f}%"
+                for m in (spot, futures)
+            )
+        )
+    if command == "/top":
+        rows = futures.get("market_opportunities", [])[:7]
+        return "🏆 <b>TOP WATCH</b>\n" + ("\n".join(
+            f"• {safe(x['symbol'])} — {safe(x['direction'])}, {x.get('score', 0)}/100"
+            for x in rows
+        ) if rows else "Поки немає кандидатів.")
+    if command in ("/long", "/short"):
+        direction = command[1:].upper()
+        rows = [x for x in setups if x.get("signal") == direction]
+        return f"🎯 <b>{direction} — підтверджені сценарії</b>\n" + ("\n".join(
+            f"• <b>{safe(x['symbol'])}</b> | вхід {price(x.get('entry_zone_low'))}–"
+            f"{price(x.get('entry_zone_high'))} | SL {price(x.get('stop_loss'))} | "
+            f"TP1 {price(x.get('take_profit_1'))} | TP2 {price(x.get('take_profit_2'))} | "
+            f"оцінка {x.get('confidence_score', '—')}/100"
+            for x in rows[:7]
+        ) if rows else "Немає підтвердженого сценарію. Не форсуємо вхід.")
+    if command == "/watchlist":
+        rows = futures.get("early_impulses", [])[:7]
+        return "⚡ <b>Радар ранніх імпульсів — WATCH</b>\n" + ("\n".join(
+            f"• {safe(x['symbol'])} — {safe(x['direction'])}, {x['score']}/100; "
+            f"24h {x['change_24h_pct']:+.2f}%; обсяг {x['volume_ratio_1h']:.2f}x"
+            for x in rows
+        ) if rows else "Немає кандидатів за поточними порогами.")
+    if command == "/stats":
+        summary = journal.get("summary", {})
+        return "📚 <b>Результати підтверджених сигналів</b>\n" + "\n".join(
+            f"{h}: TP {summary.get(h, {}).get('wins', 0)} · "
+            f"SL {summary.get(h, {}).get('stops', 0)} · "
+            f"оцінено {summary.get(h, {}).get('evaluated', 0)} · "
+            f"win rate {summary.get(h, {}).get('win_rate_pct', '—')}"
+            for h in ("1h", "4h", "12h", "24h")
+        )
+    if command == "/status":
+        generated = report.get("generated_at", "невідомо")
+        lines = [f"🕒 Останній звіт: {safe(generated)}"]
+        for m in (spot, futures):
+            deep = m.get("deep_scan", {})
+            lines.append(
+                f"{safe(m.get('market'))}: {m.get('pairs_count', 0)} пар; "
+                f"пакет {deep.get('batch_number', 0)}/{deep.get('batch_count', 0)}; "
+                f"кеш індикаторів {deep.get('cached_fresh_pairs', 0)}"
+            )
+        lines.append(f"Ліквідації: {safe(futures.get('liquidations_status', 'немає даних'))}")
+        return "\n".join(lines)
+    return "Не знаю такої команди. Надішліть /help."
+
+
+def main():
+    Path("reports").mkdir(exist_ok=True)
+    state = json.loads(STATE_PATH.read_text(encoding="utf-8")) if STATE_PATH.exists() else {"offset": 0}
+    offset = int(state.get("offset", 0))
+    report = json.loads(REPORT_PATH.read_text(encoding="utf-8")) if REPORT_PATH.exists() else {}
+    journal = json.loads(JOURNAL_PATH.read_text(encoding="utf-8")) if JOURNAL_PATH.exists() else {}
+    api("setMyCommands", {"commands": json.dumps([
+        {"command": "market", "description": "Стан ринку Spot і Futures"},
+        {"command": "top", "description": "TOP монет для спостереження"},
+        {"command": "long", "description": "Підтверджені LONG-сценарії"},
+        {"command": "short", "description": "Підтверджені SHORT-сценарії"},
+        {"command": "watchlist", "description": "Ранні імпульси WATCH"},
+        {"command": "stats", "description": "Статистика TP/SL"},
+        {"command": "status", "description": "Стан сканування"},
+        {"command": "help", "description": "Список команд"},
+    ])})
+    updates = api("getUpdates", {"offset": offset, "timeout": 0, "allowed_updates": json.dumps(["message"])})
+    processed = 0
+    for update in updates:
+        offset = max(offset, int(update["update_id"]) + 1)
+        message = update.get("message", {})
+        chat = message.get("chat", {})
+        if str(chat.get("id", "")) != CHAT_ID:
+            continue
+        text = (message.get("text") or "").strip().split()
+        if not text:
+            continue
+        command = text[0].split("@")[0].lower()
+        if command in {"/start", "/help", "/market", "/top", "/long", "/short", "/watchlist", "/stats", "/status"}:
+            send(chat["id"], build_reply(command, report, journal))
+            processed += 1
+    state["offset"] = offset
+    state["updated_at"] = report.get("generated_at")
+    STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Telegram commands polled; replies sent: {processed}; next offset: {offset}")
+
+
+if __name__ == "__main__":
+    main()
