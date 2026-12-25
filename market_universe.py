@@ -62,9 +62,11 @@ def get_json_from_any(urls, timeout=15):
     raise RuntimeError("All Binance metadata/ticker endpoints failed: " + " | ".join(errors[-5:]))
 
 def is_authoritative_exchange_metadata(source):
-    """True only when the universe came from Binance exchangeInfo metadata."""
-    text = str(source or "").lower()
-    return "exchangeinfo" in text and "unavailable" not in text and "stream" not in text
+    """True only for a successful exchangeInfo endpoint, never a stream fallback."""
+    value = str(source or "").strip().lower()
+    if not value or "stream" in value or "unavailable" in value:
+        return False
+    return "/exchangeinfo" in value or value.endswith("exchangeinfo")
 
 
 def _is_usdt_contract_symbol(symbol):
