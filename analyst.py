@@ -945,11 +945,17 @@ def build_entry_setups(futures_market, journal=None):
         if ind.get("rsi_14", 50) >= 75 or ind.get("rsi_14", 50) <= 25:
             score -= 10
         if score:
-            adaptive_direction = "LONG" if direction == "LONG WATCH" else "SHORT"
-            adaptive_score, adaptive_label, adaptive_factors, adaptive_history = adaptive_signal_rating(
-                score, adaptive_direction, symbol, ind, metrics.get(symbol, {}),
-                futures_market, journal or {}
-            )
+            if direction in ("LONG WATCH", "SHORT WATCH"):
+                adaptive_direction = "LONG" if direction == "LONG WATCH" else "SHORT"
+                adaptive_score, adaptive_label, adaptive_factors, adaptive_history = adaptive_signal_rating(
+                    score, adaptive_direction, symbol, ind, metrics.get(symbol, {}),
+                    futures_market, journal or {}
+                )
+            else:
+                adaptive_score = max(0, min(100, score))
+                adaptive_label = "Змішаний напрямок"
+                adaptive_factors = {}
+                adaptive_history = {"sample": 0, "source": "not_directional", "win_rate_pct": None}
             opportunities.append({
                 "symbol": symbol, "direction": direction,
                 "score": adaptive_score,
