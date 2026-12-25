@@ -105,7 +105,7 @@ def active_usdt_symbols(exchange_info, market_type):
 
 
 def build_market_snapshot(market_type, exchange_info, tickers):
-    """Return a complete metadata universe, preserving missing ticker rows explicitly."""
+    """Build a full universe while distinguishing 24h tickers from mark-price-only rows."""
     universe = active_usdt_symbols(exchange_info, market_type)
     ticker_map = {}
     for row in tickers:
@@ -113,21 +113,34 @@ def build_market_snapshot(market_type, exchange_info, tickers):
         if symbol not in universe:
             continue
         try:
-            change = float(row.get("priceChangePercent", row.get("P", 0)) or 0)
-            quote_volume = float(row.get("quoteVolume", row.get("q", 0)) or 0)
-            price = float(row.get("lastPrice", row.get("c", 0)) or 0)
+            if row.get("_price_only"):
+                price = float(row.get("mark_price", row.get("p", 0)) or 0)
+                if price <= 0:
+                    continue
+                change, quote_volume = 0.0, 0.0
+                status = "price_only"
+            else:
+                change = float(row.get("priceChangePercent", row.get("P", 0)) or 0)
+                quote_volume = float(row.get("quoteVolume", row.get("q", 0)) or 0)
+                price = float(row.get("lastPrice", row.get("c", 0)) or 0)
+                if price <= 0:
+                    continue
+                status = "available"
         except (TypeError, ValueError):
+            continue
+        # Prefer a complete 24h ticker over a mark-price-only supplement.
+        if symbol in ticker_map and ticker_map[symbol]["ticker_status"] == "available":
             continue
         ticker_map[symbol] = {
             "symbol": symbol,
             "change_pct": round(change, 3),
             "quote_volume_usdt": round(quote_volume, 2),
             "last_price": price,
-            "ticker_status": "available",
+            "ticker_status": status,
         }
 
-    missing = sorted(universe - set(ticker_map))
-    for symbol in missing:
+    missing_price = sorted(universe - set(ticker_map))
+    for symbol in missing_price:
         ticker_map[symbol] = {
             "symbol": symbol,
             "change_pct": 0.0,
@@ -136,12 +149,22 @@ def build_market_snapshot(market_type, exchange_info, tickers):
             "ticker_status": "missing_ticker",
         }
 
+    complete_tickers = sum(1 for item in ticker_map.values() if item["ticker_status"] == "available")
+    price_only = sum(1 for item in ticker_map.values() if item["ticker_status"] == "price_only")
+    priced = complete_tickers + price_only
     return {
         "pairs": sorted(ticker_map.values(), key=lambda x: x["quote_volume_usdt"], reverse=True),
         "universe_count": len(universe),
-        "ticker_count": len(universe) - len(missing),
-        "missing_ticker_symbols": missing,
-        "coverage_pct": round((len(universe) - len(missing)) / len(universe) * 100, 2) if universe else 0.0,
+        "ticker_count": complete_tickers,
+        "price_only_count": price_only,
+        "price_count": priced,
+        "missing_ticker_symbols": sorted(
+            symbol for symbol, item in ticker_map.items()
+            if item["ticker_status"] != "available"
+        ),
+        "missing_price_symbols": missing_price,
+        "coverage_pct": round(complete_tickers / len(universe) * 100, 2) if universe else 0.0,
+        "price_coverage_pct": round(priced / len(universe) * 100, 2) if universe else 0.0,
     }
 
 
@@ -183,8 +206,8 @@ def _load_futures_tickers_from_stream(timeout=12, capture_seconds=8):
     return _FUTURES_STREAM_TICKERS, "Binance USD-M public !ticker@arr stream (changed symbols only)"
 
 
-def _load_futures_universe_from_mark_price(timeout=12, capture_seconds=4):
-    """Discover active USD-M contracts from Binance's all-market mark-price stream."""
+def load_futures_mark_prices_from_stream(timeout=12, capture_seconds=4):
+    """Capture live mark prices for USD-M USDT contracts; these are not 24h tickers."""
     import websocket
 
     ws = websocket.create_connection(
@@ -211,18 +234,33 @@ def _load_futures_universe_from_mark_price(timeout=12, capture_seconds=4):
                 # Binance merged UM + CM arrays: st=1 is USD-M, st=2 is COIN-M.
                 if symbol_type in (2, "2") or not _is_usdt_contract_symbol(symbol):
                     continue
-                latest[symbol] = {
-                    "symbol": symbol,
-                    "status": "TRADING",
-                    "quoteAsset": "USDT",
-                    "contractType": "STREAM_ACTIVE",
-                    "stream_symbol_type": symbol_type,
-                }
+                try:
+                    mark_price = float(row.get("p") or 0)
+                except (TypeError, ValueError):
+                    continue
+                if mark_price > 0:
+                    latest[symbol] = {
+                        "symbol": symbol,
+                        "mark_price": mark_price,
+                        "_price_only": True,
+                    }
     finally:
         ws.close()
     if not latest:
-        raise RuntimeError("Binance USD-M all-market mark-price stream returned no USDT contracts")
-    return {"symbols": list(latest.values())}, (
+        raise RuntimeError("Binance USD-M mark-price stream returned no USDT mark prices")
+    return list(latest.values())
+
+
+def _load_futures_universe_from_mark_price(timeout=12, capture_seconds=4):
+    """Discover active USD-M contracts from Binance's all-market mark-price stream."""
+    marks = load_futures_mark_prices_from_stream(timeout, capture_seconds)
+    symbols = [{
+        "symbol": row["symbol"],
+        "status": "TRADING",
+        "quoteAsset": "USDT",
+        "contractType": "STREAM_ACTIVE",
+    } for row in marks]
+    return {"symbols": symbols}, (
         "Binance USD-M public !markPrice@arr@1s stream (all-market live contract discovery)"
     )
 
