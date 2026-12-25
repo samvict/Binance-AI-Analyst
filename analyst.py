@@ -585,42 +585,102 @@ def add_futures_positioning(futures_market):
 
 
 
+def latest_closed_kline(rows, now_ms=None):
+    """Return the newest fully closed Binance kline row; never accept the live candle."""
+    now_ms = int(now_ms if now_ms is not None else time.time() * 1000)
+    closed = []
+    for row in rows or []:
+        try:
+            if len(row) < 7:
+                continue
+            open_time = int(row[0])
+            close_time = int(row[6])
+            if close_time < now_ms:
+                closed.append(row)
+        except (TypeError, ValueError, IndexError):
+            continue
+    return max(closed, key=lambda row: int(row[0])) if closed else None
+
+
+def futures_15m_rest_snapshot(symbols):
+    """Fetch last closed 15m candles through public USD-M REST endpoints."""
+    endpoints = (
+        "https://fapi.binance.com/fapi/v1/klines",
+        "https://fapi1.binance.com/fapi/v1/klines",
+        "https://fapi2.binance.com/fapi/v1/klines",
+        "https://fapi3.binance.com/fapi/v1/klines",
+        "https://fapi4.binance.com/fapi/v1/klines",
+    )
+    snapshots = {}
+    errors = {}
+    for symbol in symbols:
+        last_error = None
+        for endpoint in endpoints:
+            try:
+                rows = get_json(
+                    f"{endpoint}?symbol={symbol}&interval=15m&limit=3"
+                )
+                row = latest_closed_kline(rows)
+                if row is None:
+                    last_error = "No fully closed 15m kline in REST response"
+                    continue
+                snapshots[symbol] = {
+                    "open": float(row[1]), "high": float(row[2]),
+                    "low": float(row[3]), "close": float(row[4]),
+                    "volume": float(row[5]), "is_closed": True,
+                    "candle_open_time": int(row[0]),
+                    "candle_close_time": int(row[6]),
+                    "data_source": endpoint,
+                }
+                break
+            except Exception as exc:
+                last_error = f"{type(exc).__name__}: {exc}"
+        if symbol not in snapshots and last_error:
+            errors[symbol] = last_error
+    return snapshots, errors
+
+
 def futures_15m_snapshot(symbols):
-    """Read current 15m Futures kline snapshots for selected liquid contracts."""
-    import websocket
-    streams = "/".join(f"{symbol.lower()}@kline_15m" for symbol in symbols)
+    """Prefer verified closed REST klines; use WebSocket snapshots only as WATCH fallback."""
     if not symbols:
         return {}
+    snapshots, errors = futures_15m_rest_snapshot(symbols)
+    missing = [symbol for symbol in symbols if symbol not in snapshots]
+    if not missing:
+        return snapshots
+
+    import websocket
+    streams = "/".join(f"{symbol.lower()}@kline_15m" for symbol in missing)
     ws = websocket.create_connection(
         f"wss://fstream.binance.com/stream?streams={streams}",
         timeout=10,
         origin="https://www.binance.com",
     )
-    snapshots = {}
     deadline = time.time() + 10
     try:
-        while time.time() < deadline and len(snapshots) < len(symbols):
+        while time.time() < deadline and any(symbol not in snapshots for symbol in missing):
             try:
                 payload = json.loads(ws.recv())
             except websocket.WebSocketTimeoutException:
                 continue
             row = payload.get("data", {}).get("k", {})
             symbol = row.get("s")
-            if symbol in symbols:
-                try:
-                    snapshots[symbol] = {
-                        "open": float(row["o"]),
-                        "close": float(row["c"]),
-                        "high": float(row["h"]),
-                        "low": float(row["l"]),
-                        "volume": float(row["v"]),
-                        "is_closed": bool(row["x"]),
-                        "candle_open_time": int(row["t"]),
-                    }
-                except (KeyError, TypeError, ValueError):
-                    continue
+            if symbol not in missing or symbol in snapshots:
+                continue
+            try:
+                snapshots[symbol] = {
+                    "open": float(row["o"]), "close": float(row["c"]),
+                    "high": float(row["h"]), "low": float(row["l"]),
+                    "volume": float(row["v"]), "is_closed": bool(row["x"]),
+                    "candle_open_time": int(row["t"]),
+                    "data_source": "USD-M Futures kline WebSocket",
+                }
+            except (KeyError, TypeError, ValueError):
+                continue
     finally:
         ws.close()
+    if errors:
+        snapshots["_source_errors"] = errors
     return snapshots
 
 
