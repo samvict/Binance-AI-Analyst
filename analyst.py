@@ -174,7 +174,7 @@ def futures_scan():
 
 
 def indicator_universe(market, market_type, scan_state):
-    """Rotate deep analysis through every pair in the full USDT universe."""
+    """Priority-ranked persistent queue; every listed pair gets its turn."""
     universe = market.get("all_pairs") or (
         market.get("highest_volume", []) + market.get("gainers", []) + market.get("losers", [])
     )
@@ -183,22 +183,45 @@ def indicator_universe(market, market_type, scan_state):
     if not pairs:
         market["deep_scan"] = {"total_pairs": 0, "batch_size": 0, "batch_count": 0, "batch_number": 0}
         return []
-    # Stable ordering prevents changing market ranks from skipping symbols.
-    ranked = sorted(pairs, key=lambda x: x["symbol"])
+
     limit = FUTURES_INDICATOR_LIMIT if market_type == "USD-M Futures" else INDICATOR_LIMIT
-    batch_count = (len(ranked) + limit - 1) // limit
-    cursor = int(scan_state.get(market_type, 0)) % batch_count
-    start = cursor * limit
-    selected = ranked[start:start + limit]
+    key = "rotation:" + market_type
+    state = scan_state.get(key, {})
+    if not isinstance(state, dict):
+        state = {}
+    current = {item["symbol"]: item for item in pairs}
+    queue = [s for s in state.get("queue", []) if s in current]
+    queued = set(queue)
+
+    def priority(item):
+        move = abs(float(item.get("change_pct", 0) or 0))
+        volume = max(float(item.get("quote_volume_usdt", 0) or 0), 0)
+        return move * 2.0 + min(__import__("math").log10(volume + 1), 12) * 1.5
+
+    newcomers = [item for item in pairs if item["symbol"] not in queued]
+    if not queue or int(state.get("cursor", 0)) >= len(queue):
+        queue = [item["symbol"] for item in sorted(pairs, key=lambda x: (-priority(x), x["symbol"]))]
+        state["cursor"] = 0
+        state["cycle_started_at"] = datetime.now(timezone.utc).isoformat()
+    elif newcomers:
+        newcomers.sort(key=lambda x: (-priority(x), x["symbol"]))
+        queue.extend(item["symbol"] for item in newcomers)
+
+    cursor = int(state.get("cursor", 0))
+    selected_symbols = queue[cursor:cursor + limit]
+    selected = [current[s] for s in selected_symbols if s in current]
+    batch_count = (len(queue) + limit - 1) // limit
+    state["cursor"] = cursor + len(selected_symbols)
+    state["queue"] = queue
+    scan_state[key] = state
     market["deep_scan"] = {
-        "total_pairs": len(ranked), "batch_size": len(selected),
-        "batch_count": batch_count, "batch_number": cursor + 1,
-        "coverage_pct": round(len(selected) / len(ranked) * 100, 1),
-        "selection": "stable alphabetical round-robin; all eligible symbols covered",
+        "total_pairs": len(queue), "batch_size": len(selected),
+        "batch_count": batch_count, "batch_number": cursor // limit + 1,
+        "coverage_pct": round(len(selected) / len(queue) * 100, 1),
+        "selection": "priority-ranked stable round-robin; full-universe coverage",
+        "priority_basis": "24h absolute move and quote-volume weighting",
+        "cycle_progress_pct": round(min(100, state["cursor"] / max(1, len(queue)) * 100), 1),
     }
-    scan_state[market_type] = (cursor + 1) % batch_count
-    for item in selected:
-        item.pop("_scan_priority", None)
     return selected
 
 
@@ -341,12 +364,14 @@ def calculate_market_structure(rows, current_price):
 
 
 def add_indicators(market, market_type, scan_state):
-    results = []
     errors = []
     if market_type == "Spot":
         base = "https://data-api.binance.vision/api/v3/klines"
+    cache = scan_state.setdefault("technical_cache:" + market_type, {})
+    now = datetime.now(timezone.utc)
+    selected = indicator_universe(market, market_type, scan_state)
 
-    for coin in indicator_universe(market, market_type, scan_state):
+    for coin in selected:
         symbol = coin["symbol"]
         try:
             if market_type == "Spot":
@@ -355,15 +380,14 @@ def add_indicators(market, market_type, scan_state):
             else:
                 candles = futures_archive_klines(symbol)
             indicators = calculate_indicators(candles)
-            four_hour_rows = aggregate_ohlcv(candles, 4)
-            four_hour = calculate_compact_trend(four_hour_rows, "4h")
+            four_hour = calculate_compact_trend(aggregate_ohlcv(candles, 4), "4h")
             price = float(coin.get("last_price") or indicators["close"])
-            structure = calculate_market_structure(candles, price)
-            results.append({
+            record = {
                 "symbol": symbol, **indicators,
                 "multi_timeframe": {"1h": indicators.get("trend"), "4h": four_hour},
-                "market_structure": structure,
-            })
+                "market_structure": calculate_market_structure(candles, price),
+            }
+            cache[symbol] = {"updated_at": now.isoformat(), "data": record}
         except urllib.error.HTTPError as exc:
             errors.append(f"{symbol}: HTTP {exc.code}")
         except Exception as exc:
@@ -371,10 +395,26 @@ def add_indicators(market, market_type, scan_state):
         if market_type == "Spot":
             time.sleep(0.08)
 
-    market["technical_indicators"] = results
-    market["indicators_status"] = (
-        "available" if results else
-        ("partial/unavailable: " + errors[0] if errors else "unavailable")
+    listed = {item["symbol"] for item in market.get("all_pairs", [])}
+    fresh = []
+    for symbol, entry in list(cache.items()):
+        if symbol not in listed:
+            cache.pop(symbol, None)
+            continue
+        try:
+            age = now - datetime.fromisoformat(entry["updated_at"])
+            if age > timedelta(hours=2):
+                continue
+            record = dict(entry["data"])
+            record["indicator_age_minutes"] = round(max(0, age.total_seconds() / 60), 1)
+            fresh.append(record)
+        except (KeyError, TypeError, ValueError):
+            cache.pop(symbol, None)
+    market["technical_indicators"] = fresh
+    market["deep_scan"]["cached_fresh_pairs"] = len(fresh)
+    market["deep_scan"]["cache_max_age_minutes"] = 120
+    market["indicators_status"] = "available" if fresh else (
+        "partial/unavailable: " + errors[0] if errors else "unavailable"
     )
     if errors:
         market["indicator_errors"] = errors[:5]
@@ -526,6 +566,8 @@ def futures_15m_snapshot(symbols):
     """Read current 15m Futures kline snapshots for selected liquid contracts."""
     import websocket
     streams = "/".join(f"{symbol.lower()}@kline_15m" for symbol in symbols)
+    if not symbols:
+        return {}
     ws = websocket.create_connection(
         f"wss://fstream.binance.com/stream?streams={streams}",
         timeout=10,
@@ -619,9 +661,21 @@ def calculate_signal_score(direction, rsi, volume_ratio, ema_distance_pct, candl
 
 def build_entry_setups(futures_market):
     """Create conservative setups; an unfinished 15m candle is WATCH, never an entry."""
-    coins = {item["symbol"]: item for item in futures_market.get("highest_volume", [])}
+    coins = {item["symbol"]: item for item in futures_market.get("all_pairs", [])}
     indicators = {item["symbol"]: item for item in futures_market.get("technical_indicators", [])}
-    symbols = list(indicators.keys())
+    symbols = []
+    for symbol, ind in indicators.items():
+        price = float(coins.get(symbol, {}).get("last_price") or ind.get("close", 0))
+        e20, e50, e200 = ind.get("ema_20"), ind.get("ema_50"), ind.get("ema_200")
+        rsi, volume, macd = ind.get("rsi_14", 50), ind.get("volume_vs_20h_avg", 0), ind.get("macd_histogram", 0)
+        if not all((price, e20, e50, e200)):
+            continue
+        aligned = (
+            (price > e20 > e50 > e200 and macd > 0 and 48 <= rsi <= 67)
+            or (price < e20 < e50 < e200 and macd < 0 and 33 <= rsi <= 52)
+        )
+        if aligned and volume >= 0.60 and abs(price / e20 - 1) * 100 <= 1.5:
+            symbols.append(symbol)
     try:
         candles_15m = futures_15m_snapshot(symbols)
     except Exception as exc:
@@ -794,14 +848,14 @@ def main():
     futures = futures_scan()
     add_indicators(spot, "Spot", scan_state)
     add_indicators(futures, "USD-M Futures", scan_state)
-    # Full universe is used for ranking but is not duplicated into the report.
-    spot.pop("all_pairs", None)
-    futures.pop("all_pairs", None)
-    scan_state_path.write_text(
-        json.dumps(scan_state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
     add_futures_positioning(futures)
     build_entry_setups(futures)
+    # Persist rotation cursors and the two-hour indicator cache for the next run.
+    scan_state_path.write_text(
+        json.dumps(scan_state, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
+    )
+    spot.pop("all_pairs", None)
+    futures.pop("all_pairs", None)
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source": (
@@ -812,11 +866,12 @@ def main():
         "note": (
             "The 24h scan covers every active Binance USDT pair returned by the Spot "
             "and USD-M Futures market feeds. Deep 1h/4h technical analysis rotates "
-            "through the entire eligible universe in stable batches (up to 40 Spot "
-            "and 30 Futures pairs per run); the saved cursor prevents pairs being "
-            "skipped when market rankings change. Every pair receives deep analysis "
-            "over successive scheduled runs. Futures indicators use the latest 220 available hourly candles from public daily archives. "
-            "Funding Rate is streamed live; Open Interest uses the latest available Binance public daily metrics archive snapshot and its approximate 24h change for up to 30 liquid Futures pairs. 4h trend is aggregated from available closed 1h candles; support/resistance and breakout/retest checks use rolling hourly ranges. Entry scenarios use 1h trend/indicators plus the current 15m Futures candle for the current rotating batch of up to 30 contracts. An unfinished 15m candle is WATCH only; confidence score measures technical confluence, not win probability; levels are rule-based scenarios, not guaranteed trading signals."
+            "through a priority-ranked persistent queue in batches (up to 40 Spot "
+            "and 30 Futures pairs per run). Priority uses 24h absolute movement and quote volume, "
+            "while a saved queue/cursor guarantees eventual coverage of every eligible pair. "
+            "Fresh indicators are cached across runs for up to 2 hours, so Futures setup screening "
+            "uses the full fresh cached technical universe rather than only the current batch. "
+            "Funding Rate is streamed live; Open Interest uses the latest available Binance public daily metrics archive snapshot and its approximate 24h change for up to 30 liquid Futures pairs. 4h trend is aggregated from available closed 1h candles; support/resistance and breakout/retest checks use rolling hourly ranges. Entry scenarios use fresh cached 1h indicators plus current 15m Futures confirmation for every technically aligned candidate in the cached universe. Indicators older than 2 hours are excluded from setup screening. An unfinished 15m candle is WATCH only; confidence score measures technical confluence, not win probability; levels are rule-based scenarios, not guaranteed trading signals."
         ),
     }
     Path("reports").mkdir(exist_ok=True)
