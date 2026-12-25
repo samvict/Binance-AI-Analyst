@@ -14,8 +14,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 BASE = "https://data.binance.vision/data/futures/um/daily/klines"
-LOOKBACK_DAYS = 30
-MAX_SYMBOLS = 20
+LOOKBACK_DAYS = 60
+MAX_SYMBOLS = 40
 FEE_PER_SIDE = 0.0005
 SLIPPAGE_PER_SIDE = 0.0003
 MAX_HOLD_15M_BARS = 96
