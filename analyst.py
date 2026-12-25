@@ -1078,6 +1078,19 @@ def adaptive_signal_rating(base_score, direction, symbol, ind, metric, futures_m
     return score, label, adjustments, history
 
 
+def classify_entry_setup_status(setup_count, aligned_candidates, snapshots_received, closed_15m_candles):
+    """Separate market-data failures from genuine no-signal outcomes."""
+    if setup_count:
+        return "AVAILABLE", "available"
+    if aligned_candidates <= 0:
+        return "NO_TECHNICAL_CANDIDATES", "No candidates passed the initial technical filters"
+    if snapshots_received <= 0:
+        return "DATA_UNAVAILABLE", "15m market data unavailable — entry confirmation could not be evaluated"
+    if closed_15m_candles <= 0:
+        return "WAITING_FOR_CLOSED_15M", "Waiting for a closed 15m candle — no entry confirmation yet"
+    return "NO_SETUP_CONFIRMED", "No high-quality setup confirmed by current rules"
+
+
 def build_entry_setups(futures_market, journal=None):
     """Create conservative setups; an unfinished 15m candle is WATCH, never an entry."""
     coins = {item["symbol"]: item for item in futures_market.get("all_pairs", [])}
@@ -1119,7 +1132,8 @@ def build_entry_setups(futures_market, journal=None):
     except Exception as exc:
         diagnostics["15m_feed_error"] = f"{type(exc).__name__}: {exc}"
         futures_market["entry_diagnostics"] = diagnostics
-        futures_market["entry_setups_status"] = f"15m unavailable: {type(exc).__name__}: {exc}"
+        futures_market["entry_setups_status_code"] = "DATA_UNAVAILABLE"
+        futures_market["entry_setups_status"] = f"15m market data unavailable: {type(exc).__name__}: {exc}"
         futures_market["entry_setups"] = []
         return
 
@@ -1241,9 +1255,14 @@ def build_entry_setups(futures_market, journal=None):
     diagnostics["closed_15m_candles_received"] = sum(1 for x in candles_15m.values() if x.get("is_closed"))
     diagnostics["unfinished_15m_candles_received"] = sum(1 for x in candles_15m.values() if not x.get("is_closed"))
     futures_market["entry_diagnostics"] = diagnostics
-    futures_market["entry_setups_status"] = (
-        "available" if setups else "No high-quality setup confirmed by current rules"
+    status_code, status_text = classify_entry_setup_status(
+        len(setups),
+        diagnostics["aligned_candidates"],
+        diagnostics["snapshots_received"],
+        diagnostics["closed_15m_candles_received"],
     )
+    futures_market["entry_setups_status_code"] = status_code
+    futures_market["entry_setups_status"] = status_text
 
     # Market-wide shortlist: rank liquid contracts by 1h/4h alignment,
     # momentum and volume. This is a watchlist, never an entry signal.
