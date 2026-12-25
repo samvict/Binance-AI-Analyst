@@ -108,7 +108,7 @@ def build_reply(command, report, journal, args=None):
         )
     if command == "/setups":
         rows = futures.get("entry_setups", [])[:10]
-        return "🎯 <b>Поточні сценарії Futures</b>\\n" + ("\\n".join(
+        return "🎯 <b>Поточні сценарії Futures</b>\n" + ("\n".join(
             f"• <b>{safe(x.get('symbol'))}</b> — {safe(x.get('signal'))}; "
             f"вхід {price(x.get('entry_zone_low'))}–{price(x.get('entry_zone_high'))}; "
             f"SL {price(x.get('stop_loss'))}; TP1 {price(x.get('take_profit_1'))}; "
@@ -142,10 +142,10 @@ def build_reply(command, report, journal, args=None):
         if ind:
             lines.append(f"RSI 1h {ind.get('rsi_14')}; обсяг {ind.get('volume_vs_20h_avg')}x; тренд {safe(ind.get('trend'))}; вік індикатора {ind.get('indicator_age_minutes', '—')} хв.")
         lines.append("Оцінка — технічний рейтинг, не ймовірність прибутку.")
-        return "\\n".join(lines)
+        return "\n".join(lines)
     if command == "/risk":
         if len(args) < 3:
-            return "Формат: /risk BTCUSDT 1000 1 3\\nДепозит у USDT, ризик у %, плече необов'язкове (за замовчуванням 1x)."
+            return "Формат: /risk BTCUSDT 1000 1 3\nДепозит у USDT, ризик у %, плече необов'язкове (за замовчуванням 1x)."
         symbol = args[0].upper()
         try:
             deposit, risk_pct = float(args[1]), float(args[2])
@@ -166,11 +166,11 @@ def build_reply(command, report, journal, args=None):
         notional = quantity * entry
         margin = notional / leverage
         return (
-            f"🧮 <b>Розрахунок ризику — {safe(symbol)}</b>\\n"
-            f"Депозит: {deposit:.2f} USDT · ризик: {risk_pct:.2f}% = {risk_usdt:.2f} USDT\\n"
-            f"Entry: {price(entry)} · SL: {price(stop)} · відстань: {distance:.8f}\\n"
-            f"Розмір позиції: {quantity:.8f} {safe(symbol.replace('USDT', ''))}\\n"
-            f"Номінал: {notional:.2f} USDT · орієнтовна маржа при {leverage:g}x: {margin:.2f} USDT\\n"
+            f"🧮 <b>Розрахунок ризику — {safe(symbol)}</b>\n"
+            f"Депозит: {deposit:.2f} USDT · ризик: {risk_pct:.2f}% = {risk_usdt:.2f} USDT\n"
+            f"Entry: {price(entry)} · SL: {price(stop)} · відстань: {distance:.8f}\n"
+            f"Розмір позиції: {quantity:.8f} {safe(symbol.replace('USDT', ''))}\n"
+            f"Номінал: {notional:.2f} USDT · орієнтовна маржа при {leverage:g}x: {margin:.2f} USDT\n"
             "Без комісій, прослизання та funding; плече змінює маржу, а не грошовий ризик за заданим SL."
         )
     if command == "/status":
