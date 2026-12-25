@@ -84,5 +84,5 @@ def analyze_volume_profile(rows, bins=48, value_area_pct=0.70, lookback=120):
         "vwap": round(pv_sum / total_volume, 10) if total_volume else None,
         "total_base_volume": round(total_volume, 8),
         "poc_volume_share": round(volumes[poc_index] / total_volume, 4) if total_volume else 0,
-        "note": "Approximate estimate from candle OHLCV only; not true bid/ask footprint or exchange-native volume profile.",
+        "note": "Estimated using approximate candle OHLCV allocation only; not true bid/ask footprint or exchange-native volume profile.",
     }
