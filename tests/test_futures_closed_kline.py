@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from analyst import latest_closed_kline, futures_15m_snapshot
 
@@ -33,6 +34,30 @@ class FuturesClosedKlineTests(unittest.TestCase):
         self.assertEqual(diagnostics["requested"], 0)
         self.assertEqual(diagnostics["rest_received"], 0)
         self.assertEqual(diagnostics["websocket_requested"], 0)
+
+    @patch("analyst.futures_15m_rest_snapshot", return_value=({}, {"BTCUSDT": "HTTPError: 451"}))
+    @patch("websocket.create_connection", side_effect=RuntimeError("WebSocket blocked"))
+    def test_rest_and_websocket_failures_are_returned_in_diagnostics(self, _ws, _rest):
+        snapshots, diagnostics = futures_15m_snapshot(["BTCUSDT"], include_diagnostics=True)
+        self.assertEqual(snapshots, {})
+        self.assertEqual(diagnostics["rest_error_count"], 1)
+        self.assertIn("HTTPError: 451", diagnostics["rest_error_samples"]["BTCUSDT"])
+        self.assertIn("WebSocket blocked", diagnostics["websocket_error"])
+
+    @patch("analyst.futures_15m_rest_snapshot")
+    @patch("websocket.create_connection")
+    def test_successful_rest_snapshot_skips_websocket(self, ws_connect, rest_fetch):
+        candle = {
+            "open": 100.0, "high": 102.0, "low": 99.0, "close": 101.0,
+            "volume": 12.0, "is_closed": True, "candle_open_time": 0,
+            "candle_close_time": 899999, "data_source": "test REST",
+        }
+        rest_fetch.return_value = ({"BTCUSDT": candle}, {})
+        snapshots, diagnostics = futures_15m_snapshot(["BTCUSDT"], include_diagnostics=True)
+        self.assertEqual(snapshots["BTCUSDT"]["data_source"], "test REST")
+        self.assertEqual(diagnostics["rest_received"], 1)
+        self.assertEqual(diagnostics["websocket_requested"], 0)
+        ws_connect.assert_not_called()
 
 
 if __name__ == "__main__":
