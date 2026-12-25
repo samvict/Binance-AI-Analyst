@@ -837,6 +837,119 @@ def build_entry_setups(futures_market):
         "Technical watchlist ranking, not a confirmed trading signal or win probability."
     )
 
+
+def futures_liquidation_stream(min_notional_usdt=100000, window_seconds=7):
+    """Capture unusually large forced orders from Binance's public liquidation stream."""
+    import websocket
+    ws = websocket.create_connection(
+        "wss://fstream.binance.com/market/ws/!forceOrder@arr",
+        timeout=5,
+        origin="https://www.binance.com",
+    )
+    events = {}
+    deadline = time.time() + window_seconds
+    try:
+        while time.time() < deadline:
+            try:
+                payload = json.loads(ws.recv())
+            except websocket.WebSocketTimeoutException:
+                continue
+            if isinstance(payload, dict) and "data" in payload:
+                payload = payload["data"]
+            rows = payload if isinstance(payload, list) else [payload]
+            for row in rows:
+                order = row.get("o", row) if isinstance(row, dict) else {}
+                try:
+                    symbol, side = order["s"], order["S"]
+                    price = float(order.get("ap") or order.get("p") or 0)
+                    notional = price * float(order.get("q") or 0)
+                    if not symbol.endswith("USDT") or notional < min_notional_usdt:
+                        continue
+                    kind = "LONG_LIQUIDATION" if side == "SELL" else "SHORT_LIQUIDATION"
+                    key = (symbol, kind)
+                    item = events.setdefault(key, {
+                        "symbol": symbol, "type": kind, "notional_usdt": 0.0,
+                        "orders": 0, "last_price": price,
+                    })
+                    item["notional_usdt"] += notional
+                    item["orders"] += 1
+                    item["last_price"] = price
+                except (KeyError, TypeError, ValueError):
+                    continue
+    finally:
+        ws.close()
+    result = sorted(events.values(), key=lambda x: x["notional_usdt"], reverse=True)[:20]
+    for item in result:
+        item["notional_usdt"] = round(item["notional_usdt"], 2)
+        item["last_price"] = round(item["last_price"], 10)
+    return result
+
+
+def build_early_impulses(futures_market):
+    """Rank early momentum candidates; these are WATCH items, never confirmed entries."""
+    indicators = {x.get("symbol"): x for x in futures_market.get("technical_indicators", [])}
+    metrics = {x.get("symbol"): x for x in futures_market.get("positioning_metrics", [])}
+    candidates = []
+    for ticker in futures_market.get("all_pairs", []):
+        symbol = ticker.get("symbol")
+        ind = indicators.get(symbol)
+        if not ind or ind.get("indicator_age_minutes", 999) > 120:
+            continue
+        change = float(ticker.get("change_pct", 0) or 0)
+        volume_24h = float(ticker.get("quote_volume_usdt", 0) or 0)
+        volume_ratio = float(ind.get("volume_vs_20h_avg", 0) or 0)
+        structure = ind.get("market_structure", {})
+        metric = metrics.get(symbol, {})
+        oi_change = metric.get("open_interest_change_24h_pct")
+        direction = "LONG WATCH" if change > 0 else "SHORT WATCH" if change < 0 else "NEUTRAL"
+        score, tags = 0, []
+        if abs(change) >= 3:
+            score += 20
+            tags.append("24h рух")
+        elif abs(change) >= 1.5:
+            score += 10
+            tags.append("рух набирає силу")
+        if volume_ratio >= 2:
+            score += 25
+            tags.append("обсяг 2x+")
+        elif volume_ratio >= 1.5:
+            score += 15
+            tags.append("обсяг вище норми")
+        if direction == "LONG WATCH" and structure.get("breakout_24h"):
+            score += 20
+            tags.append("пробій діапазону")
+        elif direction == "SHORT WATCH" and structure.get("breakdown_24h"):
+            score += 20
+            tags.append("пробій вниз")
+        if oi_change is not None and abs(float(oi_change)) >= 5:
+            if float(oi_change) * change > 0:
+                score += 15
+                tags.append("OI підтверджує напрямок")
+            else:
+                tags.append("OI розходиться з ціною")
+        if volume_24h < 250000:
+            score -= 20
+            tags.append("низька ліквідність")
+        if score >= 35 and direction != "NEUTRAL":
+            candidates.append({
+                "symbol": symbol, "direction": direction,
+                "score": max(0, min(100, score)),
+                "change_24h_pct": round(change, 2),
+                "volume_24h_usdt": round(volume_24h, 0),
+                "volume_ratio_1h": round(volume_ratio, 2),
+                "open_interest_change_24h_pct": oi_change,
+                "tags": tags,
+                "status": "WATCH — потрібне підтвердження на 15m; це не сигнал входу",
+            })
+    futures_market["early_impulses"] = sorted(
+        candidates, key=lambda x: x["score"], reverse=True
+    )[:12]
+    futures_market["early_impulses_note"] = (
+        "Радар використовує лише пари з актуальними кешованими індикаторами; "
+        "ранній імпульс не є підтвердженим сигналом."
+    )
+
+
 def main():
     Path("reports").mkdir(exist_ok=True)
     scan_state_path = Path("reports/scan_state.json")
@@ -849,6 +962,13 @@ def main():
     add_indicators(spot, "Spot", scan_state)
     add_indicators(futures, "USD-M Futures", scan_state)
     add_futures_positioning(futures)
+    try:
+        futures["large_liquidations"] = futures_liquidation_stream()
+        futures["liquidations_status"] = "available"
+    except Exception as exc:
+        futures["large_liquidations"] = []
+        futures["liquidations_status"] = f"unavailable: {type(exc).__name__}: {exc}"
+    build_early_impulses(futures)
     build_entry_setups(futures)
     # Persist rotation cursors and the two-hour indicator cache for the next run.
     scan_state_path.write_text(
@@ -871,7 +991,7 @@ def main():
             "while a saved queue/cursor guarantees eventual coverage of every eligible pair. "
             "Fresh indicators are cached across runs for up to 2 hours, so Futures setup screening "
             "uses the full fresh cached technical universe rather than only the current batch. "
-            "Funding Rate is streamed live; Open Interest uses the latest available Binance public daily metrics archive snapshot and its approximate 24h change for up to 30 liquid Futures pairs. 4h trend is aggregated from available closed 1h candles; support/resistance and breakout/retest checks use rolling hourly ranges. Entry scenarios use fresh cached 1h indicators plus current 15m Futures confirmation for every technically aligned candidate in the cached universe. Indicators older than 2 hours are excluded from setup screening. An unfinished 15m candle is WATCH only; confidence score measures technical confluence, not win probability; levels are rule-based scenarios, not guaranteed trading signals."
+            "Funding Rate is streamed live; Open Interest uses the latest available Binance public daily metrics archive snapshot and its approximate 24h change for up to 30 liquid Futures pairs. Large liquidations are sampled from Binance public force-order stream during each scan; the early-impulse radar ranks fresh cached technical candidates and never creates entry signals. 4h trend is aggregated from available closed 1h candles; support/resistance and breakout/retest checks use rolling hourly ranges. Entry scenarios use fresh cached 1h indicators plus current 15m Futures confirmation for every technically aligned candidate in the cached universe. Indicators older than 2 hours are excluded from setup screening. An unfinished 15m candle is WATCH only; confidence score measures technical confluence, not win probability; levels are rule-based scenarios, not guaranteed trading signals."
         ),
     }
     Path("reports").mkdir(exist_ok=True)
