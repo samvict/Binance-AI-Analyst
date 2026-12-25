@@ -1,0 +1,39 @@
+name: Binance Historical Backtest
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 2 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: binance-historical-backtest
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Run historical research benchmark
+        run: python backtest.py
+      - name: Save research report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/backtest_latest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update historical backtest report"
+            git pull --rebase -X theirs origin main
+            git push
+          fi
