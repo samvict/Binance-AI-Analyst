@@ -181,6 +181,19 @@ message = (
     f"{market_summary(futures)}\n\n"
     "🏆 <b>TOP монет для спостереження (не сигнали)</b>\n"
     + ("\n".join(opportunity_lines) if opportunity_lines else "Поки немає монет із достатньою технічною узгодженістю.")
+    + "\n\n⚡ <b>Радар ранніх імпульсів — WATCH</b>\n"
+    + ("\n".join(
+        f"• <b>{safe(x['symbol'])}</b> — {safe(x['direction'])}, {x['score']}/100; "
+        f"24h {x['change_24h_pct']:+.2f}%; обсяг {x['volume_ratio_1h']:.2f}x; "
+        f"{safe(', '.join(x.get('tags', [])))}"
+        for x in futures.get("early_impulses", [])[:4]
+    ) if futures.get("early_impulses") else "Немає ранніх імпульсів за порогами.")
+    + "\n\n🐋 <b>Великі ліквідації Futures (коротка вибірка)</b>\n"
+    + ("\n".join(
+        f"• {safe(x['symbol'])}: {'ліквідація LONG' if x['type'] == 'LONG_LIQUIDATION' else 'ліквідація SHORT'} "
+        f"≈ {x['notional_usdt']:,.0f} USDT ({x['orders']} орд.)"
+        for x in futures.get("large_liquidations", [])[:5]
+    ) if futures.get("large_liquidations") else "Великі ліквідації не зафіксовані у вікні спостереження.")
     + "\n\n📐 <b>Підтримка / опір (48h)</b>\n"
     + ("\n".join(structure_lines[:5]) if structure_lines else "Рівні поки недоступні.")
     + "\n\n" + "\n".join(performance_lines)
