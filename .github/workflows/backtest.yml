@@ -12,7 +12,7 @@ on:
         description: "Historical period in days"
         required: true
         type: choice
-        default: "30"
+        default: "90"
         options:
           - "30"
           - "60"
@@ -21,7 +21,7 @@ on:
         description: "Maximum symbols to replay"
         required: true
         type: choice
-        default: "20"
+        default: "40"
         options:
           - "20"
           - "30"
@@ -51,8 +51,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Run historical research benchmark
         env:
-          BACKTEST_LOOKBACK_DAYS: ${{ inputs.lookback_days || '30' }}
-          BACKTEST_MAX_SYMBOLS: ${{ inputs.max_symbols || '20' }}
+          BACKTEST_LOOKBACK_DAYS: ${{ inputs.lookback_days || '90' }}
+          BACKTEST_MAX_SYMBOLS: ${{ inputs.max_symbols || '40' }}
         run: python backtest.py
       - name: Save research report as workflow artifact
         uses: actions/upload-artifact@v4
