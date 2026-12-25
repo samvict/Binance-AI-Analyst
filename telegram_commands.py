@@ -105,6 +105,7 @@ def build_reply(command, report, journal, args=None):
         return "📚 <b>Результати підтверджених сигналів</b>\n" + "\n".join(
             f"{h}: TP {summary.get(h, {}).get('wins', 0)} · "
             f"SL {summary.get(h, {}).get('stops', 0)} · "
+            f"TP1+SL {summary.get(h, {}).get('partial_stopouts', 0)} · "
             f"оцінено {summary.get(h, {}).get('evaluated', 0)} · "
             f"win rate {summary.get(h, {}).get('win_rate_pct', '—')}"
             for h in ("1h", "4h", "12h", "24h")
