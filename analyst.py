@@ -15,6 +15,8 @@ from pathlib import Path
 from strategy_engine import analyze_methods
 from order_flow import add_order_flow
 from smart_money import analyze_smart_money
+from volume_profile import analyze_volume_profile
+from candle_delta import analyze_candle_delta
 from long_short_ratio import add_long_short_ratios
 
 TIMEOUT = 20
@@ -476,6 +478,8 @@ def add_indicators(market, market_type, scan_state):
                 "multi_timeframe": {"1h": indicators.get("trend"), "4h": four_hour},
                 "market_structure": calculate_market_structure(candles, price),
                 "smart_money": analyze_smart_money(candles),
+                "volume_profile": analyze_volume_profile(candles),
+                "candle_delta": analyze_candle_delta(candles),
                 "strategy_analysis": analyze_methods(candles, price),
             }
             cache[symbol] = {"updated_at": now.isoformat(), "data": record}
