@@ -48,13 +48,14 @@ def calculate_order_flow(depth, trades, previous_close=None):
                 continue
             notional = price * qty
             # m=true means buyer is maker: seller was the taker/aggressor.
-            if bool(trade.get("m")):
+            is_sell_aggressor = bool(trade.get("m"))
+            if is_sell_aggressor:
                 sell += notional
             else:
                 buy += notional
             notionals.append(notional)
             prices.append(price)
-            valid_trades.append((notional, bool(trade.get("m"))))
+            valid_trades.append((notional, is_sell_aggressor))
         except (KeyError, TypeError, ValueError):
             continue
     total = buy + sell
@@ -63,9 +64,11 @@ def calculate_order_flow(depth, trades, previous_close=None):
     large_threshold = median_trade * 5
     large_buy = sum(n for n, is_sell in valid_trades if n >= large_threshold and large_threshold > 0 and not is_sell)
     large_sell = sum(n for n, is_sell in valid_trades if n >= large_threshold and large_threshold > 0 and is_sell)
-    latest_price = prices[-1] if prices else mid
-    price_change = ((latest_price / float(previous_close) - 1) * 100
-                    if previous_close and float(previous_close) > 0 else None)
+
+    # Compare first and last prices within the same chronological aggTrades sample.
+    # Do not compare the latest trade with a current ticker price: that is not a prior close.
+    price_change = ((prices[-1] / prices[0] - 1) * 100
+                    if len(prices) >= 2 and prices[0] > 0 else None)
 
     tags = []
     if imbalance >= 0.20:
@@ -111,6 +114,7 @@ def calculate_order_flow(depth, trades, previous_close=None):
         "method_note": (
             "Top 20 visible depth levels and latest aggregate trades only. "
             "Taker flow is a sampled proxy, not exchange-wide cumulative CVD. "
+            "Sample price change compares first and last trades in the same sample. "
             "Large-trade threshold is 5x sample median, not an institutional-size label. "
             "Absorption is heuristic only."
         ),
@@ -120,7 +124,7 @@ def calculate_order_flow(depth, trades, previous_close=None):
 def fetch_symbol_order_flow(symbol, previous_close=None):
     depth = _get_json("/fapi/v1/depth", {"symbol": symbol, "limit": 100})
     trades = _get_json("/fapi/v1/aggTrades", {"symbol": symbol, "limit": 500})
-    return calculate_order_flow(depth, trades, previous_close)
+    return calculate_order_flow(depth, trades)
 
 
 def add_order_flow(futures_market, max_symbols=8):
@@ -131,7 +135,7 @@ def add_order_flow(futures_market, max_symbols=8):
         if not symbol:
             continue
         try:
-            result = fetch_symbol_order_flow(symbol, item.get("last_price"))
+            result = fetch_symbol_order_flow(symbol)
             result["symbol"] = symbol
             results.append(result)
         except Exception as exc:
