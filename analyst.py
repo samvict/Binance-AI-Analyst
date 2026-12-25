@@ -1261,13 +1261,12 @@ def main():
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source": (
-            "Binance public Spot REST + USD-M Futures market WebSocket; "
+            "Binance exchangeInfo active-universe metadata + Spot REST + USD-M Futures REST/WebSocket; "
             "Spot klines REST + USD-M Futures public daily data archives + public mark-price stream and OI endpoints"
         ),
         "markets": [spot, futures],
         "note": (
-            "The 24h scan covers every active Binance USDT pair returned by the Spot "
-            "and USD-M Futures market feeds. Deep 1h/4h technical analysis rotates "
+            "The 24h market universe is sourced from Binance exchangeInfo and filtered by TRADING status, USDT quote asset, Spot permission, and USD-M contract type. Ticker coverage and missing symbols are audited separately; missing ticker rows are never silently treated as valid prices. Deep 1h/4h technical analysis rotates "
             "through a priority-ranked persistent queue in batches (up to 40 Spot "
             "and 30 Futures pairs per run). Priority uses 24h absolute movement and quote volume, "
             "while a saved queue/cursor guarantees eventual coverage of every eligible pair. "
@@ -1284,7 +1283,8 @@ def main():
     for market in report["markets"]:
         lines += [
             f"## {market['market']}",
-            f"- USDT pairs scanned: **{market['pairs_count']}**",
+            f"- Active USDT pairs (exchange metadata): **{market['pairs_count']}**; ticker data: **{market.get('ticker_pairs_count', market['pairs_count'])}**",
+            f"- Ticker coverage: **{market.get('universe_audit', {}).get('coverage_pct', 0)}%**; missing ticker rows: **{market.get('universe_audit', {}).get('missing_ticker_count', 0)}**",
             f"- Deep technical rotation: **{market.get('deep_scan', {}).get('batch_size', 0)} / {market.get('deep_scan', {}).get('total_pairs', market['pairs_count'])}** (batch {market.get('deep_scan', {}).get('batch_number', 0)}/{market.get('deep_scan', {}).get('batch_count', 0)})",
             f"- Advancers / decliners / unchanged: **{market['advancers']} / {market['decliners']} / {market['unchanged']}**",
             f"- Average 24h change: **{market['average_change_pct']}%**",
