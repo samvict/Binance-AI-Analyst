@@ -255,6 +255,10 @@ def build_reply(command, report, journal, args=None):
                 f"кеш індикаторів {deep.get('cached_fresh_pairs', 0)}"
             )
         lines.append(f"Ліквідації: {safe(futures.get('liquidations_status', 'немає даних'))}")
+        lines.append(
+            f"Підтвердження входу: {safe(futures.get('entry_setups_status', 'не перевірено'))} "
+            f"[{safe(futures.get('entry_setups_status_code', 'UNKNOWN'))}]"
+        )
         return "\n".join(lines)
     return "Не знаю такої команди. Надішліть /help."
 
