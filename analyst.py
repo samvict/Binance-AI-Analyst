@@ -648,46 +648,66 @@ def futures_15m_rest_snapshot(symbols):
     return snapshots, errors
 
 
-def futures_15m_snapshot(symbols):
+def futures_15m_snapshot(symbols, include_diagnostics=False):
     """Prefer verified closed REST klines; use WebSocket snapshots only as WATCH fallback."""
     if not symbols:
-        return {}
+        empty = {}
+        meta = {"requested": 0, "rest_received": 0, "rest_error_count": 0,
+                "websocket_requested": 0, "websocket_received": 0}
+        return (empty, meta) if include_diagnostics else empty
+
     snapshots, errors = futures_15m_rest_snapshot(symbols)
     missing = [symbol for symbol in symbols if symbol not in snapshots]
-    if not missing:
-        return snapshots
+    meta = {
+        "requested": len(symbols),
+        "rest_received": len(snapshots),
+        "rest_error_count": len(errors),
+        "rest_error_samples": dict(list(errors.items())[:3]),
+        "websocket_requested": len(missing),
+        "websocket_received": 0,
+        "websocket_error": None,
+    }
+    if missing:
+        ws = None
+        try:
+            import websocket
+            streams = "/".join(f"{symbol.lower()}@kline_15m" for symbol in missing)
+            ws = websocket.create_connection(
+                f"wss://fstream.binance.com/stream?streams={streams}",
+                timeout=5,
+                origin="https://www.binance.com",
+            )
+            deadline = time.time() + 15
+            while time.time() < deadline and any(symbol not in snapshots for symbol in missing):
+                try:
+                    payload = json.loads(ws.recv())
+                except websocket.WebSocketTimeoutException:
+                    continue
+                row = payload.get("data", {}).get("k", {})
+                symbol = row.get("s")
+                if symbol not in missing or symbol in snapshots:
+                    continue
+                try:
+                    snapshots[symbol] = {
+                        "open": float(row["o"]), "close": float(row["c"]),
+                        "high": float(row["h"]), "low": float(row["l"]),
+                        "volume": float(row["v"]), "is_closed": bool(row["x"]),
+                        "candle_open_time": int(row["t"]),
+                        "data_source": "USD-M Futures kline WebSocket",
+                    }
+                    meta["websocket_received"] += 1
+                except (KeyError, TypeError, ValueError):
+                    continue
+        except Exception as exc:
+            meta["websocket_error"] = f"{type(exc).__name__}: {exc}"
+        finally:
+            if ws is not None:
+                try:
+                    ws.close()
+                except Exception:
+                    pass
 
-    import websocket
-    streams = "/".join(f"{symbol.lower()}@kline_15m" for symbol in missing)
-    ws = websocket.create_connection(
-        f"wss://fstream.binance.com/stream?streams={streams}",
-        timeout=10,
-        origin="https://www.binance.com",
-    )
-    deadline = time.time() + 10
-    try:
-        while time.time() < deadline and any(symbol not in snapshots for symbol in missing):
-            try:
-                payload = json.loads(ws.recv())
-            except websocket.WebSocketTimeoutException:
-                continue
-            row = payload.get("data", {}).get("k", {})
-            symbol = row.get("s")
-            if symbol not in missing or symbol in snapshots:
-                continue
-            try:
-                snapshots[symbol] = {
-                    "open": float(row["o"]), "close": float(row["c"]),
-                    "high": float(row["h"]), "low": float(row["l"]),
-                    "volume": float(row["v"]), "is_closed": bool(row["x"]),
-                    "candle_open_time": int(row["t"]),
-                    "data_source": "USD-M Futures kline WebSocket",
-                }
-            except (KeyError, TypeError, ValueError):
-                continue
-    finally:
-        ws.close()
-    return snapshots
+    return (snapshots, meta) if include_diagnostics else snapshots
 
 
 def calculate_signal_score(direction, rsi, volume_ratio, ema_distance_pct, candle, funding_pct):
@@ -936,7 +956,8 @@ def build_entry_setups(futures_market, journal=None):
         symbols.append(symbol)
     diagnostics["aligned_candidates"] = len(symbols)
     try:
-        candles_15m = futures_15m_snapshot(symbols)
+        candles_15m, feed_diagnostics = futures_15m_snapshot(symbols, include_diagnostics=True)
+        diagnostics["15m_feed"] = feed_diagnostics
     except Exception as exc:
         diagnostics["15m_feed_error"] = f"{type(exc).__name__}: {exc}"
         futures_market["entry_diagnostics"] = diagnostics
@@ -1060,6 +1081,7 @@ def build_entry_setups(futures_market, journal=None):
     futures_market["entry_setups"] = setups
     diagnostics["snapshots_received"] = len(candles_15m)
     diagnostics["closed_15m_candles_received"] = sum(1 for x in candles_15m.values() if x.get("is_closed"))
+    diagnostics["unfinished_15m_candles_received"] = sum(1 for x in candles_15m.values() if not x.get("is_closed"))
     futures_market["entry_diagnostics"] = diagnostics
     futures_market["entry_setups_status"] = (
         "available" if setups else "No high-quality setup confirmed by current rules"
