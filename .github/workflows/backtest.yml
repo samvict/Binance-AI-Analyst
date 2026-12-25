@@ -7,6 +7,25 @@ on:
       - 'tests/**'
       - '.github/workflows/backtest.yml'
   workflow_dispatch:
+    inputs:
+      lookback_days:
+        description: "Historical period in days"
+        required: true
+        type: choice
+        default: "30"
+        options:
+          - "30"
+          - "60"
+          - "90"
+      max_symbols:
+        description: "Maximum symbols to replay"
+        required: true
+        type: choice
+        default: "20"
+        options:
+          - "20"
+          - "30"
+          - "40"
   schedule:
     - cron: "15 2 * * 1"
 
@@ -20,7 +39,7 @@ concurrency:
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -31,6 +50,9 @@ jobs:
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Run historical research benchmark
+        env:
+          BACKTEST_LOOKBACK_DAYS: ${{ inputs.lookback_days || '30' }}
+          BACKTEST_MAX_SYMBOLS: ${{ inputs.max_symbols || '20' }}
         run: python backtest.py
       - name: Save research report as workflow artifact
         uses: actions/upload-artifact@v4
