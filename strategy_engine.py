@@ -191,7 +191,9 @@ def analyze_methods(rows, current_price=None):
         if item["direction"] in totals:
             totals[item["direction"]] += weights[name] * item["strength"]
     direction = "LONG" if totals["LONG"] > totals["SHORT"] else "SHORT" if totals["SHORT"] > totals["LONG"] else "NEUTRAL"
-    max_total = sum(weights.values()) * 2
+    # Normalize by family weights plus the breakout family's extra strength.
+    # Three independent ordinary confirmations should be visible as confluence.
+    max_total = sum(weights.values()) + weights["breakout"]
     score = round(max(totals.values()) / max_total * 100)
     long_votes = sum(1 for x in families.values() if x["direction"] == "LONG")
     short_votes = sum(1 for x in families.values() if x["direction"] == "SHORT")
