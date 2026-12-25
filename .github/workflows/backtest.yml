@@ -5,6 +5,7 @@ on:
     paths:
       - 'backtest.py'
       - 'tests/**'
+      - 'runner.py'
       - '.github/workflows/backtest.yml'
   workflow_dispatch:
   schedule:
@@ -28,11 +29,14 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Compile scheduler and backtest modules
+        run: python -m compileall -q runner.py backtest.py
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Run historical research benchmark
         run: python backtest.py
       - name: Save research report
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
