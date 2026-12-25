@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run Volume Profile and candle Delta tests
+      - name: Run Volume Profile tests
         run: python -m unittest discover -s tests -p 'test_volume_profile.py' -v
       - name: Run candle Delta tests
         run: python -m unittest discover -s tests -p 'test_candle_delta.py' -v
