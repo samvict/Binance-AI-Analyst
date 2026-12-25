@@ -1353,7 +1353,7 @@ def main():
                 lines += ["", "Positioning notes:"] + [f"- {e}" for e in market["positioning_errors"]]
             lines += ["", f"### Long / Short positioning ratios — {market.get('long_short_ratio_status', 'not run')}"]
             for ratio in market.get("long_short_ratio_metrics", []):
-                parts = []
+                parts = ["status: " + ratio.get("status", "unknown").upper()]
                 labels = (
                     ("global_account_long_short_ratio", "Global account L/S"),
                     ("top_trader_account_long_short_ratio", "Top-trader account L/S"),
@@ -1370,6 +1370,7 @@ def main():
                     lines.append(f"- **{ratio['symbol']}** — " + "; ".join(parts))
             if market.get("long_short_ratio_errors"):
                 lines += ["", "Long/Short ratio notes:"] + [f"- {e}" for e in market["long_short_ratio_errors"]]
+            lines.append("- Freshness threshold: 90 minutes. STALE values are historical context only and must not be interpreted as current positioning.")
             lines.append("- Account, top-trader position and taker-volume ratios are distinct; positioning context only, not a standalone signal.")
             lines += ["", f"### Order Flow snapshot — {market.get('order_flow_status', 'not run')}"]
             for flow in market.get("order_flow", []):
