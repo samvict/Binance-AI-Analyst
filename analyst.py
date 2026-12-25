@@ -1035,6 +1035,42 @@ def adaptive_signal_rating(base_score, direction, symbol, ind, metric, futures_m
     return score, label, adjustments, history
 
 
+def classify_entry_setups_status(diagnostics, setup_count):
+    """Distinguish a genuine no-setup result from missing confirmation data."""
+    aligned = int(diagnostics.get("aligned_candidates", 0) or 0)
+    feed = diagnostics.get("15m_feed", {}) or {}
+    received = int(
+        diagnostics.get("snapshots_received", feed.get("snapshots_received", 0)) or 0
+    )
+    if aligned and received == 0:
+        if setup_count:
+            return (
+                f"PARTIAL_DATA_WITH_SETUPS: {setup_count} setup(s) found, but "
+                f"15m feed missing for all {aligned} aligned candidates"
+            )
+        return (
+            f"DATA_UNAVAILABLE: Binance USD-M Futures 15m feed unavailable "
+            f"for {aligned} aligned candidates; no entry decision can be made"
+        )
+    if aligned and received < aligned:
+        missing = aligned - received
+        if setup_count:
+            return (
+                f"PARTIAL_DATA_WITH_SETUPS: {setup_count} setup(s) found, but "
+                f"15m feed missing for {missing} of {aligned} aligned candidates"
+            )
+        return (
+            f"PARTIAL_DATA: Binance USD-M Futures 15m feed missing for "
+            f"{missing} of {aligned} aligned candidates; remaining candidates "
+            f"were not evaluated"
+        )
+    if setup_count:
+        return "available"
+    if aligned == 0:
+        return "No aligned technical candidates; no entry setup to confirm"
+    return "No high-quality setup confirmed by current rules"
+
+
 def build_entry_setups(futures_market, journal=None):
     """Create conservative setups; an unfinished 15m candle is WATCH, never an entry."""
     coins = {item["symbol"]: item for item in futures_market.get("all_pairs", [])}
@@ -1198,8 +1234,8 @@ def build_entry_setups(futures_market, journal=None):
     diagnostics["closed_15m_candles_received"] = sum(1 for x in candles_15m.values() if x.get("is_closed"))
     diagnostics["unfinished_15m_candles_received"] = sum(1 for x in candles_15m.values() if not x.get("is_closed"))
     futures_market["entry_diagnostics"] = diagnostics
-    futures_market["entry_setups_status"] = (
-        "available" if setups else "No high-quality setup confirmed by current rules"
+    futures_market["entry_setups_status"] = classify_entry_setups_status(
+        diagnostics, len(setups)
     )
 
     # Market-wide shortlist: rank liquid contracts by 1h/4h alignment,

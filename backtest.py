@@ -7,6 +7,7 @@ Uses closed 1h + 15m candles, next-15m-open entries, EMA50 stop and staged
 import csv
 import io
 import json
+import os
 import urllib.request
 import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -14,8 +15,12 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 BASE = "https://data.binance.vision/data/futures/um/daily/klines"
-LOOKBACK_DAYS = 30
-MAX_SYMBOLS = 20
+LOOKBACK_DAYS = int(os.getenv("BACKTEST_LOOKBACK_DAYS", "30"))
+MAX_SYMBOLS = int(os.getenv("BACKTEST_MAX_SYMBOLS", "20"))
+if not 7 <= LOOKBACK_DAYS <= 180:
+    raise ValueError("BACKTEST_LOOKBACK_DAYS must be between 7 and 180")
+if not 10 <= MAX_SYMBOLS <= 100:
+    raise ValueError("BACKTEST_MAX_SYMBOLS must be between 10 and 100")
 FEE_PER_SIDE = 0.0005
 SLIPPAGE_PER_SIDE = 0.0003
 MAX_HOLD_15M_BARS = 96
@@ -285,8 +290,14 @@ def run_backtest():
         hourly, quarter = history[(symbol, "1h")], history[(symbol, "15m")]
         trades = simulate_symbol(symbol, hourly, quarter)
         all_trades.extend(trades)
+        expected_1h = LOOKBACK_DAYS * 24
+        expected_15m = LOOKBACK_DAYS * 96
         coverage[symbol] = {
             "candles_1h": len(hourly), "candles_15m": len(quarter),
+            "coverage_1h_pct": round(min(100, len(hourly) / expected_1h * 100), 2),
+            "coverage_15m_pct": round(min(100, len(quarter) / expected_15m * 100), 2),
+            "history_start_utc": datetime.fromtimestamp(int(hourly[0][0]) / 1000, timezone.utc).isoformat() if hourly else None,
+            "history_end_utc": datetime.fromtimestamp(int(hourly[-1][0]) / 1000, timezone.utc).isoformat() if hourly else None,
             "missing_daily_archives": missing[symbol], "trades": len(trades),
         }
     all_trades.sort(key=lambda t: t["entry_time"])
@@ -310,6 +321,18 @@ def run_backtest():
         for symbol in symbols if any(t["symbol"] == symbol for t in all_trades)
     }
     oos_metrics = metrics(test)
+    oos_by_direction = {
+        side: metrics([t for t in test if t["direction"] == side])
+        for side in ("LONG", "SHORT")
+    }
+    oos_by_symbol = {
+        symbol: metrics([t for t in test if t["symbol"] == symbol])
+        for symbol in symbols if any(t["symbol"] == symbol for t in test)
+    }
+    train_by_direction = {
+        side: metrics([t for t in train if t["direction"] == side])
+        for side in ("LONG", "SHORT")
+    }
     if len(test) < MIN_OOS_TRADES:
         oos_status = "INSUFFICIENT_SAMPLE"
         verdict = "INSUFFICIENT_OUT_OF_SAMPLE_SAMPLE"
@@ -355,7 +378,7 @@ def run_backtest():
         "trade_log": all_trades[-500:],
         "limitations": [
             "Replays the core 1h and 15m entry filters, but not adaptive scores, 4h regime weighting, BTC regime, breadth, OI, funding vetoes or all scanner gates.",
-            "Universe is limited to up to 20 symbols in the current report's technical/liquid subsets, not all historical Binance contracts.",
+            "Universe is limited to up to the configured symbol count from the latest report technical/liquid subsets, not all historical Binance contracts.",
             "Current-symbol selection creates survivorship and selection bias.",
             "Funding is excluded; fees and slippage are fixed assumptions.",
             "Partial TP execution assumes 50/50 exits at exact target prices; real fills can differ.",
