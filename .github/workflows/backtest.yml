@@ -33,6 +33,7 @@ jobs:
       - name: Run historical research benchmark
         run: python backtest.py
       - name: Save research report
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
