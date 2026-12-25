@@ -154,6 +154,7 @@ def main():
             continue
         price = float(price)
         direction = signal.get("direction")
+        had_lifecycle_state = "lifecycle" in signal
         old_status = signal.get("lifecycle", "ACTIVE")
         if old_status in ("TP2_PRICE_TOUCHED", "SL_PRICE_TOUCHED"):
             continue
@@ -190,11 +191,12 @@ def main():
         if status != old_status:
             signal["lifecycle"] = status
             signal["lifecycle_updated_at"] = datetime.now(timezone.utc).isoformat()
-            lifecycle_changes.append({
-                "id": signal.get("id"), "symbol": signal.get("symbol"),
-                "direction": direction, "from": old_status, "to": status,
-                "price": price,
-            })
+            if had_lifecycle_state:
+                lifecycle_changes.append({
+                    "id": signal.get("id"), "symbol": signal.get("symbol"),
+                    "direction": direction, "from": old_status, "to": status,
+                    "price": price,
+                })
 
     state["lifecycle_changes"] = lifecycle_changes
     now = datetime.now(timezone.utc)
