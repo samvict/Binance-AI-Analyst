@@ -1,9 +1,15 @@
 import unittest
 
-from market_universe import active_usdt_symbols, build_market_snapshot
+from market_universe import active_usdt_symbols, build_market_snapshot, _is_usdt_contract_symbol
 
 
 class MarketUniverseTests(unittest.TestCase):
+    def test_usdt_symbol_parser_accepts_perpetual_and_dated_symbols_only(self):
+        self.assertTrue(_is_usdt_contract_symbol("BTCUSDT"))
+        self.assertTrue(_is_usdt_contract_symbol("ETHUSDT_260626"))
+        self.assertFalse(_is_usdt_contract_symbol("BTCUSD_PERP"))
+        self.assertFalse(_is_usdt_contract_symbol("ETHUSDT_OLD"))
+
     def test_spot_uses_trading_status_quote_asset_and_spot_permission(self):
         info = {"symbols": [
             {"symbol": "BTCUSDT", "status": "TRADING", "quoteAsset": "USDT", "isSpotTradingAllowed": True},
