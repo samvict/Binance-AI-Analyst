@@ -401,7 +401,11 @@ def add_indicators(market, market_type, scan_state):
         if market_type == "Spot":
             time.sleep(0.08)
 
-    listed = {item["symbol"] for item in market.get("all_pairs", [])}
+    latest_prices = {
+        item["symbol"]: float(item.get("last_price") or 0)
+        for item in market.get("all_pairs", [])
+    }
+    listed = set(latest_prices)
     fresh = []
     for symbol, entry in list(cache.items()):
         if symbol not in listed:
@@ -412,6 +416,8 @@ def add_indicators(market, market_type, scan_state):
             if age > timedelta(hours=2):
                 continue
             record = dict(entry["data"])
+            if latest_prices.get(symbol, 0) > 0:
+                record["last_price"] = latest_prices[symbol]
             record["indicator_age_minutes"] = round(max(0, age.total_seconds() / 60), 1)
             fresh.append(record)
         except (KeyError, TypeError, ValueError):
