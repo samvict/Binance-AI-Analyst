@@ -12,6 +12,7 @@ CHAT_ID = str(os.environ["TELEGRAM_CHAT_ID"])
 STATE_PATH = Path("reports/bot_commands_state.json")
 REPORT_PATH = Path("reports/latest.json")
 JOURNAL_PATH = Path("reports/signal_journal.json")
+BACKTEST_PATH = Path("reports/backtest_latest.json")
 API = f"https://api.telegram.org/bot{TOKEN}/"
 
 
@@ -59,7 +60,8 @@ def build_reply(command, report, journal, args=None):
             "/watchlist або /early — ранні імпульси (WATCH)\n"
             "/best — найкращі можливості ринку\n"
             "/setups — поточні сценарії\n"
-            "/performance — статистика результатів\n"
+            "/performance — статистика результатів живих сигналів\n"
+            "/backtest — історичний тест правил входу\n"
             "/explain SYMBOL — пояснення оцінки\n"
             "/risk SYMBOL ДЕПОЗИТ РИЗИК% [ПЛЕЧЕ] — розмір позиції\n"
             "/status — стан останнього сканування"
@@ -105,6 +107,31 @@ def build_reply(command, report, journal, args=None):
             f"оцінено {summary.get(h, {}).get('evaluated', 0)} · "
             f"win rate {summary.get(h, {}).get('win_rate_pct', '—')}"
             for h in ("1h", "4h", "12h", "24h")
+        )
+    if command == "/backtest":
+        if not BACKTEST_PATH.exists():
+            return "🧪 Історичний тест ще не сформував звіт. Спробуйте пізніше."
+        try:
+            bt = json.loads(BACKTEST_PATH.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return "Не вдалося прочитати звіт історичного тесту."
+        wf = bt.get("walk_forward", {})
+        oos = wf.get("out_of_sample", {})
+        stress = wf.get("out_of_sample_double_cost_stress", {})
+        allp = bt.get("all_period", {})
+        def metric(data, key, suffix=""):
+            value = data.get(key)
+            return "—" if value is None else f"{value}{suffix}"
+        return (
+            "🧪 <b>Історичний тест core LONG/SHORT правил</b>\\n"
+            f"Період: {bt.get('lookback_days', '—')} днів · символів: {bt.get('symbols_requested', 0)}\\n"
+            f"Угод: {allp.get('trades', 0)} · win rate: {metric(allp, 'win_rate_pct', '%')}\\n"
+            f"Очікування: {metric(allp, 'expectancy_r', ' R')} · PF: {metric(allp, 'profit_factor')}\\n"
+            f"<b>Out-of-sample:</b> {oos.get('trades', 0)} угод · win rate {metric(oos, 'win_rate_pct', '%')} · "
+            f"expectancy {metric(oos, 'expectancy_r', ' R')} · PF {metric(oos, 'profit_factor')}\\n"
+            f"Стрес 2x витрат: expectancy {metric(stress, 'expectancy_r', ' R')} · PF {metric(stress, 'profit_factor')}\\n"
+            f"Статус: {safe(wf.get('status', 'невідомо'))}\\n"
+            "Не є прогнозом прибутку: funding не врахований, вибірка обмежена, адаптивний рейтинг окремо не перевірений."
         )
     if command == "/setups":
         rows = futures.get("entry_setups", [])[:10]
@@ -203,7 +230,8 @@ def main():
         {"command": "best", "description": "Найкращі можливості ринку"},
         {"command": "early", "description": "Ранні імпульси WATCH"},
         {"command": "setups", "description": "Поточні сценарії входу"},
-        {"command": "performance", "description": "Статистика результатів"},
+        {"command": "performance", "description": "Статистика результатів живих сигналів"},
+        {"command": "backtest", "description": "Історичний тест правил входу"},
         {"command": "explain", "description": "Пояснення оцінки монети"},
         {"command": "risk", "description": "Розрахунок розміру позиції"},
         {"command": "stats", "description": "Статистика TP/SL"},
@@ -225,7 +253,7 @@ def main():
         args = text[1:]
         if command in {"/start", "/help", "/market", "/top", "/best", "/long", "/short",
                        "/watchlist", "/early", "/setups", "/stats", "/performance",
-                       "/explain", "/risk", "/status"}:
+                       "/explain", "/risk", "/status", "/backtest"}:
             send(chat["id"], build_reply(command, report, journal, args))
             processed += 1
     state["offset"] = offset
