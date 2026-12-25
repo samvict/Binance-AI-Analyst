@@ -360,7 +360,7 @@ def run_backtest():
         "trade_log": all_trades[-500:],
         "limitations": [
             "Replays the core 1h and 15m entry filters, but not adaptive scores, 4h regime weighting, BTC regime, breadth, OI, funding vetoes or all scanner gates.",
-            "Universe is limited to up to 20 symbols in the current report's technical/liquid subsets, not all historical Binance contracts.",
+            "Universe is limited to up to the configured symbol count from the latest report technical/liquid subsets, not all historical Binance contracts.",
             "Current-symbol selection creates survivorship and selection bias.",
             "Funding is excluded; fees and slippage are fixed assumptions.",
             "Partial TP execution assumes 50/50 exits at exact target prices; real fills can differ.",
