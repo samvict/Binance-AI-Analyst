@@ -35,8 +35,14 @@ jobs:
       - name: Scan Binance markets
         run: python analyst.py
 
-      - name: Track confirmed signal outcomes
+      - name: Track confirmed signal outcomes and lifecycle
         run: python signal_tracker.py
+
+      - name: Notify signal lifecycle changes
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python telegram_lifecycle.py
 
       - name: Process Telegram bot commands
         env:
@@ -63,6 +69,7 @@ jobs:
           git add reports/latest.json reports/latest.md reports/signal_journal.json reports/scan_state.json
           if [ -f reports/bot_commands_state.json ]; then git add reports/bot_commands_state.json; fi
           if [ -f reports/alert_state.json ]; then git add reports/alert_state.json; fi
+          if [ -f reports/lifecycle_alert_state.json ]; then git add reports/lifecycle_alert_state.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Update Binance market snapshot"
             git pull --rebase -X theirs origin main
