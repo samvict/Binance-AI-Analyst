@@ -33,12 +33,30 @@ jobs:
       - name: Run historical research benchmark
         run: python backtest.py
       - name: Save research report
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
+          # Guard again inside the shell so PR-branch runs can never write to main.
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "Not running on main; skipping report commit."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add reports/backtest_latest.json
           if ! git diff --cached --quiet; then
             git commit -m "Update historical backtest report"
-            git pull --rebase -X theirs origin main
-            git push
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase -X theirs origin/main
+              if git push origin HEAD:main; then
+                echo "Backtest report pushed successfully."
+                break
+              fi
+              if [ "$attempt" -eq 5 ]; then
+                echo "Could not push backtest report to main after 5 attempts."
+                exit 1
+              fi
+              echo "Main advanced during push; retrying after fetching latest main..."
+              sleep 3
+            done
           fi
