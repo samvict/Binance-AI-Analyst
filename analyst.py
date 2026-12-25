@@ -1202,6 +1202,7 @@ def main():
         futures["large_liquidations"] = []
         futures["liquidations_status"] = f"unavailable: {type(exc).__name__}: {exc}"
     build_early_impulses(futures)
+    build_manipulation_watch(spot)
     build_manipulation_watch(futures)
     try:
         journal = json.loads(Path("reports/signal_journal.json").read_text(encoding="utf-8"))
