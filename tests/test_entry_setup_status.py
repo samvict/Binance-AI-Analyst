@@ -22,6 +22,16 @@ class EntrySetupStatusTests(unittest.TestCase):
         self.assertTrue(status.startswith("PARTIAL_DATA:"))
         self.assertIn("1 of 3", status)
 
+    def test_partial_feed_is_visible_even_when_some_setups_exist(self):
+        diagnostics = {
+            "aligned_candidates": 3,
+            "snapshots_received": 2,
+            "15m_feed": {"snapshots_received": 2},
+        }
+        status = classify_entry_setups_status(diagnostics, 1)
+        self.assertTrue(status.startswith("PARTIAL_DATA_WITH_SETUPS:"))
+        self.assertIn("1 of 3", status)
+
     def test_reports_available_when_setup_exists(self):
         self.assertEqual(
             classify_entry_setups_status({"aligned_candidates": 3}, 1),
