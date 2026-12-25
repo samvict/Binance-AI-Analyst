@@ -1,0 +1,81 @@
+name: Binance Analyst Watchdog
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: binance-analyst-watchdog
+  cancel-in-progress: false
+
+jobs:
+  check-market-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check latest successful market scan
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          curl -fsSL \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/market-scan.yml/runs?per_page=30" \
+            -o /tmp/runs.json
+
+          python - <<'PY'
+          import json, os, sys
+          from datetime import datetime, timezone
+
+          with open("/tmp/runs.json", encoding="utf-8") as f:
+              runs = json.load(f).get("workflow_runs", [])
+
+          successful = [
+              r for r in runs
+              if r.get("conclusion") == "success"
+              and r.get("status") == "completed"
+          ]
+          if not successful:
+              age_minutes = 10**9
+              latest_text = "успішних запусків ще немає"
+          else:
+              latest = max(successful, key=lambda r: r["created_at"])
+              stamp = datetime.fromisoformat(latest["created_at"].replace("Z", "+00:00"))
+              age_minutes = int((datetime.now(timezone.utc) - stamp).total_seconds() / 60)
+              latest_text = stamp.strftime("%Y-%m-%d %H:%M UTC")
+
+          print(f"Останній успішний скан: {latest_text}; вік: {age_minutes} хв.")
+          if age_minutes <= 20:
+              print("Сканер працює в межах контрольного інтервалу.")
+              sys.exit(0)
+
+          import urllib.parse, urllib.request
+          token = os.environ["TELEGRAM_BOT_TOKEN"]
+          chat_id = os.environ["TELEGRAM_CHAT_ID"]
+          message = (
+              "⚠️ Binance AI Analyst — ПОПЕРЕДЖЕННЯ\n"
+              f"Останній успішний скан: {latest_text}.\n"
+              f"Минуло приблизно {age_minutes} хвилин без успішного сканування.\n"
+              "Перевіряюча задача виявила затримку. Відкрий GitHub Actions для деталей."
+          )
+          data = urllib.parse.urlencode({"chat_id": chat_id, "text": message}).encode()
+          request = urllib.request.Request(
+              f"https://api.telegram.org/bot{token}/sendMessage",
+              data=data,
+              method="POST",
+          )
+          with urllib.request.urlopen(request, timeout=15) as response:
+              result = json.loads(response.read().decode())
+          if not result.get("ok"):
+              raise RuntimeError("Telegram did not confirm the watchdog alert.")
+          print("Попередження надіслано в Telegram.")
+          PY
