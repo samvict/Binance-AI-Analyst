@@ -63,7 +63,8 @@ def get_json_from_any(urls, timeout=15):
 
 def is_authoritative_exchange_metadata(source):
     """True only when the universe came from Binance exchangeInfo metadata."""
-    return "exchangeInfo" in str(source or "")
+    text = str(source or "").lower()
+    return "exchangeinfo" in text and "unavailable" not in text and "stream" not in text
 
 
 def _is_usdt_contract_symbol(symbol):
