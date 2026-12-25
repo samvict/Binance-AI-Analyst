@@ -2,7 +2,8 @@ import json
 import unittest
 from unittest.mock import Mock, patch
 
-from analyst import (\n    latest_closed_kline, futures_15m_snapshot, futures_archive_klines_batch,\n    futures_ws_single_kline, futures_15m_rest_snapshot,\n)
+from analyst import (
+    latest_closed_kline, futures_15m_snapshot, futures_archive_klines_batch,\n    futures_ws_single_kline, futures_15m_rest_snapshot,\n)
 
 
 class FuturesClosedKlineTests(unittest.TestCase):
