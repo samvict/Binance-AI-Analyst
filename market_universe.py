@@ -49,10 +49,8 @@ def active_usdt_symbols(exchange_info, market_type):
         symbol = str(item.get("symbol", "")).upper()
         if item.get("status") != "TRADING" or item.get("quoteAsset") != "USDT":
             continue
-        if not symbol.endswith("USDT"):
-            continue
         if market_type == "Spot":
-            if item.get("isSpotTradingAllowed") is False:
+            if not symbol.endswith("USDT") or item.get("isSpotTradingAllowed") is False:
                 continue
         elif market_type == "USD-M Futures":
             if item.get("contractType") not in (
