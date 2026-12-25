@@ -679,8 +679,47 @@ def futures_15m_rest_snapshot(symbols):
     return snapshots, errors
 
 
+def futures_ws_single_kline(symbol, timeout_seconds=6):
+    """Read one Futures kline stream as a fallback when combined streams are silent."""
+    import websocket
+
+    ws = None
+    try:
+        ws = websocket.create_connection(
+            f"wss://fstream.binance.com/ws/{symbol.lower()}@kline_15m",
+            timeout=5,
+            origin="https://www.binance.com",
+        )
+        deadline = time.time() + timeout_seconds
+        while time.time() < deadline:
+            try:
+                payload = json.loads(ws.recv())
+            except websocket.WebSocketTimeoutException:
+                continue
+            row = payload.get("k", {}) if isinstance(payload, dict) else {}
+            if row.get("s") != symbol:
+                continue
+            return {
+                "open": float(row["o"]), "close": float(row["c"]),
+                "high": float(row["h"]), "low": float(row["l"]),
+                "volume": float(row["v"]), "is_closed": bool(row["x"]),
+                "candle_open_time": int(row["t"]),
+                "candle_close_time": int(row["T"]),
+                "data_source": "USD-M Futures single-symbol kline WebSocket",
+            }, None
+        return None, "No kline message received before single-stream timeout"
+    except Exception as exc:
+        return None, f"{type(exc).__name__}: {exc}"
+    finally:
+        if ws is not None:
+            try:
+                ws.close()
+            except Exception:
+                pass
+
+
 def futures_15m_snapshot(symbols, include_diagnostics=False):
-    """Prefer verified closed REST klines; use WebSocket snapshots only as WATCH fallback."""
+    """Prefer closed REST klines, then combined and per-symbol Futures WebSocket streams."""
     if not symbols:
         empty = {}
         meta = {"requested": 0, "rest_received": 0, "rest_error_count": 0,
@@ -696,7 +735,10 @@ def futures_15m_snapshot(symbols, include_diagnostics=False):
         "rest_error_samples": dict(list(errors.items())[:3]),
         "websocket_requested": len(missing),
         "websocket_received": 0,
+        "websocket_messages_received": 0,
         "websocket_error": None,
+        "single_stream_fallback_received": 0,
+        "single_stream_fallback_errors": {},
     }
     if missing:
         ws = None
@@ -708,12 +750,14 @@ def futures_15m_snapshot(symbols, include_diagnostics=False):
                 timeout=5,
                 origin="https://www.binance.com",
             )
-            deadline = time.time() + 15
+            deadline = time.time() + 8
             while time.time() < deadline and any(symbol not in snapshots for symbol in missing):
                 try:
-                    payload = json.loads(ws.recv())
+                    raw = ws.recv()
                 except websocket.WebSocketTimeoutException:
                     continue
+                meta["websocket_messages_received"] += 1
+                payload = json.loads(raw)
                 row = payload.get("data", {}).get("k", {})
                 symbol = row.get("s")
                 if symbol not in missing or symbol in snapshots:
@@ -724,7 +768,8 @@ def futures_15m_snapshot(symbols, include_diagnostics=False):
                         "high": float(row["h"]), "low": float(row["l"]),
                         "volume": float(row["v"]), "is_closed": bool(row["x"]),
                         "candle_open_time": int(row["t"]),
-                        "data_source": "USD-M Futures kline WebSocket",
+                        "candle_close_time": int(row["T"]),
+                        "data_source": "USD-M Futures combined kline WebSocket",
                     }
                     meta["websocket_received"] += 1
                 except (KeyError, TypeError, ValueError):
@@ -737,6 +782,34 @@ def futures_15m_snapshot(symbols, include_diagnostics=False):
                     ws.close()
                 except Exception:
                     pass
+
+        # Some network paths accept combined-stream connections but never deliver
+        # frames. Retry missing symbols over independent stream connections in parallel.
+        still_missing = [symbol for symbol in missing if symbol not in snapshots]
+        if still_missing:
+            with ThreadPoolExecutor(max_workers=min(8, len(still_missing))) as pool:
+                jobs = {
+                    pool.submit(futures_ws_single_kline, symbol): symbol
+                    for symbol in still_missing
+                }
+                for job in as_completed(jobs):
+                    symbol = jobs[job]
+                    try:
+                        snapshot, error = job.result()
+                    except Exception as exc:
+                        snapshot, error = None, f"{type(exc).__name__}: {exc}"
+                    if snapshot:
+                        snapshots[symbol] = snapshot
+                        meta["single_stream_fallback_received"] += 1
+                    elif error:
+                        meta["single_stream_fallback_errors"][symbol] = error
+
+        meta["websocket_received"] += meta["single_stream_fallback_received"]
+        if meta["websocket_received"] == 0 and not meta["websocket_error"]:
+            meta["websocket_error"] = (
+                "Connected to combined stream but received no usable kline frames; "
+                "single-symbol fallbacks also returned no candles"
+            )
 
     return (snapshots, meta) if include_diagnostics else snapshots
 
