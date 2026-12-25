@@ -1,8 +1,11 @@
 name: Binance Market Scan Watchdog
 
 on:
+  push:
+    paths:
+      - ".github/workflows/market-scan-watchdog.yml"
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "2,7,12,17,22,27,32,37,42,47,52,57 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -16,6 +19,7 @@ concurrency:
 jobs:
   ensure-scan:
     runs-on: ubuntu-latest
+    timeout-minutes: 3
     steps:
       - name: Check recent market scans and dispatch only when stale
         env:
