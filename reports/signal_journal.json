@@ -1,12 +1,13 @@
 {
   "version": 1,
   "signals": [],
-  "updated_at": "2026-12-25T12:26:24.436749+00:00",
+  "updated_at": "2026-12-25T12:53:56.743417+00:00",
   "summary": {
     "1h": {
       "evaluated": 0,
       "wins": 0,
       "stops": 0,
+      "partial_tp1_then_stop": 0,
       "open": 0,
       "win_rate_pct": null
     },
@@ -14,6 +15,7 @@
       "evaluated": 0,
       "wins": 0,
       "stops": 0,
+      "partial_tp1_then_stop": 0,
       "open": 0,
       "win_rate_pct": null
     },
@@ -21,6 +23,7 @@
       "evaluated": 0,
       "wins": 0,
       "stops": 0,
+      "partial_tp1_then_stop": 0,
       "open": 0,
       "win_rate_pct": null
     },
@@ -28,6 +31,7 @@
       "evaluated": 0,
       "wins": 0,
       "stops": 0,
+      "partial_tp1_then_stop": 0,
       "open": 0,
       "win_rate_pct": null
     }
