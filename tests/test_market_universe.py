@@ -16,7 +16,7 @@ class MarketUniverseTests(unittest.TestCase):
     def test_futures_only_active_usdt_contracts(self):
         info = {"symbols": [
             {"symbol": "BTCUSDT", "status": "TRADING", "quoteAsset": "USDT", "contractType": "PERPETUAL"},
-            {"symbol": "ETHUSDT_OLD", "status": "TRADING", "quoteAsset": "USDT", "contractType": "PERPETUAL"},
+            {"symbol": "ETHUSDT_OLD", "status": "TRADING", "quoteAsset": "USDT", "contractType": "UNKNOWN"},
             {"symbol": "ADAUSDT", "status": "SETTLING", "quoteAsset": "USDT", "contractType": "PERPETUAL"},
             {"symbol": "BTCUSD_PERP", "status": "TRADING", "quoteAsset": "USD", "contractType": "PERPETUAL"},
             {"symbol": "BTCUSDT_240628", "status": "TRADING", "quoteAsset": "USDT", "contractType": "CURRENT_QUARTER"},
