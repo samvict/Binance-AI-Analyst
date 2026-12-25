@@ -120,7 +120,7 @@ def calculate_order_flow(depth, trades, previous_close=None):
     }
 
 
-def fetch_symbol_order_flow_websocket(symbol, sample_seconds=2.5):
+def fetch_symbol_order_flow_websocket(symbol, sample_seconds=8.0):
     """Sample Binance's routed public depth and market aggTrade streams."""
     import websocket
 
@@ -159,8 +159,11 @@ def fetch_symbol_order_flow_websocket(symbol, sample_seconds=2.5):
         if not depth:
             raise RuntimeError("WebSocket returned no valid partial depth snapshot")
         trades.sort(key=lambda item: item.get("T", 0))
-        if len(trades) < 2:
-            raise RuntimeError(f"WebSocket returned only {len(trades)} aggregate trade(s)")
+        if len(trades) < 10:
+            raise RuntimeError(
+                f"WebSocket sample too thin: {len(trades)} aggregate trades in "
+                f"{sample_seconds:.1f}s (minimum 10)"
+            )
         result = calculate_order_flow(depth, trades)
         result["data_source"] = "Binance USD-M public WebSocket (depth20@100ms + aggTrade)"
         result["sample_window_seconds"] = sample_seconds
