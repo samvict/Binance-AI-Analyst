@@ -39,6 +39,17 @@ jobs:
           git add reports/backtest_latest.json
           if ! git diff --cached --quiet; then
             git commit -m "Update historical backtest report"
-            git pull --rebase -X theirs origin main
-            git push
+            for attempt in 1 2 3; do
+              git pull --rebase -X theirs origin main
+              if git push; then
+                echo "Backtest report pushed successfully."
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "Could not push backtest report after 3 attempts."
+                exit 1
+              fi
+              echo "Push raced with another commit; retrying..."
+              sleep 2
+            done
           fi
