@@ -872,6 +872,8 @@ def build_entry_setups(futures_market, journal=None):
     try:
         candles_15m = futures_15m_snapshot(symbols)
     except Exception as exc:
+        diagnostics["15m_feed_error"] = f"{type(exc).__name__}: {exc}"
+        futures_market["entry_diagnostics"] = diagnostics
         futures_market["entry_setups_status"] = f"15m unavailable: {type(exc).__name__}: {exc}"
         futures_market["entry_setups"] = []
         return
@@ -1420,6 +1422,9 @@ def main():
                     lines.append("  - " + "; ".join(flow["tags"]))
             if market.get("order_flow_errors"):
                 lines += ["", "Order Flow notes:"] + [f"- {e}" for e in market["order_flow_errors"]]
+            if market.get("entry_diagnostics"):
+                lines += ["", "### Entry filter diagnostics"]
+                lines += [f"- {key}: {value}" for key, value in market["entry_diagnostics"].items()]
             lines += ["", f"### Entry setups — {market.get('entry_setups_status', 'not run')}"]
             for setup in market.get("entry_setups", []):
                 lines.append(
