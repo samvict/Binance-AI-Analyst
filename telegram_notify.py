@@ -234,6 +234,15 @@ message = (
     + "\n\n📐 <b>Підтримка / опір (48h)</b>\n"
     + ("\n".join(structure_lines[:5]) if structure_lines else "Рівні поки недоступні.")
     + "\n\n" + "\n".join(performance_lines)
+    + "\n\n🧭 <b>Мультистратегічні сигнали — WATCH</b>\n"
+    + ("\n".join(
+        f"• <b>{safe(x['symbol'])}</b> — {safe(x['direction'])}; "
+        f"{x['independent_votes']} незалежних методик; рейтинг {x['score']}/100; "
+        f"LONG {x['long_votes']} / SHORT {x['short_votes']}"
+        + (f"; конфлікти: {safe(', '.join(x.get('conflicts', [])))}" if x.get("conflicts") else "")
+        for x in futures.get("strategy_opportunities", [])[:5]
+    ) if futures.get("strategy_opportunities") else "Немає узгоджених сигналів від незалежних методик.")
+    + "\nWATCH — окремий аналіз, не команда відкривати угоду. Деталі: /methods"
     + "\n\n🎯 <b>Сценарії Futures</b>\n"
     + ("\n".join(setup_lines) if setup_lines else
        "Немає підтвердженого якісного сценарію. Зараз — без входу.")
