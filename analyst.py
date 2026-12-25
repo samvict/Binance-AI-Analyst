@@ -1324,6 +1324,20 @@ def main():
                     lines.append(f"- **{metric['symbol']}** — " + "; ".join(parts))
             if market.get("positioning_errors"):
                 lines += ["", "Positioning notes:"] + [f"- {e}" for e in market["positioning_errors"]]
+            lines += ["", f"### Order Flow snapshot — {market.get('order_flow_status', 'not run')}"]
+            for flow in market.get("order_flow", []):
+                lines.append(
+                    f"- **{flow['symbol']}** — depth imbalance {flow['depth_imbalance']:+.3f}; "
+                    f"spread {flow['spread_bps']} bps; taker delta (sample) "
+                    f"{flow['taker_delta_usdt_sample']:+,.0f} USDT; "
+                    f"aggressive buy share {flow['aggressive_buy_share']:.1%}; "
+                    f"large buy/sell sample {flow['large_aggressive_buy_usdt_sample']:,.0f} / "
+                    f"{flow['large_aggressive_sell_usdt_sample']:,.0f} USDT."
+                )
+                if flow.get("tags"):
+                    lines.append("  - " + "; ".join(flow["tags"]))
+            if market.get("order_flow_errors"):
+                lines += ["", "Order Flow notes:"] + [f"- {e}" for e in market["order_flow_errors"]]
             lines += ["", f"### Entry setups — {market.get('entry_setups_status', 'not run')}"]
             for setup in market.get("entry_setups", []):
                 lines.append(
