@@ -8,6 +8,8 @@ on:
       - 'market_universe.py'
       - 'tests/test_market_universe.py'
       - 'order_flow.py'
+      - 'long_short_ratio.py'
+      - 'tests/test_long_short_ratio.py'
       - 'tests/test_order_flow.py'
       - 'analyst.py'
       - 'smart_money.py'
@@ -27,5 +29,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run strategy, market-universe, order-flow and Smart Money tests
-        run: python -m unittest tests/test_strategy_engine.py tests/test_market_universe.py tests/test_order_flow.py tests/test_smart_money.py -v
+      - name: Run strategy, market-universe, order-flow, Smart Money and long/short ratio tests
+        run: python -m unittest tests/test_strategy_engine.py tests/test_market_universe.py tests/test_order_flow.py tests/test_smart_money.py tests/test_long_short_ratio.py -v
