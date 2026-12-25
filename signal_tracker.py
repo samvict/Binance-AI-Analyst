@@ -129,10 +129,66 @@ def main():
             "take_profit_1": float(setup["take_profit_1"]),
             "take_profit_2": float(setup["take_profit_2"]),
             "confidence_score": setup.get("confidence_score"),
+            "adaptive_score_adjustments": setup.get("adaptive_score_adjustments", {}),
+            "reasons": setup.get("reasons", []),
             "evaluations": {},
+            "lifecycle": "ACTIVE",
+            "lifecycle_updated_at": datetime.now(timezone.utc).isoformat(),
         })
         known.add(signal_id)
 
+    # Monitor current observed price against the original scenario levels.
+    # This is a last-price check, not a claim about intrabar execution order.
+    current_indicators = {
+        x.get("symbol"): x for x in futures.get("technical_indicators", [])
+    }
+    lifecycle_changes = []
+    for signal in signals:
+        ind = current_indicators.get(signal.get("symbol"), {})
+        price = ind.get("last_price") or ind.get("close")
+        if price is None:
+            continue
+        price = float(price)
+        direction = signal.get("direction")
+        old_status = signal.get("lifecycle", "ACTIVE")
+        stop = float(signal["stop_loss"])
+        tp1 = float(signal["take_profit_1"])
+        tp2 = float(signal["take_profit_2"])
+        ema200 = float(ind.get("ema_200") or 0)
+        if direction == "LONG":
+            if price <= stop:
+                status = "SL_PRICE_TOUCHED"
+            elif price >= tp2:
+                status = "TP2_PRICE_TOUCHED"
+            elif price >= tp1:
+                status = "TP1_PRICE_TOUCHED"
+            elif ema200 and price < ema200:
+                status = "THESIS_WEAKENED"
+            else:
+                status = "ACTIVE"
+        else:
+            if price >= stop:
+                status = "SL_PRICE_TOUCHED"
+            elif price <= tp2:
+                status = "TP2_PRICE_TOUCHED"
+            elif price <= tp1:
+                status = "TP1_PRICE_TOUCHED"
+            elif ema200 and price > ema200:
+                status = "THESIS_WEAKENED"
+            else:
+                status = "ACTIVE"
+        signal["last_observed_price"] = price
+        signal["last_observed_at"] = datetime.now(timezone.utc).isoformat()
+        if status != old_status:
+            signal["lifecycle"] = status
+            signal["lifecycle_updated_at"] = datetime.now(timezone.utc).isoformat()
+            lifecycle_changes.append({
+                "id": signal.get("id"), "symbol": signal.get("symbol"),
+                "direction": direction, "from": old_status, "to": status,
+                "price": price,
+            })
+
+    state["lifecycle_changes"] = lifecycle_changes
     now = datetime.now(timezone.utc)
     today = now.date()
     archive_cache = {}
