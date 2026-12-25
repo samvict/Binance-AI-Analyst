@@ -651,7 +651,9 @@ def futures_15m_rest_snapshot(symbols):
             try:
                 with urllib.request.urlopen(request, timeout=5) as response:
                     body = response.read()
-                    status = getattr(response, "status", None)\n                    if status is None:\n                        status = response.getcode()
+                    status = getattr(response, "status", None)
+                    if status is None:
+                        status = response.getcode()
                 if not body:
                     last_error = f"Empty response body (HTTP {status})"
                     continue
