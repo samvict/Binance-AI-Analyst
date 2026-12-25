@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import Mock, patch
 
-from analyst import latest_closed_kline, futures_15m_snapshot
+from analyst import (\n    latest_closed_kline, futures_15m_snapshot, futures_archive_klines_batch,\n)
 
 
 class FuturesClosedKlineTests(unittest.TestCase):
@@ -66,6 +66,27 @@ class FuturesClosedKlineTests(unittest.TestCase):
         self.assertEqual(snapshots["BTCUSDT"]["data_source"], "test REST")
         self.assertEqual(diagnostics["rest_received"], 1)
         self.assertEqual(diagnostics["websocket_requested"], 0)
+
+    def test_batch_archive_fetch_collects_all_days_and_deduplicates(self):
+        def fake_download(symbol, day):
+            timestamp = day.toordinal()
+            row = [str(timestamp), "100", "102", "99", "101", "12"]
+            return [row, row, ["malformed"]]
+
+        with patch("analyst.download_futures_day", side_effect=fake_download) as download:
+            result = futures_archive_klines_batch(["BTCUSDT", "ETHUSDT"], max_workers=4)
+
+        self.assertEqual(set(result), {"BTCUSDT", "ETHUSDT"})
+        self.assertEqual(len(result["BTCUSDT"]), 14)
+        self.assertEqual(len(result["ETHUSDT"]), 14)
+        self.assertEqual(download.call_count, 28)
+        timestamps = [int(row[0]) for row in result["BTCUSDT"]]
+        self.assertEqual(timestamps, sorted(set(timestamps)))
+
+    def test_batch_archive_fetch_empty_symbols_makes_no_requests(self):
+        with patch("analyst.download_futures_day") as download:
+            self.assertEqual(futures_archive_klines_batch([]), {})
+        download.assert_not_called()
 
 
 if __name__ == "__main__":
