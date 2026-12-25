@@ -146,7 +146,7 @@ def spot_scan():
 
 
 def futures_scan():
-    from market_universe import load_market_metadata, build_market_snapshot, load_futures_tickers
+    from market_universe import load_market_metadata, build_market_snapshot, load_futures_tickers, is_authoritative_exchange_metadata
     import websocket
     metadata, metadata_source = load_market_metadata("USD-M Futures")
     ticker_source = None
@@ -178,7 +178,7 @@ def futures_scan():
         ticker_source = "USD-M Futures !ticker@arr WebSocket fallback"
     snapshot = build_market_snapshot("USD-M Futures", metadata, tickers)
     audit = {
-        "verified": "symbol discovery fallback" not in metadata_source, "universe_source_type": "public_mark_price_stream" if "!markPrice@arr@1s" in metadata_source else ("public_stream_discovery" if "symbol discovery fallback" in metadata_source else "exchange_metadata"), "metadata_source": metadata_source, "ticker_source": ticker_source,
+        "verified": is_authoritative_exchange_metadata(metadata_source), "universe_source_type": "public_mark_price_stream" if "!markPrice@arr@1s" in metadata_source else ("public_stream_discovery" if "symbol discovery fallback" in metadata_source else "exchange_metadata"), "metadata_source": metadata_source, "ticker_source": ticker_source,
         "universe_pairs": snapshot["universe_count"],
         "ticker_pairs": snapshot["ticker_count"],
         "missing_ticker_count": len(snapshot["missing_ticker_symbols"]),
