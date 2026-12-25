@@ -249,19 +249,47 @@ message = (
     + "\n\nℹ️ Це автоматичний технічний огляд, не гарантія результату. "
       "OI у звіті може бути із затримкою; незакрита 15m-свічка позначається WATCH."
 )
-if len(message) > 3900:
-    message = message[:3850] + "\n\n…Звіт скорочено."
+def split_telegram_message(text, limit=3500):
+    """Split only between complete lines so HTML tags are never cut in half."""
+    chunks = []
+    current = []
+    current_len = 0
+    for line in text.splitlines():
+        if len(line) > limit:
+            raise ValueError("A single Telegram report line exceeds the safe message limit")
+        extra = len(line) + (1 if current else 0)
+        if current and current_len + extra > limit:
+            chunks.append("\n".join(current))
+            current = [line]
+            current_len = len(line)
+        else:
+            current.append(line)
+            current_len += extra
+    if current:
+        chunks.append("\n".join(current))
+    return chunks or [text]
 
+
+# Telegram limits text messages to 4096 characters. Send the complete report
+# as consecutive parts instead of silently truncating the final sections.
+message_parts = split_telegram_message(message, limit=3500)
+total_parts = len(message_parts)
 url = f"https://api.telegram.org/bot{token}/sendMessage"
-data = urllib.parse.urlencode({
-    "chat_id": chat_id,
-    "text": message,
-    "parse_mode": "HTML",
-    "disable_web_page_preview": "true",
-}).encode()
-request = urllib.request.Request(url, data=data, method="POST")
-with urllib.request.urlopen(request, timeout=20) as response:
-    result = json.loads(response.read().decode("utf-8"))
-if not result.get("ok"):
-    raise RuntimeError("Telegram API rejected the market report")
-print("Telegram market report sent successfully.")
+for index, part in enumerate(message_parts, start=1):
+    part_text = f"📄 Звіт · частина {index}/{total_parts}\n\n{part}" if total_parts > 1 else part
+    data = urllib.parse.urlencode({
+        "chat_id": chat_id,
+        "text": part_text,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": "true",
+    }).encode()
+    request = urllib.request.Request(url, data=data, method="POST")
+    with urllib.request.urlopen(request, timeout=20) as response:
+        result = json.loads(response.read().decode("utf-8"))
+    if not result.get("ok"):
+        raise RuntimeError(f"Telegram API rejected market report part {index}/{total_parts}")
+    if index < total_parts:
+        import time
+        time.sleep(0.4)
+
+print(f"Telegram market report sent successfully in {total_parts} part(s), without truncation.")
