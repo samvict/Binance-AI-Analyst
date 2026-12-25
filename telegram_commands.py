@@ -62,6 +62,7 @@ def build_reply(command, report, journal, args=None):
             "/setups — поточні сценарії\n"
             "/performance — статистика результатів живих сигналів\n"
             "/backtest — історичний тест правил входу\n"
+            "/methods — сигнали за різними методиками та індикаторами\n"
             "/explain SYMBOL — пояснення оцінки\n"
             "/risk SYMBOL ДЕПОЗИТ РИЗИК% [ПЛЕЧЕ] — розмір позиції\n"
             "/status — стан останнього сканування"
@@ -133,6 +134,49 @@ def build_reply(command, report, journal, args=None):
             f"Статус: {safe(wf.get('status', 'невідомо'))}\n"
             "Не є прогнозом прибутку: funding не врахований, вибірка обмежена, адаптивний рейтинг окремо не перевірений."
         )
+    if command == "/methods":
+        rows = futures.get("strategy_opportunities", [])[:8]
+        if not rows:
+            return (
+                "🧭 <b>Мультистратегічний аналіз</b>\n"
+                "Наразі немає узгоджених сигналів від щонайменше трьох незалежних методик. "
+                "Це не означає, що ринок не рухається — просто підтвердження недостатнє."
+            )
+        labels = {
+            "trend": "Тренд EMA/ADX/MACD",
+            "momentum": "Momentum RSI/Stochastic/MACD",
+            "breakout": "Пробій Donchian",
+            "mean_reversion": "Bollinger/RSI reversal",
+            "ichimoku": "Ichimoku",
+            "volume_flow": "VWAP/OBV/Volume",
+            "price_action": "Price Action/Fibonacci",
+        }
+        lines = ["🧭 <b>Незалежні методики — WATCH</b>"]
+        for item in rows:
+            lines.append(
+                f"\n<b>{safe(item['symbol'])} — {safe(item['direction'])}</b> · "
+                f"{item['independent_votes']} голосів · рейтинг {item['score']}/100 "
+                f"(LONG {item['long_votes']} / SHORT {item['short_votes']})"
+            )
+            families = item.get("families", {})
+            for key, vote in families.items():
+                if vote.get("direction") in ("LONG", "SHORT"):
+                    lines.append(
+                        f"• {safe(labels.get(key, key))}: {safe(vote['direction'])} — "
+                        f"{safe(vote.get('evidence', ''))}"
+                    )
+            if item.get("conflicts"):
+                lines.append("Конфлікти: " + safe(", ".join(item["conflicts"])))
+            levels = item.get("indicators", {})
+            lines.append(
+                f"RSI {levels.get('rsi_14', '—')} · ADX {levels.get('adx_14_approx', '—')} · "
+                f"ATR {levels.get('atr_pct', '—')}% · обсяг {levels.get('volume_ratio', '—')}x"
+            )
+        lines.append(
+            "\nWATCH, не наказ на відкриття угоди. Потрібне окреме підтвердження молодшого ТФ; "
+            "рейтинг не є ймовірністю прибутку."
+        )
+        return "\n".join(lines)
     if command == "/setups":
         rows = futures.get("entry_setups", [])[:10]
         return "🎯 <b>Поточні сценарії Futures</b>\n" + ("\n".join(
@@ -232,6 +276,7 @@ def main():
         {"command": "setups", "description": "Поточні сценарії входу"},
         {"command": "performance", "description": "Статистика результатів живих сигналів"},
         {"command": "backtest", "description": "Історичний тест правил входу"},
+        {"command": "methods", "description": "Сигнали різних методик та індикаторів"},
         {"command": "explain", "description": "Пояснення оцінки монети"},
         {"command": "risk", "description": "Розрахунок розміру позиції"},
         {"command": "stats", "description": "Статистика TP/SL"},
@@ -253,7 +298,7 @@ def main():
         args = text[1:]
         if command in {"/start", "/help", "/market", "/top", "/best", "/long", "/short",
                        "/watchlist", "/early", "/setups", "/stats", "/performance",
-                       "/explain", "/risk", "/status", "/backtest"}:
+                       "/explain", "/risk", "/status", "/backtest", "/methods"}:
             send(chat["id"], build_reply(command, report, journal, args))
             processed += 1
     state["offset"] = offset
