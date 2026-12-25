@@ -90,6 +90,12 @@ def calculate_indicators(rows):
         "ema_50": round(e50, 8),
         "ema_200": round(e200, 8),
         "volume_vs_20h_avg": round(volume_ratio, 2),
+        "last_candle": {
+            "open": round(float(rows[-1][1]), 8),
+            "high": round(float(rows[-1][2]), 8),
+            "low": round(float(rows[-1][3]), 8),
+            "close": round(float(rows[-1][4]), 8),
+        },
         "trend": trend,
     }
 
@@ -383,7 +389,7 @@ def add_indicators(market, market_type, scan_state):
             four_hour = calculate_compact_trend(aggregate_ohlcv(candles, 4), "4h")
             price = float(coin.get("last_price") or indicators["close"])
             record = {
-                "symbol": symbol, **indicators,
+                "symbol": symbol, "last_price": round(price, 8), **indicators,
                 "multi_timeframe": {"1h": indicators.get("trend"), "4h": four_hour},
                 "market_structure": calculate_market_structure(candles, price),
             }
@@ -1090,6 +1096,53 @@ def build_early_impulses(futures_market):
     )
 
 
+def build_manipulation_watch(futures_market):
+    """Flag unusual price/volume structure for review; never assert manipulation."""
+    indicators = {x.get("symbol"): x for x in futures_market.get("technical_indicators", [])}
+    tickers = {x.get("symbol"): x for x in futures_market.get("all_pairs", [])}
+    flags = []
+    for symbol, ind in indicators.items():
+        ticker = tickers.get(symbol, {})
+        change = float(ticker.get("change_pct", 0) or 0)
+        volume_ratio = float(ind.get("volume_vs_20h_avg", 0) or 0)
+        candle = ind.get("last_candle", {})
+        high, low = float(candle.get("high", 0) or 0), float(candle.get("low", 0) or 0)
+        open_price, close = float(candle.get("open", 0) or 0), float(candle.get("close", 0) or 0)
+        span = high - low
+        if not span:
+            continue
+        upper_wick = high - max(open_price, close)
+        lower_wick = min(open_price, close) - low
+        wick_ratio = max(upper_wick, lower_wick) / span
+        tags = []
+        if volume_ratio >= 3:
+            tags.append("аномальний обсяг 3x+")
+        if abs(change) >= 5:
+            tags.append("різкий рух 24h 5%+")
+        if wick_ratio >= 0.60:
+            tags.append("довга тінь свічки — можливе відхилення ціни")
+        structure = ind.get("market_structure", {})
+        if structure.get("breakout_24h") and close < float(structure.get("range_high_24h", close)):
+            tags.append("можливий хибний пробій угору")
+        if structure.get("breakdown_24h") and close > float(structure.get("range_low_24h", close)):
+            tags.append("можливий хибний пробій униз")
+        if len(tags) >= 2:
+            flags.append({
+                "symbol": symbol, "severity": "HIGH" if len(tags) >= 3 else "WATCH",
+                "volume_ratio": round(volume_ratio, 2),
+                "wick_ratio": round(wick_ratio, 2),
+                "change_24h_pct": round(change, 2),
+                "tags": tags,
+                "note": "Аномалія для перевірки, не доказ маніпуляції.",
+            })
+    futures_market["market_anomalies"] = sorted(
+        flags, key=lambda x: (x["severity"] == "HIGH", len(x["tags"]), x["volume_ratio"]), reverse=True
+    )[:12]
+    futures_market["market_anomalies_note"] = (
+        "Евристичні ознаки волатильності/ліквідності; це не підтвердження маніпуляції."
+    )
+
+
 def main():
     Path("reports").mkdir(exist_ok=True)
     scan_state_path = Path("reports/scan_state.json")
@@ -1109,6 +1162,7 @@ def main():
         futures["large_liquidations"] = []
         futures["liquidations_status"] = f"unavailable: {type(exc).__name__}: {exc}"
     build_early_impulses(futures)
+    build_manipulation_watch(futures)
     try:
         journal = json.loads(Path("reports/signal_journal.json").read_text(encoding="utf-8"))
     except (FileNotFoundError, json.JSONDecodeError):
