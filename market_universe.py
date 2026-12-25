@@ -77,8 +77,14 @@ def active_usdt_symbols(exchange_info, market_type):
                 "PERPETUAL", "CURRENT_QUARTER", "NEXT_QUARTER", "STREAM_ACTIVE"
             ):
                 continue
-            if contract_type == "STREAM_ACTIVE" and not _is_usdt_contract_symbol(symbol):
-                continue
+            if contract_type == "STREAM_ACTIVE":
+                dated_usdt = (
+                    "USDT_" in symbol
+                    and symbol.rsplit("_", 1)[-1].isdigit()
+                    and len(symbol.rsplit("_", 1)[-1]) == 6
+                )
+                if not (symbol.endswith("USDT") or dated_usdt):
+                    continue
         else:
             raise ValueError(f"Unknown market type: {market_type}")
         result.add(symbol)
