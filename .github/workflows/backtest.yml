@@ -1,6 +1,11 @@
 name: Binance Historical Backtest
 
 on:
+  push:
+    paths:
+      - 'backtest.py'
+      - 'tests/**'
+      - '.github/workflows/backtest.yml'
   workflow_dispatch:
   schedule:
     - cron: "15 2 * * 1"
