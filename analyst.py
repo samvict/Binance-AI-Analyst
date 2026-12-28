@@ -470,11 +470,17 @@ def add_indicators(market, market_type, scan_state):
                 candles = get_json(url)
             else:
                 candles = futures_candles.get(symbol, [])
+            # Indicators must be built from closed candles only. In particular,
+            # never let a live hourly candle distort RSI/MACD/EMA and later cache
+            # those values as if they were a completed bar.
+            candles = closed_klines(candles)
             indicators = calculate_indicators(candles)
             four_hour = calculate_compact_trend(aggregate_ohlcv(candles, 4), "4h")
             price = float(coin.get("last_price") or indicators["close"])
             record = {
                 "symbol": symbol, "last_price": round(price, 8), **indicators,
+                "candle_open_time": int(candles[-1][0]),
+                "candle_close_time": int(candles[-1][6]),
                 "multi_timeframe": {"1h": indicators.get("trend"), "4h": four_hour},
                 "market_structure": calculate_market_structure(candles, price),
                 "smart_money": analyze_smart_money(candles),
@@ -501,15 +507,24 @@ def add_indicators(market, market_type, scan_state):
             cache.pop(symbol, None)
             continue
         try:
-            age = now - datetime.fromisoformat(entry["updated_at"])
-            if age > timedelta(hours=2):
-                continue
             record = dict(entry["data"])
+            # Cache write time is not market-data freshness: Futures daily
+            # archives can be downloaded successfully while containing yesterday's
+            # last candle. Age the indicators from the actual candle close time.
+            close_ms = int(record["candle_close_time"])
+            market_age_minutes = (now.timestamp() * 1000 - close_ms) / 60000
+            if market_age_minutes < 0 or market_age_minutes > 120:
+                continue
             if latest_prices.get(symbol, 0) > 0:
                 record["last_price"] = latest_prices[symbol]
-            record["indicator_age_minutes"] = round(max(0, age.total_seconds() / 60), 1)
+            record["indicator_age_minutes"] = round(market_age_minutes, 1)
+            record["cache_age_minutes"] = round(
+                max(0, (now - datetime.fromisoformat(entry["updated_at"])).total_seconds() / 60), 1
+            )
             fresh.append(record)
         except (KeyError, TypeError, ValueError):
+            # Old cache entries without candle timestamps are deliberately
+            # discarded instead of being treated as fresh.
             cache.pop(symbol, None)
     market["technical_indicators"] = fresh
     market["deep_scan"]["cached_fresh_pairs"] = len(fresh)
@@ -678,6 +693,24 @@ def latest_closed_kline(rows, now_ms=None):
         except (TypeError, ValueError, IndexError):
             continue
     return max(closed, key=lambda row: int(row[0])) if closed else None
+
+
+def closed_klines(rows, now_ms=None):
+    """Keep only fully closed, well-formed Binance candles in chronological order."""
+    now_ms = int(now_ms if now_ms is not None else time.time() * 1000)
+    valid = []
+    for row in rows or []:
+        try:
+            if len(row) < 7:
+                continue
+            open_time, close_time = int(row[0]), int(row[6])
+            if close_time < now_ms:
+                valid.append(row)
+        except (TypeError, ValueError, IndexError):
+            continue
+    valid.sort(key=lambda row: int(row[0]))
+    deduplicated = {int(row[0]): row for row in valid}
+    return [deduplicated[key] for key in sorted(deduplicated)]
 
 
 def futures_15m_rest_snapshot(symbols):
