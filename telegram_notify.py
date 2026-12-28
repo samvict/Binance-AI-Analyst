@@ -26,6 +26,18 @@ def market_summary(market):
         f"Поглиблений аналіз: {market.get('deep_scan', {}).get('batch_size', len(market.get('technical_indicators', [])))} із {market.get('deep_scan', {}).get('total_pairs', market.get('pairs_count', 0))} пар; пакет {market.get('deep_scan', {}).get('batch_number', 0)}/{market.get('deep_scan', {}).get('batch_count', 0)}",
         f"Середня зміна: {market.get('average_change_pct', 0):+.2f}%"
     ]
+    audit = market.get("universe_audit", {})
+    universe_count = int(audit.get("universe_pairs", market.get("pairs_count", 0)) or 0)
+    ticker_count = int(audit.get("ticker_pairs", market.get("ticker_pairs_count", 0)) or 0)
+    price_count = int(audit.get("price_coverage_count", market.get("scannable_pairs_count", ticker_count)) or 0)
+    coverage = audit.get("coverage_pct")
+    if universe_count:
+        coverage_text = f"{float(coverage):.1f}%" if coverage is not None else "не визначено"
+        lines.append(f"Повні 24h котирування: {ticker_count}/{universe_count} ({coverage_text})")
+        if price_count:
+            lines.append(f"Ціна доступна для аналізу: {price_count}/{universe_count}")
+        if ticker_count < universe_count:
+            lines.append("⚠️ Для частини пар доступна лише ціна mark price; 24h зміна й обсяг можуть бути відсутні.")
     gainers = market.get("gainers", [])[:3]
     losers = market.get("losers", [])[:3]
     if gainers:
