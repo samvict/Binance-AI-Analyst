@@ -48,6 +48,19 @@ class FuturesClosedKlineTests(unittest.TestCase):
         self.assertEqual(len(result), 1)
         self.assertEqual(result[0][4], "101")
 
+    def test_closed_klines_supports_six_column_vision_archive_rows(self):
+        # Vision daily CSV has open time + OHLCV, but no explicit close time.
+        rows = [
+            ["3600000", "100", "102", "99", "101", "12"],
+            ["7200000", "101", "103", "100", "102", "15"],
+        ]
+        result = closed_klines(rows, now_ms=7200000)
+        self.assertEqual([int(row[0]) for row in result], [3600000])
+
+    def test_latest_closed_kline_supports_six_column_archive_rows(self):
+        row = ["3600000", "100", "102", "99", "101", "12"]
+        self.assertEqual(latest_closed_kline([row], now_ms=7200000), row)
+
     def test_ignores_malformed_rows(self):
         self.assertEqual(latest_closed_kline([["bad"], self.row(0, 899999)], now_ms=900000)[0], "0")
 
