@@ -457,10 +457,30 @@ def add_indicators(market, market_type, scan_state):
     now = datetime.now(timezone.utc)
     selected = indicator_universe(market, market_type, scan_state)
     futures_candles = {}
+    koinju_status = None
     if market_type == "USD-M Futures" and selected:
-        futures_candles = futures_archive_klines_batch(
-            [coin["symbol"] for coin in selected]
-        )
+        symbols = [coin["symbol"] for coin in selected]
+        try:
+            from koinju_data import fetch_koinju_futures_klines
+            futures_candles = fetch_koinju_futures_klines(symbols)
+            koinju_status = {
+                "source": "Koinju ClickHouse / binance-usdm-future",
+                "requested_symbols": len(symbols),
+                "symbols_with_candles": sum(1 for rows in futures_candles.values() if rows),
+                "status": "available" if any(futures_candles.values()) else "empty",
+            }
+        except Exception as exc:
+            koinju_status = {
+                "source": "Koinju ClickHouse / binance-usdm-future",
+                "status": "error",
+                "error": f"{type(exc).__name__}: {exc}"[:240],
+            }
+        # Historical Binance Vision archives remain a fail-closed fallback:
+        # their old candles are rejected below by the existing 120-minute freshness gate.
+        missing = [symbol for symbol in symbols if not futures_candles.get(symbol)]
+        if missing:
+            archive_rows = futures_archive_klines_batch(missing)
+            futures_candles.update(archive_rows)
 
     for coin in selected:
         symbol = coin["symbol"]
@@ -527,6 +547,8 @@ def add_indicators(market, market_type, scan_state):
             # discarded instead of being treated as fresh.
             cache.pop(symbol, None)
     market["technical_indicators"] = fresh
+    if market_type == "USD-M Futures" and koinju_status is not None:
+        market["koinju_data"] = koinju_status
     market["deep_scan"]["cached_fresh_pairs"] = len(fresh)
     market["deep_scan"]["cache_max_age_minutes"] = 120
     market["indicators_status"] = "available" if fresh else (
