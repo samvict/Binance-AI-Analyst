@@ -39,10 +39,17 @@
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-28T09:42:10.886487+00:00",
       "last_observed_price": 5324.4,
-      "last_observed_at": "2026-12-28T09:48:54.041556+00:00"
+      "last_observed_at": "2026-12-28T09:48:54.041556+00:00",
+      "user_reported_outcome": {
+        "status": "CLOSED_BY_TAKE_PROFIT",
+        "realized_profit_pct": 0.5,
+        "reported_by_user": true,
+        "reported_at": "2026-12-28T14:17:00Z",
+        "note": "User confirmed position closed at take profit."
+      }
     }
   ],
-  "updated_at": "2026-12-28T14:18:06.773367+00:00",
+  "updated_at": "2026-12-28T14:17:00+00:00",
   "summary": {
     "1h": {
       "evaluated": 0,
