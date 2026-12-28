@@ -47,6 +47,10 @@ jobs:
         run: python binance_auth_check.py
 
       - name: Scan Binance markets
+        env:
+          KOINJU_DB_HOST: ${{ secrets.KOINJU_DB_HOST }}
+          KOINJU_DB_USER: ${{ secrets.KOINJU_DB_USER }}
+          KOINJU_DB_PASSWORD: ${{ secrets.KOINJU_DB_PASSWORD }}
         run: python analyst.py
 
       - name: Track confirmed signal outcomes and lifecycle
