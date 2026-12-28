@@ -3,6 +3,9 @@
 import html
 import json
 import os
+import ssl
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -296,12 +299,30 @@ for index, part in enumerate(message_parts, start=1):
         "disable_web_page_preview": "true",
     }).encode()
     request = urllib.request.Request(url, data=data, method="POST")
-    with urllib.request.urlopen(request, timeout=20) as response:
-        result = json.loads(response.read().decode("utf-8"))
+    # Telegram/network TLS connections can be reset transiently by the runner.
+    # Retry only connection-establishment failures; do not blindly resend a
+    # request after an HTTP response or an ambiguous post-send failure.
+    retryable = (ConnectionResetError, ConnectionAbortedError,
+                 ConnectionRefusedError, TimeoutError, ssl.SSLError)
+    for attempt in range(1, 4):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                result = json.loads(response.read().decode("utf-8"))
+            break
+        except urllib.error.URLError as exc:
+            reason = exc.reason
+            if not isinstance(reason, retryable) or attempt == 3:
+                raise
+            delay = 2 ** attempt
+            print(
+                f"Telegram connection failed before HTTP response "
+                f"(part {index}/{total_parts}, attempt {attempt}/3); "
+                f"retrying in {delay}s."
+            )
+            time.sleep(delay)
     if not result.get("ok"):
         raise RuntimeError(f"Telegram API rejected market report part {index}/{total_parts}")
     if index < total_parts:
-        import time
         time.sleep(0.4)
 
 print(f"Telegram market report sent successfully in {total_parts} part(s), without truncation.")
