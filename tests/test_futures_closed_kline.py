@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from analyst import (
-    latest_closed_kline, futures_15m_snapshot, futures_archive_klines_batch,
+    latest_closed_kline, closed_klines, futures_15m_snapshot, futures_archive_klines_batch,
     futures_ws_single_kline, futures_15m_rest_snapshot,
 )
 
@@ -28,6 +28,25 @@ class FuturesClosedKlineTests(unittest.TestCase):
 
     def test_returns_none_when_no_candle_is_closed(self):
         self.assertIsNone(latest_closed_kline([self.row(900000, 1799999)], now_ms=1000000))
+
+    def test_closed_klines_excludes_live_bar_and_sorts_rows(self):
+        rows = [
+            self.row(1800000, 2699999),
+            self.row(0, 899999),
+            self.row(2700000, 3599999),
+            ["malformed"],
+        ]
+        result = closed_klines(rows, now_ms=2700000)
+        self.assertEqual([int(row[0]) for row in result], [0, 1800000])
+
+    def test_closed_klines_deduplicates_by_open_time(self):
+        rows = [
+            self.row(0, 899999, close="100"),
+            self.row(0, 899999, close="101"),
+        ]
+        result = closed_klines(rows, now_ms=900000)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0][4], "101")
 
     def test_ignores_malformed_rows(self):
         self.assertEqual(latest_closed_kline([["bad"], self.row(0, 899999)], now_ms=900000)[0], "0")
