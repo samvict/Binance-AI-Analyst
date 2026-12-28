@@ -480,7 +480,7 @@ def add_indicators(market, market_type, scan_state):
             record = {
                 "symbol": symbol, "last_price": round(price, 8), **indicators,
                 "candle_open_time": int(candles[-1][0]),
-                "candle_close_time": int(candles[-1][6]),
+                "candle_close_time": kline_close_time(candles[-1]),
                 "multi_timeframe": {"1h": indicators.get("trend"), "4h": four_hour},
                 "market_structure": calculate_market_structure(candles, price),
                 "smart_money": analyze_smart_money(candles),
@@ -678,19 +678,36 @@ def add_futures_positioning(futures_market):
 
 
 
+def kline_close_time(row, interval=INTERVAL):
+    """Read Binance close time, deriving it for six-column Vision archive CSV rows."""
+    if len(row) >= 7:
+        try:
+            return int(row[6])
+        except (TypeError, ValueError):
+            pass
+    open_time = int(row[0])
+    unit = interval[-1]
+    amount = int(interval[:-1])
+    unit_ms = {"m": 60_000, "h": 3_600_000, "d": 86_400_000, "w": 604_800_000}
+    if unit == "M":
+        duration_ms = amount * 30 * 86_400_000
+    else:
+        duration_ms = amount * unit_ms[unit]
+    return open_time + duration_ms - 1
+
+
 def latest_closed_kline(rows, now_ms=None):
     """Return the newest fully closed Binance kline row; never accept the live candle."""
     now_ms = int(now_ms if now_ms is not None else time.time() * 1000)
     closed = []
     for row in rows or []:
         try:
-            if len(row) < 7:
+            if len(row) < 6:
                 continue
             open_time = int(row[0])
-            close_time = int(row[6])
-            if close_time < now_ms:
+            if kline_close_time(row) < now_ms:
                 closed.append(row)
-        except (TypeError, ValueError, IndexError):
+        except (TypeError, ValueError, IndexError, KeyError):
             continue
     return max(closed, key=lambda row: int(row[0])) if closed else None
 
@@ -701,12 +718,12 @@ def closed_klines(rows, now_ms=None):
     valid = []
     for row in rows or []:
         try:
-            if len(row) < 7:
+            if len(row) < 6:
                 continue
-            open_time, close_time = int(row[0]), int(row[6])
-            if close_time < now_ms:
+            open_time = int(row[0])
+            if kline_close_time(row) < now_ms:
                 valid.append(row)
-        except (TypeError, ValueError, IndexError):
+        except (TypeError, ValueError, IndexError, KeyError):
             continue
     valid.sort(key=lambda row: int(row[0]))
     deduplicated = {int(row[0]): row for row in valid}
