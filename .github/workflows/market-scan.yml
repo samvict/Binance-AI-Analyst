@@ -10,6 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
 
 concurrency:
@@ -21,6 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Record scan start time
+        id: scan-start
+        run: echo "epoch=$(date -u +%s)" >> "$GITHUB_OUTPUT"
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -97,3 +102,37 @@ jobs:
           else
             echo "No report changes to commit."
           fi
+
+      - name: Queue the next scan after five minutes
+        if: ${{ always() && !cancelled() }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          CURRENT_RUN_ID: ${{ github.run_id }}
+          START_EPOCH: ${{ steps.scan-start.outputs.epoch }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${START_EPOCH}" ]; then
+            echo "Start time was not recorded; skip chained dispatch."
+            exit 1
+          fi
+
+          now_epoch="$(date -u +%s)"
+          elapsed=$((now_epoch - START_EPOCH))
+          remaining=$((300 - elapsed))
+          if [ "$remaining" -gt 0 ]; then
+            echo "Waiting ${remaining}s to keep a five-minute start interval."
+            sleep "$remaining"
+          fi
+
+          runs="$(gh api "repos/${REPOSITORY}/actions/workflows/market-scan.yml/runs?per_page=100")"
+          active="$(jq --arg current "${CURRENT_RUN_ID}" '[.workflow_runs[] | select((.id | tostring) != $current) | select(.status == "queued" or .status == "in_progress")] | length' <<< "$runs")"
+
+          if [ "$active" -gt 0 ]; then
+            echo "Another market scan is already queued or running; no duplicate dispatch."
+            exit 0
+          fi
+
+          gh api --method POST "repos/${REPOSITORY}/actions/workflows/market-scan.yml/dispatches" -f ref=main
+          echo "Next market scan queued successfully."
