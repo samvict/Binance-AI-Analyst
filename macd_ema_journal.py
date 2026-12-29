@@ -39,6 +39,11 @@ def update_journal(journal, fresh_setups, technical_indicators, now=None):
         market = by_symbol.get(setup.get("symbol"))
         if not market:
             continue
+        # Do not mix candles from different exchanges when evaluating a setup.
+        signal_source = setup.get("data_source")
+        current_source = market.get("kline_data_source")
+        if signal_source and current_source and signal_source != current_source:
+            continue
         candle_open = int(market.get("candle_open_time") or 0)
         candle_close = int(market.get("candle_close_time") or candle_open + 3_599_999)
         entry_close = int(setup.get("signal_candle_close_ms") or 0)
