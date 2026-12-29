@@ -396,9 +396,9 @@
       "score": 68
     },
     "USD-M Futures:BANUSDT:SHORT": {
-      "candle_close_time": 1798539359999,
-      "sent_at": 1798539437,
-      "score": 88
+      "candle_close_time": 1798544399999,
+      "sent_at": 1798544469,
+      "score": 60
     },
     "USD-M Futures:AEROUSDT:SHORT": {
       "candle_close_time": 1798539419999,
@@ -699,6 +699,16 @@
       "candle_close_time": 1798544099999,
       "sent_at": 1798544156,
       "score": 56
+    },
+    "Spot:GRAMUSDT:LONG": {
+      "candle_close_time": 1798544399999,
+      "sent_at": 1798544469,
+      "score": 85
+    },
+    "USD-M Futures:PENGUUSDT:SHORT": {
+      "candle_close_time": 1798544399999,
+      "sent_at": 1798544469,
+      "score": 58
     }
   }
 }
