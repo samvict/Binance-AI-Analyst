@@ -15,6 +15,9 @@ on:
     branches: [main]
     paths:
       - "analyst.py"
+      - "telegram_notify.py"
+      - "telegram_commands.py"
+      - "etherscan_onchain.py"
       - "volume_profile.py"
       - "candle_delta.py"
       - "order_flow.py"
@@ -42,3 +45,5 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_early_impulse.py' -v
       - name: Run Etherscan on-chain tests
         run: python -m unittest discover -s tests -p 'test_etherscan_onchain.py' -v
+      - name: Compile Telegram and on-chain modules
+        run: python -m py_compile telegram_notify.py telegram_commands.py etherscan_onchain.py
