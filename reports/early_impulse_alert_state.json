@@ -84,6 +84,11 @@
       "candle_close_time": 1798531739999,
       "sent_at": 1798531770,
       "score": 60
+    },
+    "Spot:CYPHBUSDT:LONG": {
+      "candle_close_time": 1798532099999,
+      "sent_at": 1798532110,
+      "score": 60
     }
   }
 }
