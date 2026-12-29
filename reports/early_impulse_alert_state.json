@@ -59,6 +59,11 @@
       "candle_close_time": 1798529519999,
       "sent_at": 1798529549,
       "score": 59
+    },
+    "Spot:QNTUSDT:LONG": {
+      "candle_close_time": 1798529819999,
+      "sent_at": 1798529879,
+      "score": 62
     }
   }
 }
