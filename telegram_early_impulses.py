@@ -76,20 +76,20 @@ def main():
         tags = "\n".join("• " + html.escape(x) for x in item.get("tags", [])[:5])
         confirmation_line = (
             f"Підтвердження: {item.get('source_count', 1)} джерела; розбіжність ціни "
-            f"{item.get('price_divergence_pct', '—')}%\\n"
+            f"{item.get('price_divergence_pct', '—')}%\n"
             if item["market"] != "Spot" else ""
         )
         message = (
-            f"⚡ <b>РАННІЙ ІМПУЛЬС — {html.escape(item['symbol'])}</b>\\n"
-            f"Джерело: {html.escape(source_label)}\\n"
-            f"{direction} · <b>{html.escape(item['label'])}</b>\\n"
-            f"Оцінка: <b>{score}/100</b>\\n"
-            f"Ціна: <b>{item['price']}</b>\\n"
-            f"Рух 3 хв: {item['move_3m_pct']:+.3f}% · 5 хв: {item['move_5m_pct']:+.3f}%\\n"
+            f"⚡ <b>РАННІЙ ІМПУЛЬС — {html.escape(item['symbol'])}</b>\n"
+            f"Джерело: {html.escape(source_label)}\n"
+            f"{direction} · <b>{html.escape(item['label'])}</b>\n"
+            f"Оцінка: <b>{score}/100</b>\n"
+            f"Ціна: <b>{item['price']}</b>\n"
+            f"Рух 3 хв: {item['move_3m_pct']:+.3f}% · 5 хв: {item['move_5m_pct']:+.3f}%\n"
             f"Обсяг 1m: <b>{item['volume_ratio_1m']}x</b> · пробій 15m: "
-            f"{'так' if item['breakout_15m'] else 'ще ні'}\\n"
+            f"{'так' if item['breakout_15m'] else 'ще ні'}\n"
             + confirmation_line
-            + f"{tags}\\n\\n"
+            + f"{tags}\n\n"
             + "⚠️ Це раннє WATCH-попередження, не підтверджений торговий сигнал і не команда на вхід. "
               "Дочекайся окремого підтвердження за правилами торгового сценарію."
         )
