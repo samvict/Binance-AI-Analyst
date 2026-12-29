@@ -39,7 +39,10 @@ def analyze_macd_ema(rows, min_volume_ratio=1.10):
     lows = [x["low"] for x in candles]
     volumes = [x["volume"] for x in candles]
     ema9, ema21 = _ema(closes, 9), _ema(closes, 21)
-    macd_line = [a - b for a, b in zip(_ema(closes, 12), _ema(closes, 26))\n                  if a is not None and b is not None]
+    macd_fast = _ema(closes, 12)
+    macd_slow = _ema(closes, 26)
+    macd_line = [a - b for a, b in zip(macd_fast, macd_slow)
+                 if a is not None and b is not None]
     signal_line = _ema(macd_line, 9)
     hist = [a - b if a is not None and b is not None else None
             for a, b in zip(macd_line, signal_line)]
