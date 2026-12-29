@@ -38,9 +38,11 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Diagnose Binance Futures market-data access
+        continue-on-error: true
         run: python network_probe.py
 
       - name: Diagnose alternative USDT perpetual market-data APIs
+        continue-on-error: true
         run: python -c "import network_probe,json; print('ALTERNATIVE_FUTURES_DIAGNOSTICS=' + json.dumps(network_probe.probe_alternative_futures(), ensure_ascii=False))"
 
       - name: Verify read-only Binance account API access
