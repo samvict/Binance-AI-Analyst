@@ -190,8 +190,9 @@ def _merge_cross_exchange_scores(scored):
         item["data_sources"] = [names.get(name, name) for name in providers]
         item["price_divergence_pct"] = round(divergence, 3)
         item["tags"] = list(dict.fromkeys(
-            tag for x in agreeing for tag in x.get("tags", [])
-        ) + [f"напрямок підтверджено {', '.join(providers)}"])
+            [tag for x in agreeing for tag in x.get("tags", [])]
+            + [f"напрямок підтверджено {', '.join(providers)}"]
+        ))
         if item["score"] >= 65 and all(x["score"] >= 55 for x in agreeing):
             item["status"] = "IMPULSE_CONFIRMED"
             item["label"] = f"{len(agreeing)} ДЖЕРЕЛА ПІДТВЕРДЖУЮТЬ ІМПУЛЬС — WATCH"
