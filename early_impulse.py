@@ -127,13 +127,15 @@ def _candidate_symbols(market, limit, state):
     # The compact report may omit its full all_pairs payload. Rebuild the
     # active USDT universe from Binance exchangeInfo, falling back to the
     # live USD-M mark-price stream when exchangeInfo is region-blocked.
-    if not by_symbol:
+    expected_count = int(market.get("pairs_count", 0) or 0)
+    has_full_universe = bool(market.get("all_pairs"))
+    if not has_full_universe and (not by_symbol or (expected_count and len(by_symbol) < expected_count * 0.9)):
         try:
             from market_universe import load_market_metadata, active_usdt_symbols
             metadata, _source = load_market_metadata(market.get("market", ""))
             symbols = active_usdt_symbols(metadata, market.get("market", ""))
-            by_symbol = {symbol: {"symbol": symbol, "quote_volume_usdt": 0}
-                         for symbol in symbols}
+            for symbol in symbols:
+                by_symbol.setdefault(symbol, {"symbol": symbol, "quote_volume_usdt": 0})
         except Exception as exc:
             state.setdefault("universe_errors", {})[market.get("market", "")] = (
                 f"{type(exc).__name__}: {str(exc)[:160]}"
