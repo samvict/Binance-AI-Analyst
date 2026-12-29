@@ -350,7 +350,16 @@ message = (
         f"• <b>{safe(x['symbol'])}</b> — {safe(x['direction'])}, {x['score']}/100; "
         f"24h {x['change_24h_pct']:+.2f}%; обсяг {x['volume_ratio_1h']:.2f}x; "
         f"{safe(', '.join(x.get('tags', [])))}"
-        for x in futures.get("early_impulses", [])[:4]
+        for x in sorted(
+            futures.get("early_impulses", []),
+            key=lambda x: (
+                -x.get("score", 0),
+                -x.get("volume_ratio_1h", 0),
+                -abs(x.get("change_24h_pct", 0)),
+                -x.get("volume_24h_usdt", 0),
+                x.get("symbol", ""),
+            ),
+        )[:4]
     ) if futures.get("early_impulses") else "Немає ранніх імпульсів за порогами.")
     + "\n\n🚩 <b>Аномалії Spot — перевірка, не доказ маніпуляції</b>\n"
     + ("\n".join(
