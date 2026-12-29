@@ -102,6 +102,49 @@ class EarlyImpulseTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["volume"], 900.0)
 
+    def test_gate_parser_ignores_unclosed_minute_and_uses_quote_turnover(self):
+        now_ms = int(time.time() * 1000)
+        closed_open = (now_ms // 60_000 - 3) * 60
+        forming_open = (now_ms // 60_000) * 60
+        payload = [
+            {"t": str(forming_open), "o": "100", "h": "102", "l": "99", "c": "101", "sum": "1000"},
+            {"t": str(closed_open), "o": "100", "h": "102", "l": "99", "c": "101", "sum": "900"},
+        ]
+        with patch.object(early_impulse.GATE_LIMITER, "wait"), patch.object(
+            early_impulse, "_request_json", return_value=payload
+        ):
+            rows = early_impulse._gate_klines("BTCUSDT")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["volume"], 900.0)
+        self.assertEqual(rows[0]["open"], 100.0)
+
+    def test_cross_exchange_consensus_uses_two_of_three_majority(self):
+        scored = [
+            {"provider": "OKX", "direction": "LONG", "price": 100.0, "score": 70, "tags": ["OKX tag"]},
+            {"provider": "Bitget", "direction": "LONG", "price": 100.1, "score": 72, "tags": ["Bitget tag"]},
+            {"provider": "Gate", "direction": "SHORT", "price": 100.0, "score": 80, "tags": ["Gate tag"]},
+        ]
+        item = early_impulse._merge_cross_exchange_scores(scored)
+        self.assertEqual(item["direction"], "LONG")
+        self.assertEqual(item["source_count"], 2)
+        self.assertEqual(item["status"], "IMPULSE_CONFIRMED")
+        self.assertEqual(set(item["data_sources"]), {"OKX USDT-SWAP", "Bitget USDT-FUTURES"})
+        self.assertNotIn("Gate tag", item["tags"])
+
+    def test_cross_exchange_disagreement_without_majority_is_suppressed(self):
+        scored = [
+            {"provider": "OKX", "direction": "LONG", "price": 100.0, "score": 70, "tags": []},
+            {"provider": "Bitget", "direction": "SHORT", "price": 100.1, "score": 72, "tags": []},
+        ]
+        self.assertIsNone(early_impulse._merge_cross_exchange_scores(scored))
+
+    def test_single_provider_remains_watch_only(self):
+        scored = [{"provider": "Gate", "direction": "LONG", "price": 100.0, "score": 90, "tags": []}]
+        item = early_impulse._merge_cross_exchange_scores(scored)
+        self.assertEqual(item["score"], 65)
+        self.assertEqual(item["status"], "EARLY_WATCH")
+        self.assertEqual(item["source_count"], 1)
+
     def test_full_universe_rotation_repeats_priority_and_covers_rest(self):
         pairs = [
             {"symbol": f"COIN{i:03d}USDT", "quote_volume_usdt": 1000 - i}
