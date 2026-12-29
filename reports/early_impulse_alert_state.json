@@ -446,9 +446,9 @@
       "score": 84
     },
     "Spot:PUMPUSDT:LONG": {
-      "candle_close_time": 1798549499999,
-      "sent_at": 1798549568,
-      "score": 57
+      "candle_close_time": 1798583279999,
+      "sent_at": 1798583313,
+      "score": 55
     },
     "USD-M Futures:OPNUSDT:SHORT": {
       "candle_close_time": 1798540019999,
@@ -1791,9 +1791,9 @@
       "score": 51
     },
     "USD-M Futures:ZAMAUSDT:LONG": {
-      "candle_close_time": 1798562819999,
-      "sent_at": 1798562863,
-      "score": 88
+      "candle_close_time": 1798583279999,
+      "sent_at": 1798583313,
+      "score": 78
     },
     "Spot:BICOUSDT:LONG": {
       "candle_close_time": 1798562819999,
@@ -2121,14 +2121,14 @@
       "score": 84
     },
     "USD-M Futures:SOLUSDT:LONG": {
-      "candle_close_time": 1798569419999,
-      "sent_at": 1798569470,
-      "score": 80
+      "candle_close_time": 1798583279999,
+      "sent_at": 1798583313,
+      "score": 71
     },
     "Spot:SOLUSDT:LONG": {
-      "candle_close_time": 1798581179999,
-      "sent_at": 1798581217,
-      "score": 61
+      "candle_close_time": 1798583279999,
+      "sent_at": 1798583313,
+      "score": 69
     },
     "USD-M Futures:ARIAUSDT:SHORT": {
       "candle_close_time": 1798569419999,
@@ -2481,9 +2481,9 @@
       "score": 67
     },
     "USD-M Futures:IRYSUSDT:SHORT": {
-      "candle_close_time": 1798576979999,
-      "sent_at": 1798577045,
-      "score": 54
+      "candle_close_time": 1798583279999,
+      "sent_at": 1798583313,
+      "score": 72
     },
     "USD-M Futures:HBARUSDT:LONG": {
       "candle_close_time": 1798576979999,
@@ -2611,9 +2611,9 @@
       "score": 56
     },
     "USD-M Futures:JTOUSDT:LONG": {
-      "candle_close_time": 1798581479999,
-      "sent_at": 1798581554,
-      "score": 90
+      "candle_close_time": 1798583279999,
+      "sent_at": 1798583313,
+      "score": 72
     },
     "Spot:VIRTUALUSDT:LONG": {
       "candle_close_time": 1798581479999,
@@ -2664,6 +2664,11 @@
       "candle_close_time": 1798583099999,
       "sent_at": 1798583125,
       "score": 68
+    },
+    "Spot:QIUSDT:SHORT": {
+      "candle_close_time": 1798583279999,
+      "sent_at": 1798583313,
+      "score": 62
     }
   }
 }
