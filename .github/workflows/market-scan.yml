@@ -77,6 +77,10 @@ jobs:
         continue-on-error: true
         run: python marketlight_data.py
 
+      - name: Enrich report with CoinBoss cross-exchange derivatives context
+        continue-on-error: true
+        run: python coinboss_data.py
+
       - name: Track confirmed signal outcomes and lifecycle
         run: python signal_tracker.py
 
