@@ -31,9 +31,9 @@
       "score": 77
     },
     "Spot:FRAXUSDT:LONG": {
-      "candle_close_time": 1798550159999,
-      "sent_at": 1798550207,
-      "score": 85
+      "candle_close_time": 1798557119999,
+      "sent_at": 1798557158,
+      "score": 57
     },
     "Spot:FFUSDT:SHORT": {
       "candle_close_time": 1798527959999,
@@ -806,9 +806,9 @@
       "score": 78
     },
     "USD-M Futures:BEUSDT:SHORT": {
-      "candle_close_time": 1798546019999,
-      "sent_at": 1798546075,
-      "score": 84
+      "candle_close_time": 1798557119999,
+      "sent_at": 1798557158,
+      "score": 69
     },
     "USD-M Futures:SNDKUSDT:SHORT": {
       "candle_close_time": 1798546019999,
@@ -1251,8 +1251,8 @@
       "score": 77
     },
     "USD-M Futures:CTUSDT:SHORT": {
-      "candle_close_time": 1798552679999,
-      "sent_at": 1798552724,
+      "candle_close_time": 1798557119999,
+      "sent_at": 1798557158,
       "score": 72
     },
     "USD-M Futures:ZETAUSDT:SHORT": {
@@ -1291,9 +1291,9 @@
       "score": 63
     },
     "USD-M Futures:GOOGLUSDT:SHORT": {
-      "candle_close_time": 1798553639999,
-      "sent_at": 1798553702,
-      "score": 98
+      "candle_close_time": 1798557119999,
+      "sent_at": 1798557158,
+      "score": 64
     },
     "USD-M Futures:MERLUSDT:SHORT": {
       "candle_close_time": 1798553639999,
@@ -1513,6 +1513,26 @@
     "USD-M Futures:OKLOUSDT:LONG": {
       "candle_close_time": 1798556819999,
       "sent_at": 1798556856,
+      "score": 62
+    },
+    "USD-M Futures:COHRUSDT:SHORT": {
+      "candle_close_time": 1798557119999,
+      "sent_at": 1798557158,
+      "score": 88
+    },
+    "USD-M Futures:DJTUSDT:SHORT": {
+      "candle_close_time": 1798557119999,
+      "sent_at": 1798557158,
+      "score": 70
+    },
+    "USD-M Futures:CAPUSDT:LONG": {
+      "candle_close_time": 1798557119999,
+      "sent_at": 1798557158,
+      "score": 64
+    },
+    "Spot:STXBUSDT:SHORT": {
+      "candle_close_time": 1798557119999,
+      "sent_at": 1798557158,
       "score": 62
     }
   }
