@@ -293,6 +293,9 @@ def _enrich_futures_positioning(items):
             data["funding_rate_8h_pct"] for data in fresh_feeds.values()
             if data.get("funding_rate_8h_pct") is not None
         ]
+        if oi_values:
+            item["oi_change_5m_avg_pct"] = round(sum(oi_values) / len(oi_values), 4)
+            item["oi_source_count"] = len(oi_values)
         if len(oi_values) >= 2:
             if all(value >= 0.2 for value in oi_values):
                 item["tags"].append("OI зростає на обох біржах")
@@ -303,9 +306,11 @@ def _enrich_futures_positioning(items):
         elif oi_values:
             item["tags"].append("OI доступний лише з одного джерела")
 
-        if len(funding_values) >= 2:
+        if funding_values:
             funding_avg = sum(funding_values) / len(funding_values)
             item["funding_rate_8h_avg_pct"] = round(funding_avg, 5)
+            item["funding_source_count"] = len(funding_values)
+        if len(funding_values) >= 2:
             if max(funding_values) - min(funding_values) >= 0.03:
                 item["tags"].append("Funding помітно розходиться між біржами")
             if item["direction"] == "LONG" and funding_avg >= 0.05:
