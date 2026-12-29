@@ -107,13 +107,13 @@ def build_reply(command, report, journal, args=None):
             item = radar.get(market_name, {})
             status = item.get("status", "даних немає")
             source = item.get("data_source", "джерело не визначено")
-            lines.append(f"\\n<b>{safe(market_name)}</b>: {safe(status)} · джерело: {safe(source)}")
+            lines.append(f"\n<b>{safe(market_name)}</b>: {safe(status)} · джерело: {safe(source)}")
             if status != "available":
                 errors = item.get("errors", [])
                 if errors:
                     lines.append("Причина: " + safe("; ".join(errors[:2])))
         if rows:
-            lines.append("\\n<b>Кандидати:</b>")
+            lines.append("\n<b>Кандидати:</b>")
             lines.extend(
                 f"• <b>{safe(x['symbol'])}</b> — {safe(x['direction'])}, {x['score']}/100; "
                 f"3m {x['move_3m_pct']:+.3f}%; обсяг {x['volume_ratio_1m']:.2f}x; "
@@ -121,9 +121,9 @@ def build_reply(command, report, journal, args=None):
                 for x in rows[:10]
             )
         else:
-            lines.append("\\nНемає кандидатів на доступних свіжих даних.")
-        lines.append("\\n⚠️ WATCH-попередження, не торговий сигнал і не підтвердження входу.")
-        return "\\n".join(lines)
+            lines.append("\nНемає кандидатів на доступних свіжих даних.")
+        lines.append("\n⚠️ WATCH-попередження, не торговий сигнал і не підтвердження входу.")
+        return "\n".join(lines)
     if command in ("/stats", "/performance"):
         summary = journal.get("summary", {})
         return "📚 <b>Результати підтверджених сигналів</b>\n" + "\n".join(
