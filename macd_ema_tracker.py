@@ -93,10 +93,17 @@ def main():
                 continue
             if not signal.get("evaluation_source"):
                 signal["evaluation_source"]=source
-                signal["evaluation_source_note"]=(
-                    "External venue proxy for Binance/Koinju-origin signal" 
-                    if str(signal.get("signal_data_source","")).startswith(("Binance","Koinju")) else "Same alternative venue as signal candles"
+                signal_source = str(signal.get("signal_data_source") or "unknown")
+                known_alt_sources = (
+                    "OKX USDT-SWAP 1h", "Bitget USDT-FUTURES 1h",
+                    "Gate USDT perpetual 1h",
                 )
+                if signal_source in known_alt_sources:
+                    signal["evaluation_source_note"] = "Same alternative venue as signal candles"
+                elif signal_source.startswith(("Binance", "Koinju")):
+                    signal["evaluation_source_note"] = "External venue proxy for Binance/Koinju-origin signal"
+                else:
+                    signal["evaluation_source_note"] = "External venue proxy; original candle source was not recorded"
             outcome=evaluate_candles(signal,rows,now_ms=now_ms)
             if outcome:
                 signal["outcome"]=outcome
