@@ -1556,8 +1556,17 @@ def build_early_impulses(futures_market):
                 "tags": tags,
                 "status": "WATCH — потрібне підтвердження на 15m; це не сигнал входу",
             })
+    # Break equal-score ties by actual momentum/participation, not input
+    # universe order (which is commonly alphabetical).
     futures_market["early_impulses"] = sorted(
-        candidates, key=lambda x: x["score"], reverse=True
+        candidates,
+        key=lambda x: (
+            -x["score"],
+            -x["volume_ratio_1h"],
+            -abs(x["change_24h_pct"]),
+            -x["volume_24h_usdt"],
+            x["symbol"],
+        ),
     )[:12]
     futures_market["early_impulses_note"] = (
         "Радар використовує лише пари з актуальними кешованими індикаторами; "
