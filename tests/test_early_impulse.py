@@ -155,6 +155,28 @@ class EarlyImpulseTests(unittest.TestCase):
         self.assertAlmostEqual(result["funding_rate_pct"], -0.02)
         self.assertAlmostEqual(result["funding_rate_8h_pct"], -0.04)
 
+    def test_stale_funding_is_excluded_from_risk_context(self):
+        item = {
+            "symbol": "BTCUSDT",
+            "direction": "LONG",
+            "score": 70,
+            "source_count": 2,
+            "tags": [],
+        }
+        stale = {
+            "oi_change_5m_pct": None,
+            "oi_age_seconds": 700,
+            "funding_rate_pct": 0.2,
+            "funding_rate_8h_pct": 0.2,
+            "funding_age_seconds": 700,
+        }
+        with patch.object(early_impulse, "_okx_positioning", return_value=stale), patch.object(
+            early_impulse, "_bitget_positioning", return_value=stale
+        ):
+            early_impulse._enrich_futures_positioning([item])
+        self.assertNotIn("funding_rate_8h_avg_pct", item)
+        self.assertFalse(any("Funding" in tag for tag in item["tags"]))
+
     def test_oi_and_funding_context_is_added_without_changing_watch_score(self):
         item = {
             "symbol": "BTCUSDT",
