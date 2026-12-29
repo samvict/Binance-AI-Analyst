@@ -102,6 +102,7 @@ class EarlyImpulseTests(unittest.TestCase):
             [x["symbol"] for x in second[:40]],
         )
         self.assertEqual(len({x["symbol"] for x in first + second}), 500)
+        self.assertEqual(state["universe_sizes"]["USD-M Futures"], 500)
 
     def test_okx_positioning_parses_oi_and_normalizes_funding(self):
         now_ms = int(time.time() * 1000)
