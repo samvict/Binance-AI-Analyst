@@ -684,6 +684,21 @@
       "candle_close_time": 1798543799999,
       "sent_at": 1798543860,
       "score": 61
+    },
+    "USD-M Futures:XAGUSDT:LONG": {
+      "candle_close_time": 1798544099999,
+      "sent_at": 1798544156,
+      "score": 62
+    },
+    "Spot:HOMEUSDT:LONG": {
+      "candle_close_time": 1798544099999,
+      "sent_at": 1798544156,
+      "score": 60
+    },
+    "USD-M Futures:TRUMPUSDT:LONG": {
+      "candle_close_time": 1798544099999,
+      "sent_at": 1798544156,
+      "score": 56
     }
   }
 }
