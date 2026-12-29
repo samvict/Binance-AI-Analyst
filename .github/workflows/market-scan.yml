@@ -126,6 +126,7 @@ jobs:
           if [ -f reports/early_impulse_scan_state.json ]; then git add reports/early_impulse_scan_state.json; fi
           if [ -f reports/etherscan_state.json ]; then git add reports/etherscan_state.json; fi
           if [ -f reports/marketlight_state.json ]; then git add reports/marketlight_state.json; fi
+          if [ -f reports/coinboss_state.json ]; then git add reports/coinboss_state.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Update Binance market snapshot"
             for attempt in 1 2 3; do
