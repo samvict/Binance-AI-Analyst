@@ -341,9 +341,9 @@
       "score": 68
     },
     "USD-M Futures:SKYAIUSDT:SHORT": {
-      "candle_close_time": 1798561559999,
-      "sent_at": 1798561602,
-      "score": 70
+      "candle_close_time": 1798562459999,
+      "sent_at": 1798562529,
+      "score": 93
     },
     "USD-M Futures:SKUUUSDT:LONG": {
       "candle_close_time": 1798546319999,
@@ -356,9 +356,9 @@
       "score": 62
     },
     "USD-M Futures:HUSDT:SHORT": {
-      "candle_close_time": 1798553939999,
-      "sent_at": 1798554015,
-      "score": 73
+      "candle_close_time": 1798562459999,
+      "sent_at": 1798562529,
+      "score": 66
     },
     "USD-M Futures:FRAXUSDT:LONG": {
       "candle_close_time": 1798550159999,
@@ -496,9 +496,9 @@
       "score": 59
     },
     "USD-M Futures:GMXUSDT:SHORT": {
-      "candle_close_time": 1798558079999,
-      "sent_at": 1798558120,
-      "score": 54
+      "candle_close_time": 1798562459999,
+      "sent_at": 1798562529,
+      "score": 96
     },
     "USD-M Futures:ALLOUSDT:LONG": {
       "candle_close_time": 1798540619999,
@@ -901,9 +901,9 @@
       "score": 64
     },
     "USD-M Futures:CHIPUSDT:LONG": {
-      "candle_close_time": 1798546979999,
-      "sent_at": 1798547034,
-      "score": 60
+      "candle_close_time": 1798562459999,
+      "sent_at": 1798562529,
+      "score": 93
     },
     "USD-M Futures:YBUSDT:LONG": {
       "candle_close_time": 1798547279999,
@@ -1461,9 +1461,9 @@
       "score": 76
     },
     "USD-M Futures:CCUSDT:SHORT": {
-      "candle_close_time": 1798556159999,
-      "sent_at": 1798556238,
-      "score": 88
+      "candle_close_time": 1798562459999,
+      "sent_at": 1798562529,
+      "score": 63
     },
     "USD-M Futures:ACTUSDT:SHORT": {
       "candle_close_time": 1798556219999,
@@ -1779,6 +1779,16 @@
       "candle_close_time": 1798562159999,
       "sent_at": 1798562227,
       "score": 58
+    },
+    "Spot:CELOUSDT:LONG": {
+      "candle_close_time": 1798562459999,
+      "sent_at": 1798562529,
+      "score": 74
+    },
+    "USD-M Futures:CELOUSDT:LONG": {
+      "candle_close_time": 1798562459999,
+      "sent_at": 1798562529,
+      "score": 51
     }
   }
 }
