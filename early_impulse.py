@@ -354,6 +354,7 @@ def _candidate_symbols(market, limit, state):
                 f"{type(exc).__name__}: {str(exc)[:160]}"
             )
 
+    market_name = market.get("market", "")
     rows = list(by_symbol.values())
     state.setdefault("universe_sizes", {})[market_name] = len(rows)
     rows.sort(key=lambda x: (
@@ -364,7 +365,6 @@ def _candidate_symbols(market, limit, state):
     if not rows:
         return []
     cursors = state.setdefault("cursors", {})
-    market_name = market.get("market", "")
     # Revisit the highest-priority Futures contracts every cycle, while
     # rotating through the rest of the full 930+ contract universe.
     repeat_count = min(
