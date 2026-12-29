@@ -111,9 +111,9 @@
       "score": 56
     },
     "USD-M Futures:PIEVERSEUSDT:LONG": {
-      "candle_close_time": 1798533059999,
-      "sent_at": 1798533079,
-      "score": 98
+      "candle_close_time": 1798550819999,
+      "sent_at": 1798550835,
+      "score": 86
     },
     "Spot:BARUSDT:SHORT": {
       "candle_close_time": 1798532999999,
@@ -366,9 +366,9 @@
       "score": 96
     },
     "USD-M Futures:ICNTUSDT:SHORT": {
-      "candle_close_time": 1798547939999,
-      "sent_at": 1798548010,
-      "score": 98
+      "candle_close_time": 1798550759999,
+      "sent_at": 1798550835,
+      "score": 64
     },
     "USD-M Futures:MAGICUSDT:SHORT": {
       "candle_close_time": 1798539059999,
@@ -1144,6 +1144,21 @@
       "candle_close_time": 1798550459999,
       "sent_at": 1798550505,
       "score": 54
+    },
+    "USD-M Futures:USARUSDT:LONG": {
+      "candle_close_time": 1798550759999,
+      "sent_at": 1798550835,
+      "score": 93
+    },
+    "USD-M Futures:RIVERUSDT:LONG": {
+      "candle_close_time": 1798550819999,
+      "sent_at": 1798550835,
+      "score": 68
+    },
+    "USD-M Futures:ROBOUSDT:LONG": {
+      "candle_close_time": 1798550819999,
+      "sent_at": 1798550835,
+      "score": 66
     }
   }
 }
