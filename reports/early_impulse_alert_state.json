@@ -9,6 +9,16 @@
       "candle_close_time": 1798526999999,
       "sent_at": 1798527046,
       "score": 77
+    },
+    "Spot:THEUSDT:LONG": {
+      "candle_close_time": 1798527299999,
+      "sent_at": 1798527358,
+      "score": 65
+    },
+    "Spot:BANANAUSDT:LONG": {
+      "candle_close_time": 1798527299999,
+      "sent_at": 1798527358,
+      "score": 60
     }
   }
 }
