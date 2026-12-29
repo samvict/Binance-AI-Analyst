@@ -1809,6 +1809,28 @@ def main():
                 )
                 lines.append(f"  - {setup['status']}; RSI 1h {setup['rsi_1h']}; volume {setup['volume_vs_20h_avg']}x.")
                 lines += [f"  - {reason}" for reason in setup["reasons"]]
+            # Keep the experimental strategy visibly separate from production setups.
+            macd_rows = market.get("macd_ema_setups", []) if market["market"] == "USD-M Futures" else []
+            lines += [
+                "",
+                "### Experimental strategy: MACD + EMA Cross (WATCH only)",
+                f"- Fresh candidates: **{len(macd_rows)}**. This section is observational and does not affect the main LONG/SHORT filters.",
+                "- Rules: closed 1h candles; EMA 9/21 crossover; MACD 12/26/9 and volume confirmation.",
+            ]
+            if macd_rows:
+                for item in macd_rows:
+                    lines.append(
+                        f"- **{item['symbol']} — {item['direction']}**: entry {item['entry']}; "
+                        f"SL {item['stop_loss']}; TP1 {item['take_profit_1']}; "
+                        f"TP2 {item['take_profit_2']}; risk {item.get('risk_pct', '—')}%; "
+                        f"volume {item.get('volume_ratio', '—')}x."
+                    )
+            else:
+                lines.append("- No fresh qualifying crossover candidates in this scan.")
+            lines += [
+                "- Effectiveness: **not yet measurable** — outcome tracking needs a sufficient number of resolved setups.",
+                "- Candidates are WATCH observations, not confirmed trade signals.",
+            ]
         lines += [""]
     lines += ["---", report["note"], ""]
     Path("reports/latest.md").write_text("\n".join(lines), encoding="utf-8")
