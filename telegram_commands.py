@@ -390,7 +390,7 @@ def build_reply(command, report, journal, args=None):
         else:
             lines.append("CoinBoss тимчасово недоступний.")
         lines.append("Обидва джерела — контекст, не команди на вхід; не змінюють LONG/SHORT.")
-        return "\\n".join(lines)
+        return "\n".join(lines)
     if command == "/status":
         generated = report.get("generated_at", "невідомо")
         lines = [f"🕒 Останній звіт: {safe(generated)}"]
