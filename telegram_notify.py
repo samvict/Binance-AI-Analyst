@@ -252,6 +252,47 @@ else:
     marketlight_lines.append("Джерело тимчасово недоступне; основні сигнали не змінюються.")
 marketlight_lines.append("Джерело: Marketlight, агреговані дані CC BY 4.0; цей блок не впливає на LONG/SHORT.")
 
+coinboss = report.get("coinboss", {})
+coinboss_lines = ["📊 <b>CoinBoss · незалежний деривативний зріз</b>"]
+if coinboss.get("status") in ("available", "cached", "partial"):
+    oi = coinboss.get("oi", {})
+    ages = coinboss.get("server_time_ages_seconds", {})
+    fresh = coinboss.get("fresh", {})
+    coinboss_lines.append(
+        f"Статус: {safe(coinboss.get('status'))} · OI-монет: {oi.get('coins_count', 0)} · "
+        f"оновлення OI: {ages.get('oi') if ages.get('oi') is not None else '—'} с "
+        f"({'свіже' if fresh.get('oi') else 'перевірити вік'})"
+    )
+    top_oi = oi.get("top", [])[:4]
+    if top_oi:
+        coinboss_lines.append("Найбільший агрегований OI: " + " · ".join(
+            f"{safe(x['coin'])} {x['oi_usd']:,.0f}$ ({x.get('exchange_count', 0)} бірж)"
+            for x in top_oi
+        ))
+    funding = coinboss.get("funding", {})
+    coinboss_lines.append(
+        f"Funding: отримано {funding.get('coins_count', 0)} монет; "
+        "сирі ставки не порівнюються напряму через різні інтервали фінансування."
+    )
+    windows = coinboss.get("liquidations", {}).get("windows", {})
+    for window in ("1h", "4h", "24h"):
+        item = windows.get(window, {})
+        if item.get("total_usd") is not None:
+            coinboss_lines.append(
+                f"Ліквідації {window}: LONG {item.get('long_usd', 0):,.0f}$ · "
+                f"SHORT {item.get('short_usd', 0):,.0f}$ · всього {item['total_usd']:,.0f}$"
+            )
+    leaders = coinboss.get("liquidations", {}).get("coins_1h", [])[:3]
+    if leaders:
+        coinboss_lines.append("Лідери ліквідацій 1h: " + " · ".join(
+            f"{safe(x['coin'])} {x.get('total_usd', 0):,.0f}$" for x in leaders
+        ))
+    if coinboss.get("errors"):
+        coinboss_lines.append("Немає частини показників: " + safe("; ".join(coinboss["errors"][:3])))
+else:
+    coinboss_lines.append("Джерело тимчасово недоступне; основні сигнали не змінюються.")
+coinboss_lines.append("CoinBoss — агреговані дані кількох бірж; лише контекст, не впливає на LONG/SHORT.")
+
 onchain = report.get("onchain_ethereum", {})
 onchain_lines = ["⛓ <b>Ethereum On-chain Radar · Etherscan</b>"]
 onchain_status = onchain.get("status", "not_run")
@@ -285,6 +326,7 @@ message = (
     f"{market_summary(futures)}\n\n"
     + "\n".join(onchain_lines) + "\n\n"
     + "\n".join(marketlight_lines) + "\n\n"
+    + "\n".join(coinboss_lines) + "\n\n"
     + "🛰 <b>Доступність свіжих 1m-даних радара</b>\n"
     + "\n".join(
         f"• <b>{safe(name)}</b>: {safe(item.get('status', 'невідомо'))}; джерело: {safe(item.get('data_source', 'не визначено'))}; "
