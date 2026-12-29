@@ -178,7 +178,7 @@ def _score_symbol(symbol, rows, market_name, quote_volume=0):
         return None
     if score >= 75 and breakout:
         status = "IMPULSE_CONFIRMED"
-        label = "ІМПУЛЬС ПІДТВЕРДЖУЄТЬСЯ"
+        label = "СИЛЬНИЙ ІМПУЛЬС — WATCH"
     elif score >= 55:
         status = "IMPULSE_BUILDING"
         label = "ІМПУЛЬС ФОРМУЄТЬСЯ"
