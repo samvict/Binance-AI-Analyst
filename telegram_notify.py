@@ -218,14 +218,14 @@ message = (
     ("🌅 <b>Binance AI Analyst — РАНКОВИЙ ЗВІТ</b>\n" if os.getenv("MORNING_REPORT") == "1" else "🤖 <b>Binance AI Analyst — новий звіт</b>\n")
     + f"🕒 {safe(report.get('generated_at', 'час невідомий'))}\n\n"
     f"{market_summary(spot)}\n\n"
-    f"{market_summary(futures)}\\n\\n"
-    + "🛰 <b>Доступність свіжих 1m-даних радара</b>\\n"
-    + "\\n".join(
+    f"{market_summary(futures)}\n\n"
+    + "🛰 <b>Доступність свіжих 1m-даних радара</b>\n"
+    + "\n".join(
         f"• <b>{safe(name)}</b>: {safe(item.get('status', 'невідомо'))}; джерело: {safe(item.get('data_source', 'не визначено'))}"
         + (f"; причина: {safe('; '.join(item.get('errors', [])[:2]))}" if item.get("status") != "available" and item.get("errors") else "")
         for name, item in report.get("early_impulse_radar", {}).get("markets", {}).items()
     )
-    + "\\n\\n"
+    + "\n\n"
     "🏆 <b>TOP монет для спостереження (не сигнали)</b>\n"
     + ("\n".join(opportunity_lines) if opportunity_lines else "Поки немає монет із достатньою технічною узгодженістю.")
     + "\n\n⚡ <b>Радар ранніх імпульсів — WATCH</b>\n"
