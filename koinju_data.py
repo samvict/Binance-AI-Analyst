@@ -84,7 +84,7 @@ def fetch_koinju_futures_klines(symbols):
         secure=True,
         username=username,
         password=password,
-        database="api",
+        database="public_data",
         connect_timeout=8,
         send_receive_timeout=25,
     )
@@ -174,7 +174,7 @@ def fetch_koinju_intraday_klines(symbols, candle_minutes=1, lookback_hours=2, ma
     import clickhouse_connect
     client = clickhouse_connect.get_client(
         host=host, port=port, secure=True, username=username, password=password,
-        database="api", connect_timeout=8, send_receive_timeout=30,
+        database="public_data", connect_timeout=8, send_receive_timeout=30,
     )
     try:
         result = client.query(query)
