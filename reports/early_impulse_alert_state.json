@@ -69,6 +69,11 @@
       "candle_close_time": 1798530119999,
       "sent_at": 1798530178,
       "score": 65
+    },
+    "Spot:NOTUSDT:LONG": {
+      "candle_close_time": 1798530479999,
+      "sent_at": 1798530511,
+      "score": 57
     }
   }
 }
