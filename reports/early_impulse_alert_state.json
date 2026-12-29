@@ -934,6 +934,46 @@
       "candle_close_time": 1798547339999,
       "sent_at": 1798547352,
       "score": 58
+    },
+    "USD-M Futures:MRNAUSDT:LONG": {
+      "candle_close_time": 1798547639999,
+      "sent_at": 1798547665,
+      "score": 80
+    },
+    "USD-M Futures:SAPIENUSDT:LONG": {
+      "candle_close_time": 1798547639999,
+      "sent_at": 1798547665,
+      "score": 78
+    },
+    "Spot:WCTUSDT:LONG": {
+      "candle_close_time": 1798547579999,
+      "sent_at": 1798547665,
+      "score": 77
+    },
+    "Spot:WLDUSDT:LONG": {
+      "candle_close_time": 1798547579999,
+      "sent_at": 1798547665,
+      "score": 67
+    },
+    "Spot:WENBUSDT:LONG": {
+      "candle_close_time": 1798547579999,
+      "sent_at": 1798547665,
+      "score": 62
+    },
+    "USD-M Futures:ANTUSDT:LONG": {
+      "candle_close_time": 1798547579999,
+      "sent_at": 1798547665,
+      "score": 58
+    },
+    "USD-M Futures:TIAUSDT:LONG": {
+      "candle_close_time": 1798547639999,
+      "sent_at": 1798547665,
+      "score": 58
+    },
+    "Spot:WLFIUSDT:SHORT": {
+      "candle_close_time": 1798547579999,
+      "sent_at": 1798547665,
+      "score": 57
     }
   }
 }
