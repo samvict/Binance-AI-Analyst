@@ -85,7 +85,7 @@ def main():
                 f"({item.get('funding_source_count', 1)} дж.)"
             )
         positioning_line = (
-            "Деривативи: " + " · ".join(positioning_parts) + "\\n"
+            "Деривативи: " + " · ".join(positioning_parts) + "\n"
             if positioning_parts else ""
         )
         confirmation_line = (
