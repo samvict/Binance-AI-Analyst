@@ -54,6 +54,10 @@ jobs:
         run: python analyst.py
 
       - name: Detect fresh 1m early impulses
+        env:
+          KOINJU_DB_HOST: ${{ secrets.KOINJU_DB_HOST }}
+          KOINJU_DB_USER: ${{ secrets.KOINJU_DB_USER }}
+          KOINJU_DB_PASSWORD: ${{ secrets.KOINJU_DB_PASSWORD }}
         run: python early_impulse.py
 
       - name: Track confirmed signal outcomes and lifecycle
