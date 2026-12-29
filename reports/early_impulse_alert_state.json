@@ -109,6 +109,26 @@
       "candle_close_time": 1798532759999,
       "sent_at": 1798532764,
       "score": 56
+    },
+    "USD-M Futures:PIEVERSEUSDT:LONG": {
+      "candle_close_time": 1798533059999,
+      "sent_at": 1798533079,
+      "score": 98
+    },
+    "Spot:BARUSDT:SHORT": {
+      "candle_close_time": 1798532999999,
+      "sent_at": 1798533079,
+      "score": 90
+    },
+    "USD-M Futures:ORDIUSDT:LONG": {
+      "candle_close_time": 1798533059999,
+      "sent_at": 1798533079,
+      "score": 76
+    },
+    "USD-M Futures:ONTUSDT:SHORT": {
+      "candle_close_time": 1798533059999,
+      "sent_at": 1798533079,
+      "score": 61
     }
   }
 }
