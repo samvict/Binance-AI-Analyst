@@ -42,35 +42,69 @@ def _spot_klines(symbol):
     return result
 
 
-def _bybit_klines(symbol):
-    query = urllib.parse.urlencode({
-        "category": "linear", "symbol": symbol, "interval": "1", "limit": 30
+def _request_json(url):
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Binance-AI-Analyst/1.0",
+        "Accept": "application/json",
+        "Cache-Control": "no-cache",
     })
-    url = "https://api.bybit.com/v5/market/kline?" + query
-    request = urllib.request.Request(url, headers={"User-Agent": "Binance-AI-Analyst/1.0"})
     with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-        payload = json.loads(response.read().decode("utf-8"))
-    if payload.get("retCode") != 0:
-        raise RuntimeError("Bybit returned non-zero retCode")
+        return json.loads(response.read().decode("utf-8"))
+
+
+def _okx_klines(symbol):
+    # OKX USDT-margined perpetual instrument: BASE-USDT-SWAP.
+    base = symbol[:-4] if symbol.endswith("USDT") else symbol
+    inst_id = f"{base}-USDT-SWAP"
+    query = urllib.parse.urlencode({"instId": inst_id, "bar": "1m", "limit": 30})
+    payload = _request_json("https://www.okx.com/api/v5/market/candles?" + query)
+    if payload.get("code") != "0":
+        raise RuntimeError(f"OKX code={payload.get('code')}")
     now_ms = int(time.time() * 1000)
     result = []
-    for row in payload.get("result", {}).get("list", []):
-        if len(row) < 6:
+    for row in payload.get("data", []):
+        if len(row) < 9 or str(row[8]) != "1":
             continue
         open_ms = int(row[0])
-        close_ms = open_ms + 60_000
-        # Bybit returns the newest candle first; ignore the still-forming minute.
-        if close_ms > now_ms:
+        close_ms = open_ms + 60_000 - 1
+        if close_ms >= now_ms:
             continue
         result.append({
             "open_time": open_ms, "close_time": close_ms,
             "open": float(row[1]), "high": float(row[2]),
             "low": float(row[3]), "close": float(row[4]),
-            "volume": float(row[5]),
+            # Quote turnover is comparable within this instrument over time.
+            "volume": float(row[7] or row[6] or row[5]),
         })
     result.sort(key=lambda x: x["open_time"])
     return result
 
+
+def _bitget_klines(symbol):
+    query = urllib.parse.urlencode({
+        "category": "USDT-FUTURES", "symbol": symbol,
+        "interval": "1m", "type": "market", "limit": 30,
+    })
+    payload = _request_json("https://api.bitget.com/api/v3/market/candles?" + query)
+    if payload.get("code") != "00000":
+        raise RuntimeError(f"Bitget code={payload.get('code')}")
+    now_ms = int(time.time() * 1000)
+    result = []
+    for row in payload.get("data", []):
+        if len(row) < 7:
+            continue
+        open_ms = int(row[0])
+        close_ms = open_ms + 60_000 - 1
+        if close_ms >= now_ms:
+            continue
+        result.append({
+            "open_time": open_ms, "close_time": close_ms,
+            "open": float(row[1]), "high": float(row[2]),
+            "low": float(row[3]), "close": float(row[4]),
+            "volume": float(row[6] or row[5]),
+        })
+    result.sort(key=lambda x: x["open_time"])
+    return result
 
 def _candidate_symbols(market, limit, state):
     by_symbol = {}
@@ -90,6 +124,21 @@ def _candidate_symbols(market, limit, state):
             symbol = str(item.get("symbol", "")).upper()
             if symbol.endswith("USDT"):
                 by_symbol.setdefault(symbol, {"symbol": symbol, "quote_volume_usdt": 0})
+    # The compact report may omit its full all_pairs payload. Rebuild the
+    # active USDT universe from Binance exchangeInfo, falling back to the
+    # live USD-M mark-price stream when exchangeInfo is region-blocked.
+    if not by_symbol:
+        try:
+            from market_universe import load_market_metadata, active_usdt_symbols
+            metadata, _source = load_market_metadata(market.get("market", ""))
+            symbols = active_usdt_symbols(metadata, market.get("market", ""))
+            by_symbol = {symbol: {"symbol": symbol, "quote_volume_usdt": 0}
+                         for symbol in symbols}
+        except Exception as exc:
+            state.setdefault("universe_errors", {})[market.get("market", "")] = (
+                f"{type(exc).__name__}: {str(exc)[:160]}"
+            )
+
     rows = list(by_symbol.values())
     rows.sort(key=lambda x: (
         float(x.get("quote_volume_usdt", 0) or 0),
@@ -228,45 +277,103 @@ def main():
                     except Exception as exc:
                         errors.append(f"{symbol}: {type(exc).__name__}")
         else:
-            # Bybit's public linear market is a cross-exchange early-warning proxy
-            # for Binance USD-M symbols. Alerts retain this source label and are
-            # never presented as Binance-native confirmation.
-            with ThreadPoolExecutor(max_workers=8) as pool:
-                jobs = {
-                    pool.submit(_bybit_klines, x["symbol"]): x["symbol"]
-                    for x in candidates
-                }
+            # Binance Futures REST/WebSocket is region-blocked on this runner.
+            # Use two independent USDT-perpetual venues as clearly labelled
+            # cross-exchange WATCH feeds; never call them Binance-native data.
+            candles_by_symbol = {}
+            with ThreadPoolExecutor(max_workers=16) as pool:
+                jobs = {}
+                for item in candidates:
+                    symbol = item["symbol"]
+                    jobs[pool.submit(_okx_klines, symbol)] = (symbol, "OKX")
+                    jobs[pool.submit(_bitget_klines, symbol)] = (symbol, "Bitget")
                 for job in as_completed(jobs):
-                    symbol = jobs[job]
+                    symbol, provider = jobs[job]
                     try:
-                        candles_by_symbol[symbol] = job.result()
+                        rows = job.result()
+                        if rows:
+                            candles_by_symbol.setdefault(symbol, {})[provider] = rows
                     except Exception as exc:
-                        if isinstance(exc, urllib.error.HTTPError):
-                            try:
-                                detail = exc.read(240).decode("utf-8", errors="replace").replace("\n", " ")
-                            except Exception:
-                                detail = ""
-                            errors.append(f"{symbol}: HTTP {exc.code} {exc.reason}: {detail[:160]}")
-                        elif isinstance(exc, urllib.error.URLError):
-                            errors.append(f"{symbol}: URL error: {str(exc.reason)[:160]}")
-                        else:
-                            errors.append(f"{symbol}: {type(exc).__name__}: {str(exc)[:160]}")
+                        errors.append(
+                            f"{symbol}/{provider}: {type(exc).__name__}: {str(exc)[:120]}"
+                        )
 
         impulses = []
-        for symbol, rows in candles_by_symbol.items():
-            item = _score_symbol(symbol, rows, name, quote_volumes.get(symbol, 0))
-            if item:
+        if name == "Spot":
+            for symbol, rows in candles_by_symbol.items():
+                item = _score_symbol(symbol, rows, name, quote_volumes.get(symbol, 0))
+                if item:
+                    item["data_source"] = "Binance Spot public 1m klines"
+                    item["source_count"] = 1
+                    impulses.append(item)
+        else:
+            for symbol, provider_rows in candles_by_symbol.items():
+                scored = []
+                for provider, rows in provider_rows.items():
+                    item = _score_symbol(symbol, rows, name, quote_volumes.get(symbol, 0))
+                    if item:
+                        item["provider"] = provider
+                        scored.append(item)
+                if not scored:
+                    continue
+                if len(scored) >= 2:
+                    first, second = scored[0], scored[1]
+                    if first["direction"] != second["direction"]:
+                        continue
+                    mean_price = (first["price"] + second["price"]) / 2
+                    divergence = abs(first["price"] - second["price"]) / mean_price * 100 if mean_price else 999
+                    if divergence > 0.8:
+                        continue
+                    item = dict(max(scored, key=lambda x: x["score"]))
+                    item["score"] = min(100, round((first["score"] + second["score"]) / 2 + 8))
+                    item["source_count"] = 2
+                    item["data_sources"] = ["OKX USDT-SWAP", "Bitget USDT-FUTURES"]
+                    item["price_divergence_pct"] = round(divergence, 3)
+                    item["tags"] = list(dict.fromkeys(first["tags"] + second["tags"] + [
+                        "напрямок підтверджено OKX + Bitget"
+                    ]))
+                    if item["score"] >= 65 and first["score"] >= 55 and second["score"] >= 55:
+                        item["status"] = "IMPULSE_CONFIRMED"
+                        item["label"] = "2 ДЖЕРЕЛА ПІДТВЕРДЖУЮТЬ ІМПУЛЬС — WATCH"
+                    else:
+                        item["status"] = "IMPULSE_BUILDING"
+                        item["label"] = "2 ДЖЕРЕЛА БАЧАТЬ РУХ — WATCH"
+                    item["note"] = "Крос-біржове підтвердження OKX + Bitget; це WATCH, не Binance-native сигнал і не точка входу."
+                else:
+                    item = dict(scored[0])
+                    item["score"] = min(item["score"], 65)
+                    item["status"] = "EARLY_WATCH"
+                    item["label"] = "ОДНЕ ДЖЕРЕЛО — WATCH, ПОТРІБНЕ ПІДТВЕРДЖЕННЯ"
+                    item["source_count"] = 1
+                    item["data_sources"] = [scored[0]["provider"]]
+                    item["note"] = "Одне зовнішнє джерело; очікується незалежне підтвердження. Не є Binance-native сигналом або точкою входу."
+                item.pop("provider", None)
                 impulses.append(item)
         impulses.sort(key=lambda x: (x["score"], x["volume_ratio_1m"]), reverse=True)
-        fresh_count = sum(1 for rows in candles_by_symbol.values() if rows and
-                          (int(time.time() * 1000) - rows[-1]["close_time"]) / 1000 <= MAX_CANDLE_AGE_SECONDS)
+        if name == "Spot":
+            symbols_with_data = sum(1 for rows in candles_by_symbol.values() if rows)
+            fresh_count = sum(1 for rows in candles_by_symbol.values() if rows and
+                              (int(time.time() * 1000) - rows[-1]["close_time"]) / 1000 <= MAX_CANDLE_AGE_SECONDS)
+            data_source = "Binance Spot public klines"
+        else:
+            symbols_with_data = sum(1 for feeds in candles_by_symbol.values() if feeds)
+            fresh_count = sum(
+                1 for feeds in candles_by_symbol.values()
+                if any(rows and (int(time.time() * 1000) - rows[-1]["close_time"]) / 1000 <= MAX_CANDLE_AGE_SECONDS
+                       for rows in feeds.values())
+            )
+            data_source = "OKX USDT-SWAP + Bitget USDT-FUTURES (cross-exchange WATCH only)"
         result["markets"][name] = {
-            "status": "available" if any(candles_by_symbol.values()) else "unavailable",
+            "status": "available" if symbols_with_data else "unavailable",
             "universe_candidates": len(candidates),
-            "symbols_with_1m_data": sum(1 for rows in candles_by_symbol.values() if rows),
+            "symbols_with_1m_data": symbols_with_data,
             "fresh_symbols": fresh_count,
             "signals_count": len(impulses),
-            "data_source": "Binance Spot public klines" if name == "Spot" else "Bybit linear public 1m klines (cross-exchange proxy)",
+            "data_source": data_source,
+            "source_coverage": {
+                "OKX": sum(1 for feeds in candles_by_symbol.values() if "OKX" in feeds),
+                "Bitget": sum(1 for feeds in candles_by_symbol.values() if "Bitget" in feeds),
+            } if name == "USD-M Futures" else {"Binance Spot": symbols_with_data},
             "candidates": impulses[:15],
             "errors": errors[:5],
         }
