@@ -116,8 +116,8 @@ class EarlyImpulseTests(unittest.TestCase):
             "code": "0",
             "data": [{
                 "fundingRate": "0.0001",
-                "fundingTime": str(now_ms - 60_000),
-                "nextFundingTime": str(now_ms + 3 * 60 * 60_000),
+                "fundingTime": str(now_ms - 3 * 60 * 60_000),
+                "nextFundingTime": str(now_ms + 60 * 60_000),
                 "ts": str(now_ms),
             }],
         }
