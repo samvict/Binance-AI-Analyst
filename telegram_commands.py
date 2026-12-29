@@ -107,7 +107,18 @@ def build_reply(command, report, journal, args=None):
             item = radar.get(market_name, {})
             status = item.get("status", "даних немає")
             source = item.get("data_source", "джерело не визначено")
-            lines.append(f"\n<b>{safe(market_name)}</b>: {safe(status)} · джерело: {safe(source)}")
+            coverage = (
+                f" · свіжі {item.get('fresh_symbols', 0)}/{item.get('universe_candidates', 0)}"
+            )
+            provider_coverage = item.get("source_coverage", {})
+            if provider_coverage and market_name == "USD-M Futures":
+                coverage += (
+                    f" · OKX {provider_coverage.get('OKX', 0)}"
+                    f" / Bitget {provider_coverage.get('Bitget', 0)}"
+                )
+            lines.append(
+                f"\n<b>{safe(market_name)}</b>: {safe(status)} · джерело: {safe(source)}{coverage}"
+            )
             if status != "available":
                 errors = item.get("errors", [])
                 if errors:
