@@ -458,6 +458,7 @@ def add_indicators(market, market_type, scan_state):
     now = datetime.now(timezone.utc)
     selected = indicator_universe(market, market_type, scan_state)
     futures_candles = {}
+    futures_source_by_symbol = {}
     koinju_status = None
     if market_type == "USD-M Futures" and selected:
         symbols = [coin["symbol"] for coin in selected]
@@ -510,6 +511,24 @@ def add_indicators(market, market_type, scan_state):
                 "skipped: historical daily archives cannot satisfy the 120-minute live-data gate"
             )
 
+        # Binance-native/Koinju remains first choice; fallback is one venue per symbol.
+        missing = [symbol for symbol in symbols if not futures_candles.get(symbol)]
+        alternative_status = {"requested": 0, "received": 0, "provider_counts": {}}
+        if missing:
+            try:
+                from alternative_futures_klines import fetch_alternative_futures_klines
+                alt_candles, alt_sources, alternative_status = fetch_alternative_futures_klines(missing)
+                for symbol, rows in alt_candles.items():
+                    if rows:
+                        futures_candles[symbol] = rows
+                        futures_source_by_symbol[symbol] = alt_sources.get(symbol, "alternative exchange")
+            except Exception as exc:
+                alternative_status = {"requested": len(missing), "received": 0, "error": f"{type(exc).__name__}: {str(exc)[:180]}"}
+        koinju_status["alternative_fallback"] = alternative_status
+        for symbol in symbols:
+            if futures_candles.get(symbol) and symbol not in futures_source_by_symbol:
+                futures_source_by_symbol[symbol] = "Koinju ClickHouse / Binance USD-M Futures"
+
     for coin in selected:
         symbol = coin["symbol"]
         try:
@@ -527,6 +546,10 @@ def add_indicators(market, market_type, scan_state):
             price = float(coin.get("last_price") or indicators["close"])
             record = {
                 "symbol": symbol, "last_price": round(price, 8), **indicators,
+                "kline_data_source": (
+                    "Binance Spot REST" if market_type == "Spot"
+                    else futures_source_by_symbol.get(symbol, "unknown")
+                ),
                 "candle_open_time": int(candles[-1][0]),
                 "candle_close_time": kline_close_time(candles[-1]),
                 "multi_timeframe": {"1h": indicators.get("trend"), "4h": four_hour},
