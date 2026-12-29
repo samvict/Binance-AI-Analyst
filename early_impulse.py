@@ -226,7 +226,7 @@ def main():
     result["status"] = "available" if available else "unavailable"
     report["early_impulse_radar"] = result
     STATE.parent.mkdir(exist_ok=True)
-    STATE.write_text(json.dumps(scan_state, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    STATE.write_text(json.dumps(scan_state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "status": result["status"],
