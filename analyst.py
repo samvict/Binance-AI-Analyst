@@ -511,8 +511,15 @@ def add_indicators(market, market_type, scan_state):
                 "skipped: historical daily archives cannot satisfy the 120-minute live-data gate"
             )
 
-        # Binance-native/Koinju remains first choice; fallback is one venue per symbol.
-        missing = [symbol for symbol in symbols if not futures_candles.get(symbol)]
+        # Binance-native/Koinju remains first choice only when history is complete and fresh.
+        def needs_alternative(symbol):
+            rows = closed_klines(futures_candles.get(symbol, []))
+            if len(rows) < 200:
+                return True
+            age_ms = int(time.time() * 1000) - kline_close_time(rows[-1])
+            return age_ms < 0 or age_ms > 120 * 60 * 1000
+
+        missing = [symbol for symbol in symbols if needs_alternative(symbol)]
         alternative_status = {"requested": 0, "received": 0, "provider_counts": {}}
         if missing:
             try:
