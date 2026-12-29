@@ -1,5 +1,8 @@
+import json
 import time
 import unittest
+import tempfile
+from pathlib import Path
 from unittest.mock import patch
 
 import early_impulse
@@ -28,6 +31,23 @@ class EarlyImpulseTests(unittest.TestCase):
             "volume": 300.0,
         })
         return rows
+
+
+    def test_main_persists_universe_total_from_scan_state(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report_path = Path(tmp) / "latest.json"
+            state_path = Path(tmp) / "early_state.json"
+            report_path.write_text(json.dumps({
+                "markets": [{"market": "Spot", "all_pairs": [], "pairs_count": 0}]
+            }), encoding="utf-8")
+            with patch.object(early_impulse, "REPORT", report_path), patch.object(
+                early_impulse, "STATE", state_path
+            ), patch.object(early_impulse, "_candidate_symbols", return_value=[]):
+                early_impulse.main()
+            saved = json.loads(report_path.read_text(encoding="utf-8"))
+            spot = saved["early_impulse_radar"]["markets"]["Spot"]
+            self.assertEqual(spot["universe_total"], 0)
+            self.assertTrue(state_path.exists())
 
     def test_scores_only_fresh_closed_impulse_candles(self):
         item = early_impulse._score_symbol(
