@@ -495,16 +495,18 @@ def _forecast_levels(rows, direction, entry):
     swing_high = max(x["high"] for x in recent[:-1])
     swing_low = min(x["low"] for x in recent[:-1])
     if direction == "LONG":
-        stop = min(swing_low - 0.1 * atr, entry - 1.2 * atr)
-        risk = entry - stop
-        if risk <= 0 or risk > 3 * atr:
-            return None
+        structural_stop = swing_low - 0.1 * atr
+        structural_risk = entry - structural_stop
+        # Prefer structure when reasonably close; otherwise use ATR fallback
+        # so a wide consolidation does not hide all forecast levels.
+        risk = structural_risk if 1.0 * atr <= structural_risk <= 2.5 * atr else 1.5 * atr
+        stop = entry - risk
         tp1, tp2 = entry + 1.5 * risk, entry + 2.5 * risk
     else:
-        stop = max(swing_high + 0.1 * atr, entry + 1.2 * atr)
-        risk = stop - entry
-        if risk <= 0 or risk > 3 * atr:
-            return None
+        structural_stop = swing_high + 0.1 * atr
+        structural_risk = structural_stop - entry
+        risk = structural_risk if 1.0 * atr <= structural_risk <= 2.5 * atr else 1.5 * atr
+        stop = entry + risk
         tp1, tp2 = entry - 1.5 * risk, entry - 2.5 * risk
     return {"entry": round(entry, 10), "stop_loss": round(stop, 10),
             "take_profit_1": round(tp1, 10), "take_profit_2": round(tp2, 10),
