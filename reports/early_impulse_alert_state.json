@@ -1096,9 +1096,9 @@
       "score": 82
     },
     "USD-M Futures:ZKUSDT:LONG": {
-      "candle_close_time": 1798561259999,
-      "sent_at": 1798561286,
-      "score": 86
+      "candle_close_time": 1798570379999,
+      "sent_at": 1798570448,
+      "score": 68
     },
     "USD-M Futures:SAHARAUSDT:LONG": {
       "candle_close_time": 1798553339999,
@@ -1426,9 +1426,9 @@
       "score": 65
     },
     "USD-M Futures:BEUSDT:LONG": {
-      "candle_close_time": 1798555259999,
-      "sent_at": 1798555287,
-      "score": 63
+      "candle_close_time": 1798570379999,
+      "sent_at": 1798570448,
+      "score": 64
     },
     "USD-M Futures:ORCLUSDT:SHORT": {
       "candle_close_time": 1798555559999,
@@ -1806,9 +1806,9 @@
       "score": 96
     },
     "USD-M Futures:CYPHUSDT:LONG": {
-      "candle_close_time": 1798562819999,
-      "sent_at": 1798562863,
-      "score": 77
+      "candle_close_time": 1798570379999,
+      "sent_at": 1798570448,
+      "score": 63
     },
     "USD-M Futures:XPDUSDT:LONG": {
       "candle_close_time": 1798562819999,
@@ -2179,6 +2179,31 @@
       "candle_close_time": 1798570019999,
       "sent_at": 1798570091,
       "score": 58
+    },
+    "Spot:BROCCOLI714USDT:LONG": {
+      "candle_close_time": 1798570379999,
+      "sent_at": 1798570448,
+      "score": 90
+    },
+    "USD-M Futures:GLWUSDT:LONG": {
+      "candle_close_time": 1798570379999,
+      "sent_at": 1798570448,
+      "score": 77
+    },
+    "USD-M Futures:BYDUSDT:SHORT": {
+      "candle_close_time": 1798570379999,
+      "sent_at": 1798570448,
+      "score": 71
+    },
+    "USD-M Futures:FWDIUSDT:LONG": {
+      "candle_close_time": 1798570379999,
+      "sent_at": 1798570448,
+      "score": 70
+    },
+    "USD-M Futures:CRWVUSDT:LONG": {
+      "candle_close_time": 1798570379999,
+      "sent_at": 1798570448,
+      "score": 63
     }
   }
 }
