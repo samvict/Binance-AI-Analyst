@@ -89,7 +89,7 @@
     "total_r": 0.0,
     "outcome_model": "50% at TP1=1.5R, 50% at TP2=2.5R; SL before TP1=-1R; TP1 then SL=+0.25R; stop-first for same-candle ambiguity; 72h timeout mark-to-market."
   },
-  "updated_at": "2026-12-29T14:40:48.245852+00:00",
+  "updated_at": "2026-12-29T14:45:48.873631+00:00",
   "setups": [
     {
       "setup_id": "GUSDT:1798549200000:SHORT",
