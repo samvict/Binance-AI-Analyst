@@ -22,7 +22,7 @@
       },
       "created_at": "2026-12-29T14:08:51.382927+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T15:48:46.976239+00:00"
+      "last_evaluated_at": "2026-12-29T15:54:25.181067+00:00"
     },
     {
       "id": "GUSDT:SHORT:1798549200000",
@@ -45,7 +45,7 @@
       },
       "created_at": "2026-12-29T14:19:35.165256+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T15:48:47.287332+00:00"
+      "last_evaluated_at": "2026-12-29T15:54:25.471873+00:00"
     },
     {
       "id": "DOODUSDT:LONG:1798549200000",
@@ -68,7 +68,7 @@
       },
       "created_at": "2026-12-29T14:24:42.467377+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T15:48:47.415522+00:00"
+      "last_evaluated_at": "2026-12-29T15:54:25.666935+00:00"
     },
     {
       "id": "CAPUSDT:LONG:1798549200000",
@@ -91,7 +91,7 @@
       },
       "created_at": "2026-12-29T14:40:46.854401+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T15:48:47.556109+00:00"
+      "last_evaluated_at": "2026-12-29T15:54:25.856903+00:00"
     },
     {
       "id": "MPUSDT:LONG:1798552800000",
@@ -168,12 +168,31 @@
       },
       "created_at": "2026-12-29T15:48:46.395468+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles"
+    },
+    {
+      "id": "PIEVERSEUSDT:LONG:1798552800000",
+      "symbol": "PIEVERSEUSDT",
+      "direction": "LONG",
+      "signal_time": 1798556400000,
+      "entry": 4.735,
+      "stop_loss": 4.5921142857,
+      "take_profit_1": 4.9493285714,
+      "take_profit_2": 5.0922142857,
+      "signal_candle_open_time": 1798552800000,
+      "signal_data_source": "OKX USDT-SWAP 1h",
+      "evaluation_source": "OKX USDT-SWAP 1h",
+      "outcome": {
+        "status": "OPEN",
+        "result": "OPEN"
+      },
+      "created_at": "2026-12-29T15:54:24.209577+00:00",
+      "evaluation_source_note": "Same alternative venue as signal candles"
     }
   ],
   "summary": {
-    "total_candidates": 8,
+    "total_candidates": 9,
     "resolved": 0,
-    "open": 8,
+    "open": 9,
     "wins": 0,
     "losses": 0,
     "win_rate_pct": null,
@@ -181,7 +200,7 @@
     "total_r": 0.0,
     "outcome_model": "50% at TP1=1.5R, 50% at TP2=2.5R; SL before TP1=-1R; TP1 then SL=+0.25R; stop-first for same-candle ambiguity; 72h timeout mark-to-market."
   },
-  "updated_at": "2026-12-29T15:48:48.255627+00:00",
+  "updated_at": "2026-12-29T15:54:26.948632+00:00",
   "setups": [
     {
       "setup_id": "GUSDT:1798549200000:SHORT",
@@ -291,6 +310,22 @@
       "stop_loss": 0.1528935714,
       "take_profit_1": 0.1433846429,
       "take_profit_2": 0.1395810714,
+      "status": "OPEN",
+      "tp1_hit": false,
+      "result_r": null
+    },
+    {
+      "setup_id": "PIEVERSEUSDT:1798552800000:LONG",
+      "symbol": "PIEVERSEUSDT",
+      "direction": "LONG",
+      "data_source": "OKX USDT-SWAP 1h",
+      "signal_candle_open_ms": 1798552800000,
+      "signal_candle_close_ms": 1798556399999,
+      "created_at": "2026-12-29T15:54:23.895299+00:00",
+      "entry": 4.735,
+      "stop_loss": 4.5921142857,
+      "take_profit_1": 4.9493285714,
+      "take_profit_2": 5.0922142857,
       "status": "OPEN",
       "tp1_hit": false,
       "result_r": null
