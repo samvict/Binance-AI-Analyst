@@ -187,8 +187,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-29T19:23:28.576507+00:00",
-      "last_observed_price": 0.005912,
-      "last_observed_at": "2026-12-29T19:30:43.811360+00:00"
+      "last_observed_price": 0.005993,
+      "last_observed_at": "2026-12-29T21:53:34.919694+00:00"
     },
     {
       "id": "MUSDT:SHORT:1798570800000",
@@ -271,7 +271,7 @@
       "last_observed_at": "2026-12-29T19:36:06.082051+00:00"
     }
   ],
-  "updated_at": "2026-12-29T21:48:19.890665+00:00",
+  "updated_at": "2026-12-29T21:53:34.919754+00:00",
   "summary": {
     "1h": {
       "evaluated": 1,
@@ -306,14 +306,5 @@
       "win_rate_pct": null
     }
   },
-  "lifecycle_changes": [
-    {
-      "id": "PONSUSDT:SHORT:1798570800000",
-      "symbol": "PONSUSDT",
-      "direction": "SHORT",
-      "from": "ACTIVE",
-      "to": "SL_PRICE_TOUCHED",
-      "price": 0.12
-    }
-  ]
+  "lifecycle_changes": []
 }
