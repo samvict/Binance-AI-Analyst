@@ -133,6 +133,9 @@ def build_reply(command, report, journal, args=None):
             lines.extend(
                 f"• <b>{safe(x['symbol'])}</b> — {safe(x['direction'])}, {x['score']}/100; "
                 f"3m {x['move_3m_pct']:+.3f}%; обсяг {x['volume_ratio_1m']:.2f}x; "
+                + (f"вхід {x['forecast_levels']['entry']:g} | SL {x['forecast_levels']['stop_loss']:g} | "
+                   f"TP1 {x['forecast_levels']['take_profit_1']:g} | TP2 {x['forecast_levels']['take_profit_2']:g}"
+                   if x.get("forecast_levels") else "рівні не розраховані") + "; "
                 f"{safe('Binance Spot' if x['market'] == 'Spot' else (' + '.join(x.get('data_sources', [])) or 'external Futures'))}"
                 + (f"; джерела {x.get('source_count', 1)}; розбіжність {x.get('price_divergence_pct', '—')}%"
                    if x['market'] != 'Spot' else "")
