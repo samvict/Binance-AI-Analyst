@@ -1656,6 +1656,9 @@ def main():
     macd_ema_rows = []
     for item in futures.get("technical_indicators", []):
         setup = item.get("macd_ema_setup", {})
+        # A crossover is valid only for the next hourly bar; never show an old cached cross.
+        if float(item.get("indicator_age_minutes", 999) or 999) > 65:
+            continue
         if setup.get("status") == "WATCH":
             macd_ema_rows.append({"symbol": item["symbol"], **setup})
     futures["macd_ema_setups"] = sorted(
