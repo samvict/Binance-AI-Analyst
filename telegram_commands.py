@@ -131,6 +131,7 @@ def build_reply(command, report, journal, args=None):
                 f"{safe('Binance Spot' if x['market'] == 'Spot' else (' + '.join(x.get('data_sources', [])) or 'external Futures'))}"
                 + (f"; джерела {x.get('source_count', 1)}; розбіжність {x.get('price_divergence_pct', '—')}%"
                    if x['market'] != 'Spot' else "")
+                + (f"; {safe(', '.join(x.get('tags', [])[:3]))}" if x.get("tags") else "")
                 for x in rows[:10]
             )
         else:
