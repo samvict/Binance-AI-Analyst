@@ -35,7 +35,29 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 5320.0,
+          "move_pct": -0.1052,
+          "evaluated_at": 1798531476900
+        },
+        "4h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 5340.1,
+          "move_pct": 0.2723,
+          "evaluated_at": 1798531476900
+        },
+        "12h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 5321.7,
+          "move_pct": -0.0732,
+          "evaluated_at": 1798531476900
+        }
+      },
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-28T09:42:10.886487+00:00",
       "last_observed_price": 5324.4,
@@ -49,30 +71,30 @@
       }
     }
   ],
-  "updated_at": "2026-12-29T07:53:29.718384+00:00",
+  "updated_at": "2026-12-29T08:04:36.900807+00:00",
   "summary": {
     "1h": {
-      "evaluated": 0,
+      "evaluated": 1,
       "wins": 0,
       "stops": 0,
       "partial_tp1_then_stop": 0,
-      "open": 0,
+      "open": 1,
       "win_rate_pct": null
     },
     "4h": {
-      "evaluated": 0,
+      "evaluated": 1,
       "wins": 0,
       "stops": 0,
       "partial_tp1_then_stop": 0,
-      "open": 0,
+      "open": 1,
       "win_rate_pct": null
     },
     "12h": {
-      "evaluated": 0,
+      "evaluated": 1,
       "wins": 0,
       "stops": 0,
       "partial_tp1_then_stop": 0,
-      "open": 0,
+      "open": 1,
       "win_rate_pct": null
     },
     "24h": {
