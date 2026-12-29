@@ -601,7 +601,7 @@ def main():
         result["markets"][name] = {
             "status": "available" if fresh_count else ("stale" if symbols_with_data else "unavailable"),
             "universe_candidates": len(candidates),
-            "universe_total": int(state.get("universe_sizes", {}).get(name, len(candidates))),
+            "universe_total": int(scan_state.get("universe_sizes", {}).get(name, len(candidates))),
             "symbols_with_1m_data": symbols_with_data,
             "fresh_symbols": fresh_count,
             "signals_count": len(impulses),
