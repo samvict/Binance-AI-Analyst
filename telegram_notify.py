@@ -393,7 +393,7 @@ message = (
     + "\nWATCH — окремий аналіз, не команда відкривати угоду. Деталі: /methods"
     + "\n\n🧪 <b>Експериментальна стратегія MACD + EMA (окремо, WATCH)</b>\n"
     + (
-        "\\n".join(
+        "\n".join(
             f"• <b>{safe(x['symbol'])} — {safe(x['direction'])}</b> | TF {safe(x.get('timeframe', '1h'))} | "
             f"вхід {fmt_price(x['entry'])} | SL {fmt_price(x['stop_loss'])} | "
             f"TP1 {fmt_price(x['take_profit_1'])} | TP2 {fmt_price(x['take_profit_2'])} | "
