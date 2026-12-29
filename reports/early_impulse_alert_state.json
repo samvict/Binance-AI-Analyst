@@ -706,9 +706,9 @@
       "score": 85
     },
     "USD-M Futures:PENGUUSDT:SHORT": {
-      "candle_close_time": 1798548899999,
-      "sent_at": 1798548958,
-      "score": 53
+      "candle_close_time": 1798549859999,
+      "sent_at": 1798549902,
+      "score": 58
     },
     "USD-M Futures:CTUSDT:LONG": {
       "candle_close_time": 1798544759999,
@@ -841,9 +841,9 @@
       "score": 68
     },
     "USD-M Futures:MAGMAUSDT:SHORT": {
-      "candle_close_time": 1798548599999,
-      "sent_at": 1798548625,
-      "score": 59
+      "candle_close_time": 1798549859999,
+      "sent_at": 1798549902,
+      "score": 48
     },
     "USD-M Futures:NOTUSDT:SHORT": {
       "candle_close_time": 1798546679999,
@@ -1089,6 +1089,26 @@
       "candle_close_time": 1798549499999,
       "sent_at": 1798549568,
       "score": 60
+    },
+    "Spot:PORTALUSDT:LONG": {
+      "candle_close_time": 1798549859999,
+      "sent_at": 1798549902,
+      "score": 82
+    },
+    "USD-M Futures:ZKUSDT:LONG": {
+      "candle_close_time": 1798549859999,
+      "sent_at": 1798549902,
+      "score": 78
+    },
+    "USD-M Futures:SAHARAUSDT:LONG": {
+      "candle_close_time": 1798549859999,
+      "sent_at": 1798549902,
+      "score": 78
+    },
+    "USD-M Futures:PLTRUSDT:SHORT": {
+      "candle_close_time": 1798549859999,
+      "sent_at": 1798549902,
+      "score": 50
     }
   }
 }
