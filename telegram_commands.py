@@ -94,35 +94,36 @@ def build_reply(command, report, journal, args=None):
             for x in rows[:7]
         ) if rows else "Немає підтвердженого сценарію. Не форсуємо вхід.")
     if command in ("/watchlist", "/early"):
-        radar = report.get("early_impulse_radar", {}).get("markets", {})
+        radar_data = report.get("early_impulse_radar", {})
+        radar = radar_data.get("markets", {})
         rows = []
-        for market_name in ("USD-M Futures", "Spot"):
+        for market_name in ("Spot", "USD-M Futures"):
             market_radar = radar.get(market_name, {})
-            rows.extend(market_radar.get("candidates", []))
+            if market_radar.get("status") == "available":
+                rows.extend(market_radar.get("candidates", []))
         rows.sort(key=lambda x: x.get("score", 0), reverse=True)
+        lines = ["⚡ <b>Радар ранніх імпульсів — WATCH, 1m</b>"]
+        for market_name in ("Spot", "USD-M Futures"):
+            item = radar.get(market_name, {})
+            status = item.get("status", "даних немає")
+            source = item.get("data_source", "джерело не визначено")
+            lines.append(f"\\n<b>{safe(market_name)}</b>: {safe(status)} · джерело: {safe(source)}")
+            if status != "available":
+                errors = item.get("errors", [])
+                if errors:
+                    lines.append("Причина: " + safe("; ".join(errors[:2])))
         if rows:
-            lines = [
-                f"• <b>{safe(x['symbol'])}</b> — {safe(x['direction'])}, "
-                f"{x['score']}/100; 3m {x['move_3m_pct']:+.3f}%; "
-                f"обсяг {x['volume_ratio_1m']:.2f}x "
-                f"({'Binance Spot' if x['market'] == 'Spot' else 'Bybit proxy / Binance USD-M'})"
+            lines.append("\\n<b>Кандидати:</b>")
+            lines.extend(
+                f"• <b>{safe(x['symbol'])}</b> — {safe(x['direction'])}, {x['score']}/100; "
+                f"3m {x['move_3m_pct']:+.3f}%; обсяг {x['volume_ratio_1m']:.2f}x; "
+                f"{safe('Binance Spot' if x['market'] == 'Spot' else 'Bybit cross-exchange proxy')}"
                 for x in rows[:10]
-            ]
-            status = radar.get("USD-M Futures", {}).get("status", "unavailable")
-            spot_status = radar.get("Spot", {}).get("status", "unavailable")
-            return (
-                "⚡ <b>Радар ранніх імпульсів — 1m</b>\n"
-                + "\n".join(lines)
-                + f"\n\nДані: Futures {safe(status)} · Spot {safe(spot_status)}"
-                + "\n⚠️ WATCH, не сигнал входу."
             )
-        old_rows = futures.get("early_impulses", [])[:7]
-        if old_rows:
-            return "⚡ <b>Старший радар WATCH</b>\n" + "\n".join(
-                f"• {safe(x['symbol'])} — {safe(x['direction'])}, {x['score']}/100"
-                for x in old_rows
-            ) + "\nНові 1m дані поки не дали кандидатів."
-        return "Немає кандидатів або свіжі 1m дані недоступні. Перевір статус наступним скануванням."
+        else:
+            lines.append("\\nНемає кандидатів на доступних свіжих даних.")
+        lines.append("\\n⚠️ WATCH-попередження, не торговий сигнал і не підтвердження входу.")
+        return "\\n".join(lines)
     if command in ("/stats", "/performance"):
         summary = journal.get("summary", {})
         return "📚 <b>Результати підтверджених сигналів</b>\n" + "\n".join(
