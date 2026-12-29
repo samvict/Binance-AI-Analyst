@@ -996,9 +996,9 @@
       "score": 62
     },
     "USD-M Futures:BANANAUSDT:SHORT": {
-      "candle_close_time": 1798573859999,
-      "sent_at": 1798573910,
-      "score": 82
+      "candle_close_time": 1798575119999,
+      "sent_at": 1798575193,
+      "score": 46
     },
     "USD-M Futures:TRIAUSDT:LONG": {
       "candle_close_time": 1798548599999,
@@ -1591,9 +1591,9 @@
       "score": 60
     },
     "USD-M Futures:CHIPUSDT:SHORT": {
-      "candle_close_time": 1798566239999,
-      "sent_at": 1798566323,
-      "score": 96
+      "candle_close_time": 1798575119999,
+      "sent_at": 1798575193,
+      "score": 68
     },
     "USD-M Futures:BOMEUSDT:LONG": {
       "candle_close_time": 1798574159999,
@@ -2409,6 +2409,11 @@
       "candle_close_time": 1798574819999,
       "sent_at": 1798574849,
       "score": 84
+    },
+    "USD-M Futures:COHRUSDT:LONG": {
+      "candle_close_time": 1798575119999,
+      "sent_at": 1798575193,
+      "score": 54
     }
   }
 }
