@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T08:34:08.488605+00:00",
+  "generated_at": "2026-12-29T08:43:51.517778+00:00",
   "engine": "live_core_rules_replay_v2",
   "classification": "HISTORICAL_REPLAY_OF_CORE_LIVE_ENTRY_FILTERS_NOT_FULL_SIGNAL_ENGINE",
   "market": "Binance USD-M USDT perpetual futures",
@@ -25,11 +25,11 @@
       "trades": 15
     },
     "MAGMAUSDT": {
-      "candles_1h": 696,
-      "candles_15m": 2784,
+      "candles_1h": 720,
+      "candles_15m": 2880,
       "missing_daily_archives": {
-        "1h": 1,
-        "15m": 1
+        "1h": 0,
+        "15m": 0
       },
       "trades": 11
     },
@@ -43,13 +43,13 @@
       "trades": 3
     },
     "XAUUSDT": {
-      "candles_1h": 696,
-      "candles_15m": 2784,
+      "candles_1h": 720,
+      "candles_15m": 2880,
       "missing_daily_archives": {
-        "1h": 1,
-        "15m": 1
+        "1h": 0,
+        "15m": 0
       },
-      "trades": 9
+      "trades": 10
     },
     "ANTUSDT": {
       "candles_1h": 720,
@@ -87,15 +87,6 @@
       },
       "trades": 9
     },
-    "SOXSUSDT": {
-      "candles_1h": 696,
-      "candles_15m": 2784,
-      "missing_daily_archives": {
-        "1h": 1,
-        "15m": 1
-      },
-      "trades": 2
-    },
     "BANKUSDT": {
       "candles_1h": 720,
       "candles_15m": 2880,
@@ -132,6 +123,15 @@
       },
       "trades": 6
     },
+    "VVVUSDT": {
+      "candles_1h": 696,
+      "candles_15m": 2784,
+      "missing_daily_archives": {
+        "1h": 1,
+        "15m": 1
+      },
+      "trades": 7
+    },
     "AIOTUSDT": {
       "candles_1h": 720,
       "candles_15m": 2880,
@@ -140,15 +140,6 @@
         "15m": 0
       },
       "trades": 9
-    },
-    "BANUSDT": {
-      "candles_1h": 720,
-      "candles_15m": 2880,
-      "missing_daily_archives": {
-        "1h": 0,
-        "15m": 0
-      },
-      "trades": 1
     },
     "BELUSDT": {
       "candles_1h": 720,
@@ -176,6 +167,15 @@
         "15m": 0
       },
       "trades": 6
+    },
+    "POWERUSDT": {
+      "candles_1h": 720,
+      "candles_15m": 2880,
+      "missing_daily_archives": {
+        "1h": 0,
+        "15m": 0
+      },
+      "trades": 4
     },
     "CLOUSDT": {
       "candles_1h": 720,
@@ -205,73 +205,73 @@
     "split_time_ms": 1797949439999,
     "purged_boundary_trades": 2,
     "in_sample": {
-      "trades": 97,
-      "wins": 42,
-      "losses": 55,
-      "win_rate_pct": 43.3,
-      "expectancy_r": 0.0096,
-      "profit_factor": 1.019,
+      "trades": 100,
+      "wins": 43,
+      "losses": 57,
+      "win_rate_pct": 43.0,
+      "expectancy_r": 0.0029,
+      "profit_factor": 1.006,
       "max_drawdown_r": 10.984,
-      "net_r": 0.935,
+      "net_r": 0.292,
       "drawdown_note": "sequential trade-R drawdown; not a portfolio simulation with overlapping positions"
     },
     "out_of_sample": {
-      "trades": 42,
+      "trades": 48,
       "wins": 18,
-      "losses": 24,
-      "win_rate_pct": 42.86,
-      "expectancy_r": -0.0222,
-      "profit_factor": 0.96,
-      "max_drawdown_r": 9.197,
-      "net_r": -0.933,
+      "losses": 30,
+      "win_rate_pct": 37.5,
+      "expectancy_r": -0.1145,
+      "profit_factor": 0.805,
+      "max_drawdown_r": 12.239,
+      "net_r": -5.494,
       "drawdown_note": "sequential trade-R drawdown; not a portfolio simulation with overlapping positions"
     },
     "minimum_oos_trades_for_interpretation": 30,
     "status": "NEGATIVE_OUT_OF_SAMPLE_EDGE",
     "out_of_sample_double_cost_stress": {
-      "trades": 42,
+      "trades": 48,
       "wins": 18,
-      "losses": 24,
-      "win_rate_pct": 42.86,
-      "expectancy_r": -0.1737,
-      "profit_factor": 0.726,
-      "max_drawdown_r": 12.265,
-      "net_r": -7.294,
+      "losses": 30,
+      "win_rate_pct": 37.5,
+      "expectancy_r": -0.2599,
+      "profit_factor": 0.615,
+      "max_drawdown_r": 15.479,
+      "net_r": -12.476,
       "drawdown_note": "sequential trade-R drawdown; not a portfolio simulation with overlapping positions"
     }
   },
   "all_period": {
-    "trades": 141,
-    "wins": 60,
-    "losses": 81,
-    "win_rate_pct": 42.55,
-    "expectancy_r": -0.0021,
-    "profit_factor": 0.996,
-    "max_drawdown_r": 11.036,
-    "net_r": -0.292,
+    "trades": 150,
+    "wins": 61,
+    "losses": 89,
+    "win_rate_pct": 40.67,
+    "expectancy_r": -0.0366,
+    "profit_factor": 0.931,
+    "max_drawdown_r": 12.86,
+    "net_r": -5.496,
     "drawdown_note": "sequential trade-R drawdown; not a portfolio simulation with overlapping positions"
   },
   "by_direction": {
     "LONG": {
-      "trades": 50,
-      "wins": 19,
-      "losses": 31,
-      "win_rate_pct": 38.0,
-      "expectancy_r": -0.162,
-      "profit_factor": 0.747,
-      "max_drawdown_r": 13.726,
-      "net_r": -8.1,
+      "trades": 60,
+      "wins": 21,
+      "losses": 39,
+      "win_rate_pct": 35.0,
+      "expectancy_r": -0.2196,
+      "profit_factor": 0.67,
+      "max_drawdown_r": 17.619,
+      "net_r": -13.177,
       "drawdown_note": "sequential trade-R drawdown; not a portfolio simulation with overlapping positions"
     },
     "SHORT": {
-      "trades": 91,
-      "wins": 41,
+      "trades": 90,
+      "wins": 40,
       "losses": 50,
-      "win_rate_pct": 45.05,
-      "expectancy_r": 0.0858,
-      "profit_factor": 1.193,
-      "max_drawdown_r": 7.122,
-      "net_r": 7.808,
+      "win_rate_pct": 44.44,
+      "expectancy_r": 0.0853,
+      "profit_factor": 1.195,
+      "max_drawdown_r": 6.026,
+      "net_r": 7.681,
       "drawdown_note": "sequential trade-R drawdown; not a portfolio simulation with overlapping positions"
     }
   },
@@ -321,14 +321,14 @@
       "drawdown_note": "sequential trade-R drawdown; not a portfolio simulation with overlapping positions"
     },
     "XAUUSDT": {
-      "trades": 9,
+      "trades": 10,
       "wins": 3,
-      "losses": 6,
-      "win_rate_pct": 33.33,
-      "expectancy_r": -0.2561,
-      "profit_factor": 0.593,
+      "losses": 7,
+      "win_rate_pct": 30.0,
+      "expectancy_r": -0.245,
+      "profit_factor": 0.578,
       "max_drawdown_r": 3.392,
-      "net_r": -2.305,
+      "net_r": -2.45,
       "drawdown_note": "sequential trade-R drawdown; not a portfolio simulation with overlapping positions"
     },
     "ANTUSDT": {
@@ -375,17 +375,6 @@
       "net_r": -1.594,
       "drawdown_note": "sequential trade-R drawdown; not a portfolio simulation with overlapping positions"
     },
-    "SOXSUSDT": {
-      "trades": 2,
-      "wins": 1,
-      "losses": 1,
-      "win_rate_pct": 50.0,
-      "expectancy_r": -0.0091,
-      "profit_factor": 0.983,
-      "max_drawdown_r": 1.096,
-      "net_r": -0.018,
-      "drawdown_note": "sequential trade-R drawdown; not a portfolio simulation with overlapping positions"
-    },
     "BANKUSDT": {
       "trades": 14,
       "wins": 6,
@@ -419,6 +408,17 @@
       "net_r": 1.18,
       "drawdown_note": "sequential trade-R drawdown; not a portfolio simulation with overlapping positions"
     },
+    "VVVUSDT": {
+      "trades": 7,
+      "wins": 2,
+      "losses": 5,
+      "win_rate_pct": 28.57,
+      "expectancy_r": -0.2581,
+      "profit_factor": 0.609,
+      "max_drawdown_r": 3.508,
+      "net_r": -1.807,
+      "drawdown_note": "sequential trade-R drawdown; not a portfolio simulation with overlapping positions"
+    },
     "AIOTUSDT": {
       "trades": 9,
       "wins": 6,
@@ -428,17 +428,6 @@
       "profit_factor": 2.408,
       "max_drawdown_r": 2.199,
       "net_r": 4.623,
-      "drawdown_note": "sequential trade-R drawdown; not a portfolio simulation with overlapping positions"
-    },
-    "BANUSDT": {
-      "trades": 1,
-      "wins": 1,
-      "losses": 0,
-      "win_rate_pct": 100.0,
-      "expectancy_r": 1.3906,
-      "profit_factor": "infinite",
-      "max_drawdown_r": 0.0,
-      "net_r": 1.391,
       "drawdown_note": "sequential trade-R drawdown; not a portfolio simulation with overlapping positions"
     },
     "BELUSDT": {
@@ -472,6 +461,17 @@
       "profit_factor": 0.287,
       "max_drawdown_r": 4.877,
       "net_r": -3.479,
+      "drawdown_note": "sequential trade-R drawdown; not a portfolio simulation with overlapping positions"
+    },
+    "POWERUSDT": {
+      "trades": 4,
+      "wins": 1,
+      "losses": 3,
+      "win_rate_pct": 25.0,
+      "expectancy_r": -0.4699,
+      "profit_factor": 0.435,
+      "max_drawdown_r": 3.33,
+      "net_r": -1.88,
       "drawdown_note": "sequential trade-R drawdown; not a portfolio simulation with overlapping positions"
     },
     "CLOUSDT": {
@@ -1100,23 +1100,6 @@
       "volume_ratio_1h": 0.733
     },
     {
-      "symbol": "BANUSDT",
-      "direction": "LONG",
-      "signal_time": 1797087599999,
-      "entry_time": 1797087600000,
-      "exit_time": 1797092099999,
-      "entry": 0.05424,
-      "stop": 0.05343796657707632,
-      "exit_weighted": 0.0554430501,
-      "exit_reason": "TP1+TP2",
-      "risk_pct": 1.479,
-      "gross_r": 1.5,
-      "cost_r": 0.1094,
-      "net_r": 1.3906,
-      "rsi_1h": 52.9,
-      "volume_ratio_1h": 1.349
-    },
-    {
       "symbol": "ZECUSDT",
       "direction": "SHORT",
       "signal_time": 1797098399999,
@@ -1525,6 +1508,23 @@
       "volume_ratio_1h": 1.774
     },
     {
+      "symbol": "POWERUSDT",
+      "direction": "LONG",
+      "signal_time": 1797289199999,
+      "entry_time": 1797289200000,
+      "exit_time": 1797299999999,
+      "entry": 0.12268,
+      "stop": 0.11864044341209187,
+      "exit_weighted": 0.1287393349,
+      "exit_reason": "TP1+TP2",
+      "risk_pct": 3.293,
+      "gross_r": 1.5,
+      "cost_r": 0.0498,
+      "net_r": 1.4502,
+      "rsi_1h": 52.62,
+      "volume_ratio_1h": 1.359
+    },
+    {
       "symbol": "MAGMAUSDT",
       "direction": "SHORT",
       "signal_time": 1797296399999,
@@ -1540,6 +1540,23 @@
       "net_r": -0.0547,
       "rsi_1h": 38.18,
       "volume_ratio_1h": 1.655
+    },
+    {
+      "symbol": "POWERUSDT",
+      "direction": "LONG",
+      "signal_time": 1797307199999,
+      "entry_time": 1797307200000,
+      "exit_time": 1797310799999,
+      "entry": 0.125,
+      "stop": 0.1202054544726092,
+      "exit_weighted": 0.1202054545,
+      "exit_reason": "SL",
+      "risk_pct": 3.836,
+      "gross_r": -1.0,
+      "cost_r": 0.0409,
+      "net_r": -1.0409,
+      "rsi_1h": 53.09,
+      "volume_ratio_1h": 1.155
     },
     {
       "symbol": "FRAXUSDT",
@@ -1729,6 +1746,23 @@
       "volume_ratio_1h": 0.972
     },
     {
+      "symbol": "POWERUSDT",
+      "direction": "LONG",
+      "signal_time": 1797508799999,
+      "entry_time": 1797508800000,
+      "exit_time": 1797509699999,
+      "entry": 0.13524,
+      "stop": 0.13334438799064227,
+      "exit_weighted": 0.133344388,
+      "exit_reason": "SL",
+      "risk_pct": 1.402,
+      "gross_r": -1.0,
+      "cost_r": 0.1133,
+      "net_r": -1.1133,
+      "rsi_1h": 50.41,
+      "volume_ratio_1h": 2.364
+    },
+    {
       "symbol": "MAGMAUSDT",
       "direction": "SHORT",
       "signal_time": 1797587999999,
@@ -1914,6 +1948,23 @@
       "net_r": -1.0975,
       "rsi_1h": 54.59,
       "volume_ratio_1h": 1.925
+    },
+    {
+      "symbol": "VVVUSDT",
+      "direction": "LONG",
+      "signal_time": 1797724799999,
+      "entry_time": 1797724800000,
+      "exit_time": 1797770699999,
+      "entry": 28.593,
+      "stop": 27.623181100795296,
+      "exit_weighted": 30.0477283488,
+      "exit_reason": "TP1+TP2",
+      "risk_pct": 3.392,
+      "gross_r": 1.5,
+      "cost_r": 0.0484,
+      "net_r": 1.4516,
+      "rsi_1h": 57.27,
+      "volume_ratio_1h": 2.656
     },
     {
       "symbol": "BELUSDT",
@@ -2273,6 +2324,23 @@
       "volume_ratio_1h": 4.239
     },
     {
+      "symbol": "VVVUSDT",
+      "direction": "LONG",
+      "signal_time": 1798034399999,
+      "entry_time": 1798034400000,
+      "exit_time": 1798042499999,
+      "entry": 29.981,
+      "stop": 29.57882110352012,
+      "exit_weighted": 29.5788211035,
+      "exit_reason": "SL",
+      "risk_pct": 1.341,
+      "gross_r": -1.0,
+      "cost_r": 0.1185,
+      "net_r": -1.1185,
+      "rsi_1h": 55.65,
+      "volume_ratio_1h": 0.723
+    },
+    {
       "symbol": "SNDKUSDT",
       "direction": "SHORT",
       "signal_time": 1798045199999,
@@ -2288,6 +2356,23 @@
       "net_r": -1.0643,
       "rsi_1h": 41.55,
       "volume_ratio_1h": 1.752
+    },
+    {
+      "symbol": "VVVUSDT",
+      "direction": "LONG",
+      "signal_time": 1798045199999,
+      "entry_time": 1798045200000,
+      "exit_time": 1798049699999,
+      "entry": 29.976,
+      "stop": 29.60840259031624,
+      "exit_weighted": 30.5273961145,
+      "exit_reason": "TP1+TP2",
+      "risk_pct": 1.226,
+      "gross_r": 1.5,
+      "cost_r": 0.1317,
+      "net_r": 1.3683,
+      "rsi_1h": 55.25,
+      "volume_ratio_1h": 0.669
     },
     {
       "symbol": "MAGMAUSDT",
@@ -2373,23 +2458,6 @@
       "net_r": 1.0237,
       "rsi_1h": 66.55,
       "volume_ratio_1h": 1.145
-    },
-    {
-      "symbol": "SOXSUSDT",
-      "direction": "SHORT",
-      "signal_time": 1798117199999,
-      "entry_time": 1798117200000,
-      "exit_time": 1798123499999,
-      "entry": 36.2,
-      "stop": 36.80976718611244,
-      "exit_weighted": 36.8097671861,
-      "exit_reason": "SL",
-      "risk_pct": 1.684,
-      "gross_r": -1.0,
-      "cost_r": 0.0958,
-      "net_r": -1.0958,
-      "rsi_1h": 43.53,
-      "volume_ratio_1h": 0.653
     },
     {
       "symbol": "AIOTUSDT",
@@ -2528,6 +2596,23 @@
       "volume_ratio_1h": 1.003
     },
     {
+      "symbol": "VVVUSDT",
+      "direction": "LONG",
+      "signal_time": 1798246799999,
+      "entry_time": 1798246800000,
+      "exit_time": 1798257599999,
+      "entry": 32.676,
+      "stop": 32.418144497134826,
+      "exit_weighted": 32.4181444971,
+      "exit_reason": "SL",
+      "risk_pct": 0.789,
+      "gross_r": -1.0,
+      "cost_r": 0.202,
+      "net_r": -1.202,
+      "rsi_1h": 51.52,
+      "volume_ratio_1h": 1.18
+    },
+    {
       "symbol": "BANKUSDT",
       "direction": "LONG",
       "signal_time": 1798271999999,
@@ -2545,6 +2630,23 @@
       "volume_ratio_1h": 1.426
     },
     {
+      "symbol": "VVVUSDT",
+      "direction": "LONG",
+      "signal_time": 1798271999999,
+      "entry_time": 1798272000000,
+      "exit_time": 1798287299999,
+      "entry": 32.914,
+      "stop": 32.47435172642957,
+      "exit_weighted": 32.4743517264,
+      "exit_reason": "SL",
+      "risk_pct": 1.336,
+      "gross_r": -1.0,
+      "cost_r": 0.119,
+      "net_r": -1.119,
+      "rsi_1h": 56.74,
+      "volume_ratio_1h": 1.19
+    },
+    {
       "symbol": "ETHUSDT",
       "direction": "LONG",
       "signal_time": 1798293599999,
@@ -2560,6 +2662,23 @@
       "net_r": -0.2297,
       "rsi_1h": 54.11,
       "volume_ratio_1h": 0.823
+    },
+    {
+      "symbol": "VVVUSDT",
+      "direction": "LONG",
+      "signal_time": 1798297199999,
+      "entry_time": 1798297200000,
+      "exit_time": 1798337699999,
+      "entry": 33.204,
+      "stop": 32.56227138465074,
+      "exit_weighted": 33.204,
+      "exit_reason": "TP1+SL",
+      "risk_pct": 1.933,
+      "gross_r": 0.0,
+      "cost_r": 0.0828,
+      "net_r": -0.0828,
+      "rsi_1h": 59.8,
+      "volume_ratio_1h": 1.328
     },
     {
       "symbol": "AKEUSDT",
@@ -2645,6 +2764,23 @@
       "net_r": -1.0784,
       "rsi_1h": 61.91,
       "volume_ratio_1h": 2.053
+    },
+    {
+      "symbol": "VVVUSDT",
+      "direction": "LONG",
+      "signal_time": 1798361999999,
+      "entry_time": 1798362000000,
+      "exit_time": 1798366499999,
+      "entry": 33.278,
+      "stop": 32.771418053642776,
+      "exit_weighted": 32.7714180536,
+      "exit_reason": "SL",
+      "risk_pct": 1.522,
+      "gross_r": -1.0,
+      "cost_r": 0.1043,
+      "net_r": -1.1043,
+      "rsi_1h": 58.23,
+      "volume_ratio_1h": 1.378
     },
     {
       "symbol": "BTCUSDT",
@@ -2783,23 +2919,6 @@
       "volume_ratio_1h": 0.848
     },
     {
-      "symbol": "SOXSUSDT",
-      "direction": "SHORT",
-      "signal_time": 1798394399999,
-      "entry_time": 1798394400000,
-      "exit_time": 1798406999999,
-      "entry": 37.34,
-      "stop": 37.48108350985765,
-      "exit_weighted": 37.1283747352,
-      "exit_reason": "TP1+TP2",
-      "risk_pct": 0.378,
-      "gross_r": 1.5,
-      "cost_r": 0.4223,
-      "net_r": 1.0777,
-      "rsi_1h": 42.04,
-      "volume_ratio_1h": 1.186
-    },
-    {
       "symbol": "AKEUSDT",
       "direction": "SHORT",
       "signal_time": 1798408799999,
@@ -2815,6 +2934,23 @@
       "net_r": 1.4053,
       "rsi_1h": 41.01,
       "volume_ratio_1h": 0.651
+    },
+    {
+      "symbol": "XAUUSDT",
+      "direction": "SHORT",
+      "signal_time": 1798437599999,
+      "entry_time": 1798437600000,
+      "exit_time": 1798502399999,
+      "entry": 3611.07,
+      "stop": 3639.308510248954,
+      "exit_weighted": 3609.38,
+      "exit_reason": "TIME",
+      "risk_pct": 0.782,
+      "gross_r": 0.0598,
+      "cost_r": 0.2046,
+      "net_r": -0.1447,
+      "rsi_1h": 38.52,
+      "volume_ratio_1h": 2.021
     },
     {
       "symbol": "FRAXUSDT",
@@ -2849,6 +2985,23 @@
       "net_r": 1.3932,
       "rsi_1h": 54.56,
       "volume_ratio_1h": 2.101
+    },
+    {
+      "symbol": "POWERUSDT",
+      "direction": "LONG",
+      "signal_time": 1798455599999,
+      "entry_time": 1798455600000,
+      "exit_time": 1798459199999,
+      "entry": 0.13915,
+      "stop": 0.13788957316958622,
+      "exit_weighted": 0.1378895732,
+      "exit_reason": "SL",
+      "risk_pct": 0.906,
+      "gross_r": -1.0,
+      "cost_r": 0.1758,
+      "net_r": -1.1758,
+      "rsi_1h": 52.6,
+      "volume_ratio_1h": 1.114
     },
     {
       "symbol": "CLOUSDT",
