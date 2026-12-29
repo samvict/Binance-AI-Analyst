@@ -481,9 +481,9 @@
       "score": 61
     },
     "USD-M Futures:COAIUSDT:LONG": {
-      "candle_close_time": 1798547939999,
-      "sent_at": 1798548010,
-      "score": 63
+      "candle_close_time": 1798548239999,
+      "sent_at": 1798548301,
+      "score": 87
     },
     "USD-M Futures:BTCUSDT:SHORT": {
       "candle_close_time": 1798540319999,
@@ -836,9 +836,9 @@
       "score": 74
     },
     "USD-M Futures:ZRXUSDT:SHORT": {
-      "candle_close_time": 1798546319999,
-      "sent_at": 1798546381,
-      "score": 67
+      "candle_close_time": 1798548239999,
+      "sent_at": 1798548301,
+      "score": 68
     },
     "USD-M Futures:MAGMAUSDT:SHORT": {
       "candle_close_time": 1798546319999,
@@ -886,9 +886,9 @@
       "score": 96
     },
     "USD-M Futures:BREVUSDT:LONG": {
-      "candle_close_time": 1798546979999,
-      "sent_at": 1798547034,
-      "score": 85
+      "candle_close_time": 1798548239999,
+      "sent_at": 1798548301,
+      "score": 59
     },
     "USD-M Futures:FOGOUSDT:SHORT": {
       "candle_close_time": 1798546979999,
