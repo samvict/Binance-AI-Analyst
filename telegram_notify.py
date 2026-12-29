@@ -213,13 +213,38 @@ for horizon in ("1h", "4h", "12h", "24h"):
     )
 performance_lines.append("Лише підтверджені сигнали; оцінка може затримуватися до публікації архівних свічок Binance.")
 
+onchain = report.get("onchain_ethereum", {})
+onchain_lines = ["⛓ <b>Ethereum On-chain Radar · Etherscan</b>"]
+onchain_status = onchain.get("status", "not_run")
+onchain_lines.append(f"Статус: {safe(onchain_status)} · адреси під наглядом: {onchain.get('watch_addresses_count', 0)}")
+gas = onchain.get("gas", {})
+if gas:
+    onchain_lines.append(
+        f"Gas Gwei — safe {gas.get('safe_gwei', '—')} · "
+        f"standard {gas.get('propose_gwei', '—')} · fast {gas.get('fast_gwei', '—')} · "
+        f"base fee {gas.get('base_fee_gwei', '—')}"
+    )
+transfers = onchain.get("large_transfers", [])
+if transfers:
+    onchain_lines.extend(
+        f"• {safe(x.get('label'))}: {safe(x.get('direction'))} "
+        f"{x.get('value_eth', 0):,.1f} ETH · {x.get('age_minutes', '—')} хв тому"
+        for x in transfers[:4]
+    )
+elif onchain_status == "needs_api_key":
+    onchain_lines.append("Потрібен безкоштовний Etherscan API key; основні сигнали не залежать від цього модуля.")
+else:
+    onchain_lines.append(safe(onchain.get("message", "Великих переказів у налаштованих адресах немає.")))
+if onchain.get("errors"):
+    onchain_lines.append("Примітка: " + safe("; ".join(onchain["errors"][:2])))
+
 message = (
     f"{build_forecast(futures)}\n\n" +
     ("🌅 <b>Binance AI Analyst — РАНКОВИЙ ЗВІТ</b>\n" if os.getenv("MORNING_REPORT") == "1" else "🤖 <b>Binance AI Analyst — новий звіт</b>\n")
     + f"🕒 {safe(report.get('generated_at', 'час невідомий'))}\n\n"
     f"{market_summary(spot)}\n\n"
     f"{market_summary(futures)}\n\n"
-    + "🛰 <b>Доступність свіжих 1m-даних радара</b>\n"
+    + "\n".join(onchain_lines) + "\n\n"\n    + "🛰 <b>Доступність свіжих 1m-даних радара</b>\n"
     + "\n".join(
         f"• <b>{safe(name)}</b>: {safe(item.get('status', 'невідомо'))}; джерело: {safe(item.get('data_source', 'не визначено'))}; "
         f"перевірено {item.get('universe_candidates', 0)}/"
