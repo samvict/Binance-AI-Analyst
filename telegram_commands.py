@@ -133,6 +133,10 @@ def build_reply(command, report, journal, args=None):
                 f"{safe('Binance Spot' if x['market'] == 'Spot' else (' + '.join(x.get('data_sources', [])) or 'external Futures'))}"
                 + (f"; джерела {x.get('source_count', 1)}; розбіжність {x.get('price_divergence_pct', '—')}%"
                    if x['market'] != 'Spot' else "")
+                + (f"; OI 5m {x['oi_change_5m_avg_pct']:+.3f}% ({x.get('oi_source_count', 1)} дж.)"
+                   if x.get("oi_change_5m_avg_pct") is not None else "")
+                + (f"; Funding 8h {x['funding_rate_8h_avg_pct']:+.4f}% ({x.get('funding_source_count', 1)} дж.)"
+                   if x.get("funding_rate_8h_avg_pct") is not None else "")
                 + (f"; {safe(', '.join(x.get('tags', [])[:3]))}" if x.get("tags") else "")
                 for x in rows[:10]
             )
