@@ -63,6 +63,7 @@ def build_reply(command, report, journal, args=None):
             "/performance — статистика результатів живих сигналів\n"
             "/backtest — історичний тест правил входу\n"
             "/methods — сигнали за різними методиками та індикаторами\n"
+            "/macd — експериментальні MACD + EMA перетини з входом, SL і TP\n"
             "/explain SYMBOL — пояснення оцінки\n"
             "/risk SYMBOL ДЕПОЗИТ РИЗИК% [ПЛЕЧЕ] — розмір позиції\n"
             "/status — стан останнього сканування\n"
@@ -184,6 +185,25 @@ def build_reply(command, report, journal, args=None):
             f"Статус: {safe(wf.get('status', 'невідомо'))}\n"
             "Не є прогнозом прибутку: funding не врахований, вибірка обмежена, адаптивний рейтинг окремо не перевірений."
         )
+    if command == "/macd":
+        rows = futures.get("macd_ema_setups", [])
+        lines = ["🧪 <b>MACD + EMA Cross — експериментальні WATCH-сценарії</b>",
+                 "Таймфрейм: 1h · EMA 9/21 · MACD 12/26/9 · лише закриті свічки."]
+        for item in rows[:10]:
+            lines.append(
+                f"\n<b>{safe(item['symbol'])} — {safe(item['direction'])}</b> · "
+                f"Вхід {price(item['entry'])} · SL {price(item['stop_loss'])} · "
+                f"TP1 {price(item['take_profit_1'])} · TP2 {price(item['take_profit_2'])}"
+            )
+            lines.append(
+                f"Ризик {item.get('risk_pct', '—')}% · R:R 1:1.5 / 1:2.5 · "
+                f"обсяг {item.get('volume_ratio', '—')}x · EMA9 {price(item.get('ema9'))} / "
+                f"EMA21 {price(item.get('ema21'))}"
+            )
+        if not rows:
+            lines.append("Свіжих перетинів із підтвердженням MACD та обсягом зараз немає. Нові входи не форсуємо.")
+        lines.append("\n⚠️ Експериментальний WATCH, не підтверджений сигнал. Не впливає на основні правила бота.")
+        return "\n".join(lines)
     if command == "/methods":
         rows = futures.get("strategy_opportunities", [])[:8]
         if not rows:
