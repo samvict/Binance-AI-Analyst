@@ -314,6 +314,46 @@
       "candle_close_time": 1798538399999,
       "sent_at": 1798538468,
       "score": 62
+    },
+    "USD-M Futures:ACHUSDT:SHORT": {
+      "candle_close_time": 1798538759999,
+      "sent_at": 1798538796,
+      "score": 86
+    },
+    "USD-M Futures:SAHARAUSDT:SHORT": {
+      "candle_close_time": 1798538759999,
+      "sent_at": 1798538796,
+      "score": 85
+    },
+    "USD-M Futures:SKDDUSDT:SHORT": {
+      "candle_close_time": 1798538759999,
+      "sent_at": 1798538796,
+      "score": 77
+    },
+    "USD-M Futures:RIVERUSDT:SHORT": {
+      "candle_close_time": 1798538759999,
+      "sent_at": 1798538796,
+      "score": 74
+    },
+    "USD-M Futures:CATIUSDT:SHORT": {
+      "candle_close_time": 1798538759999,
+      "sent_at": 1798538796,
+      "score": 68
+    },
+    "USD-M Futures:SKYAIUSDT:SHORT": {
+      "candle_close_time": 1798538759999,
+      "sent_at": 1798538796,
+      "score": 66
+    },
+    "USD-M Futures:SKUUUSDT:LONG": {
+      "candle_close_time": 1798538759999,
+      "sent_at": 1798538796,
+      "score": 64
+    },
+    "USD-M Futures:RENDERUSDT:LONG": {
+      "candle_close_time": 1798538759999,
+      "sent_at": 1798538796,
+      "score": 62
     }
   }
 }
