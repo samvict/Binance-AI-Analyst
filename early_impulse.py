@@ -3,6 +3,7 @@
 import json
 import math
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -240,7 +241,16 @@ def main():
                     try:
                         candles_by_symbol[symbol] = job.result()
                     except Exception as exc:
-                        errors.append(f"{symbol}: {type(exc).__name__}")
+                        if isinstance(exc, urllib.error.HTTPError):
+                            try:
+                                detail = exc.read(240).decode("utf-8", errors="replace").replace("\n", " ")
+                            except Exception:
+                                detail = ""
+                            errors.append(f"{symbol}: HTTP {exc.code} {exc.reason}: {detail[:160]}")
+                        elif isinstance(exc, urllib.error.URLError):
+                            errors.append(f"{symbol}: URL error: {str(exc.reason)[:160]}")
+                        else:
+                            errors.append(f"{symbol}: {type(exc).__name__}: {str(exc)[:160]}")
 
         impulses = []
         for symbol, rows in candles_by_symbol.items():
