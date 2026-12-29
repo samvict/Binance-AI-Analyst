@@ -335,7 +335,8 @@ message = (
         f"свіжі {item.get('fresh_symbols', 0)}/{item.get('universe_candidates', 0)}"
         + (
             f"; OKX {item.get('source_coverage', {}).get('OKX', 0)} / "
-            f"Bitget {item.get('source_coverage', {}).get('Bitget', 0)}"
+            f"Bitget {item.get('source_coverage', {}).get('Bitget', 0)} / "
+            f"Gate {item.get('source_coverage', {}).get('Gate', 0)}"
             if name == "USD-M Futures" else ""
         )
         + (f"; причина: {safe('; '.join(item.get('errors', [])[:2]))}" if item.get("status") != "available" and item.get("errors") else "")
