@@ -67,7 +67,12 @@ def main():
     sent_now = 0
     for score, key, item in candidates[:8]:
         direction = "🟢 LONG WATCH" if item["direction"] == "LONG" else "🔴 SHORT WATCH"
-        source_label = "Binance Spot" if item["market"] == "Spot" else "Bybit linear — проксі для Binance USD-M"
+        if item["market"] == "Spot":
+            source_label = "Binance Spot"
+        else:
+            providers = item.get("data_sources", [])
+            source_label = " + ".join(providers) if providers else "Зовнішні Futures-дані"
+            source_label += " — крос-біржове WATCH-підтвердження, не Binance-native"
         tags = "\n".join("• " + html.escape(x) for x in item.get("tags", [])[:5])
         message = (
             f"⚡ <b>РАННІЙ ІМПУЛЬС — {html.escape(item['symbol'])}</b>\n"
@@ -78,6 +83,8 @@ def main():
             f"Рух 3 хв: {item['move_3m_pct']:+.3f}% · 5 хв: {item['move_5m_pct']:+.3f}%\n"
             f"Обсяг 1m: <b>{item['volume_ratio_1m']}x</b> · пробій 15m: "
             f"{'так' if item['breakout_15m'] else 'ще ні'}\n"
+            + (f"Підтвердження: {item.get('source_count', 1)} джерела; розбіжність ціни "
+               f"{item.get('price_divergence_pct', '—')}%\n" if item["market"] != "Spot" else "")
             f"{tags}\n\n"
             "⚠️ Це раннє WATCH-попередження, не підтверджений торговий сигнал і не команда на вхід. "
             "Дочекайся окремого підтвердження за правилами торгового сценарію."
