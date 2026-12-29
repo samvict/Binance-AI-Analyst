@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPORT = Path("reports/latest.json")
+STATE = Path("reports/early_impulse_scan_state.json")
 TIMEOUT = 12
 SPOT_LIMIT = 30
 FUTURES_LIMIT = 60
@@ -40,33 +41,38 @@ def _spot_klines(symbol):
     return result
 
 
-def _candidate_symbols(market, limit):
+def _candidate_symbols(market, limit, state):
     by_symbol = {}
-    # The entire active universe is considered by the market scan; this intraday
-    # pass prioritizes liquid, moving, and already interesting names each cycle.
+    # Include the complete active USDT universe; do not limit discovery to TOP lists.
+    for item in market.get("all_pairs", []):
+        symbol = str(item.get("symbol", "")).upper()
+        if symbol.endswith("USDT"):
+            by_symbol[symbol] = dict(item)
+    # Merge richer ticker fields where available.
     for field in ("highest_volume", "gainers", "losers"):
         for item in market.get(field, []):
             symbol = str(item.get("symbol", "")).upper()
             if symbol.endswith("USDT"):
-                by_symbol[symbol] = item
-    for item in market.get("technical_indicators", []):
-        symbol = str(item.get("symbol", "")).upper()
-        if symbol.endswith("USDT"):
-            by_symbol.setdefault(symbol, {"symbol": symbol, "quote_volume_usdt": 0})
-    for item in market.get("market_opportunities", []):
-        symbol = str(item.get("symbol", "")).upper()
-        if symbol.endswith("USDT"):
-            by_symbol.setdefault(symbol, {"symbol": symbol, "quote_volume_usdt": 0})
-    for item in market.get("early_impulses", []):
-        symbol = str(item.get("symbol", "")).upper()
-        if symbol.endswith("USDT"):
-            by_symbol.setdefault(symbol, {"symbol": symbol, "quote_volume_usdt": 0})
+                by_symbol.setdefault(symbol, {}).update(item)
+    for field in ("technical_indicators", "market_opportunities", "early_impulses"):
+        for item in market.get(field, []):
+            symbol = str(item.get("symbol", "")).upper()
+            if symbol.endswith("USDT"):
+                by_symbol.setdefault(symbol, {"symbol": symbol, "quote_volume_usdt": 0})
     rows = list(by_symbol.values())
     rows.sort(key=lambda x: (
         float(x.get("quote_volume_usdt", 0) or 0),
-        abs(float(x.get("change_pct", 0) or 0))
+        abs(float(x.get("change_pct", 0) or 0)),
+        str(x.get("symbol", "")),
     ), reverse=True)
-    return rows[:limit]
+    if not rows:
+        return []
+    cursors = state.setdefault("cursors", {})
+    market_name = market.get("market", "")
+    cursor = int(cursors.get(market_name, 0)) % len(rows)
+    selected = (rows + rows)[cursor:cursor + min(limit, len(rows))]
+    cursors[market_name] = (cursor + len(selected)) % len(rows)
+    return selected
 
 
 def _score_symbol(symbol, rows, market_name, quote_volume=0):
@@ -164,6 +170,7 @@ def _score_symbol(symbol, rows, market_name, quote_volume=0):
 def main():
     report = json.loads(REPORT.read_text(encoding="utf-8"))
     markets = report.get("markets", [])
+    scan_state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     result = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "status": "partial",
@@ -176,7 +183,7 @@ def main():
         if name not in ("Spot", "USD-M Futures"):
             continue
         limit = SPOT_LIMIT if name == "Spot" else FUTURES_LIMIT
-        candidates = _candidate_symbols(market, limit)
+        candidates = _candidate_symbols(market, limit, scan_state)
         quote_volumes = {x["symbol"]: x.get("quote_volume_usdt", 0) for x in candidates}
         candles_by_symbol = {}
         errors = []
@@ -206,9 +213,9 @@ def main():
         fresh_count = sum(1 for rows in candles_by_symbol.values() if rows and
                           (int(time.time() * 1000) - rows[-1]["close_time"]) / 1000 <= MAX_CANDLE_AGE_SECONDS)
         result["markets"][name] = {
-            "status": "available" if candles_by_symbol else "unavailable",
+            "status": "available" if any(candles_by_symbol.values()) else "unavailable",
             "universe_candidates": len(candidates),
-            "symbols_with_1m_data": len(candles_by_symbol),
+            "symbols_with_1m_data": sum(1 for rows in candles_by_symbol.values() if rows),
             "fresh_symbols": fresh_count,
             "signals_count": len(impulses),
             "data_source": "Binance Spot public klines" if name == "Spot" else "Koinju ClickHouse 1m OHLCV",
@@ -218,6 +225,8 @@ def main():
     available = [x for x in result["markets"].values() if x["status"] == "available"]
     result["status"] = "available" if available else "unavailable"
     report["early_impulse_radar"] = result
+    STATE.parent.mkdir(exist_ok=True)
+    STATE.write_text(json.dumps(scan_state, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "status": result["status"],
