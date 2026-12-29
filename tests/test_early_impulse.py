@@ -72,6 +72,16 @@ class EarlyImpulseTests(unittest.TestCase):
         self.assertLess(short_levels["take_profit_1"], short_levels["entry"])
         self.assertLess(short_levels["take_profit_2"], short_levels["take_profit_1"])
 
+    def test_atr_fallback_keeps_levels_when_structure_stop_is_too_wide(self):
+        rows = self._candles()
+        for row in rows[:-1]:
+            row.update({"high": 110.0, "low": 90.0})
+        levels = early_impulse._forecast_levels(rows, "LONG", 101.5)
+        self.assertIsNotNone(levels)
+        self.assertGreater(levels["risk_pct"], 0)
+        self.assertLess(levels["stop_loss"], levels["entry"])
+        self.assertGreater(levels["take_profit_1"], levels["entry"])
+
     def test_rejects_stale_last_candle(self):
         rows = self._candles()
         rows[-1]["close_time"] = int(time.time() * 1000) - 180_000
