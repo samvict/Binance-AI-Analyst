@@ -108,6 +108,8 @@ def build_reply(command, report, journal, args=None):
             status = item.get("status", "даних немає")
             source = item.get("data_source", "джерело не визначено")
             coverage = (
+                f" · перевірено {item.get('universe_candidates', 0)}/"
+                f"{item.get('universe_total', item.get('universe_candidates', 0))}"
                 f" · свіжі {item.get('fresh_symbols', 0)}/{item.get('universe_candidates', 0)}"
             )
             provider_coverage = item.get("source_coverage", {})
