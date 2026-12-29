@@ -96,8 +96,16 @@ def main():
         else:
             signals[-1]["evaluation_source_note"] = "External venue proxy for Binance/Koinju-origin signal"
         known.add(sid)
+    supported_sources = (
+        "OKX USDT-SWAP 1h", "Bitget USDT-FUTURES 1h",
+        "Gate USDT perpetual 1h",
+    )
     for signal in signals:
         if signal.get("outcome",{}).get("status")=="RESOLVED": continue
+        signal_source = str(signal.get("signal_data_source") or "unknown")
+        if signal_source in supported_sources and signal.get("evaluation_source") != signal_source:
+            signal["evaluation_source"] = signal_source
+            signal["evaluation_source_note"] = "Same alternative venue as signal candles"
         try:
             rows,source,errors=fetch_futures_klines_for_source(signal["symbol"],signal.get("evaluation_source"))
             if not rows: 
