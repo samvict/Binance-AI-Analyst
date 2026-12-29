@@ -349,6 +349,9 @@ message = (
     + ("\n".join(
         f"• <b>{safe(x['symbol'])}</b> — {safe(x['direction'])}, {x['score']}/100; "
         f"24h {x['change_24h_pct']:+.2f}%; обсяг {x['volume_ratio_1h']:.2f}x; "
+        + (f"SL {x['forecast_levels']['stop_loss']:g} / TP1 {x['forecast_levels']['take_profit_1']:g} / "
+           f"TP2 {x['forecast_levels']['take_profit_2']:g}"
+           if x.get("forecast_levels") else "рівні не розраховані") + "; "
         f"{safe(', '.join(x.get('tags', [])))}"
         for x in sorted(
             futures.get("early_impulses", []),
