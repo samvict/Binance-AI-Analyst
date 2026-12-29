@@ -318,60 +318,79 @@ def build_reply(command, report, journal, args=None):
             lines.append("Помилки: " + safe("; ".join(item["errors"][:3])))
         return "\n".join(lines)
     if command == "/derivatives":
+        lines = ["🌐 <b>Агрегований деривативний контекст</b>"]
         item = report.get("marketlight", {})
-        lines = ["🌐 <b>Агрегований деривативний контекст · Marketlight</b>"]
+        lines.append("<b>Marketlight</b>")
         lines.append(f"Статус: {safe(item.get('status', 'даних немає'))}")
-        if item.get("status") not in ("available", "cached", "partial"):
-            lines.append("Джерело тимчасово недоступне; основні сигнали не змінюються.")
-            return "\n".join(lines)
-        lines.append(
-            f"Heatmap: {'свіжий' if item.get('heatmap_fresh') else 'застарілий/немає'} · "
-            f"Funding: {'свіжий' if item.get('funding_fresh') else 'застарілий/немає'} · "
-            f"активів: {item.get('market', {}).get('assets_count', 0)}"
-        )
-        funding = item.get("funding", {})
-        if funding.get("oi_weighted_8h_pct") is not None:
+        if item.get("status") in ("available", "cached", "partial"):
             lines.append(
-                f"Funding OI-weighted 8h: {funding['oi_weighted_8h_pct']:+.4f}% · "
-                f"OI: {funding.get('oi_usd', 0):,.0f} USD · "
-                f"позитивний/негативний Funding: {funding.get('positive_coins', '—')}/"
-                f"{funding.get('negative_coins', '—')} монет"
+                f"Heatmap: {'свіжий' if item.get('heatmap_fresh') else 'застарілий/немає'} · "
+                f"Funding: {'свіжий' if item.get('funding_fresh') else 'застарілий/немає'} · "
+                f"активів: {item.get('market', {}).get('assets_count', 0)}"
             )
-        liq = item.get("liquidations", {})
-        if liq.get("long_usd") is not None and liq.get("short_usd") is not None:
+            funding = item.get("funding", {})
+            if funding.get("oi_weighted_8h_pct") is not None:
+                lines.append(
+                    f"Funding OI-weighted 8h: {funding['oi_weighted_8h_pct']:+.4f}% · "
+                    f"OI: {funding.get('oi_usd', 0):,.0f} USD"
+                )
+            liq = item.get("liquidations", {})
+            if liq.get("long_usd") is not None and liq.get("short_usd") is not None:
+                lines.append(
+                    f"Ліквідації 24h: LONG {liq['long_usd']:,.0f} USD · "
+                    f"SHORT {liq['short_usd']:,.0f} USD"
+                )
+            fear = item.get("fear_greed", {})
+            if fear.get("value") is not None:
+                lines.append(f"Fear & Greed: {fear['value']:.1f}/100 ({safe(fear.get('label', '—'))})")
+            if item.get("errors"):
+                lines.append("Marketlight: " + safe("; ".join(item["errors"][:2])))
+        else:
+            lines.append("Marketlight тимчасово недоступний.")
+
+        cb = report.get("coinboss", {})
+        lines.append("<b>CoinBoss · незалежний агрегатор</b>")
+        lines.append(f"Статус: {safe(cb.get('status', 'даних немає'))}")
+        if cb.get("status") in ("available", "cached", "partial"):
+            oi = cb.get("oi", {})
+            age = cb.get("server_time_ages_seconds", {}).get("oi")
+            fresh = cb.get("fresh", {}).get("oi", False)
             lines.append(
-                f"Ліквідації 24h: LONG {liq['long_usd']:,.0f} USD · "
-                f"SHORT {liq['short_usd']:,.0f} USD"
+                f"OI: {oi.get('coins_count', 0)} монет · "
+                f"оновлення відповіді {age if age is not None else '—'} с · "
+                f"{'свіжа відповідь' if fresh else 'перевірити свіжість'}"
             )
-        if liq.get("by_symbol"):
-            lines.append("<b>Найбільші ліквідації:</b>")
-            lines.extend(
-                f"• {safe(x['symbol'])}: {x.get('total_usd', 0):,.0f} USD "
-                f"(LONG {x.get('long_usd', 0):,.0f} / SHORT {x.get('short_usd', 0):,.0f})"
-                for x in liq["by_symbol"][:5]
+            leaders = oi.get("top", [])[:5]
+            if leaders:
+                lines.append("<b>Найбільший агрегований OI:</b>")
+                lines.extend(
+                    f"• {safe(x['coin'])}: {x['oi_usd']:,.0f} USD · {x.get('exchange_count', 0)} бірж"
+                    for x in leaders
+                )
+            windows = cb.get("liquidations", {}).get("windows", {})
+            for window in ("1h", "4h", "24h"):
+                value = windows.get(window, {})
+                if value.get("total_usd") is not None:
+                    lines.append(
+                        f"Ліквідації {window}: {value.get('total_usd', 0):,.0f} USD "
+                        f"(LONG {value.get('long_usd', 0):,.0f} / SHORT {value.get('short_usd', 0):,.0f})"
+                    )
+            leaders = cb.get("liquidations", {}).get("coins_1h", [])[:3]
+            if leaders:
+                lines.append("Топ ліквідацій 1h: " + " · ".join(
+                    f"{safe(x['coin'])} {x.get('total_usd', 0):,.0f} USD" for x in leaders
+                ))
+            funding = cb.get("funding", {})
+            lines.append(
+                f"Funding: {funding.get('coins_count', 0)} монет; сирі ставки не змішуємо "
+                "через різну тривалість інтервалів."
             )
-        market = item.get("market", {})
-        leaders = market.get("top_oi_increases", [])[:5]
-        if leaders:
-            lines.append("<b>Найбільше зростання OI за 24h:</b>")
-            lines.extend(
-                f"• {safe(x['symbol'])}: {x['oi_change_24h_pct']:+.2f}%"
-                for x in leaders
-            )
-        declines = market.get("top_oi_decreases", [])[:3]
-        if declines:
-            lines.append("<b>Найбільше скорочення OI:</b>")
-            lines.extend(
-                f"• {safe(x['symbol'])}: {x['oi_change_24h_pct']:+.2f}%"
-                for x in declines
-            )
-        fear = item.get("fear_greed", {})
-        if fear.get("value") is not None:
-            lines.append(f"Fear & Greed: {fear['value']:.1f}/100 ({safe(fear.get('label', '—'))})")
-        if item.get("errors"):
-            lines.append("Частина даних недоступна: " + safe("; ".join(item["errors"][:3])))
-        lines.append("Source: Marketlight (marketlight.ai), CC BY 4.0. Це контекст, не торговий сигнал.")
-        return "\n".join(lines)
+            if cb.get("errors"):
+                lines.append("CoinBoss: " + safe("; ".join(cb["errors"][:3])))
+        else:
+            lines.append("CoinBoss тимчасово недоступний.")
+        lines.append("Обидва джерела — контекст, не команди на вхід; не змінюють LONG/SHORT.")
+        return "\\n".join(lines)
     if command == "/status":
         generated = report.get("generated_at", "невідомо")
         lines = [f"🕒 Останній звіт: {safe(generated)}"]
