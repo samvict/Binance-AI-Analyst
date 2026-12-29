@@ -70,6 +70,7 @@ jobs:
         env:
           ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
           ETHERSCAN_WATCH_ADDRESSES: ${{ vars.ETHERSCAN_WATCH_ADDRESSES }}
+          ETHERSCAN_MIN_TX_ETH: ${{ vars.ETHERSCAN_MIN_TX_ETH }}
         run: python etherscan_onchain.py
 
       - name: Track confirmed signal outcomes and lifecycle
