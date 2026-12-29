@@ -1,10 +1,10 @@
 {
   "cursors": {
-    "Spot": 143,
-    "USD-M Futures": 330
+    "Spot": 163,
+    "USD-M Futures": 590
   },
   "universe_sizes": {
-    "Spot": 536,
+    "Spot": 541,
     "USD-M Futures": 930
   }
 }
