@@ -221,7 +221,7 @@ def main():
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "status": result["status"],
-        "markets": {k: {a: v for a, v in x.items() if a not in ("candidates", "errors")}
+        "markets": {k: {a: v for a, v in x.items() if a != "candidates"}
                     for k, x in result["markets"].items()},
     }, ensure_ascii=False))
 
