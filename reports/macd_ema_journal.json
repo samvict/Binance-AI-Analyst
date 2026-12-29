@@ -22,7 +22,7 @@
       },
       "created_at": "2026-12-29T14:08:51.382927+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T15:54:25.181067+00:00"
+      "last_evaluated_at": "2026-12-29T15:59:26.675337+00:00"
     },
     {
       "id": "GUSDT:SHORT:1798549200000",
@@ -45,7 +45,7 @@
       },
       "created_at": "2026-12-29T14:19:35.165256+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T15:54:25.471873+00:00"
+      "last_evaluated_at": "2026-12-29T15:59:27.022130+00:00"
     },
     {
       "id": "DOODUSDT:LONG:1798549200000",
@@ -68,7 +68,7 @@
       },
       "created_at": "2026-12-29T14:24:42.467377+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T15:54:25.666935+00:00"
+      "last_evaluated_at": "2026-12-29T15:59:27.246057+00:00"
     },
     {
       "id": "CAPUSDT:LONG:1798549200000",
@@ -91,7 +91,7 @@
       },
       "created_at": "2026-12-29T14:40:46.854401+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T15:54:25.856903+00:00"
+      "last_evaluated_at": "2026-12-29T15:59:27.461681+00:00"
     },
     {
       "id": "MPUSDT:LONG:1798552800000",
@@ -187,12 +187,69 @@
       },
       "created_at": "2026-12-29T15:54:24.209577+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles"
+    },
+    {
+      "id": "MRNAUSDT:LONG:1798552800000",
+      "symbol": "MRNAUSDT",
+      "direction": "LONG",
+      "signal_time": 1798556400000,
+      "entry": 243.33,
+      "stop_loss": 240.6760714286,
+      "take_profit_1": 247.3108928571,
+      "take_profit_2": 249.9648214286,
+      "signal_candle_open_time": 1798552800000,
+      "signal_data_source": "OKX USDT-SWAP 1h",
+      "evaluation_source": "OKX USDT-SWAP 1h",
+      "outcome": {
+        "status": "OPEN",
+        "result": "OPEN"
+      },
+      "created_at": "2026-12-29T15:59:26.005634+00:00",
+      "evaluation_source_note": "Same alternative venue as signal candles"
+    },
+    {
+      "id": "BULLAUSDT:SHORT:1798552800000",
+      "symbol": "BULLAUSDT",
+      "direction": "SHORT",
+      "signal_time": 1798556400000,
+      "entry": 0.004885,
+      "stop_loss": 0.0050142143,
+      "take_profit_1": 0.0046911786,
+      "take_profit_2": 0.0045619643,
+      "signal_candle_open_time": 1798552800000,
+      "signal_data_source": "Gate USDT perpetual 1h",
+      "evaluation_source": "Gate USDT perpetual 1h",
+      "outcome": {
+        "status": "OPEN",
+        "result": "OPEN"
+      },
+      "created_at": "2026-12-29T15:59:26.005658+00:00",
+      "evaluation_source_note": "Same alternative venue as signal candles"
+    },
+    {
+      "id": "STRKUSDT:LONG:1798552800000",
+      "symbol": "STRKUSDT",
+      "direction": "LONG",
+      "signal_time": 1798556400000,
+      "entry": 0.05704,
+      "stop_loss": 0.0534042857,
+      "take_profit_1": 0.0624935714,
+      "take_profit_2": 0.0661292857,
+      "signal_candle_open_time": 1798552800000,
+      "signal_data_source": "OKX USDT-SWAP 1h",
+      "evaluation_source": "OKX USDT-SWAP 1h",
+      "outcome": {
+        "status": "OPEN",
+        "result": "OPEN"
+      },
+      "created_at": "2026-12-29T15:59:26.005666+00:00",
+      "evaluation_source_note": "Same alternative venue as signal candles"
     }
   ],
   "summary": {
-    "total_candidates": 9,
+    "total_candidates": 12,
     "resolved": 0,
-    "open": 9,
+    "open": 12,
     "wins": 0,
     "losses": 0,
     "win_rate_pct": null,
@@ -200,7 +257,7 @@
     "total_r": 0.0,
     "outcome_model": "50% at TP1=1.5R, 50% at TP2=2.5R; SL before TP1=-1R; TP1 then SL=+0.25R; stop-first for same-candle ambiguity; 72h timeout mark-to-market."
   },
-  "updated_at": "2026-12-29T15:54:26.948632+00:00",
+  "updated_at": "2026-12-29T15:59:30.092139+00:00",
   "setups": [
     {
       "setup_id": "GUSDT:1798549200000:SHORT",
@@ -326,6 +383,54 @@
       "stop_loss": 4.5921142857,
       "take_profit_1": 4.9493285714,
       "take_profit_2": 5.0922142857,
+      "status": "OPEN",
+      "tp1_hit": false,
+      "result_r": null
+    },
+    {
+      "setup_id": "MRNAUSDT:1798552800000:LONG",
+      "symbol": "MRNAUSDT",
+      "direction": "LONG",
+      "data_source": "OKX USDT-SWAP 1h",
+      "signal_candle_open_ms": 1798552800000,
+      "signal_candle_close_ms": 1798556399999,
+      "created_at": "2026-12-29T15:59:25.686623+00:00",
+      "entry": 243.33,
+      "stop_loss": 240.6760714286,
+      "take_profit_1": 247.3108928571,
+      "take_profit_2": 249.9648214286,
+      "status": "OPEN",
+      "tp1_hit": false,
+      "result_r": null
+    },
+    {
+      "setup_id": "BULLAUSDT:1798552800000:SHORT",
+      "symbol": "BULLAUSDT",
+      "direction": "SHORT",
+      "data_source": "Gate USDT perpetual 1h",
+      "signal_candle_open_ms": 1798552800000,
+      "signal_candle_close_ms": 1798556399999,
+      "created_at": "2026-12-29T15:59:25.686623+00:00",
+      "entry": 0.004885,
+      "stop_loss": 0.0050142143,
+      "take_profit_1": 0.0046911786,
+      "take_profit_2": 0.0045619643,
+      "status": "OPEN",
+      "tp1_hit": false,
+      "result_r": null
+    },
+    {
+      "setup_id": "STRKUSDT:1798552800000:LONG",
+      "symbol": "STRKUSDT",
+      "direction": "LONG",
+      "data_source": "OKX USDT-SWAP 1h",
+      "signal_candle_open_ms": 1798552800000,
+      "signal_candle_close_ms": 1798556399999,
+      "created_at": "2026-12-29T15:59:25.686623+00:00",
+      "entry": 0.05704,
+      "stop_loss": 0.0534042857,
+      "take_profit_1": 0.0624935714,
+      "take_profit_2": 0.0661292857,
       "status": "OPEN",
       "tp1_hit": false,
       "result_r": null
