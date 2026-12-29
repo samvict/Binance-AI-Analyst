@@ -131,9 +131,9 @@
       "score": 61
     },
     "USD-M Futures:GRVTUSDT:LONG": {
-      "candle_close_time": 1798536839999,
-      "sent_at": 1798536906,
-      "score": 98
+      "candle_close_time": 1798541279999,
+      "sent_at": 1798541313,
+      "score": 77
     },
     "Spot:BEAMXUSDT:LONG": {
       "candle_close_time": 1798536839999,
@@ -579,6 +579,41 @@
       "candle_close_time": 1798540979999,
       "sent_at": 1798541012,
       "score": 75
+    },
+    "USD-M Futures:ZROUSDT:SHORT": {
+      "candle_close_time": 1798541279999,
+      "sent_at": 1798541313,
+      "score": 98
+    },
+    "Spot:OPGUSDT:SHORT": {
+      "candle_close_time": 1798541219999,
+      "sent_at": 1798541313,
+      "score": 90
+    },
+    "USD-M Futures:LGELECTRONICSUSDT:LONG": {
+      "candle_close_time": 1798541279999,
+      "sent_at": 1798541313,
+      "score": 90
+    },
+    "USD-M Futures:KMNOUSDT:LONG": {
+      "candle_close_time": 1798541279999,
+      "sent_at": 1798541313,
+      "score": 86
+    },
+    "USD-M Futures:ZILUSDT:SHORT": {
+      "candle_close_time": 1798541279999,
+      "sent_at": 1798541313,
+      "score": 68
+    },
+    "USD-M Futures:ICPUSDT:SHORT": {
+      "candle_close_time": 1798541279999,
+      "sent_at": 1798541313,
+      "score": 66
+    },
+    "USD-M Futures:INTWUSDT:LONG": {
+      "candle_close_time": 1798541279999,
+      "sent_at": 1798541313,
+      "score": 64
     }
   }
 }
