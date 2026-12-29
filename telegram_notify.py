@@ -222,6 +222,8 @@ message = (
     + "🛰 <b>Доступність свіжих 1m-даних радара</b>\n"
     + "\n".join(
         f"• <b>{safe(name)}</b>: {safe(item.get('status', 'невідомо'))}; джерело: {safe(item.get('data_source', 'не визначено'))}; "
+        f"перевірено {item.get('universe_candidates', 0)}/"
+        f"{item.get('universe_total', item.get('universe_candidates', 0))}; "
         f"свіжі {item.get('fresh_symbols', 0)}/{item.get('universe_candidates', 0)}"
         + (
             f"; OKX {item.get('source_coverage', {}).get('OKX', 0)} / "
