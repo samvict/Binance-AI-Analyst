@@ -151,9 +151,9 @@
       "score": 82
     },
     "USD-M Futures:MMTUSDT:LONG": {
-      "candle_close_time": 1798536839999,
-      "sent_at": 1798536906,
-      "score": 66
+      "candle_close_time": 1798562159999,
+      "sent_at": 1798562227,
+      "score": 68
     },
     "USD-M Futures:DAMDUSDT:LONG": {
       "candle_close_time": 1798537199999,
@@ -936,8 +936,8 @@
       "score": 58
     },
     "USD-M Futures:MRNAUSDT:LONG": {
-      "candle_close_time": 1798547639999,
-      "sent_at": 1798547665,
+      "candle_close_time": 1798562159999,
+      "sent_at": 1798562227,
       "score": 80
     },
     "USD-M Futures:SAPIENUSDT:LONG": {
@@ -1774,6 +1774,11 @@
       "candle_close_time": 1798561859999,
       "sent_at": 1798561917,
       "score": 66
+    },
+    "USD-M Futures:IONQUSDT:LONG": {
+      "candle_close_time": 1798562159999,
+      "sent_at": 1798562227,
+      "score": 58
     }
   }
 }
