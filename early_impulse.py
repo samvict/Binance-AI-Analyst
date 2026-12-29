@@ -41,6 +41,36 @@ def _spot_klines(symbol):
     return result
 
 
+def _bybit_klines(symbol):
+    query = urllib.parse.urlencode({
+        "category": "linear", "symbol": symbol, "interval": "1", "limit": 30
+    })
+    url = "https://api.bybit.com/v5/market/kline?" + query
+    request = urllib.request.Request(url, headers={"User-Agent": "Binance-AI-Analyst/1.0"})
+    with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    if payload.get("retCode") != 0:
+        raise RuntimeError("Bybit returned non-zero retCode")
+    now_ms = int(time.time() * 1000)
+    result = []
+    for row in payload.get("result", {}).get("list", []):
+        if len(row) < 6:
+            continue
+        open_ms = int(row[0])
+        close_ms = open_ms + 60_000
+        # Bybit returns the newest candle first; ignore the still-forming minute.
+        if close_ms > now_ms:
+            continue
+        result.append({
+            "open_time": open_ms, "close_time": close_ms,
+            "open": float(row[1]), "high": float(row[2]),
+            "low": float(row[3]), "close": float(row[4]),
+            "volume": float(row[5]),
+        })
+    result.sort(key=lambda x: x["open_time"])
+    return result
+
+
 def _candidate_symbols(market, limit, state):
     by_symbol = {}
     # Include the complete active USDT universe; do not limit discovery to TOP lists.
@@ -197,13 +227,21 @@ def main():
                     except Exception as exc:
                         errors.append(f"{symbol}: {type(exc).__name__}")
         else:
-            try:
-                from koinju_data import fetch_koinju_intraday_klines
-                candles_by_symbol = fetch_koinju_intraday_klines(
-                    [x["symbol"] for x in candidates], candle_minutes=1, lookback_hours=2
-                )
-            except Exception as exc:
-                errors.append(f"Koinju 1m: {type(exc).__name__}: {str(exc)[:160]}")
+            # Bybit's public linear market is a cross-exchange early-warning proxy
+            # for Binance USD-M symbols. Alerts retain this source label and are
+            # never presented as Binance-native confirmation.
+            with ThreadPoolExecutor(max_workers=8) as pool:
+                jobs = {
+                    pool.submit(_bybit_klines, x["symbol"]): x["symbol"]
+                    for x in candidates
+                }
+                for job in as_completed(jobs):
+                    symbol = jobs[job]
+                    try:
+                        candles_by_symbol[symbol] = job.result()
+                    except Exception as exc:
+                        errors.append(f"{symbol}: {type(exc).__name__}")
+
         impulses = []
         for symbol, rows in candles_by_symbol.items():
             item = _score_symbol(symbol, rows, name, quote_volumes.get(symbol, 0))
@@ -218,7 +256,7 @@ def main():
             "symbols_with_1m_data": sum(1 for rows in candles_by_symbol.values() if rows),
             "fresh_symbols": fresh_count,
             "signals_count": len(impulses),
-            "data_source": "Binance Spot public klines" if name == "Spot" else "Koinju ClickHouse 1m OHLCV",
+            "data_source": "Binance Spot public klines" if name == "Spot" else "Bybit linear public 1m klines (cross-exchange proxy)",
             "candidates": impulses[:15],
             "errors": errors[:5],
         }
