@@ -493,12 +493,21 @@ def add_indicators(market, market_type, scan_state):
                     "error": error_text,
                     "retry_after": scan_state.get("koinju_retry_after"),
                 }
-        # Historical Binance Vision archives remain a fail-closed fallback:
-        # their old candles are rejected below by the existing 120-minute freshness gate.
+        # Daily Binance Vision archives are historical, not a live Futures feed.
+        # Downloading 14 days for every missing symbol can add minutes while the
+        # 120-minute freshness gate later rejects those candles anyway. Only use
+        # yesterday's archive during the narrow UTC window when its final hourly
+        # candle could still be fresh; outside that window fail closed immediately.
         missing = [symbol for symbol in symbols if not futures_candles.get(symbol)]
-        if missing:
+        now_utc = datetime.now(timezone.utc)
+        if missing and now_utc.hour < 2:
             archive_rows = futures_archive_klines_batch(missing)
             futures_candles.update(archive_rows)
+            koinju_status["archive_fallback"] = "yesterday archive attempted; freshness gate still applies"
+        elif missing:
+            koinju_status["archive_fallback"] = (
+                "skipped: historical daily archives cannot satisfy the 120-minute live-data gate"
+            )
 
     for coin in selected:
         symbol = coin["symbol"]
