@@ -73,6 +73,10 @@ jobs:
           ETHERSCAN_MIN_TX_ETH: ${{ vars.ETHERSCAN_MIN_TX_ETH }}
         run: python etherscan_onchain.py
 
+      - name: Enrich report with Marketlight aggregated derivatives context
+        continue-on-error: true
+        run: python marketlight_data.py
+
       - name: Track confirmed signal outcomes and lifecycle
         run: python signal_tracker.py
 
@@ -117,6 +121,7 @@ jobs:
           if [ -f reports/early_impulse_alert_state.json ]; then git add reports/early_impulse_alert_state.json; fi
           if [ -f reports/early_impulse_scan_state.json ]; then git add reports/early_impulse_scan_state.json; fi
           if [ -f reports/etherscan_state.json ]; then git add reports/etherscan_state.json; fi
+          if [ -f reports/marketlight_state.json ]; then git add reports/marketlight_state.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Update Binance market snapshot"
             for attempt in 1 2 3; do
