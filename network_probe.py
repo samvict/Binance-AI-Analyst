@@ -131,5 +131,6 @@ def probe_alternative_futures():
 if __name__ == "__main__":
     results = [probe_http(host) for host in HOSTS]
     print("BINANCE_FUTURES_NETWORK_DIAGNOSTICS=" + json.dumps({
-        "http": results, "websocket": probe_websocket(),\n        "alternative_futures": probe_alternative_futures(),
+        "http": results, "websocket": probe_websocket(),
+        "alternative_futures": probe_alternative_futures(),
     }, ensure_ascii=False))
