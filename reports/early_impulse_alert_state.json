@@ -1174,6 +1174,26 @@
       "candle_close_time": 1798551119999,
       "sent_at": 1798551156,
       "score": 70
+    },
+    "Spot:KSMUSDT:SHORT": {
+      "candle_close_time": 1798551359999,
+      "sent_at": 1798551449,
+      "score": 80
+    },
+    "USD-M Futures:APEUSDT:LONG": {
+      "candle_close_time": 1798551419999,
+      "sent_at": 1798551449,
+      "score": 74
+    },
+    "USD-M Futures:CBRSUSDT:SHORT": {
+      "candle_close_time": 1798551419999,
+      "sent_at": 1798551449,
+      "score": 60
+    },
+    "USD-M Futures:CXMTUSDT:SHORT": {
+      "candle_close_time": 1798551419999,
+      "sent_at": 1798551449,
+      "score": 55
     }
   }
 }
