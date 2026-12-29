@@ -1708,6 +1708,27 @@ def main():
     futures["macd_ema_setups_note"] = (
         "Експериментальна стратегія; лише закриті 1h свічки, не впливає на основні LONG/SHORT-фільтри."
     )
+    # Track outcomes independently from production signals. Only candles closed
+    # after the setup candle can resolve a setup; ambiguous SL/TP bars are SL-first.
+    try:
+        from macd_ema_journal import update_journal
+        journal_path = Path("reports/macd_ema_journal.json")
+        try:
+            macd_journal = json.loads(journal_path.read_text(encoding="utf-8"))
+        except (FileNotFoundError, json.JSONDecodeError):
+            macd_journal = {"setups": []}
+        futures["macd_ema_outcomes"] = update_journal(
+            macd_journal, futures.get("macd_ema_setups", []),
+            futures.get("technical_indicators", []),
+        )
+        journal_path.write_text(
+            json.dumps(macd_journal, ensure_ascii=False, separators=(",", ":")) + "\n",
+            encoding="utf-8",
+        )
+    except Exception as exc:
+        futures["macd_ema_outcomes"] = {
+            "status": "unavailable", "error": f"{type(exc).__name__}: {str(exc)[:160]}"
+        }
     # Persist rotation cursors and the two-hour indicator cache for the next run.
     scan_state_path.write_text(
         json.dumps(scan_state, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
