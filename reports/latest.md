@@ -1,50 +1,51 @@
 # Binance AI Analyst — Market Snapshot
 
-Updated: 2026-12-29T00:25:53.041950+00:00
+Updated: 2026-12-29T00:31:24.488003+00:00
 
 ## Spot
 - Active USDT pairs (universe discovery): **541**; ticker data: **541**
 - Universe source: **unknown**; metadata independently verified: **True**
 - Ticker coverage: **100.0%**; missing ticker rows: **0**
-- Deep technical rotation: **40 / 541** (batch 4/14)
-- Advancers / decliners / unchanged: **118 / 409 / 14**
-- Average 24h change: **-1.255%**
-- Median 24h change: **-1.541%**
+- Deep technical rotation: **40 / 541** (batch 5/14)
+- Advancers / decliners / unchanged: **121 / 412 / 8**
+- Average 24h change: **-1.265%**
+- Median 24h change: **-1.583%**
 
 ### Top gainers
-- HOMEUSDT: 55.725%
-- FRAXUSDT: 36.276%
-- BANKUSDT: 34.074%
+- HOMEUSDT: 56.066%
+- FRAXUSDT: 35.51%
+- BANKUSDT: 35.075%
 - GPROBUSDT: 29.577%
-- FOGOUSDT: 17.949%
-- HOLOUSDT: 13.353%
-- BARDUSDT: 11.394%
-- USARBUSDT: 9.464%
+- FOGOUSDT: 17.094%
+- HOLOUSDT: 12.426%
+- BARDUSDT: 11.366%
+- USARBUSDT: 9.306%
 
 ### Top decliners
-- VTHOUSDT: -18.925%
-- FFUSDT: -17.212%
+- VTHOUSDT: -18.884%
+- FFUSDT: -17.658%
+- ZHIPUBUSDT: -16.367%
 - ACHUSDT: -16.319%
-- ZHIPUBUSDT: -16.196%
+- THEUSDT: -13.559%
 - NMRUSDT: -12.995%
-- THEUSDT: -12.766%
-- ZILUSDT: -11.927%
+- ZILUSDT: -11.478%
 - MAGICUSDT: -9.908%
 
 ### Highest quote volume
-- USDCUSDT: 1,802,866,765 USDT
-- BTCUSDT: 959,336,610 USDT
-- ETHUSDT: 401,147,641 USDT
-- SOLUSDT: 109,674,684 USDT
-- USD1USDT: 103,299,441 USDT
-- ZECUSDT: 96,196,177 USDT
-- XRPUSDT: 71,233,270 USDT
-- RLUSDUSDT: 65,635,926 USDT
+- USDCUSDT: 1,794,132,442 USDT
+- BTCUSDT: 959,852,220 USDT
+- ETHUSDT: 401,440,577 USDT
+- SOLUSDT: 109,714,042 USDT
+- USD1USDT: 103,001,049 USDT
+- ZECUSDT: 96,528,038 USDT
+- XRPUSDT: 71,244,362 USDT
+- RLUSDUSDT: 65,635,242 USDT
 
 ### 1h technical indicators — available
 - **STRKUSDT** — RSI: 39.19; MACD histogram: 6.565e-05; EMA20/50/200: 0.0552237 / 0.05752193 / 0.05603511; volume vs 20h avg: 1.1x; trend: **bearish / mixed**
 - **POWRUSDT** — RSI: 39.44; MACD histogram: 0.00016634; EMA20/50/200: 0.03999926 / 0.04115853 / 0.0411864; volume vs 20h avg: 0.86x; trend: **bearish / mixed**
 - **CUSDT** — RSI: 56.09; MACD histogram: 0.0002692; EMA20/50/200: 0.04854906 / 0.04946818 / 0.04934873; volume vs 20h avg: 0.35x; trend: **bearish / mixed**
+- **ENAUSDT** — RSI: 54.23; MACD histogram: 0.00041312; EMA20/50/200: 0.12275875 / 0.12487332 / 0.12553577; volume vs 20h avg: 1.1x; trend: **bearish / mixed**
 - **ZROUSDT** — RSI: 44.73; MACD histogram: 0.00211151; EMA20/50/200: 0.56333372 / 0.58219032 / 0.6269882; volume vs 20h avg: 0.42x; trend: **bearish / mixed**
 - **MARSCOINUSDT** — RSI: 44.2; MACD histogram: 8.72e-05; EMA20/50/200: 0.037748 / 0.03884432 / 0.04032967; volume vs 20h avg: 1.24x; trend: **bearish / mixed**
 - **SUPERUSDT** — RSI: 45.14; MACD histogram: 0.00039822; EMA20/50/200: 0.09158297 / 0.09429258 / 0.09276103; volume vs 20h avg: 2.63x; trend: **bearish / mixed**
@@ -72,6 +73,7 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **EDUUSDT** — RSI: 43.41; MACD histogram: 0.00011302; EMA20/50/200: 0.03153963 / 0.03241765 / 0.03350243; volume vs 20h avg: 0.02x; trend: **bearish / mixed**
 - **MAGICUSDT** — RSI: 38.45; MACD histogram: 2.599e-05; EMA20/50/200: 0.07042927 / 0.07328257 / 0.07596817; volume vs 20h avg: 1.4x; trend: **bearish / mixed**
 - **RVNUSDT** — RSI: 36.9; MACD histogram: 1.67e-06; EMA20/50/200: 0.00050026 / 0.00052482 / 0.00055265; volume vs 20h avg: 0.25x; trend: **bearish / mixed**
+- **SAPIENUSDT** — RSI: 48.11; MACD histogram: 0.00024086; EMA20/50/200: 0.04039772 / 0.04160184 / 0.0420064; volume vs 20h avg: 0.62x; trend: **bearish / mixed**
 - **FFUSDT** — RSI: 26.79; MACD histogram: 0.00011268; EMA20/50/200: 0.03241475 / 0.03516019 / 0.04128565; volume vs 20h avg: 0.49x; trend: **bearish / mixed**
 - **PYTHUSDT** — RSI: 51.46; MACD histogram: 0.00016382; EMA20/50/200: 0.03720555 / 0.03830195 / 0.04050138; volume vs 20h avg: 1.27x; trend: **bearish / mixed**
 - **MINIMAXBUSDT** — RSI: 41.09; MACD histogram: 0.13184358; EMA20/50/200: 29.95175731 / 30.82810539 / 30.98094375; volume vs 20h avg: 0.06x; trend: **bearish / mixed**
@@ -79,9 +81,9 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **THEUSDT** — RSI: 42.01; MACD histogram: -0.00014658; EMA20/50/200: 0.02137803 / 0.02158 / 0.0207036; volume vs 20h avg: 0.3x; trend: **bearish / mixed**
 - **ATUSDT** — RSI: 42.65; MACD histogram: 0.00011025; EMA20/50/200: 0.04618019 / 0.04786228 / 0.0466561; volume vs 20h avg: 0.62x; trend: **bearish / mixed**
 - **ZHIPUBUSDT** — RSI: 25.8; MACD histogram: 0.33647494; EMA20/50/200: 50.10325805 / 53.29718376 / 59.90742301; volume vs 20h avg: 0.08x; trend: **bearish / mixed**
-- **SYRUPUSDT** — RSI: 67.33; MACD histogram: 0.00050618; EMA20/50/200: 0.06685266 / 0.0674121 / 0.06641815; volume vs 20h avg: 0.56x; trend: **bullish / mixed**
+- **SYRUPUSDT** — RSI: 70.02; MACD histogram: 0.00055706; EMA20/50/200: 0.06709526 / 0.06749005 / 0.06644649; volume vs 20h avg: 2.29x; trend: **bullish / mixed**
 - **SAGAUSDT** — RSI: 47.38; MACD histogram: 2.87e-05; EMA20/50/200: 0.00991855 / 0.01012431 / 0.01122855; volume vs 20h avg: 0.31x; trend: **bearish / mixed**
-- **GUNUSDT** — RSI: 42.07; MACD histogram: 1.67e-06; EMA20/50/200: 0.00103246 / 0.00105414 / 0.00105013; volume vs 20h avg: 0.08x; trend: **bearish / mixed**
+- **GUNUSDT** — RSI: 50.98; MACD histogram: 3.18e-06; EMA20/50/200: 0.00103328 / 0.00105363 / 0.00105012; volume vs 20h avg: 0.77x; trend: **bearish / mixed**
 - **CYBERUSDT** — RSI: 48.06; MACD histogram: 0.00046579; EMA20/50/200: 0.15045463 / 0.1539994 / 0.15545563; volume vs 20h avg: 0.74x; trend: **bearish / mixed**
 - **TREEUSDT** — RSI: 43.91; MACD histogram: 6.945e-05; EMA20/50/200: 0.0214432 / 0.02198053 / 0.02243983; volume vs 20h avg: 0.34x; trend: **bearish / mixed**
 - **BATUSDT** — RSI: 42.77; MACD histogram: 0.00015734; EMA20/50/200: 0.06258649 / 0.06457718 / 0.06434302; volume vs 20h avg: 0.58x; trend: **bearish / mixed**
@@ -117,16 +119,18 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **BERAUSDT** — RSI: 47.77; MACD histogram: 0.00015916; EMA20/50/200: 0.06500848 / 0.0662244 / 0.06546207; volume vs 20h avg: 0.64x; trend: **bearish / mixed**
 - **JOEUSDT** — RSI: 41.29; MACD histogram: -1.992e-05; EMA20/50/200: 0.01599492 / 0.01639129 / 0.01871002; volume vs 20h avg: 0.39x; trend: **strong bearish**
 - **REDUSDT** — RSI: 49.72; MACD histogram: 0.00023268; EMA20/50/200: 0.07711532 / 0.07869695 / 0.07823467; volume vs 20h avg: 0.73x; trend: **bearish / mixed**
+- **BLURUSDT** — RSI: 45.83; MACD histogram: 4.56e-06; EMA20/50/200: 0.00268038 / 0.0027346 / 0.00282736; volume vs 20h avg: 1.05x; trend: **bearish / mixed**
 - **IOUSDT** — RSI: 41.96; MACD histogram: 0.00012332; EMA20/50/200: 0.06631645 / 0.06774008 / 0.06909802; volume vs 20h avg: 0.38x; trend: **bearish / mixed**
 - **CKBUSDT** — RSI: 41.49; MACD histogram: 3.11e-06; EMA20/50/200: 0.00118696 / 0.00121844 / 0.00127273; volume vs 20h avg: 1.01x; trend: **bearish / mixed**
 - **RSRUSDT** — RSI: 48.58; MACD histogram: 2.66e-06; EMA20/50/200: 0.0009058 / 0.00092841 / 0.00096101; volume vs 20h avg: 1.0x; trend: **bearish / mixed**
 - **TIAUSDT** — RSI: 43.98; MACD histogram: 0.00032976; EMA20/50/200: 0.23117162 / 0.23526198 / 0.23914441; volume vs 20h avg: 0.47x; trend: **bearish / mixed**
 - **OPUSDT** — RSI: 57.21; MACD histogram: 0.00026304; EMA20/50/200: 0.06016583 / 0.06138128 / 0.06226783; volume vs 20h avg: 1.38x; trend: **bearish / mixed**
 - **FETUSDT** — RSI: 53.13; MACD histogram: 0.00022492; EMA20/50/200: 0.0748029 / 0.07639345 / 0.07944385; volume vs 20h avg: 0.54x; trend: **bearish / mixed**
-- **FILUSDT** — RSI: 41.11; MACD histogram: 0.00049084; EMA20/50/200: 0.41787082 / 0.42612247 / 0.43859804; volume vs 20h avg: 0.47x; trend: **bearish / mixed**
+- **FILUSDT** — RSI: 51.71; MACD histogram: 0.00107461; EMA20/50/200: 0.41819741 / 0.42593313 / 0.43843673; volume vs 20h avg: 1.27x; trend: **bearish / mixed**
 - **CTKUSDT** — RSI: 69.24; MACD histogram: 0.00039394; EMA20/50/200: 0.06208359 / 0.06228788 / 0.06172867; volume vs 20h avg: 0.35x; trend: **bullish / mixed**
 - **MUUBUSDT** — RSI: 50.88; MACD histogram: 0.0574136; EMA20/50/200: 12.85436696 / 13.02607654 / 13.76167723; volume vs 20h avg: 0.11x; trend: **bearish / mixed**
 - **FRAXUSDT** — RSI: 67.33; MACD histogram: 0.0094023; EMA20/50/200: 0.45832655 / 0.41210755 / 0.36535942; volume vs 20h avg: 0.78x; trend: **strong bullish**
+- **AXLUSDT** — RSI: 55.43; MACD histogram: 0.00010414; EMA20/50/200: 0.02370397 / 0.02426314 / 0.02462691; volume vs 20h avg: 0.45x; trend: **bearish / mixed**
 - **MAVUSDT** — RSI: 44.3; MACD histogram: 2.236e-05; EMA20/50/200: 0.00525107 / 0.0053904 / 0.00547953; volume vs 20h avg: 1.27x; trend: **bearish / mixed**
 - **GPROBUSDT** — RSI: 66.94; MACD histogram: 0.00496703; EMA20/50/200: 0.85749649 / 0.79529403 / 0.64311385; volume vs 20h avg: 0.41x; trend: **strong bullish**
 - **WLFIUSDT** — RSI: 43.16; MACD histogram: 8.08e-06; EMA20/50/200: 0.00627939 / 0.00639234 / 0.00651888; volume vs 20h avg: 0.05x; trend: **bearish / mixed**
@@ -139,6 +143,8 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **ASTRUSDT** — RSI: 47.48; MACD histogram: 1.015e-05; EMA20/50/200: 0.0034289 / 0.00350771 / 0.00353451; volume vs 20h avg: 0.58x; trend: **bearish / mixed**
 - **NOTUSDT** — RSI: 46.21; MACD histogram: 8.1e-07; EMA20/50/200: 0.00027089 / 0.00027738 / 0.00027933; volume vs 20h avg: 0.39x; trend: **bearish / mixed**
 - **CELRUSDT** — RSI: 39.69; MACD histogram: 2.42e-06; EMA20/50/200: 0.00149778 / 0.00152969 / 0.00153719; volume vs 20h avg: 0.34x; trend: **bearish / mixed**
+- **LINKUSDT** — RSI: 54.78; MACD histogram: 0.01973337; EMA20/50/200: 7.52020635 / 7.63122839 / 7.74441268; volume vs 20h avg: 1.66x; trend: **bearish / mixed**
+- **APTUSDT** — RSI: 56.0; MACD histogram: 0.00101321; EMA20/50/200: 0.32743792 / 0.33358073 / 0.34500296; volume vs 20h avg: 2.02x; trend: **bearish / mixed**
 - **OGNUSDT** — RSI: 56.12; MACD histogram: 5.487e-05; EMA20/50/200: 0.01570335 / 0.01596015 / 0.0164921; volume vs 20h avg: 1.81x; trend: **bearish / mixed**
 - **GIGADEVBUSDT** — RSI: 51.52; MACD histogram: 0.11017129; EMA20/50/200: 27.95244661 / 28.32073755 / 29.78222797; volume vs 20h avg: 0.29x; trend: **bearish / mixed**
 - **JUPUSDT** — RSI: 44.52; MACD histogram: 0.00042963; EMA20/50/200: 0.18822491 / 0.19133336 / 0.19371391; volume vs 20h avg: 0.94x; trend: **bearish / mixed**
@@ -149,11 +155,11 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **ZAMAUSDT** — RSI: 44.69; MACD histogram: 5.038e-05; EMA20/50/200: 0.02838298 / 0.02892481 / 0.03066946; volume vs 20h avg: 0.6x; trend: **bearish / mixed**
 - **BANANAUSDT** — RSI: 60.22; MACD histogram: 0.04089562; EMA20/50/200: 2.40060679 / 2.37010793 / 2.39756239; volume vs 20h avg: 0.91x; trend: **bullish / mixed**
 - **SUIUSDT** — RSI: 54.88; MACD histogram: 0.00126072; EMA20/50/200: 0.55108062 / 0.55898979 / 0.57067489; volume vs 20h avg: 1.13x; trend: **bearish / mixed**
-- **CFGUSDT** — RSI: 56.99; MACD histogram: 0.00024996; EMA20/50/200: 0.05889696 / 0.05918679 / 0.05672187; volume vs 20h avg: 0.42x; trend: **bullish / mixed**
+- **CFGUSDT** — RSI: 63.42; MACD histogram: 0.00033052; EMA20/50/200: 0.0590782 / 0.05924999 / 0.05675892; volume vs 20h avg: 0.91x; trend: **bullish / mixed**
 - **ADXUSDT** — RSI: 41.56; MACD histogram: 5.125e-05; EMA20/50/200: 0.02613116 / 0.02652345 / 0.02761041; volume vs 20h avg: 1.07x; trend: **bearish / mixed**
 - **BROCCOLI714USDT** — RSI: 49.73; MACD histogram: 6.203e-05; EMA20/50/200: 0.01252592 / 0.01271826 / 0.01204055; volume vs 20h avg: 0.83x; trend: **bearish / mixed**
 - **ROSEUSDT** — RSI: 40.51; MACD histogram: 2.4e-07; EMA20/50/200: 0.00318425 / 0.00327418 / 0.00340052; volume vs 20h avg: 1.52x; trend: **bearish / mixed**
-- **MSTRBUSDT** — RSI: 49.5; MACD histogram: 0.1904491; EMA20/50/200: 63.65297192 / 64.38255132 / 62.9725942; volume vs 20h avg: 0.32x; trend: **bearish / mixed**
+- **MSTRBUSDT** — RSI: 55.59; MACD histogram: 0.22262352; EMA20/50/200: 63.70983174 / 64.37735477 / 62.98849507; volume vs 20h avg: 0.65x; trend: **bearish / mixed**
 - **PLUMEUSDT** — RSI: 40.75; MACD histogram: 1.072e-05; EMA20/50/200: 0.00824621 / 0.00841972 / 0.00829766; volume vs 20h avg: 0.29x; trend: **bearish / mixed**
 - **ILVUSDT** — RSI: 39.63; MACD histogram: 0.0034394; EMA20/50/200: 1.8695066 / 1.90202133 / 1.9373505; volume vs 20h avg: 0.3x; trend: **bearish / mixed**
 - **ETHUSDT** — RSI: 53.52; MACD histogram: 3.60226194; EMA20/50/200: 1552.08922972 / 1561.99225519 / 1544.26719596; volume vs 20h avg: 0.73x; trend: **bearish / mixed**
@@ -166,18 +172,20 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **HAEDALUSDT** — RSI: 41.53; MACD histogram: 1.773e-05; EMA20/50/200: 0.01412979 / 0.01437316 / 0.01445505; volume vs 20h avg: 0.3x; trend: **bearish / mixed**
 - **TAOUSDT** — RSI: 49.43; MACD histogram: 0.27530017; EMA20/50/200: 176.90339077 / 178.20328319 / 172.59005739; volume vs 20h avg: 1.41x; trend: **bearish / mixed**
 - **EIGENUSDT** — RSI: 47.39; MACD histogram: 0.00012093; EMA20/50/200: 0.06640368 / 0.06769678 / 0.07220145; volume vs 20h avg: 0.26x; trend: **bearish / mixed**
-- **DOTUSDT** — RSI: 41.71; MACD histogram: 0.00066785; EMA20/50/200: 0.51887754 / 0.52784095 / 0.54957288; volume vs 20h avg: 0.84x; trend: **bearish / mixed**
+- **DOTUSDT** — RSI: 54.29; MACD histogram: 0.00128997; EMA20/50/200: 0.51936539 / 0.5276906 / 0.54929162; volume vs 20h avg: 0.78x; trend: **bearish / mixed**
 - **SUSHIUSDT** — RSI: 38.95; MACD histogram: 0.00018533; EMA20/50/200: 0.12596724 / 0.1284769 / 0.12857395; volume vs 20h avg: 0.24x; trend: **bearish / mixed**
 - **FORMUSDT** — RSI: 53.32; MACD histogram: 0.00043608; EMA20/50/200: 0.11072606 / 0.11323292 / 0.11905152; volume vs 20h avg: 0.12x; trend: **bearish / mixed**
+- **SCRUSDT** — RSI: 54.6; MACD histogram: 6.129e-05; EMA20/50/200: 0.01551591 / 0.01584922 / 0.01625613; volume vs 20h avg: 0.75x; trend: **bearish / mixed**
 - **YGGUSDT** — RSI: 46.1; MACD histogram: 3.348e-05; EMA20/50/200: 0.01727546 / 0.0175112 / 0.01778909; volume vs 20h avg: 0.61x; trend: **bearish / mixed**
 - **BIOUSDT** — RSI: 51.91; MACD histogram: 2.913e-05; EMA20/50/200: 0.01237396 / 0.01256826 / 0.0125938; volume vs 20h avg: 0.45x; trend: **bearish / mixed**
 - **PENGUUSDT** — RSI: 39.69; MACD histogram: 4.53e-06; EMA20/50/200: 0.00314276 / 0.0031913 / 0.00324375; volume vs 20h avg: 0.2x; trend: **bearish / mixed**
-- **IRENBUSDT** — RSI: 67.99; MACD histogram: 0.10460806; EMA20/50/200: 13.54756013 / 13.51349607 / 13.46980399; volume vs 20h avg: 0.18x; trend: **strong bullish**
+- **IRENBUSDT** — RSI: 67.99; MACD histogram: 0.09707706; EMA20/50/200: 13.58684012 / 13.53102276 / 13.47248889; volume vs 20h avg: 0.25x; trend: **strong bullish**
 - **DOLOUSDT** — RSI: 40.38; MACD histogram: 2.663e-05; EMA20/50/200: 0.01407943 / 0.01434263 / 0.01451191; volume vs 20h avg: 2.17x; trend: **bearish / mixed**
+- **LQTYUSDT** — RSI: 47.78; MACD histogram: 0.00021461; EMA20/50/200: 0.11118261 / 0.11302163 / 0.11430481; volume vs 20h avg: 0.21x; trend: **bearish / mixed**
 - **MORPHOUSDT** — RSI: 57.56; MACD histogram: 0.00587942; EMA20/50/200: 1.49207319 / 1.51829984 / 1.56871777; volume vs 20h avg: 9.91x; trend: **bullish / mixed**
 - **XVGUSDT** — RSI: 38.56; MACD histogram: -3e-08; EMA20/50/200: 0.00142944 / 0.00145151 / 0.0014647; volume vs 20h avg: 0.29x; trend: **strong bearish**
 - **ANIMEUSDT** — RSI: 49.04; MACD histogram: 4.87e-06; EMA20/50/200: 0.00192923 / 0.00196602 / 0.00197301; volume vs 20h avg: 0.31x; trend: **bearish / mixed**
-- **XLMUSDT** — RSI: 41.9; MACD histogram: 0.00022793; EMA20/50/200: 0.11076305 / 0.11256167 / 0.11461928; volume vs 20h avg: 0.33x; trend: **bearish / mixed**
+- **XLMUSDT** — RSI: 54.54; MACD histogram: 0.00032407; EMA20/50/200: 0.11085229 / 0.11252792 / 0.11459351; volume vs 20h avg: 1.25x; trend: **bearish / mixed**
 - **MASKUSDT** — RSI: 45.0; MACD histogram: 0.00045665; EMA20/50/200: 0.20780931 / 0.21218143 / 0.21788606; volume vs 20h avg: 0.6x; trend: **bearish / mixed**
 - **GTCUSDT** — RSI: 45.59; MACD histogram: 0.00030291; EMA20/50/200: 0.09260354 / 0.09467131 / 0.09595711; volume vs 20h avg: 0.55x; trend: **bearish / mixed**
 - **ZKPUSDT** — RSI: 55.32; MACD histogram: 9.823e-05; EMA20/50/200: 0.02182105 / 0.02217218 / 0.02229205; volume vs 20h avg: 0.97x; trend: **bearish / mixed**
@@ -186,11 +194,12 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **MVLLBUSDT** — RSI: 66.35; MACD histogram: 0.07772074; EMA20/50/200: 9.45323442 / 9.41573296 / 10.00598611; volume vs 20h avg: 0.16x; trend: **bullish / mixed**
 - **LINEAUSDT** — RSI: 46.88; MACD histogram: 1.81e-06; EMA20/50/200: 0.00162091 / 0.00163569 / 0.00165108; volume vs 20h avg: 0.25x; trend: **bearish / mixed**
 - **TUTUSDT** — RSI: 53.35; MACD histogram: 2.991e-05; EMA20/50/200: 0.00989878 / 0.01004013 / 0.01001203; volume vs 20h avg: 0.17x; trend: **bearish / mixed**
-- **CTSIUSDT** — RSI: 36.27; MACD histogram: 8.6e-06; EMA20/50/200: 0.01593123 / 0.01619934 / 0.01647922; volume vs 20h avg: 0.29x; trend: **bearish / mixed**
+- **CTSIUSDT** — RSI: 47.33; MACD histogram: 2.405e-05; EMA20/50/200: 0.01593397 / 0.01618995 / 0.01647448; volume vs 20h avg: 0.69x; trend: **bearish / mixed**
 - **DUSKUSDT** — RSI: 54.57; MACD histogram: 0.00016246; EMA20/50/200: 0.05151678 / 0.05233214 / 0.05438896; volume vs 20h avg: 0.22x; trend: **bearish / mixed**
 - **AEROUSDT** — RSI: 45.83; MACD histogram: 0.0006712; EMA20/50/200: 0.39221896 / 0.39866553 / 0.39822705; volume vs 20h avg: 0.92x; trend: **bearish / mixed**
-- **ZHONGJIBUSDT** — RSI: 47.22; MACD histogram: 0.16237813; EMA20/50/200: 54.7581894 / 55.38221572 / 59.38720328; volume vs 20h avg: 0.05x; trend: **bearish / mixed**
+- **ZHONGJIBUSDT** — RSI: 50.4; MACD histogram: 0.15777769; EMA20/50/200: 54.77455232 / 55.36450164 / 59.32360936; volume vs 20h avg: 0.17x; trend: **bearish / mixed**
 - **ROBOUSDT** — RSI: 49.23; MACD histogram: 2.97e-06; EMA20/50/200: 0.00246102 / 0.0025009 / 0.00247276; volume vs 20h avg: 1.58x; trend: **bearish / mixed**
+- **NXPCUSDT** — RSI: 47.37; MACD histogram: 0.00024077; EMA20/50/200: 0.09823059 / 0.10009977 / 0.10116946; volume vs 20h avg: 0.82x; trend: **bearish / mixed**
 - **CRCLBUSDT** — RSI: 50.34; MACD histogram: 0.11231218; EMA20/50/200: 46.40149216 / 46.92106333 / 47.00189938; volume vs 20h avg: 0.33x; trend: **bearish / mixed**
 - **ZILUSDT** — RSI: 38.67; MACD histogram: -6.07e-06; EMA20/50/200: 0.00099555 / 0.00102241 / 0.00098495; volume vs 20h avg: 0.4x; trend: **bearish / mixed**
 - **NEWTUSDT** — RSI: 48.12; MACD histogram: 7.4e-05; EMA20/50/200: 0.02746649 / 0.02789845 / 0.02812528; volume vs 20h avg: 0.18x; trend: **bearish / mixed**
@@ -199,8 +208,9 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **SNDKBUSDT** — RSI: 58.89; MACD histogram: 0.4226583; EMA20/50/200: 86.29666546 / 86.54079096 / 87.93471443; volume vs 20h avg: 0.34x; trend: **bullish / mixed**
 - **WAXPUSDT** — RSI: 56.66; MACD histogram: 1.127e-05; EMA20/50/200: 0.00294993 / 0.00297937 / 0.00300463; volume vs 20h avg: 0.85x; trend: **bullish / mixed**
 - **HOLOUSDT** — RSI: 59.55; MACD histogram: -1.708e-05; EMA20/50/200: 0.0365256 / 0.03555394 / 0.03373788; volume vs 20h avg: 0.26x; trend: **bullish / mixed**
+- **BTCUSDT** — RSI: 57.51; MACD histogram: 93.1706165; EMA20/50/200: 48688.07551079 / 48912.62411387 / 47866.86750282; volume vs 20h avg: 1.91x; trend: **bullish / mixed**
 - **TRUMPUSDT** — RSI: 74.04; MACD histogram: 0.00534113; EMA20/50/200: 0.74084827 / 0.74276084 / 0.749044; volume vs 20h avg: 2.46x; trend: **bullish / mixed**
-- **RAYUSDT** — RSI: 41.07; MACD histogram: 0.00225423; EMA20/50/200: 1.28003733 / 1.29924618 / 1.27832497; volume vs 20h avg: 0.29x; trend: **bearish / mixed**
+- **RAYUSDT** — RSI: 57.41; MACD histogram: 0.00409837; EMA20/50/200: 1.28188139 / 1.29925288 / 1.27848786; volume vs 20h avg: 5.15x; trend: **bullish / mixed**
 - **AIXBTUSDT** — RSI: 40.74; MACD histogram: 1.179e-05; EMA20/50/200: 0.01027069 / 0.01044689 / 0.01053579; volume vs 20h avg: 0.1x; trend: **bearish / mixed**
 - **VIRTUALUSDT** — RSI: 36.89; MACD histogram: 0.00017743; EMA20/50/200: 0.3083941 / 0.31312295 / 0.31019247; volume vs 20h avg: 1.11x; trend: **bearish / mixed**
 - **BONKUSDT** — RSI: 42.2; MACD histogram: 0.0; EMA20/50/200: 1.86e-06 / 1.89e-06 / 1.94e-06; volume vs 20h avg: 0.22x; trend: **bearish / mixed**
@@ -213,7 +223,7 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **PARTIUSDT** — RSI: 47.73; MACD histogram: -6.036e-05; EMA20/50/200: 0.02913364 / 0.02899286 / 0.02938382; volume vs 20h avg: 0.24x; trend: **bullish / mixed**
 - **ZECUSDT** — RSI: 64.27; MACD histogram: 3.87861631; EMA20/50/200: 797.05865533 / 796.89128071 / 741.12857632; volume vs 20h avg: 1.74x; trend: **strong bullish**
 - **TUSDT** — RSI: 46.94; MACD histogram: 8.05e-06; EMA20/50/200: 0.00331251 / 0.00337112 / 0.00335073; volume vs 20h avg: 0.67x; trend: **bearish / mixed**
-- **HBARUSDT** — RSI: 44.37; MACD histogram: 7.393e-05; EMA20/50/200: 0.04513097 / 0.04576188 / 0.04622074; volume vs 20h avg: 0.75x; trend: **bearish / mixed**
+- **HBARUSDT** — RSI: 52.75; MACD histogram: 0.00011494; EMA20/50/200: 0.0451623 / 0.04575005 / 0.04620815; volume vs 20h avg: 1.1x; trend: **bearish / mixed**
 - **ARUSDT** — RSI: 52.27; MACD histogram: 0.00395084; EMA20/50/200: 2.00585264 / 2.02508068 / 2.04668117; volume vs 20h avg: 0.27x; trend: **bearish / mixed**
 - **SEIUSDT** — RSI: 40.65; MACD histogram: 4.829e-05; EMA20/50/200: 0.02888804 / 0.02943998 / 0.03016337; volume vs 20h avg: 0.32x; trend: **bearish / mixed**
 - **AVNTUSDT** — RSI: 51.81; MACD histogram: 0.0001211; EMA20/50/200: 0.05011206 / 0.05106255 / 0.05199759; volume vs 20h avg: 1.35x; trend: **bearish / mixed**
@@ -224,11 +234,13 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **ICPUSDT** — RSI: 52.1; MACD histogram: 0.00312502; EMA20/50/200: 1.37898091 / 1.3981035 / 1.43868057; volume vs 20h avg: 0.79x; trend: **bearish / mixed**
 - **OGUSDT** — RSI: 41.71; MACD histogram: 0.0012746; EMA20/50/200: 1.47083586 / 1.49523144 / 1.52844459; volume vs 20h avg: 0.47x; trend: **bearish / mixed**
 - **HMSTRUSDT** — RSI: 47.03; MACD histogram: 1.9e-07; EMA20/50/200: 9.572e-05 / 9.741e-05 / 9.78e-05; volume vs 20h avg: 0.39x; trend: **bearish / mixed**
+- **DOGEUSDT** — RSI: 51.57; MACD histogram: 8.198e-05; EMA20/50/200: 0.04731262 / 0.04790132 / 0.04881315; volume vs 20h avg: 0.82x; trend: **bearish / mixed**
 - **MEGAUSDT** — RSI: 40.88; MACD histogram: 3.21e-05; EMA20/50/200: 0.03453434 / 0.0352899 / 0.03702822; volume vs 20h avg: 1.41x; trend: **bearish / mixed**
 - **QIUSDT** — RSI: 46.18; MACD histogram: 2.36e-06; EMA20/50/200: 0.00133942 / 0.00136458 / 0.00137703; volume vs 20h avg: 0.85x; trend: **bearish / mixed**
 - **SENTUSDT** — RSI: 38.45; MACD histogram: -5.642e-05; EMA20/50/200: 0.02768847 / 0.02778418 / 0.0270089; volume vs 20h avg: 0.79x; trend: **bearish / mixed**
 - **UMAUSDT** — RSI: 47.18; MACD histogram: 0.00037797; EMA20/50/200: 0.2031825 / 0.20705755 / 0.21088173; volume vs 20h avg: 0.75x; trend: **bearish / mixed**
 - **MINAUSDT** — RSI: 49.75; MACD histogram: 7.969e-05; EMA20/50/200: 0.03467461 / 0.03522257 / 0.03623574; volume vs 20h avg: 0.3x; trend: **bearish / mixed**
+- **ETCUSDT** — RSI: 52.93; MACD histogram: 0.01169433; EMA20/50/200: 4.69472666 / 4.77265812 / 4.88204192; volume vs 20h avg: 1.09x; trend: **bearish / mixed**
 - **LTCUSDT** — RSI: 37.0; MACD histogram: -0.00304791; EMA20/50/200: 40.26894569 / 41.04491726 / 41.90474556; volume vs 20h avg: 0.77x; trend: **strong bearish**
 - **AWEUSDT** — RSI: 49.19; MACD histogram: 7.792e-05; EMA20/50/200: 0.0415713 / 0.04208703 / 0.04206804; volume vs 20h avg: 0.51x; trend: **bearish / mixed**
 - **FLOKIUSDT** — RSI: 48.42; MACD histogram: 3e-08; EMA20/50/200: 1.461e-05 / 1.487e-05 / 1.528e-05; volume vs 20h avg: 0.62x; trend: **bearish / mixed**
@@ -237,7 +249,7 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **AAVEUSDT** — RSI: 74.0; MACD histogram: 0.48747794; EMA20/50/200: 93.06797708 / 93.56400957 / 93.50358253; volume vs 20h avg: 3.38x; trend: **bullish / mixed**
 - **ENSUSDT** — RSI: 35.87; MACD histogram: 0.00460967; EMA20/50/200: 2.78184783 / 2.83451281 / 2.89260318; volume vs 20h avg: 0.58x; trend: **bearish / mixed**
 - **BMNRBUSDT** — RSI: 46.61; MACD histogram: 0.02737354; EMA20/50/200: 13.3529443 / 13.47709103 / 13.27168221; volume vs 20h avg: 0.29x; trend: **bearish / mixed**
-- **CRWVBUSDT** — RSI: 72.17; MACD histogram: 0.40388856; EMA20/50/200: 56.21806769 / 56.03675685 / 55.52216079; volume vs 20h avg: 0.0x; trend: **strong bullish**
+- **CRWVBUSDT** — RSI: 71.63; MACD histogram: 0.3700399; EMA20/50/200: 56.37063268 / 56.10671762 / 55.54401153; volume vs 20h avg: 0.07x; trend: **strong bullish**
 - **FLOWUSDT** — RSI: 43.46; MACD histogram: 1.099e-05; EMA20/50/200: 0.01183658 / 0.01201255 / 0.01179497; volume vs 20h avg: 0.2x; trend: **bearish / mixed**
 - **RENDERUSDT** — RSI: 41.98; MACD histogram: 0.00093776; EMA20/50/200: 0.9837755 / 0.99922945 / 1.02349431; volume vs 20h avg: 0.68x; trend: **bearish / mixed**
 - **GASUSDT** — RSI: 48.42; MACD histogram: 0.00221596; EMA20/50/200: 0.8545356 / 0.86582174 / 0.86999019; volume vs 20h avg: 0.44x; trend: **bearish / mixed**
@@ -253,10 +265,10 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **ADAUSDT** — RSI: 43.09; MACD histogram: 0.00011722; EMA20/50/200: 0.12299432 / 0.12450109 / 0.12741617; volume vs 20h avg: 0.49x; trend: **bearish / mixed**
 - **BOMEUSDT** — RSI: 41.5; MACD histogram: 3.1e-07; EMA20/50/200: 0.00041291 / 0.0004181 / 0.00042491; volume vs 20h avg: 0.21x; trend: **bearish / mixed**
 - **DOGSUSDT** — RSI: 41.97; MACD histogram: 3e-08; EMA20/50/200: 2.116e-05 / 2.148e-05 / 2.161e-05; volume vs 20h avg: 0.57x; trend: **bearish / mixed**
-- **SOLUSDT** — RSI: 55.39; MACD histogram: 0.11155291; EMA20/50/200: 59.23447335 / 59.59197001 / 59.53614343; volume vs 20h avg: 0.66x; trend: **bearish / mixed**
+- **SOLUSDT** — RSI: 64.04; MACD histogram: 0.15628691; EMA20/50/200: 59.31880922 / 59.61268438 / 59.5425419; volume vs 20h avg: 1.55x; trend: **bullish / mixed**
 - **ATMUSDT** — RSI: 49.66; MACD histogram: 0.00117932; EMA20/50/200: 0.66996272 / 0.67501537 / 0.68352349; volume vs 20h avg: 0.27x; trend: **bearish / mixed**
 - **DYDXUSDT** — RSI: 45.37; MACD histogram: 6.855e-05; EMA20/50/200: 0.05189608 / 0.05258575 / 0.05330151; volume vs 20h avg: 0.19x; trend: **bearish / mixed**
-- **MEMEUSDT** — RSI: 52.92; MACD histogram: -3.2e-07; EMA20/50/200: 0.00037323 / 0.00037132 / 0.00036289; volume vs 20h avg: 0.09x; trend: **bullish / mixed**
+- **MEMEUSDT** — RSI: 53.98; MACD histogram: -2.6e-07; EMA20/50/200: 0.0003735 / 0.0003715 / 0.00036305; volume vs 20h avg: 0.09x; trend: **bullish / mixed**
 - **LUNCUSDT** — RSI: 34.18; MACD histogram: -0.0; EMA20/50/200: 3.433e-05 / 3.491e-05 / 3.6e-05; volume vs 20h avg: 0.93x; trend: **strong bearish**
 - **MIRAUSDT** — RSI: 48.87; MACD histogram: 4.065e-05; EMA20/50/200: 0.02484647 / 0.02520967 / 0.02547604; volume vs 20h avg: 0.23x; trend: **bearish / mixed**
 - **IOTXUSDT** — RSI: 48.66; MACD histogram: 6.34e-06; EMA20/50/200: 0.00250522 / 0.00255755 / 0.00270259; volume vs 20h avg: 0.51x; trend: **bearish / mixed**
@@ -265,14 +277,14 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **TRBUSDT** — RSI: 42.48; MACD histogram: 0.00723872; EMA20/50/200: 11.71795398 / 11.88993058 / 11.90966747; volume vs 20h avg: 0.47x; trend: **bearish / mixed**
 - **BNBUSDT** — RSI: 53.92; MACD histogram: 0.80500017; EMA20/50/200: 459.74636029 / 462.05983908 / 456.90236405; volume vs 20h avg: 0.49x; trend: **bearish / mixed**
 - **ZKUSDT** — RSI: 48.08; MACD histogram: 7.52e-06; EMA20/50/200: 0.00590765 / 0.00599463 / 0.00608584; volume vs 20h avg: 0.38x; trend: **bearish / mixed**
-- **MBLUSDT** — RSI: 43.39; MACD histogram: 6e-07; EMA20/50/200: 0.00050115 / 0.00050762 / 0.00051354; volume vs 20h avg: 0.99x; trend: **bearish / mixed**
+- **MBLUSDT** — RSI: 46.94; MACD histogram: 8e-07; EMA20/50/200: 0.00050113 / 0.00050736 / 0.00051343; volume vs 20h avg: 0.93x; trend: **bearish / mixed**
 - **BNCBUSDT** — RSI: 51.92; MACD histogram: 0.00643771; EMA20/50/200: 2.92694921 / 2.95013996 / 2.85486103; volume vs 20h avg: 0.81x; trend: **bearish / mixed**
 - **SMCIBUSDT** — RSI: 53.52; MACD histogram: 0.08755549; EMA20/50/200: 26.61532271 / 26.82725198 / 26.71044654; volume vs 20h avg: 0.23x; trend: **bearish / mixed**
 - **COOKIEUSDT** — RSI: 52.76; MACD histogram: 2.302e-05; EMA20/50/200: 0.00641781 / 0.00652026 / 0.00630489; volume vs 20h avg: 0.44x; trend: **bearish / mixed**
 - **AXSUSDT** — RSI: 52.72; MACD histogram: 0.00114688; EMA20/50/200: 0.51794305 / 0.52470326 / 0.5275846; volume vs 20h avg: 1.25x; trend: **bearish / mixed**
 - **USTCUSDT** — RSI: 37.77; MACD histogram: -8.1e-07; EMA20/50/200: 0.00302635 / 0.00306753 / 0.00311382; volume vs 20h avg: 0.32x; trend: **strong bearish**
 - **HUMAUSDT** — RSI: 65.44; MACD histogram: 6.292e-05; EMA20/50/200: 0.00535093 / 0.0052468 / 0.00517116; volume vs 20h avg: 0.71x; trend: **strong bullish**
-- **GUSDT** — RSI: 44.13; MACD histogram: 3.41e-06; EMA20/50/200: 0.0023771 / 0.00242151 / 0.00236684; volume vs 20h avg: 0.6x; trend: **bearish / mixed**
+- **GUSDT** — RSI: 49.85; MACD histogram: 6.13e-06; EMA20/50/200: 0.00237833 / 0.00242027 / 0.00236721; volume vs 20h avg: 1.35x; trend: **bearish / mixed**
 - **XNOUSDT** — RSI: 41.85; MACD histogram: 0.00018646; EMA20/50/200: 0.20620793 / 0.2102518 / 0.21652981; volume vs 20h avg: 1.19x; trend: **bearish / mixed**
 - **FLUXUSDT** — RSI: 39.92; MACD histogram: 2.297e-05; EMA20/50/200: 0.03741871 / 0.0382277 / 0.03850744; volume vs 20h avg: 1.01x; trend: **bearish / mixed**
 - **LUMIAUSDT** — RSI: 42.0; MACD histogram: 1.319e-05; EMA20/50/200: 0.03154449 / 0.03199637 / 0.03224873; volume vs 20h avg: 0.14x; trend: **bearish / mixed**
@@ -281,16 +293,17 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **THETAUSDT** — RSI: 37.56; MACD histogram: 6.518e-05; EMA20/50/200: 0.10541577 / 0.10725728 / 0.11033177; volume vs 20h avg: 0.77x; trend: **bearish / mixed**
 - **PEOPLEUSDT** — RSI: 41.75; MACD histogram: 6.19e-06; EMA20/50/200: 0.00403206 / 0.00409879 / 0.00418453; volume vs 20h avg: 0.01x; trend: **bearish / mixed**
 - **AUSDT** — RSI: 31.52; MACD histogram: -8.42e-06; EMA20/50/200: 0.05408862 / 0.05497047 / 0.0553064; volume vs 20h avg: 1.8x; trend: **strong bearish**
-- **SHIBUSDT** — RSI: 43.29; MACD histogram: 0.0; EMA20/50/200: 3.07e-06 / 3.11e-06 / 3.16e-06; volume vs 20h avg: 0.69x; trend: **bearish / mixed**
+- **SHIBUSDT** — RSI: 53.88; MACD histogram: 1e-08; EMA20/50/200: 3.07e-06 / 3.11e-06 / 3.16e-06; volume vs 20h avg: 0.48x; trend: **bearish / mixed**
 - **MONUSDT** — RSI: 58.19; MACD histogram: 4.107e-05; EMA20/50/200: 0.00900915 / 0.0089398 / 0.00853076; volume vs 20h avg: 0.38x; trend: **strong bullish**
 - **GLMUSDT** — RSI: 42.15; MACD histogram: 0.00011058; EMA20/50/200: 0.07067071 / 0.07180529 / 0.07331084; volume vs 20h avg: 0.5x; trend: **bearish / mixed**
 - **SSVUSDT** — RSI: 43.74; MACD histogram: 0.00147378; EMA20/50/200: 1.70269968 / 1.72297339 / 1.75137926; volume vs 20h avg: 0.81x; trend: **bearish / mixed**
 - **1INCHUSDT** — RSI: 54.3; MACD histogram: 0.00012643; EMA20/50/200: 0.04914853 / 0.04970262 / 0.04996046; volume vs 20h avg: 1.01x; trend: **bearish / mixed**
 - **AUCTIONUSDT** — RSI: 47.84; MACD histogram: 0.00391061; EMA20/50/200: 1.95230378 / 1.98265076 / 1.99939199; volume vs 20h avg: 0.07x; trend: **bearish / mixed**
 - **NEOUSDT** — RSI: 62.39; MACD histogram: 0.00641927; EMA20/50/200: 1.37631633 / 1.38057502 / 1.38456008; volume vs 20h avg: 0.78x; trend: **bullish / mixed**
+- **ENJUSDT** — RSI: 50.87; MACD histogram: 3.839e-05; EMA20/50/200: 0.01468885 / 0.01493013 / 0.01518172; volume vs 20h avg: 0.6x; trend: **bearish / mixed**
 - **WIFUSDT** — RSI: 42.65; MACD histogram: 7.622e-05; EMA20/50/200: 0.10870299 / 0.11042659 / 0.11190325; volume vs 20h avg: 0.26x; trend: **bearish / mixed**
 - **ATOMUSDT** — RSI: 38.12; MACD histogram: 0.00098606; EMA20/50/200: 0.90537934 / 0.91838514 / 0.936502; volume vs 20h avg: 0.6x; trend: **bearish / mixed**
-- **QNTUSDT** — RSI: 58.47; MACD histogram: 0.35283248; EMA20/50/200: 114.81143693 / 116.07172972 / 118.50150566; volume vs 20h avg: 0.59x; trend: **bullish / mixed**
+- **QNTUSDT** — RSI: 70.04; MACD histogram: 0.55818003; EMA20/50/200: 115.16653817 / 116.16863407 / 118.5096553; volume vs 20h avg: 2.63x; trend: **bullish / mixed**
 - **GIGGLEUSDT** — RSI: 41.53; MACD histogram: 0.01155269; EMA20/50/200: 17.75969384 / 18.18507969 / 18.36415539; volume vs 20h avg: 2.11x; trend: **bearish / mixed**
 - **STRAXUSDT** — RSI: 47.55; MACD histogram: 1.76e-06; EMA20/50/200: 0.00566122 / 0.00571147 / 0.00570329; volume vs 20h avg: 1.24x; trend: **bearish / mixed**
 - **AAOIBUSDT** — RSI: 56.92; MACD histogram: 0.11931194; EMA20/50/200: 31.50000424 / 31.66066794 / 32.60386508; volume vs 20h avg: 0.09x; trend: **bullish / mixed**
@@ -336,6 +349,7 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **ZBTUSDT** — RSI: 41.44; MACD histogram: 7.205e-05; EMA20/50/200: 0.05548934 / 0.0564676 / 0.05468065; volume vs 20h avg: 0.38x; trend: **bearish / mixed**
 - **EULUSDT** — RSI: 44.37; MACD histogram: -1.17e-06; EMA20/50/200: 0.68074597 / 0.68940063 / 0.69069206; volume vs 20h avg: 1.53x; trend: **strong bearish**
 - **TKOUSDT** — RSI: 44.01; MACD histogram: 1.796e-05; EMA20/50/200: 0.02871104 / 0.02902974 / 0.02956894; volume vs 20h avg: 0.86x; trend: **bearish / mixed**
+- **ACTUSDT** — RSI: 44.26; MACD histogram: -5e-08; EMA20/50/200: 0.00686129 / 0.00696366 / 0.00714451; volume vs 20h avg: 1.13x; trend: **strong bearish**
 - **BBBUSDT** — RSI: 54.3; MACD histogram: 0.02927063; EMA20/50/200: 12.93464109 / 12.9607522 / 13.01669737; volume vs 20h avg: 0.31x; trend: **bullish / mixed**
 - **RIFUSDT** — RSI: 39.52; MACD histogram: 9.67e-06; EMA20/50/200: 0.03231082 / 0.03300841 / 0.03463632; volume vs 20h avg: 0.8x; trend: **bearish / mixed**
 - **QKCUSDT** — RSI: 46.66; MACD histogram: 1.55e-06; EMA20/50/200: 0.001662 / 0.00168049 / 0.00168567; volume vs 20h avg: 0.35x; trend: **bearish / mixed**
@@ -379,7 +393,7 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **CATIUSDT** — RSI: 50.93; MACD histogram: -0.00015638; EMA20/50/200: 0.04667258 / 0.04639303 / 0.04196451; volume vs 20h avg: 0.12x; trend: **bullish / mixed**
 - **COHRBUSDT** — RSI: 54.72; MACD histogram: 0.65868547; EMA20/50/200: 250.82411301 / 251.61033549 / 262.2675625; volume vs 20h avg: 0.61x; trend: **bullish / mixed**
 - **AUDIOUSDT** — RSI: 31.21; MACD histogram: -1.649e-05; EMA20/50/200: 0.00777596 / 0.00791254 / 0.0080449; volume vs 20h avg: 1.97x; trend: **strong bearish**
-- **USDCUSDT** — RSI: 56.71; MACD histogram: -3.91e-06; EMA20/50/200: 1.0007735 / 1.00071675 / 1.00074054; volume vs 20h avg: 0.32x; trend: **bullish / mixed**
+- **USDCUSDT** — RSI: 60.5; MACD histogram: -2.4e-06; EMA20/50/200: 1.00078079 / 1.00072197 / 1.00074195; volume vs 20h avg: 0.6x; trend: **bullish / mixed**
 - **AIUSDT** — RSI: 44.31; MACD histogram: 7.4e-06; EMA20/50/200: 0.00963489 / 0.00973898 / 0.00977983; volume vs 20h avg: 0.25x; trend: **bearish / mixed**
 - **TQQQBUSDT** — RSI: 59.39; MACD histogram: 0.15118309; EMA20/50/200: 53.54204791 / 53.62559966 / 53.61169604; volume vs 20h avg: 0.04x; trend: **bullish / mixed**
 - **ASTERUSDT** — RSI: 50.2; MACD histogram: 0.00047885; EMA20/50/200: 0.39165229 / 0.39433959 / 0.39727723; volume vs 20h avg: 0.6x; trend: **bearish / mixed**
@@ -391,7 +405,7 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **CAKEUSDT** — RSI: 39.27; MACD histogram: 5.975e-05; EMA20/50/200: 1.49545844 / 1.50451706 / 1.47200167; volume vs 20h avg: 0.51x; trend: **bearish / mixed**
 - **PORTOUSDT** — RSI: 47.5; MACD histogram: 0.00030763; EMA20/50/200: 0.29529625 / 0.29755026 / 0.30401528; volume vs 20h avg: 0.21x; trend: **bearish / mixed**
 - **ARTYBUSDT** — RSI: 60.33; MACD histogram: 0.16722197; EMA20/50/200: 55.38807328 / 55.62218562 / 56.13952214; volume vs 20h avg: 0.33x; trend: **bullish / mixed**
-- **USUALUSDT** — RSI: 59.17; MACD histogram: 3.471e-05; EMA20/50/200: 0.00995996 / 0.01001081 / 0.01084708; volume vs 20h avg: 0.7x; trend: **bullish / mixed**
+- **USUALUSDT** — RSI: 60.18; MACD histogram: 3.352e-05; EMA20/50/200: 0.0099752 / 0.0100151 / 0.01084354; volume vs 20h avg: 0.81x; trend: **bullish / mixed**
 - **POPMARTBUSDT** — RSI: 46.6; MACD histogram: 0.0256203; EMA20/50/200: 17.7206726 / 17.86738877 / 18.12012337; volume vs 20h avg: 0.02x; trend: **bearish / mixed**
 - **LISTAUSDT** — RSI: 39.45; MACD histogram: -5.009e-05; EMA20/50/200: 0.08366432 / 0.0853831 / 0.09183953; volume vs 20h avg: 0.25x; trend: **strong bearish**
 - **LAZIOUSDT** — RSI: 53.21; MACD histogram: 0.00045059; EMA20/50/200: 0.2617774 / 0.26312068 / 0.25993668; volume vs 20h avg: 0.36x; trend: **bearish / mixed**
@@ -463,10 +477,10 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **ESPUSDT** — RSI: 42.87; MACD histogram: -8.148e-05; EMA20/50/200: 0.07343687 / 0.07478904 / 0.07672945; volume vs 20h avg: 0.21x; trend: **strong bearish**
 - **TSTUSDT** — RSI: 62.32; MACD histogram: 3.438e-05; EMA20/50/200: 0.00964201 / 0.00963796 / 0.00951982; volume vs 20h avg: 2.75x; trend: **strong bullish**
 - **GLWBUSDT** — RSI: 62.81; MACD histogram: 0.307902; EMA20/50/200: 105.81837193 / 105.74853597 / 107.44171851; volume vs 20h avg: 2.55x; trend: **bullish / mixed**
-- **RUNEUSDT** — RSI: 53.89; MACD histogram: 0.0009692; EMA20/50/200: 0.47689832 / 0.47875313 / 0.46622072; volume vs 20h avg: 0.23x; trend: **bullish / mixed**
+- **RUNEUSDT** — RSI: 58.37; MACD histogram: 0.00161678; EMA20/50/200: 0.47795562 / 0.47911594 / 0.46640199; volume vs 20h avg: 0.17x; trend: **bullish / mixed**
 - **UVXYBUSDT** — RSI: 23.79; MACD histogram: -0.119643; EMA20/50/200: 16.24952041 / 16.55587508 / 17.10846159; volume vs 20h avg: 0.63x; trend: **strong bearish**
 - **SOXXBUSDT** — RSI: 63.23; MACD histogram: 0.47081291; EMA20/50/200: 140.63494158 / 140.50499462 / 142.38671923; volume vs 20h avg: 0.13x; trend: **bullish / mixed**
-- **RKLBBUSDT** — RSI: 39.49; MACD histogram: -0.00132745; EMA20/50/200: 54.6210931 / 55.19302981 / 57.10293078; volume vs 20h avg: 0.27x; trend: **strong bearish**
+- **RKLBBUSDT** — RSI: 41.8; MACD histogram: 0.01627406; EMA20/50/200: 54.59241756 / 55.15878715 / 57.07515682; volume vs 20h avg: 1.09x; trend: **bearish / mixed**
 - **AMATBUSDT** — RSI: 70.12; MACD histogram: 1.3174778; EMA20/50/200: 298.23926454 / 296.84491286 / 303.55781548; volume vs 20h avg: 0.42x; trend: **bullish / mixed**
 - **CHRUSDT** — RSI: 37.09; MACD histogram: -3.71e-05; EMA20/50/200: 0.01141421 / 0.01148382 / 0.01128891; volume vs 20h avg: 0.64x; trend: **bearish / mixed**
 - **ALABBUSDT** — RSI: 62.19; MACD histogram: 0.90516906; EMA20/50/200: 204.21975866 / 204.08570882 / 212.608915; volume vs 20h avg: 0.06x; trend: **bullish / mixed**
@@ -491,7 +505,7 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **EURUSDT** — RSI: 45.14; MACD histogram: 1.638e-05; EMA20/50/200: 1.06845369 / 1.06923788 / 1.06954909; volume vs 20h avg: 0.62x; trend: **bearish / mixed**
 - **AGPUBUSDT** — RSI: 57.36; MACD histogram: 0.0190865; EMA20/50/200: 5.83740622 / 5.83416826 / 5.85170372; volume vs 20h avg: 0.01x; trend: **bullish / mixed**
 - **USDEUSDT** — RSI: 50.22; MACD histogram: 4.85e-06; EMA20/50/200: 1.00058596 / 1.00061783 / 1.00060114; volume vs 20h avg: 0.15x; trend: **bearish / mixed**
-- **SECZBUSDT** — RSI: 43.97; MACD histogram: -0.01076206; EMA20/50/200: 5.80681791 / 5.84793308 / 5.79522611; volume vs 20h avg: 0.03x; trend: **bearish / mixed**
+- **SECZBUSDT** — RSI: 42.95; MACD histogram: -0.01177303; EMA20/50/200: 5.79664477 / 5.84213115 / 5.79508806; volume vs 20h avg: 0.85x; trend: **bearish / mixed**
 - **RDDTBUSDT** — RSI: 41.48; MACD histogram: 0.07330813; EMA20/50/200: 112.53515823 / 113.4256407 / 113.05852042; volume vs 20h avg: 0.05x; trend: **bearish / mixed**
 - **BARUSDT** — RSI: 51.6; MACD histogram: -0.00022725; EMA20/50/200: 0.16660374 / 0.16568672 / 0.16389862; volume vs 20h avg: 0.16x; trend: **bullish / mixed**
 - **PREDICTUSDT** — RSI: 67.3; MACD histogram: 0.00224948; EMA20/50/200: 0.73554595 / 0.71689349 / 0.71495715; volume vs 20h avg: 0.53x; trend: **strong bullish**
@@ -515,12 +529,12 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **GMEBUSDT** — RSI: 23.48; MACD histogram: -0.0660863; EMA20/50/200: 21.91203067 / 22.07389579 / 21.64253153; volume vs 20h avg: 0.06x; trend: **bearish / mixed**
 - **KGSTUSDT** — RSI: 37.28; MACD histogram: -3.07e-06; EMA20/50/200: 0.01123351 / 0.01124107 / 0.01124171; volume vs 20h avg: 0.06x; trend: **strong bearish**
 - **EWJBUSDT** — RSI: 66.39; MACD histogram: 0.09986717; EMA20/50/200: 89.13201449 / 89.11014127 / 89.2451191; volume vs 20h avg: 0.03x; trend: **bullish / mixed**
-- **FRHCBUSDT** — RSI: 38.23; MACD histogram: -0.37515171; EMA20/50/200: 188.81987642 / 190.75524147 / 192.76932915; volume vs 20h avg: 0.02x; trend: **strong bearish**
+- **FRHCBUSDT** — RSI: 39.66; MACD histogram: -0.26780467; EMA20/50/200: 188.589412 / 190.58443113 / 192.70032614; volume vs 20h avg: 0.06x; trend: **strong bearish**
 - **USDSUSDT** — RSI: 63.74; MACD histogram: 2.77e-06; EMA20/50/200: 1.00071374 / 1.00061587 / 1.0006617; volume vs 20h avg: 3.86x; trend: **bullish / mixed**
 - **TUSDUSDT** — RSI: 44.79; MACD histogram: -1.342e-05; EMA20/50/200: 0.99958477 / 0.99963067 / 0.99964116; volume vs 20h avg: 0.02x; trend: **strong bearish**
 - **QCOMBUSDT** — RSI: 58.04; MACD histogram: 0.2505579; EMA20/50/200: 163.23092099 / 163.38319535 / 164.09602466; volume vs 20h avg: 0.38x; trend: **bullish / mixed**
 - **COSTBUSDT** — RSI: 48.89; MACD histogram: -0.69218523; EMA20/50/200: 1056.85989542 / 1055.65088708 / 1049.91769992; volume vs 20h avg: 0.12x; trend: **bullish / mixed**
-- **BTTCUSDT** — RSI: 92.79; MACD histogram: -0.0; EMA20/50/200: 4e-07 / 4e-07 / 4e-07; volume vs 20h avg: 0.39x; trend: **bullish / mixed**
+- **BTTCUSDT** — RSI: 92.32; MACD histogram: -0.0; EMA20/50/200: 4e-07 / 4e-07 / 4e-07; volume vs 20h avg: 0.53x; trend: **bullish / mixed**
 - **NFLXBUSDT** — RSI: 39.3; MACD histogram: -0.06299252; EMA20/50/200: 65.02850534 / 65.15727668 / 64.19875466; volume vs 20h avg: 0.0x; trend: **bearish / mixed**
 - **ASMLBUSDT** — RSI: 75.79; MACD histogram: 4.63077999; EMA20/50/200: 1373.35642796 / 1356.60244949 / 1365.86618348; volume vs 20h avg: 0.03x; trend: **bullish / mixed**
 - **IBMBUSDT** — RSI: 40.14; MACD histogram: -0.09702858; EMA20/50/200: 282.64049735 / 283.13840904 / 282.19684725; volume vs 20h avg: 0.94x; trend: **bearish / mixed**
@@ -541,13 +555,11 @@ Updated: 2026-12-29T00:25:53.041950+00:00
 - **ADBEBUSDT** — RSI: 43.85; MACD histogram: -0.05569076; EMA20/50/200: 207.95102008 / 208.12642749 / 206.80481885; volume vs 20h avg: 0.07x; trend: **bearish / mixed**
 - **IWMBUSDT** — RSI: 53.72; MACD histogram: -0.00413327; EMA20/50/200: 267.37606124 / 267.1985637 / 267.07712339; volume vs 20h avg: 0.36x; trend: **bullish / mixed**
 
-Indicator notes:
-- KUAISHOUBUSDT: ValueError: Need 200+ hourly candles, received 139
-
 ### Smart Money / market structure — heuristic watch
 - **STRKUSDT** — structure: NEUTRAL; FVG 0.05376–0.05395 (BEARISH)
 - **POWRUSDT** — structure: NEUTRAL; FVG 0.0397–0.0404 (BEARISH)
 - **CUSDT** — structure: BOS; BOS BULLISH @ 0.0486; OB 0.0478–0.0484 (BULLISH); FVG 0.048–0.0483 (BULLISH)
+- **ENAUSDT** — structure: CHoCH; CHoCH BULLISH @ 0.1233; OB 0.1216–0.1231 (BULLISH); FVG 0.1211–0.1214 (BULLISH)
 - **ZROUSDT** — structure: NEUTRAL; FVG 0.551–0.553 (BULLISH)
 - **MARSCOINUSDT** — structure: NEUTRAL; FVG 0.0372–0.0373 (BEARISH)
 - **SUPERUSDT** — structure: CHoCH; CHoCH BULLISH @ 0.0912; OB 0.0904–0.0909 (BULLISH); FVG 0.0917–0.0919 (BEARISH)
@@ -575,6 +587,8 @@ Indicator notes:
 - **EDUUSDT** — structure: NEUTRAL; FVG 0.0312–0.0313 (BULLISH)
 - **MAGICUSDT** — structure: NEUTRAL; FVG 0.0683–0.0687 (BEARISH)
 - **RVNUSDT** — structure: BOS; BOS BEARISH @ 0.000496; OB 0.000482–0.00049 (BEARISH); FVG 0.000486–0.000487 (BULLISH)
+- **SAPIENUSDT** — structure: BOS; BOS BULLISH @ 0.04054; sell_side_liquidity_sweep  @ 0.04051; OB 0.04014–0.04051 (BULLISH); FVG 0.03925–0.03968 (BEARISH)
+  - Liquidity sweep: sell_side_liquidity_sweep.
 - **FFUSDT** — structure: NEUTRAL; FVG 0.03198–0.03216 (BEARISH)
 - **PYTHUSDT** — structure: BOS; BOS BULLISH @ 0.03738; OB 0.03663–0.03701 (BULLISH); FVG 0.0368–0.03682 (BEARISH)
 - **MINIMAXBUSDT** — structure: NEUTRAL; FVG 29.47–29.61 (BULLISH)
@@ -622,17 +636,18 @@ Indicator notes:
 - **BERAUSDT** — structure: NEUTRAL; FVG 0.0642–0.0645 (BULLISH)
 - **JOEUSDT** — structure: BOS; BOS BEARISH @ 0.0171; OB 0.0154–0.0157 (BEARISH); FVG 0.016–0.0161 (BEARISH)
 - **REDUSDT** — structure: CHoCH; CHoCH BULLISH @ 0.07717; OB 0.0757–0.07601 (BULLISH); FVG 0.07662–0.07686 (BULLISH)
+- **BLURUSDT** — structure: NEUTRAL; FVG 0.00268–0.00269 (BEARISH)
 - **IOUSDT** — structure: NEUTRAL; FVG 0.0658–0.0667 (BEARISH)
 - **CKBUSDT** — structure: NEUTRAL; FVG 0.001166–0.001167 (BULLISH)
 - **RSRUSDT** — structure: NEUTRAL; FVG 0.000894–0.000902 (BEARISH)
 - **TIAUSDT** — structure: NEUTRAL; FVG 0.2305–0.2328 (BEARISH)
 - **OPUSDT** — structure: CHoCH; CHoCH BULLISH @ 0.0599; OB 0.0588–0.0595 (BULLISH); FVG 0.0595–0.0596 (BULLISH)
 - **FETUSDT** — structure: NEUTRAL; FVG 0.074–0.0741 (BULLISH)
-- **FILUSDT** — structure: NEUTRAL; buy_side_liquidity_sweep  @ 0.416; FVG 0.4146–0.415 (BEARISH)
-  - Liquidity sweep: buy_side_liquidity_sweep.
+- **FILUSDT** — structure: CHoCH; CHoCH BULLISH @ 0.416; OB 0.4076–0.416 (BULLISH); FVG 0.4146–0.415 (BEARISH)
 - **CTKUSDT** — structure: BOS; BOS BULLISH @ 0.0618; OB 0.0627–0.0632 (BULLISH); FVG 0.0622–0.0627 (BULLISH)
 - **MUUBUSDT** — structure: NEUTRAL; FVG 12.79–12.85 (BULLISH)
 - **FRAXUSDT** — structure: NEUTRAL; FVG 0.504–0.5191 (BULLISH)
+- **AXLUSDT** — structure: CHoCH; CHoCH BULLISH @ 0.0235; OB 0.0232–0.0234 (BULLISH); FVG 0.0234–0.0235 (BEARISH)
 - **MAVUSDT** — structure: CHoCH; CHoCH BULLISH @ 0.00522; OB 0.00507–0.00515 (BULLISH); FVG 0.0052–0.00521 (BULLISH)
 - **GPROBUSDT** — structure: NEUTRAL; FVG 0.91–0.92 (BULLISH)
 - **XPLUSDT** — structure: NEUTRAL; FVG 0.02301–0.02312 (BEARISH)
@@ -645,6 +660,8 @@ Indicator notes:
 - **ASTRUSDT** — structure: CHoCH; CHoCH BULLISH @ 0.003413; OB 0.003378–0.003398 (BULLISH); FVG 0.003386–0.003398 (BEARISH)
 - **NOTUSDT** — structure: NEUTRAL; FVG 0.000269–0.000276 (BEARISH)
 - **CELRUSDT** — structure: NEUTRAL; FVG 0.00148–0.001483 (BEARISH)
+- **LINKUSDT** — structure: CHoCH; CHoCH BULLISH @ 7.548; OB 7.441–7.499 (BULLISH); FVG 7.506–7.548 (BEARISH)
+- **APTUSDT** — structure: NEUTRAL; FVG 0.3249–0.3257 (BEARISH)
 - **OGNUSDT** — structure: BOS; BOS BULLISH @ 0.01582; OB 0.01557–0.01569 (BULLISH); FVG 0.01551–0.0156 (BEARISH)
 - **GIGADEVBUSDT** — structure: NEUTRAL; FVG 28.04–28.05 (BULLISH)
 - **JUPUSDT** — structure: NEUTRAL; FVG 0.1867–0.1869 (BULLISH)
@@ -656,11 +673,11 @@ Indicator notes:
 - **ZAMAUSDT** — structure: NEUTRAL; FVG 0.02836–0.02841 (BEARISH)
 - **BANANAUSDT** — structure: NEUTRAL; FVG 2.601–2.607 (BEARISH)
 - **SUIUSDT** — structure: CHoCH; CHoCH BULLISH @ 0.5532; OB 0.5419–0.5499 (BULLISH); FVG 0.5497–0.5512 (BEARISH)
-- **CFGUSDT** — structure: NEUTRAL; FVG 0.0592–0.0595 (BULLISH)
+- **CFGUSDT** — structure: BOS; BOS BULLISH @ 0.0601; OB 0.0577–0.0583 (BULLISH); FVG 0.0598–0.0599 (BULLISH)
 - **ADXUSDT** — structure: BOS; BOS BEARISH @ 0.026; OB 0.0262–0.0264 (BEARISH); FVG 0.0257–0.0259 (BULLISH)
 - **BROCCOLI714USDT** — structure: NEUTRAL; FVG 0.01238–0.01253 (BULLISH)
 - **ROSEUSDT** — structure: BOS; BOS BEARISH @ 0.00318; OB 0.00306–0.00314 (BEARISH); FVG 0.00319–0.0032 (BEARISH)
-- **MSTRBUSDT** — structure: NEUTRAL; FVG 63.58–63.63 (BULLISH)
+- **MSTRBUSDT** — structure: BOS; BOS BULLISH @ 64.2; OB 63.63–64.19 (BULLISH); FVG 63.58–63.63 (BULLISH)
 - **PLUMEUSDT** — structure: NEUTRAL; FVG 0.00811–0.00812 (BULLISH)
 - **ILVUSDT** — structure: NEUTRAL; FVG 1.851–1.852 (BEARISH)
 - **ETHUSDT** — structure: BOS; BOS BULLISH @ 1553.33; OB 1554.27–1568.11 (BULLISH); FVG 1551.17–1554.27 (BULLISH)
@@ -675,15 +692,17 @@ Indicator notes:
 - **TAOUSDT** — structure: NEUTRAL; buy_side_liquidity_sweep  @ 178.1; FVG 174.8–175.4 (BULLISH)
   - Liquidity sweep: buy_side_liquidity_sweep.
 - **EIGENUSDT** — structure: NEUTRAL; FVG 0.0655–0.0656 (BEARISH)
-- **DOTUSDT** — structure: NEUTRAL; FVG 0.516–0.524 (BEARISH)
+- **DOTUSDT** — structure: CHoCH; CHoCH BULLISH @ 0.522; OB 0.51–0.516 (BULLISH); FVG 0.516–0.524 (BEARISH)
 - **SUSHIUSDT** — structure: NEUTRAL; FVG 0.1247–0.1251 (BEARISH)
 - **FORMUSDT** — structure: BOS; BOS BULLISH @ 0.1112; OB 0.1083–0.1103 (BULLISH); FVG 0.1096–0.1097 (BULLISH)
+- **SCRUSDT** — structure: CHoCH; CHoCH BULLISH @ 0.01552; OB 0.01532–0.01541 (BULLISH); FVG 0.01541–0.01548 (BULLISH)
 - **YGGUSDT** — structure: NEUTRAL; FVG 0.01716–0.01723 (BULLISH)
 - **BIOUSDT** — structure: BOS; BOS BULLISH @ 0.01247; OB 0.01213–0.0122 (BULLISH); FVG 0.01226–0.01228 (BULLISH)
 - **PENGUUSDT** — structure: NEUTRAL; FVG 0.003133–0.003149 (BEARISH)
 - **IRENBUSDT** — structure: NEUTRAL; FVG 13.85–13.93 (BULLISH)
 - **DOLOUSDT** — structure: NEUTRAL; buy_side_liquidity_sweep  @ 0.01403; FVG 0.01406–0.01408 (BEARISH)
   - Liquidity sweep: buy_side_liquidity_sweep.
+- **LQTYUSDT** — structure: NEUTRAL; FVG 0.11–0.1113 (BULLISH)
 - **MORPHOUSDT** — structure: CHoCH; CHoCH BULLISH @ 1.491; sell_side_liquidity_sweep  @ 1.452; OB 1.466–1.496 (BULLISH); FVG 1.468–1.481 (BULLISH)
   - Liquidity sweep: sell_side_liquidity_sweep.
 - **XVGUSDT** — structure: BOS; BOS BEARISH @ 0.001419; OB 0.0014–0.001421 (BEARISH); FVG 0.001416–0.001425 (BEARISH)
@@ -702,6 +721,7 @@ Indicator notes:
 - **AEROUSDT** — structure: NEUTRAL; FVG 0.3918–0.3923 (BEARISH)
 - **ZHONGJIBUSDT** — structure: NEUTRAL; FVG 54.79–54.8 (BULLISH)
 - **ROBOUSDT** — structure: NEUTRAL; FVG 0.00245–0.00247 (BEARISH)
+- **NXPCUSDT** — structure: NEUTRAL; FVG 0.0972–0.0973 (BULLISH)
 - **CRCLBUSDT** — structure: NEUTRAL; buy_side_liquidity_sweep  @ 46.58; FVG 46.34–46.43 (BEARISH)
   - Liquidity sweep: buy_side_liquidity_sweep.
 - **ZILUSDT** — structure: NEUTRAL; FVG 0.000953–0.000954 (BULLISH)
@@ -711,8 +731,9 @@ Indicator notes:
 - **SNDKBUSDT** — structure: NEUTRAL; FVG 85.6–85.65 (BULLISH)
 - **WAXPUSDT** — structure: NEUTRAL; FVG 0.00291–0.00292 (BULLISH)
 - **HOLOUSDT** — structure: NEUTRAL; FVG 0.0369–0.0374 (BEARISH)
+- **BTCUSDT** — structure: BOS; BOS BULLISH @ 48957.08; OB 48608.71–48916.79 (BULLISH); FVG 48635.0–48750.0 (BEARISH)
 - **TRUMPUSDT** — structure: BOS; BOS BULLISH @ 0.738; OB 0.722–0.728 (BULLISH); FVG 0.745–0.753 (BULLISH)
-- **RAYUSDT** — structure: NEUTRAL; FVG 1.2667–1.2743 (BULLISH)
+- **RAYUSDT** — structure: BOS; BOS BULLISH @ 1.2863; OB 1.2743–1.2862 (BULLISH); FVG 1.2667–1.2743 (BULLISH)
 - **AIXBTUSDT** — structure: NEUTRAL; FVG 0.01026–0.01034 (BEARISH)
 - **VIRTUALUSDT** — structure: NEUTRAL; FVG 0.3072–0.308 (BEARISH)
 - **BONKUSDT** — structure: NEUTRAL; FVG 1.99e-06–2e-06 (BEARISH)
@@ -738,11 +759,13 @@ Indicator notes:
 - **ICPUSDT** — structure: BOS; BOS BULLISH @ 1.387; OB 1.359–1.372 (BULLISH); FVG 1.367–1.382 (BEARISH)
 - **OGUSDT** — structure: NEUTRAL; FVG 1.463–1.473 (BULLISH)
 - **HMSTRUSDT** — structure: NEUTRAL; FVG 9.48e-05–9.49e-05 (BULLISH)
+- **DOGEUSDT** — structure: BOS; BOS BULLISH @ 0.04736; OB 0.04686–0.04727 (BULLISH); FVG 0.04707–0.0475 (BEARISH)
 - **MEGAUSDT** — structure: NEUTRAL; FVG 0.03434–0.03449 (BEARISH)
 - **QIUSDT** — structure: CHoCH; CHoCH BULLISH @ 0.001332; OB 0.001321–0.001331 (BULLISH); FVG 0.001345–0.001355 (BEARISH)
 - **SENTUSDT** — structure: BOS; BOS BEARISH @ 0.02734; OB 0.02734–0.0276 (BEARISH); FVG 0.02773–0.02774 (BULLISH)
 - **UMAUSDT** — structure: NEUTRAL; FVG 0.2016–0.2023 (BEARISH)
 - **MINAUSDT** — structure: NEUTRAL; FVG 0.03428–0.03429 (BEARISH)
+- **ETCUSDT** — structure: BOS; BOS BULLISH @ 4.71; OB 4.63–4.66 (BULLISH); FVG 4.7–4.73 (BEARISH)
 - **LTCUSDT** — structure: NEUTRAL; FVG 39.63–39.64 (BEARISH)
 - **AWEUSDT** — structure: NEUTRAL; FVG 0.04124–0.04155 (BEARISH)
 - **FLOKIUSDT** — structure: NEUTRAL; FVG 1.437e-05–1.438e-05 (BULLISH)
@@ -751,7 +774,7 @@ Indicator notes:
 - **AAVEUSDT** — structure: BOS; BOS BULLISH @ 93.31; OB 92.48–93.5 (BULLISH); FVG 91.73–92.73 (BEARISH)
 - **ENSUSDT** — structure: NEUTRAL; FVG 2.79–2.81 (BEARISH)
 - **BMNRBUSDT** — structure: NEUTRAL; FVG 13.18–13.21 (BEARISH)
-- **CRWVBUSDT** — structure: BOS; BOS BULLISH @ 57.65; OB 56.31–56.61 (BULLISH); FVG 57.43–57.71 (BULLISH)
+- **CRWVBUSDT** — structure: NEUTRAL; FVG 57.43–57.71 (BULLISH)
 - **FLOWUSDT** — structure: NEUTRAL; FVG 0.01179–0.01183 (BEARISH)
 - **RENDERUSDT** — structure: NEUTRAL; FVG 0.985–0.988 (BEARISH)
 - **GASUSDT** — structure: NEUTRAL; FVG 0.853–0.854 (BULLISH)
@@ -770,7 +793,7 @@ Indicator notes:
 - **SOLUSDT** — structure: BOS; BOS BULLISH @ 59.44; OB 59.18–59.72 (BULLISH); FVG 60.6–61.06 (BEARISH)
 - **ATMUSDT** — structure: NEUTRAL; FVG 0.666–0.667 (BULLISH)
 - **DYDXUSDT** — structure: NEUTRAL; FVG 0.05167–0.05194 (BEARISH)
-- **MEMEUSDT** — structure: NEUTRAL; FVG 0.000372–0.000374 (BEARISH)
+- **MEMEUSDT** — structure: NEUTRAL; FVG 0.000372–0.000373 (BULLISH)
 - **LUNCUSDT** — structure: NEUTRAL; FVG 3.415e-05–3.428e-05 (BEARISH)
 - **MIRAUSDT** — structure: CHoCH; CHoCH BULLISH @ 0.0248; OB 0.02415–0.02452 (BULLISH); FVG 0.02455–0.02469 (BULLISH)
 - **IOTXUSDT** — structure: NEUTRAL; FVG 0.002483–0.00249 (BULLISH)
@@ -779,14 +802,14 @@ Indicator notes:
 - **TRBUSDT** — structure: NEUTRAL; FVG 11.62–11.64 (BEARISH)
 - **BNBUSDT** — structure: BOS; BOS BULLISH @ 460.7; OB 458.0–459.6 (BULLISH); FVG 459.1–459.7 (BULLISH)
 - **ZKUSDT** — structure: NEUTRAL; FVG 0.00592–0.00593 (BEARISH)
-- **MBLUSDT** — structure: BOS; BOS BEARISH @ 0.000507; OB 0.000494–0.000499 (BEARISH); FVG 0.000503–0.000506 (BEARISH)
+- **MBLUSDT** — structure: NEUTRAL; FVG 0.000503–0.000506 (BEARISH)
 - **BNCBUSDT** — structure: NEUTRAL; FVG 2.92–2.94 (BEARISH)
 - **SMCIBUSDT** — structure: NEUTRAL; FVG 26.35–26.66 (BULLISH)
 - **COOKIEUSDT** — structure: CHoCH; CHoCH BULLISH @ 0.00641; OB 0.00632–0.00637 (BULLISH); FVG 0.00642–0.00644 (BULLISH)
 - **AXSUSDT** — structure: BOS; BOS BULLISH @ 0.519; OB 0.513–0.515 (BULLISH); FVG 0.516–0.518 (BEARISH)
 - **USTCUSDT** — structure: BOS; BOS BEARISH @ 0.00303; OB 0.00298–0.00301 (BEARISH); FVG 0.00314–0.00315 (BULLISH)
 - **HUMAUSDT** — structure: NEUTRAL; FVG 0.0055–0.00568 (BULLISH)
-- **GUSDT** — structure: NEUTRAL; FVG 0.00235–0.00236 (BULLISH)
+- **GUSDT** — structure: NEUTRAL; FVG 0.00236–0.00238 (BULLISH)
 - **XNOUSDT** — structure: NEUTRAL; FVG 0.203–0.204 (BULLISH)
 - **FLUXUSDT** — structure: NEUTRAL; FVG 0.0375–0.0377 (BEARISH)
 - **LUMIAUSDT** — structure: NEUTRAL; FVG 0.0314–0.0315 (BEARISH)
@@ -804,6 +827,7 @@ Indicator notes:
 - **1INCHUSDT** — structure: BOS; BOS BULLISH @ 0.0492; OB 0.0486–0.0488 (BULLISH); FVG 0.0488–0.049 (BULLISH)
 - **AUCTIONUSDT** — structure: NEUTRAL; FVG 1.937–1.941 (BULLISH)
 - **NEOUSDT** — structure: NEUTRAL; FVG 1.388–1.396 (BULLISH)
+- **ENJUSDT** — structure: CHoCH; CHoCH BULLISH @ 0.01466; OB 0.01454–0.01462 (BULLISH); FVG 0.0145–0.01456 (BULLISH)
 - **WIFUSDT** — structure: NEUTRAL; FVG 0.1088–0.1096 (BEARISH)
 - **ATOMUSDT** — structure: NEUTRAL; FVG 0.902–0.906 (BEARISH)
 - **QNTUSDT** — structure: BOS; BOS BULLISH @ 114.95; OB 114.64–115.85 (BULLISH); FVG 113.78–114.21 (BULLISH)
@@ -856,6 +880,7 @@ Indicator notes:
 - **ZBTUSDT** — structure: NEUTRAL; FVG 0.055–0.0551 (BULLISH)
 - **EULUSDT** — structure: NEUTRAL; FVG 0.677–0.678 (BEARISH)
 - **TKOUSDT** — structure: NEUTRAL; FVG 0.0286–0.0287 (BEARISH)
+- **ACTUSDT** — structure: NEUTRAL; FVG 0.00674–0.00675 (BULLISH)
 - **BBBUSDT** — structure: NEUTRAL; FVG 12.97–13.01 (BEARISH)
 - **RIFUSDT** — structure: BOS; BOS BEARISH @ 0.0337; OB 0.0317–0.032 (BEARISH); FVG 0.0317–0.0319 (BULLISH)
 - **QKCUSDT** — structure: NEUTRAL; FVG 0.00168–0.00171 (BEARISH)
@@ -900,7 +925,8 @@ Indicator notes:
 - **CATIUSDT** — structure: NEUTRAL; FVG 0.04682–0.04694 (BEARISH)
 - **COHRBUSDT** — structure: NEUTRAL; FVG 251.03–251.54 (BULLISH)
 - **AUDIOUSDT** — structure: BOS; BOS BEARISH @ 0.00808; OB 0.00757–0.00762 (BEARISH); FVG 0.00776–0.00779 (BEARISH)
-- **USDCUSDT** — structure: NEUTRAL; FVG 1.00061–1.00072 (BULLISH)
+- **USDCUSDT** — structure: NEUTRAL; buy_side_liquidity_sweep  @ 1.00088; FVG 1.00061–1.00072 (BULLISH)
+  - Liquidity sweep: buy_side_liquidity_sweep.
 - **AIUSDT** — structure: NEUTRAL; FVG 0.01–0.0101 (BEARISH)
 - **TQQQBUSDT** — structure: NEUTRAL; FVG 53.92–54.02 (BULLISH)
 - **ASTERUSDT** — structure: NEUTRAL; buy_side_liquidity_sweep  @ 0.3928; FVG 0.3896–0.39 (BULLISH)
@@ -987,7 +1013,7 @@ Indicator notes:
 - **ESPUSDT** — structure: NEUTRAL; FVG 0.0719–0.07208 (BULLISH)
 - **TSTUSDT** — structure: BOS; BOS BULLISH @ 0.00975; OB 0.00955–0.0096 (BULLISH); FVG 0.00976–0.00978 (BULLISH)
 - **GLWBUSDT** — structure: NEUTRAL; FVG 106.72–106.86 (BULLISH)
-- **RUNEUSDT** — structure: NEUTRAL; FVG 0.474–0.476 (BULLISH)
+- **RUNEUSDT** — structure: CHoCH; CHoCH BULLISH @ 0.482; OB 0.475–0.481 (BULLISH); FVG 0.479–0.482 (BULLISH)
 - **UVXYBUSDT** — structure: BOS; BOS BEARISH @ 16.89; OB 15.5–15.6 (BEARISH); FVG 15.57–15.68 (BEARISH)
 - **SOXXBUSDT** — structure: NEUTRAL; FVG 141.81–142.43 (BULLISH)
 - **RKLBBUSDT** — structure: NEUTRAL; FVG 54.33–54.35 (BEARISH)
@@ -1014,7 +1040,7 @@ Indicator notes:
 - **TSMBUSDT** — structure: NEUTRAL; FVG 346.64–347.94 (BULLISH)
 - **EURUSDT** — structure: NEUTRAL; FVG 1.0688–1.069 (BEARISH)
 - **AGPUBUSDT** — structure: NEUTRAL; FVG 5.74–5.76 (BEARISH)
-- **SECZBUSDT** — structure: NEUTRAL; FVG 5.72–5.79 (BEARISH)
+- **SECZBUSDT** — structure: BOS; BOS BEARISH @ 5.71; OB 5.7–5.72 (BEARISH); FVG 5.72–5.79 (BEARISH)
 - **RDDTBUSDT** — structure: NEUTRAL; FVG 112.17–112.21 (BULLISH)
 - **BARUSDT** — structure: NEUTRAL; FVG 0.166–0.167 (BULLISH)
 - **PREDICTUSDT** — structure: NEUTRAL; FVG 0.72–0.7283 (BULLISH)
@@ -1066,71 +1092,71 @@ Indicator notes:
 - Heuristic price-action zones only; not proof of institutional orders or standalone entries.
 
 ## USD-M Futures
-- Active USDT pairs (universe discovery): **930**; ticker data: **351**
+- Active USDT pairs (universe discovery): **930**; ticker data: **448**
 - Universe source: **public_mark_price_stream**; metadata independently verified: **False**
-- Ticker coverage: **37.74%**; missing ticker rows: **579**
-- Deep technical rotation: **30 / 930** (batch 18/31)
-- Advancers / decliners / unchanged: **100 / 250 / 1**
-- Average 24h change: **-0.742%**
-- Median 24h change: **-1.621%**
+- Ticker coverage: **48.17%**; missing ticker rows: **482**
+- Deep technical rotation: **30 / 930** (batch 19/31)
+- Advancers / decliners / unchanged: **116 / 331 / 1**
+- Average 24h change: **-0.812%**
+- Median 24h change: **-1.603%**
 
 ### Top gainers
-- MAGMAUSDT: 140.802%
-- HOMEUSDT: 56.027%
-- FRAXUSDT: 36.411%
-- BANKUSDT: 35.176%
-- BANUSDT: 27.377%
-- ICNTUSDT: 21.24%
-- FOGOUSDT: 17.021%
-- VVVUSDT: 16.753%
+- MAGMAUSDT: 141.563%
+- HOMEUSDT: 55.989%
+- FRAXUSDT: 34.759%
+- BANKUSDT: 34.403%
+- GPROUSDT: 27.816%
+- BANUSDT: 27.678%
+- ICNTUSDT: 22.794%
+- FOGOUSDT: 17.092%
 
 ### Top decliners
-- SKYAIUSDT: -42.964%
-- FFUSDT: -17.807%
-- VTHOUSDT: -17.169%
-- KOMAUSDT: -17.126%
-- ZHIPUUSDT: -16.467%
-- ACHUSDT: -16.348%
-- NMRUSDT: -13.111%
-- THEUSDT: -11.767%
+- SKYAIUSDT: -35.395%
+- FFUSDT: -17.804%
+- VTHOUSDT: -17.603%
+- KOMAUSDT: -16.547%
+- ACHUSDT: -16.441%
+- ZHIPUUSDT: -16.413%
+- NMRUSDT: -13.159%
+- THEUSDT: -12.242%
 
 ### Highest quote volume
-- BTCUSDT: 11,019,789,204 USDT
-- ETHUSDT: 6,199,187,131 USDT
-- SOXLUSDT: 1,543,251,411 USDT
-- MAGMAUSDT: 1,494,403,163 USDT
-- XAUUSDT: 1,415,099,808 USDT
-- ANTUSDT: 1,350,287,232 USDT
-- ZECUSDT: 1,198,453,880 USDT
-- SNDKUSDT: 927,509,779 USDT
+- BTCUSDT: 11,012,395,032 USDT
+- ETHUSDT: 6,195,677,555 USDT
+- SOXLUSDT: 1,542,551,269 USDT
+- MAGMAUSDT: 1,495,027,205 USDT
+- XAUUSDT: 1,410,892,053 USDT
+- ANTUSDT: 1,349,004,054 USDT
+- ZECUSDT: 1,197,374,637 USDT
+- SNDKUSDT: 928,135,477 USDT
 
 ### 1h technical indicators — available
 - **ANDDUSDT** — RSI: 52.13; MACD histogram: -0.00243095; EMA20/50/200: 3.56028521 / 3.53214484 / 3.77882182; volume vs 20h avg: 0.17x; trend: **bullish / mixed**
 - **APEUSDT** — RSI: 53.28; MACD histogram: 3.812e-05; EMA20/50/200: 0.04755894 / 0.04804316 / 0.04954963; volume vs 20h avg: 0.93x; trend: **bearish / mixed**
-- **APRUSDT** — RSI: 44.98; MACD histogram: 3.842e-05; EMA20/50/200: 0.02152263 / 0.02199937 / 0.02242945; volume vs 20h avg: 0.7x; trend: **bearish / mixed**
 - **ARKMUSDT** — RSI: 54.62; MACD histogram: 0.00021017; EMA20/50/200: 0.05599025 / 0.05706224 / 0.05818785; volume vs 20h avg: 1.05x; trend: **bearish / mixed**
-- **ARMUSDT** — RSI: 66.43; MACD histogram: 0.85906034; EMA20/50/200: 183.8445462 / 183.19974302 / 186.90091095; volume vs 20h avg: 0.57x; trend: **bullish / mixed**
 - **AVGOUSDT** — RSI: 70.79; MACD histogram: 1.04916621; EMA20/50/200: 399.67170247 / 398.28203435 / 395.01905733; volume vs 20h avg: 0.45x; trend: **strong bullish**
 - **AZTECUSDT** — RSI: 57.51; MACD histogram: 2.54e-05; EMA20/50/200: 0.00789087 / 0.00798113 / 0.00789384; volume vs 20h avg: 0.71x; trend: **bullish / mixed**
+
+Indicator notes:
+- BDXNUSDT: ValueError: Need 200+ hourly candles, received 0
+- BTCSTUSDT: ValueError: Need 200+ hourly candles, received 0
 
 ### Smart Money / market structure — heuristic watch
 - **ANDDUSDT** — structure: NEUTRAL; FVG 3.516–3.537 (BULLISH)
 - **APEUSDT** — structure: NEUTRAL; sell_side_liquidity_sweep  @ 0.0474; FVG 0.0476–0.0479 (BEARISH)
   - Liquidity sweep: sell_side_liquidity_sweep.
-- **APRUSDT** — structure: NEUTRAL; FVG 0.02203–0.02218 (BEARISH)
 - **ARKMUSDT** — structure: BOS; BOS BULLISH @ 0.05587; OB 0.0551–0.05556 (BULLISH); FVG 0.05533–0.05537 (BEARISH)
-- **ARMUSDT** — structure: NEUTRAL; FVG 186.5–186.98 (BULLISH)
 - **AVGOUSDT** — structure: NEUTRAL; buy_side_liquidity_sweep  @ 405.33; FVG 402.27–403.76 (BULLISH)
   - Liquidity sweep: buy_side_liquidity_sweep.
 - **AZTECUSDT** — structure: BOS; BOS BULLISH @ 0.007929; OB 0.007776–0.007817 (BULLISH); FVG 0.007824–0.007825 (BULLISH)
 - Heuristic price-action zones only; not proof of institutional orders or standalone entries.
 
 ### Funding Rate & Open Interest — available
-- **BTCUSDT** — Funding: 0.00516%; OI value: 5,795,881,356 USDT; OI 24h: +0.643%
-- **ETHUSDT** — Funding: 0.00258%; OI value: 4,410,498,097 USDT; OI 24h: +1.296%
-- **SOXLUSDT** — Funding: -0.02802%; OI value: 203,264,211 USDT; OI 24h: +2.151%
-- **MAGMAUSDT** — Funding: 0.04696%; OI value: 38,039,327 USDT; OI 24h: +1387.904%
-- **XAUUSDT** — Funding: 0.00164%; OI value: 385,720,304 USDT; OI 24h: -1.771%
+- **BTCUSDT** — Funding: 0.00515%; OI value: 5,795,881,356 USDT; OI 24h: +0.643%
+- **ETHUSDT** — Funding: 0.00239%; OI value: 4,410,498,097 USDT; OI 24h: +1.296%
+- **SOXLUSDT** — Funding: -0.02698%; OI value: 203,264,211 USDT; OI 24h: +2.151%
+- **MAGMAUSDT** — Funding: 0.04685%; OI value: 38,039,327 USDT; OI 24h: +1387.904%
+- **XAUUSDT** — Funding: 0.00174%; OI value: 385,720,304 USDT; OI 24h: -1.771%
 - **ANTUSDT** — Funding: 0.0%; OI value: 810,769,968 USDT; OI 24h: -0.003%
 - **ZECUSDT** — Funding: 0.01%; OI value: 401,520,230 USDT; OI 24h: -2.669%
 - **SNDKUSDT** — Funding: 0.0%; OI value: 106,391,380 USDT; OI 24h: +0.495%
@@ -1150,26 +1176,26 @@ Long/Short ratio notes:
 - Account, top-trader position and taker-volume ratios are distinct; positioning context only, not a standalone signal.
 
 ### Order Flow snapshot — available
-- **BTCUSDT** — depth imbalance -0.612; spread 0.02 bps; taker delta (sample) +153,151 USDT; aggressive buy share 87.3%; large buy/sell sample 156,433 / 25,525 USDT.
+- **ETHUSDT** — depth imbalance +0.399; spread 0.064 bps; taker delta (sample) -11,329 USDT; aggressive buy share 45.4%; large buy/sell sample 54,862 / 66,217 USDT.
+  - bid-depth dominance
+- **SOXLUSDT** — depth imbalance -0.023; spread 2.533 bps; taker delta (sample) -22,898 USDT; aggressive buy share 21.3%; large buy/sell sample 0 / 28,410 USDT.
+  - aggressive-sell dominance; large aggressive sells; possible sell-flow absorption
+- **MAGMAUSDT** — depth imbalance -0.643; spread 2.971 bps; taker delta (sample) +3,377 USDT; aggressive buy share 77.6%; large buy/sell sample 4,360 / 1,121 USDT.
   - ask-depth dominance; aggressive-buy dominance; large aggressive buys
-- **ETHUSDT** — depth imbalance -0.142; spread 0.064 bps; taker delta (sample) -39,467 USDT; aggressive buy share 33.7%; large buy/sell sample 39,763 / 73,974 USDT.
-  - aggressive-sell dominance; large aggressive sells
-- **SOXLUSDT** — depth imbalance +0.016; spread 2.531 bps; taker delta (sample) -257,150 USDT; aggressive buy share 3.0%; large buy/sell sample 0 / 247,392 USDT.
-  - aggressive-sell dominance; large aggressive sells
-- **MAGMAUSDT** — depth imbalance +0.427; spread 2.939 bps; taker delta (sample) -2,434 USDT; aggressive buy share 23.6%; large buy/sell sample 926 / 2,626 USDT.
-  - bid-depth dominance; aggressive-sell dominance; large aggressive sells
-- **ZECUSDT** — depth imbalance +0.437; spread 0.123 bps; taker delta (sample) +32,636 USDT; aggressive buy share 90.4%; large buy/sell sample 33,929 / 3,263 USDT.
-  - bid-depth dominance; aggressive-buy dominance; large aggressive buys
+- **XAUUSDT** — depth imbalance +0.584; spread 0.028 bps; taker delta (sample) -23,306 USDT; aggressive buy share 30.3%; large buy/sell sample 16,353 / 40,748 USDT.
+  - bid-depth dominance; aggressive-sell dominance; large aggressive sells; possible sell-flow absorption
+- **ZECUSDT** — depth imbalance +0.090; spread 0.123 bps; taker delta (sample) -9,425 USDT; aggressive buy share 40.1%; large buy/sell sample 18,585 / 27,680 USDT.
+- **SNDKUSDT** — depth imbalance +0.112; spread 1.138 bps; taker delta (sample) -3,453 USDT; aggressive buy share 33.9%; large buy/sell sample 3,078 / 6,993 USDT.
+  - aggressive-sell dominance; large aggressive sells; possible sell-flow absorption
 
 Order Flow notes:
-- XAUUSDT: RuntimeError: REST failed (HTTPError: HTTP Error 451: ); WebSocket failed (RuntimeError: WebSocket sample too thin: 2 aggregate trades in 8.0s (minimum 10))
+- BTCUSDT: RuntimeError: REST failed (HTTPError: HTTP Error 451: ); WebSocket failed (WebSocketTimeoutException: Connection timed out)
 - ANTUSDT: RuntimeError: REST failed (HTTPError: HTTP Error 451: ); WebSocket failed (RuntimeError: WebSocket sample too thin: 7 aggregate trades in 8.0s (minimum 10))
-- SNDKUSDT: RuntimeError: REST failed (HTTPError: HTTP Error 451: ); WebSocket failed (RuntimeError: WebSocket sample too thin: 7 aggregate trades in 8.0s (minimum 10))
 
 ### Entry filter diagnostics
-- indicators_total: 7
+- indicators_total: 5
 - missing_price_or_ema: 0
-- trend_or_rsi_or_macd_rejected: 7
+- trend_or_rsi_or_macd_rejected: 5
 - volume_rejected: 0
 - ema_distance_rejected: 0
 - aligned_candidates: 0
