@@ -448,6 +448,7 @@ def main():
         {"command": "performance", "description": "Статистика результатів живих сигналів"},
         {"command": "backtest", "description": "Історичний тест правил входу"},
         {"command": "methods", "description": "Сигнали різних методик та індикаторів"},
+        {"command": "macd", "description": "Експериментальні MACD + EMA сценарії"},
         {"command": "explain", "description": "Пояснення оцінки монети"},
         {"command": "risk", "description": "Розрахунок розміру позиції"},
         {"command": "stats", "description": "Статистика TP/SL"},
@@ -471,7 +472,7 @@ def main():
         args = text[1:]
         if command in {"/start", "/help", "/market", "/top", "/best", "/long", "/short",
                        "/watchlist", "/early", "/setups", "/stats", "/performance",
-                       "/explain", "/risk", "/status", "/backtest", "/methods", "/onchain", "/derivatives"}:
+                       "/explain", "/risk", "/status", "/backtest", "/methods", "/macd", "/onchain", "/derivatives"}:
             send(chat["id"], build_reply(command, report, journal, args))
             processed += 1
     state["offset"] = offset
