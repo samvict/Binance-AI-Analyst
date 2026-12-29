@@ -1239,6 +1239,21 @@
       "candle_close_time": 1798552379999,
       "sent_at": 1798552410,
       "score": 59
+    },
+    "USD-M Futures:GALAUSDT:SHORT": {
+      "candle_close_time": 1798552679999,
+      "sent_at": 1798552724,
+      "score": 89
+    },
+    "Spot:HAEDALUSDT:SHORT": {
+      "candle_close_time": 1798552679999,
+      "sent_at": 1798552724,
+      "score": 77
+    },
+    "USD-M Futures:CTUSDT:SHORT": {
+      "candle_close_time": 1798552679999,
+      "sent_at": 1798552724,
+      "score": 72
     }
   }
 }
