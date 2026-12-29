@@ -107,8 +107,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-29T19:23:28.576475+00:00",
-      "last_observed_price": 0.06077,
-      "last_observed_at": "2026-12-29T21:00:09.068816+00:00"
+      "last_observed_price": 0.06102,
+      "last_observed_at": "2026-12-29T22:35:30.676495+00:00"
     },
     {
       "id": "PONSUSDT:SHORT:1798570800000",
@@ -227,8 +227,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-29T19:23:28.576511+00:00",
-      "last_observed_price": 0.4661,
-      "last_observed_at": "2026-12-29T19:36:06.082047+00:00"
+      "last_observed_price": 0.4694,
+      "last_observed_at": "2026-12-29T22:35:30.676511+00:00"
     },
     {
       "id": "1000BONKUSDT:SHORT:1798570800000",
@@ -307,11 +307,11 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-29T22:28:30.940959+00:00",
-      "last_observed_price": 0.06561,
-      "last_observed_at": "2026-12-29T22:28:30.941005+00:00"
+      "last_observed_price": 0.06538,
+      "last_observed_at": "2026-12-29T22:35:30.676515+00:00"
     }
   ],
-  "updated_at": "2026-12-29T22:28:30.941057+00:00",
+  "updated_at": "2026-12-29T22:35:30.676559+00:00",
   "summary": {
     "1h": {
       "evaluated": 1,
