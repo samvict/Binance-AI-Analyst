@@ -391,9 +391,9 @@
       "score": 63
     },
     "USD-M Futures:MAGMAUSDT:LONG": {
-      "candle_close_time": 1798575419999,
-      "sent_at": 1798575488,
-      "score": 69
+      "candle_close_time": 1798576379999,
+      "sent_at": 1798576443,
+      "score": 90
     },
     "USD-M Futures:BANUSDT:SHORT": {
       "candle_close_time": 1798549499999,
@@ -926,9 +926,9 @@
       "score": 64
     },
     "USD-M Futures:AKEUSDT:LONG": {
-      "candle_close_time": 1798547279999,
-      "sent_at": 1798547352,
-      "score": 59
+      "candle_close_time": 1798576379999,
+      "sent_at": 1798576443,
+      "score": 72
     },
     "USD-M Futures:TSLAUSDT:LONG": {
       "candle_close_time": 1798547339999,
@@ -1821,9 +1821,9 @@
       "score": 80
     },
     "USD-M Futures:FFUSDT:LONG": {
-      "candle_close_time": 1798573559999,
-      "sent_at": 1798573594,
-      "score": 78
+      "candle_close_time": 1798576379999,
+      "sent_at": 1798576443,
+      "score": 88
     },
     "Spot:ZECUSDT:SHORT": {
       "candle_close_time": 1798566239999,
@@ -2444,6 +2444,26 @@
       "candle_close_time": 1798576019999,
       "sent_at": 1798576086,
       "score": 65
+    },
+    "USD-M Futures:ZBTUSDT:SHORT": {
+      "candle_close_time": 1798576379999,
+      "sent_at": 1798576443,
+      "score": 82
+    },
+    "USD-M Futures:AXTIUSDT:LONG": {
+      "candle_close_time": 1798576379999,
+      "sent_at": 1798576443,
+      "score": 63
+    },
+    "Spot:LUMIAUSDT:SHORT": {
+      "candle_close_time": 1798576379999,
+      "sent_at": 1798576443,
+      "score": 62
+    },
+    "USD-M Futures:ZHONGJIUSDT:LONG": {
+      "candle_close_time": 1798576379999,
+      "sent_at": 1798576443,
+      "score": 60
     }
   }
 }
