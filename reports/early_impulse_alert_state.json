@@ -1834,6 +1834,31 @@
       "candle_close_time": 1798563119999,
       "sent_at": 1798563200,
       "score": 69
+    },
+    "USD-M Futures:GRASSUSDT:SHORT": {
+      "candle_close_time": 1798563479999,
+      "sent_at": 1798563513,
+      "score": 96
+    },
+    "USD-M Futures:HYPEUSDT:SHORT": {
+      "candle_close_time": 1798563479999,
+      "sent_at": 1798563513,
+      "score": 73
+    },
+    "USD-M Futures:GPROUSDT:SHORT": {
+      "candle_close_time": 1798563479999,
+      "sent_at": 1798563513,
+      "score": 68
+    },
+    "USD-M Futures:ARIAUSDT:LONG": {
+      "candle_close_time": 1798563479999,
+      "sent_at": 1798563513,
+      "score": 62
+    },
+    "USD-M Futures:GRAMUSDT:SHORT": {
+      "candle_close_time": 1798563479999,
+      "sent_at": 1798563513,
+      "score": 60
     }
   }
 }
