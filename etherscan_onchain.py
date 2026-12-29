@@ -119,6 +119,10 @@ def run(api_key=None, watch_addresses=None, state_path=STATE_PATH, now=None, for
     now = int(time.time() if now is None else now)
     raw_addresses = os.getenv("ETHERSCAN_WATCH_ADDRESSES", "") if watch_addresses is None else watch_addresses
     addresses = parse_watch_addresses(raw_addresses)
+    try:
+        min_transfer_eth = max(0.0, float(os.getenv("ETHERSCAN_MIN_TX_ETH", "1000")))
+    except ValueError:
+        min_transfer_eth = 1000.0
     if not api_key:
         return {
             "status": "needs_api_key", "provider": "Etherscan API V2 · Ethereum mainnet",
@@ -143,15 +147,15 @@ def run(api_key=None, watch_addresses=None, state_path=STATE_PATH, now=None, for
         transfers, errors = [], []
         for item in addresses:
             try:
-                transfers.extend(_address_transactions(api_key, item["address"], item["label"], now))
+                transfers.extend(_address_transactions(api_key, item["address"], item["label"], now, min_transfer_eth))
             except Exception as exc:
-                errors.append(f"{item['label']}: {type(exc).__name__}: {str(exc)[:100]}")
+                errors.append(f"{item['label']}: {type(exc).__name__}")
         transfers.sort(key=lambda x: x["value_eth"], reverse=True)
         snapshot = {
             "status": "available", "provider": "Etherscan API V2 · Ethereum mainnet",
             "checked_at": datetime.fromtimestamp(now, timezone.utc).isoformat(),
             "gas": gas, "watch_addresses_count": len(addresses),
-            "large_transfers": transfers[:20], "minimum_transfer_eth": 1000,
+            "large_transfers": transfers[:20], "minimum_transfer_eth": min_transfer_eth,
             "errors": errors[:5],
             "message": "Перекази лише для явно налаштованих адрес; IN/OUT не означає автоматично купівлю чи продаж.",
         }
@@ -163,7 +167,7 @@ def run(api_key=None, watch_addresses=None, state_path=STATE_PATH, now=None, for
     except Exception as exc:
         return {
             "status": "unavailable", "provider": "Etherscan API V2 · Ethereum mainnet",
-            "message": f"{type(exc).__name__}: {str(exc)[:160]}",
+            "message": f"{type(exc).__name__}: Etherscan request failed; check API key, endpoint access, or rate limit.",
             "watch_addresses_count": len(addresses), "large_transfers": [],
         }
 
