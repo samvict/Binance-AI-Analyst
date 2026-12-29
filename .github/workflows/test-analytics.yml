@@ -7,7 +7,7 @@ on:
       - "early_impulse.py"
       - "etherscan_onchain.py"
       - "marketlight_data.py"
-      - "marketlight_data.py"
+      - "coinboss_data.py"
       - "volume_profile.py"
       - "candle_delta.py"
       - "order_flow.py"
@@ -20,6 +20,8 @@ on:
       - "telegram_notify.py"
       - "telegram_commands.py"
       - "etherscan_onchain.py"
+      - "marketlight_data.py"
+      - "coinboss_data.py"
       - "volume_profile.py"
       - "candle_delta.py"
       - "order_flow.py"
@@ -49,5 +51,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_etherscan_onchain.py' -v
       - name: Run Marketlight data tests
         run: python -m unittest discover -s tests -p 'test_marketlight_data.py' -v
-      - name: Compile Telegram and on-chain modules
-        run: python -m py_compile telegram_notify.py telegram_commands.py etherscan_onchain.py marketlight_data.py
+      - name: Run CoinBoss derivatives data tests
+        run: python -m unittest discover -s tests -p 'test_coinboss_data.py' -v
+      - name: Compile Telegram and data modules
+        run: python -m py_compile telegram_notify.py telegram_commands.py etherscan_onchain.py marketlight_data.py coinboss_data.py
