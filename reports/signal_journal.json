@@ -107,8 +107,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-29T19:23:28.576475+00:00",
-      "last_observed_price": 0.06068,
-      "last_observed_at": "2026-12-29T20:44:02.969238+00:00"
+      "last_observed_price": 0.06079,
+      "last_observed_at": "2026-12-29T20:49:50.355411+00:00"
     },
     {
       "id": "PONSUSDT:SHORT:1798570800000",
@@ -271,7 +271,7 @@
       "last_observed_at": "2026-12-29T19:36:06.082051+00:00"
     }
   ],
-  "updated_at": "2026-12-29T20:44:02.969300+00:00",
+  "updated_at": "2026-12-29T20:49:50.355492+00:00",
   "summary": {
     "1h": {
       "evaluated": 1,
