@@ -104,7 +104,8 @@ def build_reply(command, report, journal, args=None):
             lines = [
                 f"• <b>{safe(x['symbol'])}</b> — {safe(x['direction'])}, "
                 f"{x['score']}/100; 3m {x['move_3m_pct']:+.3f}%; "
-                f"обсяг {x['volume_ratio_1m']:.2f}x ({safe(x['market'])})"
+                f"обсяг {x['volume_ratio_1m']:.2f}x "
+                f"({'Binance Spot' if x['market'] == 'Spot' else 'Bybit proxy / Binance USD-M'})"
                 for x in rows[:10]
             ]
             status = radar.get("USD-M Futures", {}).get("status", "unavailable")
