@@ -107,8 +107,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-29T19:23:28.576475+00:00",
-      "last_observed_price": 0.06074,
-      "last_observed_at": "2026-12-29T19:23:28.576539+00:00"
+      "last_observed_price": 0.06055,
+      "last_observed_at": "2026-12-29T19:30:43.811333+00:00"
     },
     {
       "id": "PONSUSDT:SHORT:1798570800000",
@@ -147,8 +147,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-29T19:23:28.576501+00:00",
-      "last_observed_price": 0.1159,
-      "last_observed_at": "2026-12-29T19:23:28.576543+00:00"
+      "last_observed_price": 0.1158,
+      "last_observed_at": "2026-12-29T19:30:43.811355+00:00"
     },
     {
       "id": "ZKUSDT:SHORT:1798570800000",
@@ -187,8 +187,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-29T19:23:28.576507+00:00",
-      "last_observed_price": 0.005941,
-      "last_observed_at": "2026-12-29T19:23:28.576546+00:00"
+      "last_observed_price": 0.005912,
+      "last_observed_at": "2026-12-29T19:30:43.811360+00:00"
     },
     {
       "id": "MUSDT:SHORT:1798570800000",
@@ -227,8 +227,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-29T19:23:28.576511+00:00",
-      "last_observed_price": 0.4663,
-      "last_observed_at": "2026-12-29T19:23:28.576548+00:00"
+      "last_observed_price": 0.4665,
+      "last_observed_at": "2026-12-29T19:30:43.811363+00:00"
     },
     {
       "id": "1000BONKUSDT:SHORT:1798570800000",
@@ -267,11 +267,11 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-29T19:23:28.576515+00:00",
-      "last_observed_price": 0.001861,
-      "last_observed_at": "2026-12-29T19:23:28.576550+00:00"
+      "last_observed_price": 0.001854,
+      "last_observed_at": "2026-12-29T19:30:43.811365+00:00"
     }
   ],
-  "updated_at": "2026-12-29T19:23:28.576596+00:00",
+  "updated_at": "2026-12-29T19:30:43.811418+00:00",
   "summary": {
     "1h": {
       "evaluated": 1,
