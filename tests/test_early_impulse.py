@@ -59,6 +59,19 @@ class EarlyImpulseTests(unittest.TestCase):
         self.assertGreaterEqual(item["score"], 75)
         self.assertEqual(item["status"], "IMPULSE_CONFIRMED")
 
+    def test_forecast_levels_place_stop_and_targets_in_correct_direction(self):
+        rows = self._candles()
+        long_levels = early_impulse._forecast_levels(rows, "LONG", 101.5)
+        short_levels = early_impulse._forecast_levels(rows, "SHORT", 101.5)
+        self.assertIsNotNone(long_levels)
+        self.assertIsNotNone(short_levels)
+        self.assertLess(long_levels["stop_loss"], long_levels["entry"])
+        self.assertGreater(long_levels["take_profit_1"], long_levels["entry"])
+        self.assertGreater(long_levels["take_profit_2"], long_levels["take_profit_1"])
+        self.assertGreater(short_levels["stop_loss"], short_levels["entry"])
+        self.assertLess(short_levels["take_profit_1"], short_levels["entry"])
+        self.assertLess(short_levels["take_profit_2"], short_levels["take_profit_1"])
+
     def test_rejects_stale_last_candle(self):
         rows = self._candles()
         rows[-1]["close_time"] = int(time.time() * 1000) - 180_000
