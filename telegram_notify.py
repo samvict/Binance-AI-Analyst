@@ -324,9 +324,6 @@ message = (
     + f"🕒 {safe(report.get('generated_at', 'час невідомий'))}\n\n"
     f"{market_summary(spot)}\n\n"
     f"{market_summary(futures)}\n\n"
-    + "\n".join(onchain_lines) + "\n\n"
-    + "\n".join(marketlight_lines) + "\n\n"
-    + "\n".join(coinboss_lines) + "\n\n"
     + "🛰 <b>Доступність свіжих 1m-даних радара</b>\n"
     + "\n".join(
         f"• <b>{safe(name)}</b>: {safe(item.get('status', 'невідомо'))}; джерело: {safe(item.get('data_source', 'не визначено'))}; "
