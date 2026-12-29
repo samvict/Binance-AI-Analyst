@@ -48,7 +48,7 @@ def ema_series(values, period):
 
 def calculate_indicators(rows):
     closes = [float(row[4]) for row in rows]
-    volumes = [float(row[5]) for row in rows]
+    volumes = [float(row[7]) if len(row) > 7 and float(row[7] or 0) > 0 else float(row[5]) for row in rows]
     if len(closes) < 200:
         raise ValueError(f"Need 200+ hourly candles, received {len(closes)}")
 
@@ -416,7 +416,7 @@ def calculate_market_structure(rows, current_price):
         try:
             clean.append({
                 "high": float(row[2]), "low": float(row[3]),
-                "close": float(row[4]), "volume": float(row[5]),
+                "close": float(row[4]), "volume": (float(row[7]) if len(row) > 7 and float(row[7] or 0) > 0 else float(row[5])),
             })
         except (IndexError, TypeError, ValueError):
             continue
@@ -563,7 +563,13 @@ def add_indicators(market, market_type, scan_state):
                 "market_structure": calculate_market_structure(candles, price),
                 "smart_money": analyze_smart_money(candles),
                 "volume_profile": analyze_volume_profile(candles),
-                "candle_delta": analyze_candle_delta(candles),
+                "candle_delta": (
+                    analyze_candle_delta(candles) if market_type == "Spot" else {
+                        "status": "unavailable",
+                        "method": "Binance taker-buy volume delta",
+                        "note": "Futures Kline source does not provide Binance taker-buy fields; delta is not fabricated.",
+                    }
+                ),
                 "strategy_analysis": analyze_methods(candles, price),
                 "macd_ema_setup": analyze_macd_ema(candles),
             }

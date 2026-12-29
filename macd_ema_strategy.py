@@ -28,7 +28,7 @@ def analyze_macd_ema(rows, min_volume_ratio=1.10):
             candles.append({
                 "open": float(row[1]), "high": float(row[2]),
                 "low": float(row[3]), "close": float(row[4]),
-                "volume": float(row[5]),
+                "volume": (float(row[7]) if len(row) > 7 and float(row[7] or 0) > 0 else float(row[5])),
             })
         except (TypeError, ValueError, IndexError):
             continue

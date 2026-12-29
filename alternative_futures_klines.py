@@ -25,9 +25,10 @@ def _to_binance_rows(candles,now_ms=None):
             if close_ts>=now_ms: continue
             vals=[float(c[k]) for k in ("open","high","low","close","volume")]
             if any(v<=0 for v in vals[:4]) or vals[4]<0: continue
-            o,h,l,cl,vol=vals
-            if h<max(o,cl,l) or l>min(o,cl,h): continue
-            unique[ts]=[str(ts),str(o),str(h),str(l),str(cl),str(vol),str(close_ts),"0","0","0","0","0"]
+            o,h,l,cl,base_vol=vals
+            quote_vol=float(c.get("quote_volume") or base_vol*cl)
+            if quote_vol<0 or h<max(o,cl,l) or l>min(o,cl,h): continue
+            unique[ts]=[str(ts),str(o),str(h),str(l),str(cl),str(base_vol),str(close_ts),str(quote_vol),"0","0","0","0"]
         except (KeyError,TypeError,ValueError,OverflowError): continue
     rows=[unique[k] for k in sorted(unique)]
     if not rows or now_ms-int(rows[-1][6])>MAX_AGE_MS: return []
@@ -40,7 +41,7 @@ def _okx_rows(symbol):
     cs=[]
     for r in p.get("data",[]):
         if len(r)<9 or str(r[8])!="1": continue
-        cs.append({"open_time":r[0],"open":r[1],"high":r[2],"low":r[3],"close":r[4],"volume":r[7] or r[6] or r[5]})
+        cs.append({"open_time":r[0],"open":r[1],"high":r[2],"low":r[3],"close":r[4],"volume":r[5],"quote_volume":r[7] or (float(r[6] or 0)*float(r[4]))})
     return _to_binance_rows(cs)
 def _bitget_rows(symbol):
     q=urllib.parse.urlencode({"category":"USDT-FUTURES","symbol":symbol,"interval":"1H","type":"market","limit":LIMIT}); _pace("Bitget")
@@ -49,7 +50,7 @@ def _bitget_rows(symbol):
     cs=[]
     for r in p.get("data",[]):
         if len(r)<7: continue
-        cs.append({"open_time":r[0],"open":r[1],"high":r[2],"low":r[3],"close":r[4],"volume":r[6] or r[5]})
+        cs.append({"open_time":r[0],"open":r[1],"high":r[2],"low":r[3],"close":r[4],"volume":r[5],"quote_volume":r[6]})
     return _to_binance_rows(cs)
 def _gate_rows(symbol):
     base=symbol[:-4] if symbol.endswith("USDT") else symbol
@@ -59,7 +60,8 @@ def _gate_rows(symbol):
     cs=[]
     for r in p:
         if not isinstance(r,dict): continue
-        cs.append({"open_time":int(float(r["t"])*1000),"open":r["o"],"high":r["h"],"low":r["l"],"close":r["c"],"volume":r.get("sum") or r.get("v") or 0})
+        quote=float(r.get("sum") or 0); close=float(r["c"]); base_volume=quote/close if quote>0 and close>0 else float(r.get("v") or 0)
+        cs.append({"open_time":int(float(r["t"])*1000),"open":r["o"],"high":r["h"],"low":r["l"],"close":r["c"],"volume":base_volume,"quote_volume":quote})
     return _to_binance_rows(cs)
 _PROVIDERS=(("OKX USDT-SWAP 1h",_okx_rows),("Bitget USDT-FUTURES 1h",_bitget_rows),("Gate USDT perpetual 1h",_gate_rows))
 def _fetch_one(symbol):
