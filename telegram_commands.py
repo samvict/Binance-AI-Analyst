@@ -117,7 +117,9 @@ def build_reply(command, report, journal, args=None):
             lines.extend(
                 f"• <b>{safe(x['symbol'])}</b> — {safe(x['direction'])}, {x['score']}/100; "
                 f"3m {x['move_3m_pct']:+.3f}%; обсяг {x['volume_ratio_1m']:.2f}x; "
-                f"{safe('Binance Spot' if x['market'] == 'Spot' else 'Bybit cross-exchange proxy')}"
+                f"{safe('Binance Spot' if x['market'] == 'Spot' else (' + '.join(x.get('data_sources', [])) or 'external Futures'))}"
+                + (f"; джерела {x.get('source_count', 1)}; розбіжність {x.get('price_divergence_pct', '—')}%"
+                   if x['market'] != 'Spot' else "")
                 for x in rows[:10]
             )
         else:
