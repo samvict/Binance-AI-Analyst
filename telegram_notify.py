@@ -398,7 +398,8 @@ message = (
             f"вхід {fmt_price(x['entry'])} | SL {fmt_price(x['stop_loss'])} | "
             f"TP1 {fmt_price(x['take_profit_1'])} | TP2 {fmt_price(x['take_profit_2'])} | "
             f"R:R {safe(x.get('risk_reward_tp1', '1:1.5'))}/{safe(x.get('risk_reward_tp2', '1:2.5'))} | "
-            f"обсяг {x.get('volume_ratio', 0):.2f}x"
+            f"обсяг {x.get('volume_ratio', 0):.2f}x | "
+            f"свічки: {safe(x.get('data_source', 'джерело не вказано'))}"
             for x in futures.get("macd_ema_setups", [])[:5]
         )
         if futures.get("macd_ema_setups")
