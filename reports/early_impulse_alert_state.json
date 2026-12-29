@@ -89,6 +89,16 @@
       "candle_close_time": 1798532099999,
       "sent_at": 1798532110,
       "score": 60
+    },
+    "Spot:CTKUSDT:SHORT": {
+      "candle_close_time": 1798532399999,
+      "sent_at": 1798532427,
+      "score": 70
+    },
+    "Spot:CATIUSDT:SHORT": {
+      "candle_close_time": 1798532399999,
+      "sent_at": 1798532427,
+      "score": 55
     }
   }
 }
