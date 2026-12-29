@@ -79,6 +79,11 @@
       "candle_close_time": 1798531439999,
       "sent_at": 1798531478,
       "score": 57
+    },
+    "Spot:DIAUSDT:LONG": {
+      "candle_close_time": 1798531739999,
+      "sent_at": 1798531770,
+      "score": 60
     }
   }
 }
