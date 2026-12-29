@@ -276,9 +276,9 @@
       "score": 82
     },
     "USD-M Futures:DELLUSDT:SHORT": {
-      "candle_close_time": 1798546979999,
-      "sent_at": 1798547034,
-      "score": 68
+      "candle_close_time": 1798580519999,
+      "sent_at": 1798580575,
+      "score": 55
     },
     "USD-M Futures:FRAXUSDT:SHORT": {
       "candle_close_time": 1798569719999,
@@ -441,9 +441,9 @@
       "score": 60
     },
     "USD-M Futures:ICNTUSDT:LONG": {
-      "candle_close_time": 1798569119999,
-      "sent_at": 1798569157,
-      "score": 63
+      "candle_close_time": 1798580519999,
+      "sent_at": 1798580575,
+      "score": 58
     },
     "Spot:PUMPUSDT:LONG": {
       "candle_close_time": 1798549499999,
@@ -881,9 +881,9 @@
       "score": 78
     },
     "USD-M Futures:GPROUSDT:LONG": {
-      "candle_close_time": 1798565999999,
-      "sent_at": 1798566021,
-      "score": 80
+      "candle_close_time": 1798580519999,
+      "sent_at": 1798580575,
+      "score": 62
     },
     "USD-M Futures:BREVUSDT:LONG": {
       "candle_close_time": 1798548239999,
@@ -891,9 +891,9 @@
       "score": 59
     },
     "USD-M Futures:FOGOUSDT:SHORT": {
-      "candle_close_time": 1798554899999,
-      "sent_at": 1798554970,
-      "score": 98
+      "candle_close_time": 1798580519999,
+      "sent_at": 1798580575,
+      "score": 55
     },
     "Spot:ARTYBUSDT:LONG": {
       "candle_close_time": 1798546979999,
@@ -2086,9 +2086,9 @@
       "score": 82
     },
     "USD-M Futures:AIOUSDT:LONG": {
-      "candle_close_time": 1798578239999,
-      "sent_at": 1798578325,
-      "score": 80
+      "candle_close_time": 1798580519999,
+      "sent_at": 1798580575,
+      "score": 76
     },
     "Spot:GLWBUSDT:SHORT": {
       "candle_close_time": 1798569119999,
@@ -2326,9 +2326,9 @@
       "score": 79
     },
     "USD-M Futures:ETHFIUSDT:SHORT": {
-      "candle_close_time": 1798572899999,
-      "sent_at": 1798572969,
-      "score": 74
+      "candle_close_time": 1798580519999,
+      "sent_at": 1798580575,
+      "score": 85
     },
     "USD-M Futures:BARDUSDT:LONG": {
       "candle_close_time": 1798572899999,
@@ -2584,6 +2584,11 @@
       "candle_close_time": 1798579919999,
       "sent_at": 1798579936,
       "score": 78
+    },
+    "USD-M Futures:BEATUSDT:LONG": {
+      "candle_close_time": 1798580519999,
+      "sent_at": 1798580575,
+      "score": 62
     }
   }
 }
