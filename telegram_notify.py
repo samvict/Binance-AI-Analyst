@@ -405,14 +405,14 @@ message = (
         else "Немає свіжого підтвердженого перетину EMA 9/21 з підтвердженням MACD та обсягу."
     )
     + (
-        "\\nСтатистика експерименту: "
+        "\nСтатистика експерименту: "
         f"{futures.get('macd_ema_performance', {}).get('resolved', 0)} завершено / "
         f"{futures.get('macd_ema_performance', {}).get('open', 0)} відкрито; "
         f"win rate {futures.get('macd_ema_performance', {}).get('win_rate_pct') if futures.get('macd_ema_performance', {}).get('win_rate_pct') is not None else '—'}%; "
         f"середній результат {futures.get('macd_ema_performance', {}).get('average_r') if futures.get('macd_ema_performance', {}).get('average_r') is not None else '—'}R; "
         f"сукупно {futures.get('macd_ema_performance', {}).get('total_r', 0)}R."
     )
-    + "\\nЦе експериментальні WATCH-сценарії, не основні сигнали й не команда відкривати угоду."
+    + "\nЦе експериментальні WATCH-сценарії, не основні сигнали й не команда відкривати угоду."
     + "\n\n🎯 <b>Сценарії Futures</b>\n"
     + ("\n".join(setup_lines) if setup_lines else
        "Немає підтвердженого якісного сценарію. Зараз — без входу.")
