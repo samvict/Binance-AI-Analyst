@@ -133,94 +133,108 @@ def _bitget_klines(symbol):
 def _okx_positioning(symbol):
     base = symbol[:-4] if symbol.endswith("USDT") else symbol
     inst_id = f"{base}-USDT-SWAP"
-    oi_query = urllib.parse.urlencode({"instId": inst_id, "period": "5m", "limit": 2})
-    OKX_LIMITER.wait()
-    oi_payload = _request_json(
-        "https://www.okx.com/api/v5/rubik/stat/contracts/open-interest-history?" + oi_query
-    )
-    if oi_payload.get("code") != "0":
-        raise RuntimeError(f"OKX OI code={oi_payload.get('code')}")
-    oi_rows = []
-    for row in oi_payload.get("data", []):
-        if len(row) < 2:
-            continue
-        timestamp = int(row[0])
-        value = float(row[3] if len(row) > 3 and row[3] else row[1])
-        oi_rows.append((timestamp, value))
-    oi_rows.sort()
-    oi_change = None
-    oi_timestamp = None
-    if len(oi_rows) >= 2 and oi_rows[-2][1] > 0:
-        oi_change = (oi_rows[-1][1] / oi_rows[-2][1] - 1) * 100
-        oi_timestamp = oi_rows[-1][0]
-    elif oi_rows:
-        oi_timestamp = oi_rows[-1][0]
-
-    funding_query = urllib.parse.urlencode({"instId": inst_id})
-    OKX_LIMITER.wait()
-    funding_payload = _request_json(
-        "https://www.okx.com/api/v5/public/funding-rate?" + funding_query
-    )
-    if funding_payload.get("code") != "0" or not funding_payload.get("data"):
-        raise RuntimeError(f"OKX funding code={funding_payload.get('code')}")
-    funding_row = funding_payload["data"][0]
-    funding_timestamp = int(funding_row.get("ts") or funding_row.get("fundingTime") or 0)
+    result = {}
     now_ms = int(time.time() * 1000)
-    return {
-        "oi_change_5m_pct": round(oi_change, 4) if oi_change is not None else None,
-        "oi_age_seconds": round((now_ms - oi_timestamp) / 1000, 1) if oi_timestamp else None,
-        "funding_rate_pct": round(float(
+    try:
+        oi_query = urllib.parse.urlencode({"instId": inst_id, "period": "5m", "limit": 2})
+        OKX_LIMITER.wait()
+        oi_payload = _request_json(
+            "https://www.okx.com/api/v5/rubik/stat/contracts/open-interest-history?" + oi_query
+        )
+        if oi_payload.get("code") != "0":
+            raise RuntimeError(f"OKX OI code={oi_payload.get('code')}")
+        oi_rows = []
+        for row in oi_payload.get("data", []):
+            if len(row) < 2:
+                continue
+            timestamp = int(row[0])
+            value = float(row[3] if len(row) > 3 and row[3] else row[1])
+            oi_rows.append((timestamp, value))
+        oi_rows.sort()
+        if len(oi_rows) >= 2 and oi_rows[-2][1] > 0:
+            result["oi_change_5m_pct"] = round(
+                (oi_rows[-1][1] / oi_rows[-2][1] - 1) * 100, 4
+            )
+            result["oi_age_seconds"] = round((now_ms - oi_rows[-1][0]) / 1000, 1)
+        elif oi_rows:
+            result["oi_age_seconds"] = round((now_ms - oi_rows[-1][0]) / 1000, 1)
+    except Exception as exc:
+        result["oi_error"] = f"{type(exc).__name__}: {str(exc)[:100]}"
+
+    try:
+        funding_query = urllib.parse.urlencode({"instId": inst_id})
+        OKX_LIMITER.wait()
+        funding_payload = _request_json(
+            "https://www.okx.com/api/v5/public/funding-rate?" + funding_query
+        )
+        if funding_payload.get("code") != "0" or not funding_payload.get("data"):
+            raise RuntimeError(f"OKX funding code={funding_payload.get('code')}")
+        funding_row = funding_payload["data"][0]
+        funding_timestamp = int(funding_row.get("ts") or funding_row.get("fundingTime") or 0)
+        result["funding_rate_pct"] = round(float(
             funding_row.get("fundingRate") or funding_row.get("settFundingRate") or 0
-        ) * 100, 5),
-        "funding_age_seconds": round((now_ms - funding_timestamp) / 1000, 1) if funding_timestamp else None,
-    }
+        ) * 100, 5)
+        result["funding_age_seconds"] = (
+            round((now_ms - funding_timestamp) / 1000, 1) if funding_timestamp else None
+        )
+    except Exception as exc:
+        result["funding_error"] = f"{type(exc).__name__}: {str(exc)[:100]}"
+    return result
 
 
 def _bitget_positioning(symbol):
-    oi_query = urllib.parse.urlencode({
-        "category": "USDT-FUTURES", "symbol": symbol, "period": "5m", "limit": 2,
-    })
-    BITGET_LIMITER.wait()
-    oi_payload = _request_json(
-        "https://api.bitget.com/api/v3/market/open-interest-history?" + oi_query
-    )
-    if oi_payload.get("code") != "00000":
-        raise RuntimeError(f"Bitget OI code={oi_payload.get('code')}")
-    oi_data = oi_payload.get("data", {})
-    oi_rows = oi_data.get("list", []) if isinstance(oi_data, dict) else []
-    parsed = []
-    for row in oi_rows:
-        timestamp = int(row.get("timestamp") or oi_data.get("ts") or 0)
-        value = float(row.get("openInterestValue") or row.get("openInterest") or 0)
-        if timestamp and value > 0:
-            parsed.append((timestamp, value))
-    parsed.sort()
-    oi_change = None
-    oi_timestamp = None
-    if len(parsed) >= 2 and parsed[-2][1] > 0:
-        oi_change = (parsed[-1][1] / parsed[-2][1] - 1) * 100
-        oi_timestamp = parsed[-1][0]
-    elif parsed:
-        oi_timestamp = parsed[-1][0]
-
-    funding_query = urllib.parse.urlencode({
-        "category": "USDT-FUTURES", "symbol": symbol,
-    })
-    BITGET_LIMITER.wait()
-    funding_payload = _request_json(
-        "https://api.bitget.com/api/v3/market/current-fund-rate?" + funding_query
-    )
-    if funding_payload.get("code") != "00000" or not funding_payload.get("data"):
-        raise RuntimeError(f"Bitget funding code={funding_payload.get('code')}")
-    funding_row = funding_payload["data"][0]
-    funding_timestamp = int(funding_payload.get("requestTime") or 0)
+    result = {}
     now_ms = int(time.time() * 1000)
-    return {
-        "oi_change_5m_pct": round(oi_change, 4) if oi_change is not None else None,
-        "oi_age_seconds": round((now_ms - oi_timestamp) / 1000, 1) if oi_timestamp else None,
-        "funding_rate_pct": round(float(funding_row.get("fundingRate") or 0) * 100, 5),
-        "funding_age_seconds": round((now_ms - funding_timestamp) / 1000, 1) if funding_timestamp else None,
-    }
+    try:
+        oi_query = urllib.parse.urlencode({
+            "category": "USDT-FUTURES", "symbol": symbol, "period": "5m", "limit": 2,
+        })
+        BITGET_LIMITER.wait()
+        oi_payload = _request_json(
+            "https://api.bitget.com/api/v3/market/open-interest-history?" + oi_query
+        )
+        if oi_payload.get("code") != "00000":
+            raise RuntimeError(f"Bitget OI code={oi_payload.get('code')}")
+        oi_data = oi_payload.get("data", {})
+        oi_rows = oi_data.get("list", []) if isinstance(oi_data, dict) else []
+        parsed = []
+        for row in oi_rows:
+            timestamp = int(row.get("timestamp") or oi_data.get("ts") or 0)
+            value = float(row.get("openInterestValue") or row.get("openInterest") or 0)
+            if timestamp and value > 0:
+                parsed.append((timestamp, value))
+        parsed.sort()
+        if len(parsed) >= 2 and parsed[-2][1] > 0:
+            result["oi_change_5m_pct"] = round(
+                (parsed[-1][1] / parsed[-2][1] - 1) * 100, 4
+            )
+            result["oi_age_seconds"] = round((now_ms - parsed[-1][0]) / 1000, 1)
+        elif parsed:
+            result["oi_age_seconds"] = round((now_ms - parsed[-1][0]) / 1000, 1)
+    except Exception as exc:
+        result["oi_error"] = f"{type(exc).__name__}: {str(exc)[:100]}"
+
+    try:
+        funding_query = urllib.parse.urlencode({
+            "category": "USDT-FUTURES", "symbol": symbol,
+        })
+        BITGET_LIMITER.wait()
+        funding_payload = _request_json(
+            "https://api.bitget.com/api/v3/market/current-fund-rate?" + funding_query
+        )
+        if funding_payload.get("code") != "00000" or not funding_payload.get("data"):
+            raise RuntimeError(f"Bitget funding code={funding_payload.get('code')}")
+        funding_row = funding_payload["data"][0]
+        funding_timestamp = int(funding_payload.get("requestTime") or 0)
+        result["funding_rate_pct"] = round(
+            float(funding_row.get("fundingRate") or 0) * 100, 5
+        )
+        result["funding_age_seconds"] = (
+            round((now_ms - funding_timestamp) / 1000, 1) if funding_timestamp else None
+        )
+    except Exception as exc:
+        result["funding_error"] = f"{type(exc).__name__}: {str(exc)[:100]}"
+    return result
 
 
 def _enrich_futures_positioning(items):
@@ -271,7 +285,7 @@ def _enrich_futures_positioning(items):
                 item["tags"].append("OI зростає на обох біржах")
             elif all(value <= -0.2 for value in oi_values):
                 item["tags"].append("OI знижується на обох біржах")
-            elif min(oi_values) < -0.2 < max(oi_values):
+            elif min(oi_values) < -0.2 and max(oi_values) > 0.2:
                 item["tags"].append("OI розходиться між біржами")
         elif oi_values:
             item["tags"].append("OI доступний лише з одного джерела")
