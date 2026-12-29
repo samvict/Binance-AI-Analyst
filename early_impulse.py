@@ -130,6 +130,168 @@ def _bitget_klines(symbol):
     result.sort(key=lambda x: x["open_time"])
     return result
 
+def _okx_positioning(symbol):
+    base = symbol[:-4] if symbol.endswith("USDT") else symbol
+    inst_id = f"{base}-USDT-SWAP"
+    oi_query = urllib.parse.urlencode({"instId": inst_id, "period": "5m", "limit": 2})
+    OKX_LIMITER.wait()
+    oi_payload = _request_json(
+        "https://www.okx.com/api/v5/rubik/stat/contracts/open-interest-history?" + oi_query
+    )
+    if oi_payload.get("code") != "0":
+        raise RuntimeError(f"OKX OI code={oi_payload.get('code')}")
+    oi_rows = []
+    for row in oi_payload.get("data", []):
+        if len(row) < 2:
+            continue
+        timestamp = int(row[0])
+        value = float(row[3] if len(row) > 3 and row[3] else row[1])
+        oi_rows.append((timestamp, value))
+    oi_rows.sort()
+    oi_change = None
+    oi_timestamp = None
+    if len(oi_rows) >= 2 and oi_rows[-2][1] > 0:
+        oi_change = (oi_rows[-1][1] / oi_rows[-2][1] - 1) * 100
+        oi_timestamp = oi_rows[-1][0]
+    elif oi_rows:
+        oi_timestamp = oi_rows[-1][0]
+
+    funding_query = urllib.parse.urlencode({"instId": inst_id})
+    OKX_LIMITER.wait()
+    funding_payload = _request_json(
+        "https://www.okx.com/api/v5/public/funding-rate?" + funding_query
+    )
+    if funding_payload.get("code") != "0" or not funding_payload.get("data"):
+        raise RuntimeError(f"OKX funding code={funding_payload.get('code')}")
+    funding_row = funding_payload["data"][0]
+    funding_timestamp = int(funding_row.get("ts") or funding_row.get("fundingTime") or 0)
+    now_ms = int(time.time() * 1000)
+    return {
+        "oi_change_5m_pct": round(oi_change, 4) if oi_change is not None else None,
+        "oi_age_seconds": round((now_ms - oi_timestamp) / 1000, 1) if oi_timestamp else None,
+        "funding_rate_pct": round(float(
+            funding_row.get("fundingRate") or funding_row.get("settFundingRate") or 0
+        ) * 100, 5),
+        "funding_age_seconds": round((now_ms - funding_timestamp) / 1000, 1) if funding_timestamp else None,
+    }
+
+
+def _bitget_positioning(symbol):
+    oi_query = urllib.parse.urlencode({
+        "category": "USDT-FUTURES", "symbol": symbol, "period": "5m", "limit": 2,
+    })
+    BITGET_LIMITER.wait()
+    oi_payload = _request_json(
+        "https://api.bitget.com/api/v3/market/open-interest-history?" + oi_query
+    )
+    if oi_payload.get("code") != "00000":
+        raise RuntimeError(f"Bitget OI code={oi_payload.get('code')}")
+    oi_data = oi_payload.get("data", {})
+    oi_rows = oi_data.get("list", []) if isinstance(oi_data, dict) else []
+    parsed = []
+    for row in oi_rows:
+        timestamp = int(row.get("timestamp") or oi_data.get("ts") or 0)
+        value = float(row.get("openInterestValue") or row.get("openInterest") or 0)
+        if timestamp and value > 0:
+            parsed.append((timestamp, value))
+    parsed.sort()
+    oi_change = None
+    oi_timestamp = None
+    if len(parsed) >= 2 and parsed[-2][1] > 0:
+        oi_change = (parsed[-1][1] / parsed[-2][1] - 1) * 100
+        oi_timestamp = parsed[-1][0]
+    elif parsed:
+        oi_timestamp = parsed[-1][0]
+
+    funding_query = urllib.parse.urlencode({
+        "category": "USDT-FUTURES", "symbol": symbol,
+    })
+    BITGET_LIMITER.wait()
+    funding_payload = _request_json(
+        "https://api.bitget.com/api/v3/market/current-fund-rate?" + funding_query
+    )
+    if funding_payload.get("code") != "00000" or not funding_payload.get("data"):
+        raise RuntimeError(f"Bitget funding code={funding_payload.get('code')}")
+    funding_row = funding_payload["data"][0]
+    funding_timestamp = int(funding_payload.get("requestTime") or 0)
+    now_ms = int(time.time() * 1000)
+    return {
+        "oi_change_5m_pct": round(oi_change, 4) if oi_change is not None else None,
+        "oi_age_seconds": round((now_ms - oi_timestamp) / 1000, 1) if oi_timestamp else None,
+        "funding_rate_pct": round(float(funding_row.get("fundingRate") or 0) * 100, 5),
+        "funding_age_seconds": round((now_ms - funding_timestamp) / 1000, 1) if funding_timestamp else None,
+    }
+
+
+def _enrich_futures_positioning(items):
+    # Positioning calls are restricted to the strongest dual-source WATCH
+    # candidates to conserve rate limits and keep the radar fast.
+    targets = [item for item in items if item.get("source_count", 1) >= 2][:8]
+    if not targets:
+        return
+    results = {}
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        jobs = {}
+        for item in targets:
+            symbol = item["symbol"]
+            jobs[pool.submit(_okx_positioning, symbol)] = (symbol, "OKX")
+            jobs[pool.submit(_bitget_positioning, symbol)] = (symbol, "Bitget")
+        for job in as_completed(jobs):
+            symbol, provider = jobs[job]
+            try:
+                results.setdefault(symbol, {})[provider] = job.result()
+            except Exception as exc:
+                results.setdefault(symbol, {})[provider] = {
+                    "error": f"{type(exc).__name__}: {str(exc)[:120]}"
+                }
+
+    for item in targets:
+        feeds = results.get(item["symbol"], {})
+        fresh_feeds = {}
+        for provider, data in feeds.items():
+            oi_age = data.get("oi_age_seconds")
+            funding_age = data.get("funding_age_seconds")
+            if oi_age is not None and oi_age > 600:
+                data["oi_change_5m_pct"] = None
+            if funding_age is not None and funding_age > 600:
+                data["funding_rate_pct"] = None
+            fresh_feeds[provider] = data
+        item["positioning"] = fresh_feeds
+
+        oi_values = [
+            data["oi_change_5m_pct"] for data in fresh_feeds.values()
+            if data.get("oi_change_5m_pct") is not None
+        ]
+        funding_values = [
+            data["funding_rate_pct"] for data in fresh_feeds.values()
+            if data.get("funding_rate_pct") is not None
+        ]
+        if len(oi_values) >= 2:
+            if all(value >= 0.2 for value in oi_values):
+                item["tags"].append("OI зростає на обох біржах")
+            elif all(value <= -0.2 for value in oi_values):
+                item["tags"].append("OI знижується на обох біржах")
+            elif min(oi_values) < -0.2 < max(oi_values):
+                item["tags"].append("OI розходиться між біржами")
+        elif oi_values:
+            item["tags"].append("OI доступний лише з одного джерела")
+
+        if len(funding_values) >= 2:
+            funding_avg = sum(funding_values) / len(funding_values)
+            item["funding_rate_avg_pct"] = round(funding_avg, 5)
+            if max(funding_values) - min(funding_values) >= 0.03:
+                item["tags"].append("Funding помітно розходиться між біржами")
+            if item["direction"] == "LONG" and funding_avg >= 0.05:
+                item["tags"].append("ризик перегрітого LONG: Funding позитивний")
+            elif item["direction"] == "SHORT" and funding_avg <= -0.05:
+                item["tags"].append("ризик перегрітого SHORT: Funding негативний")
+            elif item["direction"] == "LONG" and funding_avg < 0:
+                item["tags"].append("негативний Funding підтримує LONG-сценарій")
+            elif item["direction"] == "SHORT" and funding_avg > 0:
+                item["tags"].append("позитивний Funding підтримує SHORT-сценарій")
+        item["tags"] = list(dict.fromkeys(item["tags"]))
+
+
 def _candidate_symbols(market, limit, state):
     by_symbol = {}
     # Include the complete active USDT universe; do not limit discovery to TOP lists.
@@ -387,6 +549,8 @@ def main():
                 item.pop("provider", None)
                 impulses.append(item)
         impulses.sort(key=lambda x: (x["score"], x["volume_ratio_1m"]), reverse=True)
+        if name == "USD-M Futures":
+            _enrich_futures_positioning(impulses)
         if name == "Spot":
             symbols_with_data = sum(1 for rows in candles_by_symbol.values() if rows)
             fresh_count = sum(1 for rows in candles_by_symbol.values() if rows and
