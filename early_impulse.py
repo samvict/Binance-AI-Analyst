@@ -39,6 +39,7 @@ class _RateLimiter:
 
 OKX_LIMITER = _RateLimiter()
 BITGET_LIMITER = _RateLimiter()
+GATE_LIMITER = _RateLimiter()
 
 
 def _spot_klines(symbol):
@@ -129,6 +130,93 @@ def _bitget_klines(symbol):
         })
     result.sort(key=lambda x: x["open_time"])
     return result
+
+def _gate_klines(symbol):
+    # Gate USDT perpetuals use BASE_USDT contract identifiers and second timestamps.
+    base = symbol[:-4] if symbol.endswith("USDT") else symbol
+    contract = f"{base}_USDT"
+    query = urllib.parse.urlencode({
+        "contract": contract, "interval": "1m", "limit": 30,
+    })
+    GATE_LIMITER.wait()
+    payload = _request_json(
+        "https://api.gateio.ws/api/v4/futures/usdt/candlesticks?" + query
+    )
+    if not isinstance(payload, list):
+        raise ValueError("Gate returned a non-list candle payload")
+    now_ms = int(time.time() * 1000)
+    result = []
+    for row in payload:
+        if not isinstance(row, dict):
+            continue
+        open_ms = int(float(row.get("t", 0)) * 1000)
+        close_ms = open_ms + 60_000 - 1
+        if close_ms >= now_ms:
+            continue
+        volume = row.get("sum") or row.get("v")
+        result.append({
+            "open_time": open_ms, "close_time": close_ms,
+            "open": float(row["o"]), "high": float(row["h"]),
+            "low": float(row["l"]), "close": float(row["c"]),
+            "volume": float(volume or 0),
+        })
+    result.sort(key=lambda x: x["open_time"])
+    return result
+
+
+def _merge_cross_exchange_scores(scored):
+    """Require two agreeing venues; a 2-of-3 majority may outvote one dissenting feed."""
+    if not scored:
+        return None
+    directions = {}
+    for item in scored:
+        directions.setdefault(item["direction"], []).append(item)
+    direction, agreeing = max(directions.items(), key=lambda pair: len(pair[1]))
+    if len(agreeing) >= 2:
+        prices = [float(x["price"]) for x in agreeing]
+        mean_price = sum(prices) / len(prices)
+        divergence = (max(prices) - min(prices)) / mean_price * 100 if mean_price else 999
+        if divergence > 0.8:
+            return None
+        item = dict(max(agreeing, key=lambda x: x["score"]))
+        item["score"] = min(100, round(sum(x["score"] for x in agreeing) / len(agreeing) + 8))
+        item["source_count"] = len(agreeing)
+        names = {
+            "OKX": "OKX USDT-SWAP",
+            "Bitget": "Bitget USDT-FUTURES",
+            "Gate": "Gate USDT perpetual",
+        }
+        providers = sorted(x["provider"] for x in agreeing)
+        item["data_sources"] = [names.get(name, name) for name in providers]
+        item["price_divergence_pct"] = round(divergence, 3)
+        item["tags"] = list(dict.fromkeys(
+            tag for x in agreeing for tag in x.get("tags", [])
+        ) + [f"напрямок підтверджено {', '.join(providers)}"])
+        if item["score"] >= 65 and all(x["score"] >= 55 for x in agreeing):
+            item["status"] = "IMPULSE_CONFIRMED"
+            item["label"] = f"{len(agreeing)} ДЖЕРЕЛА ПІДТВЕРДЖУЮТЬ ІМПУЛЬС — WATCH"
+        else:
+            item["status"] = "IMPULSE_BUILDING"
+            item["label"] = f"{len(agreeing)} ДЖЕРЕЛА БАЧАТЬ РУХ — WATCH"
+        item["note"] = (
+            f"Крос-біржове підтвердження {', '.join(providers)}; "
+            "це WATCH, не Binance-native сигнал і не точка входу."
+        )
+        return item
+    if len(scored) > 1:
+        return None
+    item = dict(scored[0])
+    item["score"] = min(item["score"], 65)
+    item["status"] = "EARLY_WATCH"
+    item["label"] = "ОДНЕ ДЖЕРЕЛО — WATCH, ПОТРІБНЕ ПІДТВЕРДЖЕННЯ"
+    item["source_count"] = 1
+    item["data_sources"] = [scored[0]["provider"]]
+    item["note"] = (
+        "Одне зовнішнє джерело; очікується незалежне підтвердження. "
+        "Не є Binance-native сигналом або точкою входу."
+    )
+    return item
+
 
 def _okx_positioning(symbol):
     base = symbol[:-4] if symbol.endswith("USDT") else symbol
@@ -516,10 +604,13 @@ def main():
             candles_by_symbol = {}
             with ThreadPoolExecutor(max_workers=24) as pool:
                 jobs = {}
-                for item in candidates:
+                for index, item in enumerate(candidates):
                     symbol = item["symbol"]
                     jobs[pool.submit(_okx_klines, symbol)] = (symbol, "OKX")
                     jobs[pool.submit(_bitget_klines, symbol)] = (symbol, "Bitget")
+                    # Gate is an independent third venue for the 40 priority contracts.
+                    if index < FUTURES_PRIORITY_REPEAT:
+                        jobs[pool.submit(_gate_klines, symbol)] = (symbol, "Gate")
                 for job in as_completed(jobs):
                     symbol, provider = jobs[job]
                     try:
@@ -549,37 +640,9 @@ def main():
                         scored.append(item)
                 if not scored:
                     continue
-                if len(scored) >= 2:
-                    first, second = scored[0], scored[1]
-                    if first["direction"] != second["direction"]:
-                        continue
-                    mean_price = (first["price"] + second["price"]) / 2
-                    divergence = abs(first["price"] - second["price"]) / mean_price * 100 if mean_price else 999
-                    if divergence > 0.8:
-                        continue
-                    item = dict(max(scored, key=lambda x: x["score"]))
-                    item["score"] = min(100, round((first["score"] + second["score"]) / 2 + 8))
-                    item["source_count"] = 2
-                    item["data_sources"] = ["OKX USDT-SWAP", "Bitget USDT-FUTURES"]
-                    item["price_divergence_pct"] = round(divergence, 3)
-                    item["tags"] = list(dict.fromkeys(first["tags"] + second["tags"] + [
-                        "напрямок підтверджено OKX + Bitget"
-                    ]))
-                    if item["score"] >= 65 and first["score"] >= 55 and second["score"] >= 55:
-                        item["status"] = "IMPULSE_CONFIRMED"
-                        item["label"] = "2 ДЖЕРЕЛА ПІДТВЕРДЖУЮТЬ ІМПУЛЬС — WATCH"
-                    else:
-                        item["status"] = "IMPULSE_BUILDING"
-                        item["label"] = "2 ДЖЕРЕЛА БАЧАТЬ РУХ — WATCH"
-                    item["note"] = "Крос-біржове підтвердження OKX + Bitget; це WATCH, не Binance-native сигнал і не точка входу."
-                else:
-                    item = dict(scored[0])
-                    item["score"] = min(item["score"], 65)
-                    item["status"] = "EARLY_WATCH"
-                    item["label"] = "ОДНЕ ДЖЕРЕЛО — WATCH, ПОТРІБНЕ ПІДТВЕРДЖЕННЯ"
-                    item["source_count"] = 1
-                    item["data_sources"] = [scored[0]["provider"]]
-                    item["note"] = "Одне зовнішнє джерело; очікується незалежне підтвердження. Не є Binance-native сигналом або точкою входу."
+                item = _merge_cross_exchange_scores(scored)
+                if item is None:
+                    continue
                 item.pop("provider", None)
                 impulses.append(item)
         impulses.sort(key=lambda x: (x["score"], x["volume_ratio_1m"]), reverse=True)
@@ -597,7 +660,7 @@ def main():
                 if any(rows and (int(time.time() * 1000) - rows[-1]["close_time"]) / 1000 <= MAX_CANDLE_AGE_SECONDS
                        for rows in feeds.values())
             )
-            data_source = "OKX USDT-SWAP + Bitget USDT-FUTURES (cross-exchange WATCH only)"
+            data_source = "OKX + Bitget (all candidates), Gate (40 priority contracts); cross-exchange WATCH only"
         result["markets"][name] = {
             "status": "available" if fresh_count else ("stale" if symbols_with_data else "unavailable"),
             "universe_candidates": len(candidates),
@@ -611,6 +674,7 @@ def main():
             "source_coverage": {
                 "OKX": sum(1 for feeds in candles_by_symbol.values() if "OKX" in feeds),
                 "Bitget": sum(1 for feeds in candles_by_symbol.values() if "Bitget" in feeds),
+                "Gate": sum(1 for feeds in candles_by_symbol.values() if "Gate" in feeds),
             } if name == "USD-M Futures" else {"Binance Spot": symbols_with_data},
             "candidates": impulses[:15],
             "errors": errors[:5],
