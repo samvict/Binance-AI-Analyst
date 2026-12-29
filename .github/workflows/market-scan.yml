@@ -53,6 +53,9 @@ jobs:
           KOINJU_DB_PASSWORD: ${{ secrets.KOINJU_DB_PASSWORD }}
         run: python analyst.py
 
+      - name: Detect fresh 1m early impulses
+        run: python early_impulse.py
+
       - name: Track confirmed signal outcomes and lifecycle
         run: python signal_tracker.py
 
@@ -74,6 +77,12 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python telegram_notify.py
 
+      - name: Send early impulse WATCH alerts
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python telegram_early_impulses.py
+
       - name: Send urgent alerts for new confirmed LONG/SHORT signals
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -88,6 +97,7 @@ jobs:
           if [ -f reports/bot_commands_state.json ]; then git add reports/bot_commands_state.json; fi
           if [ -f reports/alert_state.json ]; then git add reports/alert_state.json; fi
           if [ -f reports/lifecycle_alert_state.json ]; then git add reports/lifecycle_alert_state.json; fi
+          if [ -f reports/early_impulse_alert_state.json ]; then git add reports/early_impulse_alert_state.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Update Binance market snapshot"
             for attempt in 1 2 3; do
