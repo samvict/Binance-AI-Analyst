@@ -65,7 +65,8 @@ def build_reply(command, report, journal, args=None):
             "/methods — сигнали за різними методиками та індикаторами\n"
             "/explain SYMBOL — пояснення оцінки\n"
             "/risk SYMBOL ДЕПОЗИТ РИЗИК% [ПЛЕЧЕ] — розмір позиції\n"
-            "/status — стан останнього сканування"
+            "/status — стан останнього сканування\n"
+            "/onchain — Ethereum gas і великі перекази Etherscan"
         )
     if command == "/market":
         return (
@@ -288,6 +289,33 @@ def build_reply(command, report, journal, args=None):
             f"Номінал: {notional:.2f} USDT · орієнтовна маржа при {leverage:g}x: {margin:.2f} USDT\n"
             "Без комісій, прослизання та funding; плече змінює маржу, а не грошовий ризик за заданим SL."
         )
+    if command == "/onchain":
+        item = report.get("onchain_ethereum", {})
+        lines = ["⛓ <b>Ethereum On-chain Radar · Etherscan</b>"]
+        lines.append(f"Статус: {safe(item.get('status', 'даних немає'))}")
+        lines.append(f"Адреси під наглядом: {item.get('watch_addresses_count', 0)}")
+        gas = item.get("gas", {})
+        if gas:
+            lines.append(
+                f"Gas Gwei: safe {gas.get('safe_gwei', '—')} · "
+                f"standard {gas.get('propose_gwei', '—')} · fast {gas.get('fast_gwei', '—')} · "
+                f"base fee {gas.get('base_fee_gwei', '—')}"
+            )
+        transfers = item.get("large_transfers", [])
+        if transfers:
+            lines.append("<b>Великі перекази за останні 24h:</b>")
+            lines.extend(
+                f"• {safe(x.get('label'))}: {safe(x.get('direction'))} "
+                f"{x.get('value_eth', 0):,.1f} ETH · {x.get('age_minutes', '—')} хв"
+                for x in transfers[:10]
+            )
+        else:
+            lines.append("Великих переказів у налаштованих адресах немає.")
+        if item.get("message"):
+            lines.append(safe(item["message"]))
+        if item.get("errors"):
+            lines.append("Помилки: " + safe("; ".join(item["errors"][:3])))
+        return "\n".join(lines)
     if command == "/status":
         generated = report.get("generated_at", "невідомо")
         lines = [f"🕒 Останній звіт: {safe(generated)}"]
@@ -325,6 +353,7 @@ def main():
         {"command": "risk", "description": "Розрахунок розміру позиції"},
         {"command": "stats", "description": "Статистика TP/SL"},
         {"command": "status", "description": "Стан сканування"},
+        {"command": "onchain", "description": "Ethereum gas та великі перекази"},
         {"command": "help", "description": "Список команд"},
     ])})
     updates = api("getUpdates", {"offset": offset, "timeout": 0, "allowed_updates": json.dumps(["message"])})
@@ -342,7 +371,7 @@ def main():
         args = text[1:]
         if command in {"/start", "/help", "/market", "/top", "/best", "/long", "/short",
                        "/watchlist", "/early", "/setups", "/stats", "/performance",
-                       "/explain", "/risk", "/status", "/backtest", "/methods"}:
+                       "/explain", "/risk", "/status", "/backtest", "/methods", "/onchain"}:
             send(chat["id"], build_reply(command, report, journal, args))
             processed += 1
     state["offset"] = offset
