@@ -46,7 +46,7 @@
       },
       "created_at": "2026-12-29T14:19:35.165256+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T16:04:56.460456+00:00"
+      "last_evaluated_at": "2026-12-29T16:10:13.581034+00:00"
     },
     {
       "id": "DOODUSDT:LONG:1798549200000",
@@ -69,7 +69,7 @@
       },
       "created_at": "2026-12-29T14:24:42.467377+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T16:04:56.649840+00:00"
+      "last_evaluated_at": "2026-12-29T16:10:13.782956+00:00"
     },
     {
       "id": "CAPUSDT:LONG:1798549200000",
@@ -92,7 +92,7 @@
       },
       "created_at": "2026-12-29T14:40:46.854401+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T16:04:56.830334+00:00"
+      "last_evaluated_at": "2026-12-29T16:10:13.977834+00:00"
     },
     {
       "id": "MPUSDT:LONG:1798552800000",
@@ -115,7 +115,7 @@
       },
       "created_at": "2026-12-29T15:11:59.638375+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T16:04:57.025956+00:00"
+      "last_evaluated_at": "2026-12-29T16:10:14.397998+00:00"
     },
     {
       "id": "NEIROUSDT:SHORT:1798552800000",
@@ -138,7 +138,7 @@
       },
       "created_at": "2026-12-29T15:11:59.638399+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T16:04:57.217141+00:00"
+      "last_evaluated_at": "2026-12-29T16:10:14.610124+00:00"
     },
     {
       "id": "VKTXUSDT:LONG:1798552800000",
@@ -209,7 +209,7 @@
       },
       "created_at": "2026-12-29T15:54:24.209577+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T16:04:57.922256+00:00"
+      "last_evaluated_at": "2026-12-29T16:10:14.827738+00:00"
     },
     {
       "id": "MRNAUSDT:LONG:1798552800000",
@@ -232,7 +232,7 @@
       },
       "created_at": "2026-12-29T15:59:26.005634+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T16:04:58.109590+00:00"
+      "last_evaluated_at": "2026-12-29T16:10:15.027493+00:00"
     },
     {
       "id": "BULLAUSDT:SHORT:1798552800000",
@@ -255,7 +255,7 @@
       },
       "created_at": "2026-12-29T15:59:26.005658+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T16:04:58.906705+00:00"
+      "last_evaluated_at": "2026-12-29T16:10:16.010958+00:00"
     },
     {
       "id": "STRKUSDT:LONG:1798552800000",
@@ -278,7 +278,7 @@
       },
       "created_at": "2026-12-29T15:59:26.005666+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T16:04:59.103922+00:00"
+      "last_evaluated_at": "2026-12-29T16:10:16.206852+00:00"
     },
     {
       "id": "SPCXUSDT:LONG:1798556400000",
@@ -311,7 +311,7 @@
     "total_r": 0.0,
     "outcome_model": "50% at TP1=1.5R, 50% at TP2=2.5R; SL before TP1=-1R; TP1 then SL=+0.25R; stop-first for same-candle ambiguity; 72h timeout mark-to-market."
   },
-  "updated_at": "2026-12-29T16:04:59.305394+00:00",
+  "updated_at": "2026-12-29T16:10:16.401365+00:00",
   "setups": [
     {
       "setup_id": "GUSDT:1798549200000:SHORT",
@@ -358,8 +358,10 @@
       "take_profit_1": 0.10385125,
       "take_profit_2": 0.10541875,
       "status": "OPEN",
-      "tp1_hit": false,
-      "result_r": null
+      "tp1_hit": true,
+      "result_r": 0.75,
+      "last_evaluated_close_ms": 1798559999999,
+      "tp1_hit_at_ms": 1798559999999
     },
     {
       "setup_id": "MPUSDT:1798552800000:LONG",
@@ -375,7 +377,8 @@
       "take_profit_2": 45.4708214286,
       "status": "OPEN",
       "tp1_hit": false,
-      "result_r": null
+      "result_r": null,
+      "last_evaluated_close_ms": 1798559999999
     },
     {
       "setup_id": "NEIROUSDT:1798552800000:SHORT",
