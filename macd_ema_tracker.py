@@ -73,16 +73,28 @@ def main():
         if ts is None: continue
         sid=":".join((str(setup.get("symbol","")),str(setup.get("direction","")),str(ts)))
         if sid in known: continue
+        signal_source = str(setup.get("data_source") or "unknown")
+        supported_sources = (
+            "OKX USDT-SWAP 1h", "Bitget USDT-FUTURES 1h",
+            "Gate USDT perpetual 1h",
+        )
+        # When the signal came from an alternative venue, evaluate it on that
+        # same venue. Binance-origin setups use a clearly labeled external proxy.
+        pinned_source = signal_source if signal_source in supported_sources else None
         signals.append({
             "id":sid,"symbol":setup["symbol"],"direction":setup["direction"],
             "signal_time":int(ts)+3_600_000,"entry":float(setup["entry"]),
             "stop_loss":float(setup["stop_loss"]),
             "take_profit_1":float(setup["take_profit_1"]),
             "take_profit_2":float(setup["take_profit_2"]),
-            "signal_candle_open_time":int(ts),"signal_data_source":setup.get("data_source","unknown"),
-            "evaluation_source":None,"outcome":{"status":"OPEN","result":"OPEN"},
+            "signal_candle_open_time":int(ts),"signal_data_source":signal_source,
+            "evaluation_source":pinned_source,"outcome":{"status":"OPEN","result":"OPEN"},
             "created_at":datetime.now(timezone.utc).isoformat()
         })
+        if pinned_source:
+            signals[-1]["evaluation_source_note"] = "Same alternative venue as signal candles"
+        else:
+            signals[-1]["evaluation_source_note"] = "External venue proxy for Binance/Koinju-origin signal"
         known.add(sid)
     for signal in signals:
         if signal.get("outcome",{}).get("status")=="RESOLVED": continue
