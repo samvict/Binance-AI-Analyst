@@ -104,7 +104,7 @@ def _parse_payloads(payloads, now_ms):
         "funding": max(0, int((now_ms - funding_now) / 1000)) if funding_now else None,
         "liquidations": max(0, int((now_ms - liq_now) / 1000)) if liq_now else None,
     }
-    successful = len(payloads)
+    successful = sum(1 for key in ("oi", "funding", "liquidations", "liquidations_1h", "liquidations_24h") if key in payloads)
     expected = 5
     errors = payloads.get("_errors", [])
     status = "available" if successful == expected else ("partial" if successful else "unavailable")
