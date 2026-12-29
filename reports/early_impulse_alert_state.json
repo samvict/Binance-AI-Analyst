@@ -39,6 +39,11 @@
       "candle_close_time": 1798527959999,
       "sent_at": 1798527989,
       "score": 55
+    },
+    "Spot:XLMUSDT:SHORT": {
+      "candle_close_time": 1798528559999,
+      "sent_at": 1798528616,
+      "score": 69
     }
   }
 }
