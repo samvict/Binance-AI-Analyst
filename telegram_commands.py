@@ -66,7 +66,8 @@ def build_reply(command, report, journal, args=None):
             "/explain SYMBOL — пояснення оцінки\n"
             "/risk SYMBOL ДЕПОЗИТ РИЗИК% [ПЛЕЧЕ] — розмір позиції\n"
             "/status — стан останнього сканування\n"
-            "/onchain — Ethereum gas і великі перекази Etherscan"
+            "/onchain — Ethereum gas і великі перекази Etherscan\n"
+            "/derivatives — агреговані OI, Funding і ліквідації ринку"
         )
     if command == "/market":
         return (
@@ -316,6 +317,61 @@ def build_reply(command, report, journal, args=None):
         if item.get("errors"):
             lines.append("Помилки: " + safe("; ".join(item["errors"][:3])))
         return "\n".join(lines)
+    if command == "/derivatives":
+        item = report.get("marketlight", {})
+        lines = ["🌐 <b>Агрегований деривативний контекст · Marketlight</b>"]
+        lines.append(f"Статус: {safe(item.get('status', 'даних немає'))}")
+        if item.get("status") not in ("available", "cached", "partial"):
+            lines.append("Джерело тимчасово недоступне; основні сигнали не змінюються.")
+            return "\\n".join(lines)
+        lines.append(
+            f"Heatmap: {'свіжий' if item.get('heatmap_fresh') else 'застарілий/немає'} · "
+            f"Funding: {'свіжий' if item.get('funding_fresh') else 'застарілий/немає'} · "
+            f"активів: {item.get('market', {}).get('assets_count', 0)}"
+        )
+        funding = item.get("funding", {})
+        if funding.get("oi_weighted_8h_pct") is not None:
+            lines.append(
+                f"Funding OI-weighted 8h: {funding['oi_weighted_8h_pct']:+.4f}% · "
+                f"OI: {funding.get('oi_usd', 0):,.0f} USD · "
+                f"позитивний/негативний Funding: {funding.get('positive_coins', '—')}/"
+                f"{funding.get('negative_coins', '—')} монет"
+            )
+        liq = item.get("liquidations", {})
+        if liq.get("long_usd") is not None and liq.get("short_usd") is not None:
+            lines.append(
+                f"Ліквідації 24h: LONG {liq['long_usd']:,.0f} USD · "
+                f"SHORT {liq['short_usd']:,.0f} USD"
+            )
+        if liq.get("by_symbol"):
+            lines.append("<b>Найбільші ліквідації:</b>")
+            lines.extend(
+                f"• {safe(x['symbol'])}: {x.get('total_usd', 0):,.0f} USD "
+                f"(LONG {x.get('long_usd', 0):,.0f} / SHORT {x.get('short_usd', 0):,.0f})"
+                for x in liq["by_symbol"][:5]
+            )
+        market = item.get("market", {})
+        leaders = market.get("top_oi_increases", [])[:5]
+        if leaders:
+            lines.append("<b>Найбільше зростання OI за 24h:</b>")
+            lines.extend(
+                f"• {safe(x['symbol'])}: {x['oi_change_24h_pct']:+.2f}%"
+                for x in leaders
+            )
+        declines = market.get("top_oi_decreases", [])[:3]
+        if declines:
+            lines.append("<b>Найбільше скорочення OI:</b>")
+            lines.extend(
+                f"• {safe(x['symbol'])}: {x['oi_change_24h_pct']:+.2f}%"
+                for x in declines
+            )
+        fear = item.get("fear_greed", {})
+        if fear.get("value") is not None:
+            lines.append(f"Fear & Greed: {fear['value']:.1f}/100 ({safe(fear.get('label', '—'))})")
+        if item.get("errors"):
+            lines.append("Частина даних недоступна: " + safe("; ".join(item["errors"][:3])))
+        lines.append("Source: Marketlight (marketlight.ai), CC BY 4.0. Це контекст, не торговий сигнал.")
+        return "\\n".join(lines)
     if command == "/status":
         generated = report.get("generated_at", "невідомо")
         lines = [f"🕒 Останній звіт: {safe(generated)}"]
@@ -354,6 +410,7 @@ def main():
         {"command": "stats", "description": "Статистика TP/SL"},
         {"command": "status", "description": "Стан сканування"},
         {"command": "onchain", "description": "Ethereum gas та великі перекази"},
+        {"command": "derivatives", "description": "Агреговані OI, Funding і ліквідації"},
         {"command": "help", "description": "Список команд"},
     ])})
     updates = api("getUpdates", {"offset": offset, "timeout": 0, "allowed_updates": json.dumps(["message"])})
@@ -371,7 +428,7 @@ def main():
         args = text[1:]
         if command in {"/start", "/help", "/market", "/top", "/best", "/long", "/short",
                        "/watchlist", "/early", "/setups", "/stats", "/performance",
-                       "/explain", "/risk", "/status", "/backtest", "/methods", "/onchain"}:
+                       "/explain", "/risk", "/status", "/backtest", "/methods", "/onchain", "/derivatives"}:
             send(chat["id"], build_reply(command, report, journal, args))
             processed += 1
     state["offset"] = offset
