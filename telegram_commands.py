@@ -119,6 +119,7 @@ def build_reply(command, report, journal, args=None):
                 coverage += (
                     f" · OKX {provider_coverage.get('OKX', 0)}"
                     f" / Bitget {provider_coverage.get('Bitget', 0)}"
+                    f" / Gate {provider_coverage.get('Gate', 0)}"
                 )
             lines.append(
                 f"\n<b>{safe(market_name)}</b>: {safe(status)} · джерело: {safe(source)}{coverage}"
