@@ -29,7 +29,7 @@ class CoinBossDataTests(unittest.TestCase):
         self.assertEqual(result["oi"]["top"][0]["coin"], "BTC")
         self.assertEqual(result["oi"]["total_usd_top500"], 1500)
         self.assertEqual(result["funding"]["rows"][0]["rate_avg_raw"], 0.0001)
-        self.assertIn("not normalized", result["funding"]["unit_note"])
+        self.assertIn("not an 8h-normalized rate", result["funding"]["unit_note"])
         self.assertEqual(result["liquidations"]["windows"]["1h"]["total_usd"], 300)
         self.assertEqual(result["liquidations"]["coins_1h"][0]["coin"], "BTC")
         self.assertEqual(result["signal_impact"], "none; context only")
