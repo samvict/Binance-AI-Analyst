@@ -49,6 +49,16 @@
       "candle_close_time": 1798529159999,
       "sent_at": 1798529222,
       "score": 60
+    },
+    "Spot:SANDUSDT:SHORT": {
+      "candle_close_time": 1798529519999,
+      "sent_at": 1798529549,
+      "score": 74
+    },
+    "Spot:SLPUSDT:SHORT": {
+      "candle_close_time": 1798529519999,
+      "sent_at": 1798529549,
+      "score": 59
     }
   }
 }
