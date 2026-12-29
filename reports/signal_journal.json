@@ -145,10 +145,10 @@
         "15m candle currently moving downward"
       ],
       "evaluations": {},
-      "lifecycle": "ACTIVE",
-      "lifecycle_updated_at": "2026-12-29T19:23:28.576501+00:00",
-      "last_observed_price": 0.1158,
-      "last_observed_at": "2026-12-29T19:30:43.811355+00:00"
+      "lifecycle": "SL_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2026-12-29T21:48:19.890630+00:00",
+      "last_observed_price": 0.12,
+      "last_observed_at": "2026-12-29T21:48:19.890619+00:00"
     },
     {
       "id": "ZKUSDT:SHORT:1798570800000",
@@ -271,7 +271,7 @@
       "last_observed_at": "2026-12-29T19:36:06.082051+00:00"
     }
   ],
-  "updated_at": "2026-12-29T21:42:52.975384+00:00",
+  "updated_at": "2026-12-29T21:48:19.890665+00:00",
   "summary": {
     "1h": {
       "evaluated": 1,
@@ -306,5 +306,14 @@
       "win_rate_pct": null
     }
   },
-  "lifecycle_changes": []
+  "lifecycle_changes": [
+    {
+      "id": "PONSUSDT:SHORT:1798570800000",
+      "symbol": "PONSUSDT",
+      "direction": "SHORT",
+      "from": "ACTIVE",
+      "to": "SL_PRICE_TOUCHED",
+      "price": 0.12
+    }
+  ]
 }

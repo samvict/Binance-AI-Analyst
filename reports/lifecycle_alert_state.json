@@ -1,3 +1,5 @@
 {
-  "sent_events": []
+  "sent_events": [
+    "PONSUSDT:SHORT:1798570800000:SL_PRICE_TOUCHED"
+  ]
 }
