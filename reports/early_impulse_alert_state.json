@@ -44,6 +44,11 @@
       "candle_close_time": 1798528559999,
       "sent_at": 1798528616,
       "score": 69
+    },
+    "Spot:TKOUSDT:LONG": {
+      "candle_close_time": 1798529159999,
+      "sent_at": 1798529222,
+      "score": 60
     }
   }
 }
