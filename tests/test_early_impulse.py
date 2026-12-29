@@ -103,6 +103,57 @@ class EarlyImpulseTests(unittest.TestCase):
         )
         self.assertEqual(len({x["symbol"] for x in first + second}), 500)
 
+    def test_okx_positioning_parses_oi_and_normalizes_funding(self):
+        now_ms = int(time.time() * 1000)
+        oi_payload = {
+            "code": "0",
+            "data": [
+                [str(now_ms), "101", "1", "1010"],
+                [str(now_ms - 300_000), "100", "1", "1000"],
+            ],
+        }
+        funding_payload = {
+            "code": "0",
+            "data": [{
+                "fundingRate": "0.0001",
+                "fundingTime": str(now_ms - 60_000),
+                "nextFundingTime": str(now_ms + 3 * 60 * 60_000),
+                "ts": str(now_ms),
+            }],
+        }
+        with patch.object(early_impulse.OKX_LIMITER, "wait"), patch.object(
+            early_impulse, "_request_json", side_effect=[oi_payload, funding_payload]
+        ):
+            result = early_impulse._okx_positioning("BTCUSDT")
+        self.assertAlmostEqual(result["oi_change_5m_pct"], 1.0)
+        self.assertAlmostEqual(result["funding_rate_pct"], 0.01)
+        self.assertAlmostEqual(result["funding_rate_8h_pct"], 0.02)
+
+    def test_bitget_positioning_parses_oi_and_normalizes_funding(self):
+        now_ms = int(time.time() * 1000)
+        oi_payload = {
+            "code": "00000",
+            "data": {
+                "ts": str(now_ms),
+                "list": [
+                    {"timestamp": str(now_ms), "openInterestValue": "1010"},
+                    {"timestamp": str(now_ms - 300_000), "openInterestValue": "1000"},
+                ],
+            },
+        }
+        funding_payload = {
+            "code": "00000",
+            "requestTime": now_ms,
+            "data": [{"fundingRate": "-0.0002", "fundingRateInterval": "4"}],
+        }
+        with patch.object(early_impulse.BITGET_LIMITER, "wait"), patch.object(
+            early_impulse, "_request_json", side_effect=[oi_payload, funding_payload]
+        ):
+            result = early_impulse._bitget_positioning("BTCUSDT")
+        self.assertAlmostEqual(result["oi_change_5m_pct"], 1.0)
+        self.assertAlmostEqual(result["funding_rate_pct"], -0.02)
+        self.assertAlmostEqual(result["funding_rate_8h_pct"], -0.04)
+
     def test_oi_and_funding_context_is_added_without_changing_watch_score(self):
         item = {
             "symbol": "BTCUSDT",
