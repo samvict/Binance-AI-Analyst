@@ -323,7 +323,7 @@ def build_reply(command, report, journal, args=None):
         lines.append(f"Статус: {safe(item.get('status', 'даних немає'))}")
         if item.get("status") not in ("available", "cached", "partial"):
             lines.append("Джерело тимчасово недоступне; основні сигнали не змінюються.")
-            return "\\n".join(lines)
+            return "\n".join(lines)
         lines.append(
             f"Heatmap: {'свіжий' if item.get('heatmap_fresh') else 'застарілий/немає'} · "
             f"Funding: {'свіжий' if item.get('funding_fresh') else 'застарілий/немає'} · "
@@ -371,7 +371,7 @@ def build_reply(command, report, journal, args=None):
         if item.get("errors"):
             lines.append("Частина даних недоступна: " + safe("; ".join(item["errors"][:3])))
         lines.append("Source: Marketlight (marketlight.ai), CC BY 4.0. Це контекст, не торговий сигнал.")
-        return "\\n".join(lines)
+        return "\n".join(lines)
     if command == "/status":
         generated = report.get("generated_at", "невідомо")
         lines = [f"🕒 Останній звіт: {safe(generated)}"]
