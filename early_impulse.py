@@ -282,6 +282,7 @@ def _enrich_futures_positioning(items):
                 data["oi_change_5m_pct"] = None
             if funding_age is not None and funding_age > 600:
                 data["funding_rate_pct"] = None
+                data["funding_rate_8h_pct"] = None
             fresh_feeds[provider] = data
         item["positioning"] = fresh_feeds
 
