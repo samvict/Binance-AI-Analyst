@@ -213,6 +213,45 @@ for horizon in ("1h", "4h", "12h", "24h"):
     )
 performance_lines.append("Лише підтверджені сигнали; оцінка може затримуватися до публікації архівних свічок Binance.")
 
+marketlight = report.get("marketlight", {})
+marketlight_lines = ["🌐 <b>Marketlight · агрегований деривативний контекст</b>"]
+if marketlight.get("status") in ("available", "cached", "partial"):
+    marketlight_lines.append(
+        f"Статус: {safe(marketlight.get('status'))} · активів: "
+        f"{marketlight.get('market', {}).get('assets_count', 0)} · "
+        f"heatmap: {'свіжий' if marketlight.get('heatmap_fresh') else 'застарілий/немає'} · "
+        f"Funding: {'свіжий' if marketlight.get('funding_fresh') else 'застарілий/немає'}"
+    )
+    funding = marketlight.get("funding", {})
+    if funding.get("oi_weighted_8h_pct") is not None:
+        marketlight_lines.append(
+            f"Funding ринку, OI-weighted 8h: {funding['oi_weighted_8h_pct']:+.4f}% · "
+            f"OI сукупно: {funding.get('oi_usd', 0):,.0f} USD · "
+            f"позитивний/негативний: {funding.get('positive_coins', '—')}/"
+            f"{funding.get('negative_coins', '—')} монет"
+        )
+    liq = marketlight.get("liquidations", {})
+    if liq.get("long_usd") is not None and liq.get("short_usd") is not None:
+        marketlight_lines.append(
+            f"Ліквідації 24h (усі агреговані біржі): LONG {liq['long_usd']:,.0f} USD · "
+            f"SHORT {liq['short_usd']:,.0f} USD"
+        )
+    fg = marketlight.get("fear_greed", {})
+    if fg.get("value") is not None:
+        marketlight_lines.append(
+            f"Fear & Greed: {fg['value']:.1f}/100 ({safe(fg.get('label', '—'))})"
+        )
+    leaders = liq.get("by_symbol", [])[:3]
+    if leaders:
+        marketlight_lines.append("Найбільші ліквідації: " + " · ".join(
+            f"{safe(x['symbol'])} {x.get('total_usd', 0):,.0f} USD" for x in leaders
+        ))
+    if marketlight.get("errors"):
+        marketlight_lines.append("Частина джерел недоступна: " + safe("; ".join(marketlight["errors"][:2])))
+else:
+    marketlight_lines.append("Джерело тимчасово недоступне; основні сигнали не змінюються.")
+marketlight_lines.append("Джерело: Marketlight, агреговані дані CC BY 4.0; цей блок не впливає на LONG/SHORT.")
+
 onchain = report.get("onchain_ethereum", {})
 onchain_lines = ["⛓ <b>Ethereum On-chain Radar · Etherscan</b>"]
 onchain_status = onchain.get("status", "not_run")
@@ -245,6 +284,7 @@ message = (
     f"{market_summary(spot)}\n\n"
     f"{market_summary(futures)}\n\n"
     + "\n".join(onchain_lines) + "\n\n"
+    + "\n".join(marketlight_lines) + "\n\n"
     + "🛰 <b>Доступність свіжих 1m-даних радара</b>\n"
     + "\n".join(
         f"• <b>{safe(name)}</b>: {safe(item.get('status', 'невідомо'))}; джерело: {safe(item.get('data_source', 'не визначено'))}; "
