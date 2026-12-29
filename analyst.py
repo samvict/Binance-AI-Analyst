@@ -1690,7 +1690,12 @@ def main():
         if float(item.get("indicator_age_minutes", 999) or 999) > 65:
             continue
         if setup.get("status") == "WATCH":
-            macd_ema_rows.append({"symbol": item["symbol"], **setup})
+            macd_ema_rows.append({
+                "symbol": item["symbol"],
+                "candle_open_time": item.get("candle_open_time"),
+                "data_source": item.get("kline_data_source", "unknown"),
+                **setup,
+            })
     futures["macd_ema_setups"] = sorted(
         macd_ema_rows, key=lambda x: (x["volume_ratio"], x["direction"] == "LONG"), reverse=True
     )[:15]

@@ -83,3 +83,15 @@ def fetch_alternative_futures_klines(symbols,max_workers=8):
     counts={}
     for source in sources.values(): counts[source]=counts.get(source,0)+1
     return candles,sources,{"requested":len(symbols),"received":len(candles),"provider_counts":counts,"error_samples":dict(list(errors.items())[:5]),"minimum_closed_candles":MIN_CANDLES,"freshness_limit_minutes":MAX_AGE_MS//60_000}
+
+def fetch_futures_klines_for_source(symbol, source=None):
+    """Fetch a fresh 1h series, pinning to a previously selected evaluation venue."""
+    if source:
+        match = next((fetcher for name, fetcher in _PROVIDERS if name == source), None)
+        if match is not None:
+            rows = match(symbol)
+            return rows, source, []
+        # Binance-native/Koinju source is unavailable to this runner; use an explicitly
+        # labeled external proxy once, then pin subsequent evaluations to that venue.
+    sym, rows, chosen, errors = _fetch_one(symbol)
+    return rows, chosen, errors

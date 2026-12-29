@@ -58,6 +58,9 @@ jobs:
           KOINJU_DB_PASSWORD: ${{ secrets.KOINJU_DB_PASSWORD }}
         run: python analyst.py
 
+      - name: Track experimental MACD+EMA outcomes
+        run: python macd_ema_tracker.py
+
       - name: Detect fresh 1m early impulses
         env:
           KOINJU_DB_HOST: ${{ secrets.KOINJU_DB_HOST }}
@@ -118,7 +121,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/latest.json reports/latest.md reports/signal_journal.json reports/scan_state.json
+          git add reports/latest.json reports/latest.md reports/signal_journal.json reports/scan_state.json reports/macd_ema_journal.json
           if [ -f reports/bot_commands_state.json ]; then git add reports/bot_commands_state.json; fi
           if [ -f reports/alert_state.json ]; then git add reports/alert_state.json; fi
           if [ -f reports/lifecycle_alert_state.json ]; then git add reports/lifecycle_alert_state.json; fi
