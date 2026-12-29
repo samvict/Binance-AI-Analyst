@@ -460,21 +460,39 @@ def add_indicators(market, market_type, scan_state):
     koinju_status = None
     if market_type == "USD-M Futures" and selected:
         symbols = [coin["symbol"] for coin in selected]
-        try:
-            from koinju_data import fetch_koinju_futures_klines
-            futures_candles = fetch_koinju_futures_klines(symbols)
+        retry_after_raw = scan_state.get("koinju_retry_after")
+        retry_after = None
+        if retry_after_raw:
+            try:
+                retry_after = datetime.fromisoformat(str(retry_after_raw).replace("Z", "+00:00"))
+            except ValueError:
+                retry_after = None
+        if retry_after and now < retry_after:
             koinju_status = {
                 "source": "Koinju ClickHouse / binance-usdm-future",
-                "requested_symbols": len(symbols),
-                "symbols_with_candles": sum(1 for rows in futures_candles.values() if rows),
-                "status": "available" if any(futures_candles.values()) else "empty",
+                "status": "quota_cooldown",
+                "retry_after": retry_after.isoformat(),
             }
-        except Exception as exc:
-            koinju_status = {
-                "source": "Koinju ClickHouse / binance-usdm-future",
-                "status": "error",
-                "error": f"{type(exc).__name__}: {exc}"[:240],
-            }
+        else:
+            try:
+                from koinju_data import fetch_koinju_futures_klines
+                futures_candles = fetch_koinju_futures_klines(symbols)
+                koinju_status = {
+                    "source": "Koinju ClickHouse / binance-usdm-future",
+                    "requested_symbols": len(symbols),
+                    "symbols_with_candles": sum(1 for rows in futures_candles.values() if rows),
+                    "status": "available" if any(futures_candles.values()) else "empty",
+                }
+            except Exception as exc:
+                error_text = f"{type(exc).__name__}: {exc}"[:240]
+                if "quota" in error_text.lower():
+                    scan_state["koinju_retry_after"] = (now + timedelta(hours=24)).isoformat()
+                koinju_status = {
+                    "source": "Koinju ClickHouse / binance-usdm-future",
+                    "status": "error",
+                    "error": error_text,
+                    "retry_after": scan_state.get("koinju_retry_after"),
+                }
         # Historical Binance Vision archives remain a fail-closed fallback:
         # their old candles are rejected below by the existing 120-minute freshness gate.
         missing = [symbol for symbol in symbols if not futures_candles.get(symbol)]
