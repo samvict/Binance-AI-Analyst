@@ -391,9 +391,9 @@
       "score": 63
     },
     "USD-M Futures:MAGMAUSDT:LONG": {
-      "candle_close_time": 1798544759999,
-      "sent_at": 1798544813,
-      "score": 93
+      "candle_close_time": 1798550459999,
+      "sent_at": 1798550505,
+      "score": 68
     },
     "USD-M Futures:BANUSDT:SHORT": {
       "candle_close_time": 1798549499999,
@@ -826,9 +826,9 @@
       "score": 61
     },
     "USD-M Futures:BANUSDT:LONG": {
-      "candle_close_time": 1798547939999,
-      "sent_at": 1798548010,
-      "score": 92
+      "candle_close_time": 1798550459999,
+      "sent_at": 1798550505,
+      "score": 98
     },
     "USD-M Futures:WCTUSDT:LONG": {
       "candle_close_time": 1798546319999,
@@ -1114,6 +1114,36 @@
       "candle_close_time": 1798550159999,
       "sent_at": 1798550207,
       "score": 82
+    },
+    "USD-M Futures:牛来USDT:LONG": {
+      "candle_close_time": 1798550459999,
+      "sent_at": 1798550505,
+      "score": 98
+    },
+    "USD-M Futures:BILLUSDT:SHORT": {
+      "candle_close_time": 1798550459999,
+      "sent_at": 1798550505,
+      "score": 84
+    },
+    "USD-M Futures:BSPUSDT:SHORT": {
+      "candle_close_time": 1798550459999,
+      "sent_at": 1798550505,
+      "score": 60
+    },
+    "USD-M Futures:CRVUSDT:SHORT": {
+      "candle_close_time": 1798550459999,
+      "sent_at": 1798550505,
+      "score": 60
+    },
+    "USD-M Futures:BYDUSDT:LONG": {
+      "candle_close_time": 1798550459999,
+      "sent_at": 1798550505,
+      "score": 55
+    },
+    "USD-M Futures:BICOUSDT:SHORT": {
+      "candle_close_time": 1798550459999,
+      "sent_at": 1798550505,
+      "score": 54
     }
   }
 }
