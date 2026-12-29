@@ -16,9 +16,9 @@
       "score": 65
     },
     "Spot:BANANAUSDT:LONG": {
-      "candle_close_time": 1798527299999,
-      "sent_at": 1798527358,
-      "score": 60
+      "candle_close_time": 1798555859999,
+      "sent_at": 1798555927,
+      "score": 77
     },
     "Spot:SAHARAUSDT:LONG": {
       "candle_close_time": 1798538099999,
@@ -26,9 +26,9 @@
       "score": 85
     },
     "Spot:BANKUSDT:LONG": {
-      "candle_close_time": 1798527659999,
-      "sent_at": 1798527676,
-      "score": 85
+      "candle_close_time": 1798555859999,
+      "sent_at": 1798555927,
+      "score": 77
     },
     "Spot:FRAXUSDT:LONG": {
       "candle_close_time": 1798550159999,
@@ -101,9 +101,9 @@
       "score": 55
     },
     "USD-M Futures:HOMEUSDT:SHORT": {
-      "candle_close_time": 1798554239999,
-      "sent_at": 1798554320,
-      "score": 63
+      "candle_close_time": 1798555859999,
+      "sent_at": 1798555927,
+      "score": 83
     },
     "USD-M Futures:ZHIPUUSDT:LONG": {
       "candle_close_time": 1798532759999,
@@ -281,9 +281,9 @@
       "score": 68
     },
     "USD-M Futures:FRAXUSDT:SHORT": {
-      "candle_close_time": 1798554239999,
-      "sent_at": 1798554320,
-      "score": 63
+      "candle_close_time": 1798555859999,
+      "sent_at": 1798555927,
+      "score": 69
     },
     "Spot:BELUSDT:SHORT": {
       "candle_close_time": 1798538099999,
@@ -306,9 +306,9 @@
       "score": 76
     },
     "USD-M Futures:BANANAUSDT:LONG": {
-      "candle_close_time": 1798546319999,
-      "sent_at": 1798546381,
-      "score": 63
+      "candle_close_time": 1798555859999,
+      "sent_at": 1798555927,
+      "score": 82
     },
     "USD-M Futures:BARDUSDT:SHORT": {
       "candle_close_time": 1798538399999,
@@ -876,9 +876,9 @@
       "score": 64
     },
     "USD-M Futures:FIGHTUSDT:SHORT": {
-      "candle_close_time": 1798549199999,
-      "sent_at": 1798549261,
-      "score": 68
+      "candle_close_time": 1798555859999,
+      "sent_at": 1798555927,
+      "score": 82
     },
     "USD-M Futures:GPROUSDT:LONG": {
       "candle_close_time": 1798550159999,
@@ -1031,9 +1031,9 @@
       "score": 81
     },
     "Spot:FRAXUSDT:SHORT": {
-      "candle_close_time": 1798548899999,
-      "sent_at": 1798548958,
-      "score": 55
+      "candle_close_time": 1798555859999,
+      "sent_at": 1798555927,
+      "score": 70
     },
     "USD-M Futures:GRASSUSDT:LONG": {
       "candle_close_time": 1798549199999,
@@ -1454,6 +1454,11 @@
       "candle_close_time": 1798555559999,
       "sent_at": 1798555584,
       "score": 56
+    },
+    "USD-M Futures:MEITUANUSDT:SHORT": {
+      "candle_close_time": 1798555859999,
+      "sent_at": 1798555927,
+      "score": 76
     }
   }
 }
