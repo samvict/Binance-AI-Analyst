@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "analyst.py"
+      - "early_impulse.py"
       - "volume_profile.py"
       - "candle_delta.py"
       - "order_flow.py"
@@ -36,3 +37,5 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_candle_delta.py' -v
       - name: Run sampled Footprint tests
         run: python -m unittest discover -s tests -p 'test_footprint.py' -v
+      - name: Run early-impulse radar tests
+        run: python -m unittest discover -s tests -p 'test_early_impulse.py' -v
