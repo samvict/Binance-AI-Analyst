@@ -666,9 +666,9 @@
       "score": 55
     },
     "USD-M Futures:CLUSDT:SHORT": {
-      "candle_close_time": 1798543799999,
-      "sent_at": 1798543860,
-      "score": 68
+      "candle_close_time": 1798564679999,
+      "sent_at": 1798564737,
+      "score": 82
     },
     "USD-M Futures:CRMLUSDT:LONG": {
       "candle_close_time": 1798556159999,
@@ -676,9 +676,9 @@
       "score": 66
     },
     "USD-M Futures:BZUSDT:SHORT": {
-      "candle_close_time": 1798543799999,
-      "sent_at": 1798543860,
-      "score": 62
+      "candle_close_time": 1798564679999,
+      "sent_at": 1798564737,
+      "score": 74
     },
     "USD-M Futures:DOODUSDT:LONG": {
       "candle_close_time": 1798544759999,
@@ -1606,9 +1606,9 @@
       "score": 62
     },
     "USD-M Futures:ASTSUSDT:LONG": {
-      "candle_close_time": 1798558379999,
-      "sent_at": 1798558434,
-      "score": 62
+      "candle_close_time": 1798564679999,
+      "sent_at": 1798564737,
+      "score": 73
     },
     "Spot:PREDICTUSDT:SHORT": {
       "candle_close_time": 1798558379999,
@@ -1686,9 +1686,9 @@
       "score": 76
     },
     "USD-M Futures:CETUSUSDT:LONG": {
-      "candle_close_time": 1798564079999,
-      "sent_at": 1798564125,
-      "score": 76
+      "candle_close_time": 1798564679999,
+      "sent_at": 1798564737,
+      "score": 89
     },
     "Spot:KSTRBUSDT:LONG": {
       "candle_close_time": 1798560299999,
@@ -1899,6 +1899,26 @@
       "candle_close_time": 1798564379999,
       "sent_at": 1798564451,
       "score": 60
+    },
+    "USD-M Futures:AZTECUSDT:LONG": {
+      "candle_close_time": 1798564679999,
+      "sent_at": 1798564737,
+      "score": 80
+    },
+    "USD-M Futures:ETHUSDT:LONG": {
+      "candle_close_time": 1798564679999,
+      "sent_at": 1798564737,
+      "score": 80
+    },
+    "USD-M Futures:BTCUSDT:LONG": {
+      "candle_close_time": 1798564679999,
+      "sent_at": 1798564737,
+      "score": 79
+    },
+    "USD-M Futures:DOGEUSDT:LONG": {
+      "candle_close_time": 1798564679999,
+      "sent_at": 1798564737,
+      "score": 73
     }
   }
 }
