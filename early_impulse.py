@@ -155,7 +155,7 @@ def _okx_positioning(symbol):
             result["oi_change_5m_pct"] = round(
                 (oi_rows[-1][1] / oi_rows[-2][1] - 1) * 100, 4
             )
-            result["oi_age_seconds"] = round((now_ms - oi_rows[-1][0]) / 1000, 1)
+            result["oi_age_seconds"] = round(max(0.0, (now_ms - oi_rows[-1][0]) / 1000), 1)
         elif oi_rows:
             result["oi_age_seconds"] = round((now_ms - oi_rows[-1][0]) / 1000, 1)
     except Exception as exc:
@@ -184,7 +184,7 @@ def _okx_positioning(symbol):
         result["funding_interval_hours"] = round(interval_hours, 2)
         result["funding_rate_8h_pct"] = round(funding_rate_pct * 8 / interval_hours, 5)
         result["funding_age_seconds"] = (
-            round((now_ms - funding_timestamp) / 1000, 1) if funding_timestamp else None
+            round(max(0.0, (now_ms - funding_timestamp) / 1000), 1) if funding_timestamp else None
         )
     except Exception as exc:
         result["funding_error"] = f"{type(exc).__name__}: {str(exc)[:100]}"
@@ -217,7 +217,7 @@ def _bitget_positioning(symbol):
             result["oi_change_5m_pct"] = round(
                 (parsed[-1][1] / parsed[-2][1] - 1) * 100, 4
             )
-            result["oi_age_seconds"] = round((now_ms - parsed[-1][0]) / 1000, 1)
+            result["oi_age_seconds"] = round(max(0.0, (now_ms - parsed[-1][0]) / 1000), 1)
         elif parsed:
             result["oi_age_seconds"] = round((now_ms - parsed[-1][0]) / 1000, 1)
     except Exception as exc:
@@ -355,6 +355,7 @@ def _candidate_symbols(market, limit, state):
             )
 
     rows = list(by_symbol.values())
+    state.setdefault("universe_sizes", {})[market_name] = len(rows)
     rows.sort(key=lambda x: (
         float(x.get("quote_volume_usdt", 0) or 0),
         abs(float(x.get("change_pct", 0) or 0)),
@@ -594,6 +595,7 @@ def main():
         result["markets"][name] = {
             "status": "available" if fresh_count else ("stale" if symbols_with_data else "unavailable"),
             "universe_candidates": len(candidates),
+            "universe_total": int(state.get("universe_sizes", {}).get(name, len(candidates))),
             "symbols_with_1m_data": symbols_with_data,
             "fresh_symbols": fresh_count,
             "signals_count": len(impulses),
