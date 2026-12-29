@@ -1890,9 +1890,19 @@ def main():
             else:
                 lines.append("- No fresh qualifying crossover candidates in this scan.")
             lines += [
-                "- Effectiveness: **not yet measurable** — outcome tracking needs a sufficient number of resolved setups.",
                 "- Candidates are WATCH observations, not confirmed trade signals.",
             ]
+            outcome = market.get("macd_ema_outcomes", {})
+            if outcome.get("status") == "available":
+                lines += [
+                    "",
+                    "### MACD+EMA outcome journal",
+                    f"- Setups: **{outcome.get('total_setups', 0)}**; open: **{outcome.get('open', 0)}**; resolved: **{outcome.get('resolved', 0)}**.",
+                    f"- Win rate: **{outcome.get('win_rate_pct') if outcome.get('win_rate_pct') is not None else 'not enough resolved trades'}**; total: **{outcome.get('total_r', 0)}R**; average: **{outcome.get('average_r') if outcome.get('average_r') is not None else '—'}R**.",
+                    f"- Accounting: {outcome.get('position_model')}; same-candle conflict: {outcome.get('same_candle_policy')}; timeout: {outcome.get('timeout_hours')}h.",
+                ]
+            elif outcome.get("error"):
+                lines.append(f"- Outcome journal unavailable: {outcome['error']}")
         lines += [""]
     lines += ["---", report["note"], ""]
     Path("reports/latest.md").write_text("\n".join(lines), encoding="utf-8")
