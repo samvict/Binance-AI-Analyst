@@ -477,6 +477,41 @@ def _candidate_symbols(market, limit, state):
     return priority + selected
 
 
+def _forecast_levels(rows, direction, entry):
+    """Indicative WATCH levels from recent 1m ATR and local structure."""
+    if len(rows) < 16 or entry <= 0:
+        return None
+    recent = rows[-15:]
+    true_ranges = []
+    previous_close = rows[-16]["close"]
+    for candle in recent:
+        true_ranges.append(max(candle["high"] - candle["low"],
+                               abs(candle["high"] - previous_close),
+                               abs(candle["low"] - previous_close)))
+        previous_close = candle["close"]
+    atr = sum(true_ranges) / len(true_ranges)
+    if atr <= 0:
+        return None
+    swing_high = max(x["high"] for x in recent[:-1])
+    swing_low = min(x["low"] for x in recent[:-1])
+    if direction == "LONG":
+        stop = min(swing_low - 0.1 * atr, entry - 1.2 * atr)
+        risk = entry - stop
+        if risk <= 0 or risk > 3 * atr:
+            return None
+        tp1, tp2 = entry + 1.5 * risk, entry + 2.5 * risk
+    else:
+        stop = max(swing_high + 0.1 * atr, entry + 1.2 * atr)
+        risk = stop - entry
+        if risk <= 0 or risk > 3 * atr:
+            return None
+        tp1, tp2 = entry - 1.5 * risk, entry - 2.5 * risk
+    return {"entry": round(entry, 10), "stop_loss": round(stop, 10),
+            "take_profit_1": round(tp1, 10), "take_profit_2": round(tp2, 10),
+            "risk_pct": round(risk / entry * 100, 3),
+            "method": "1m ATR(15) + local 15m structure; TP 1.5R / 2.5R"}
+
+
 def _score_symbol(symbol, rows, market_name, quote_volume=0):
     if len(rows) < MIN_CANDLES:
         return None
@@ -556,8 +591,10 @@ def _score_symbol(symbol, rows, market_name, quote_volume=0):
     else:
         status = "EARLY_WATCH"
         label = "РАННЄ СПОСТЕРЕЖЕННЯ"
+    forecast = _forecast_levels(rows, direction, close)
     return {
         "symbol": symbol, "market": market_name, "direction": direction,
+        "forecast_levels": forecast,
         "score": min(100, score), "status": status, "label": label,
         "price": round(close, 10), "move_3m_pct": round(move_3m, 4),
         "move_5m_pct": round(move_5m, 4), "volume_ratio_1m": round(volume_ratio, 2),
