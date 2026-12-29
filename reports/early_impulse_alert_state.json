@@ -706,9 +706,9 @@
       "score": 85
     },
     "USD-M Futures:PENGUUSDT:SHORT": {
-      "candle_close_time": 1798549859999,
-      "sent_at": 1798549902,
-      "score": 58
+      "candle_close_time": 1798567859999,
+      "sent_at": 1798567901,
+      "score": 93
     },
     "USD-M Futures:CTUSDT:LONG": {
       "candle_close_time": 1798558079999,
@@ -876,9 +876,9 @@
       "score": 64
     },
     "USD-M Futures:FIGHTUSDT:SHORT": {
-      "candle_close_time": 1798565939999,
-      "sent_at": 1798566021,
-      "score": 80
+      "candle_close_time": 1798567859999,
+      "sent_at": 1798567901,
+      "score": 78
     },
     "USD-M Futures:GPROUSDT:LONG": {
       "candle_close_time": 1798565999999,
@@ -1936,9 +1936,9 @@
       "score": 70
     },
     "USD-M Futures:MUUUSDT:SHORT": {
-      "candle_close_time": 1798565339999,
-      "sent_at": 1798565403,
-      "score": 80
+      "candle_close_time": 1798567859999,
+      "sent_at": 1798567901,
+      "score": 62
     },
     "Spot:SOXSBUSDT:LONG": {
       "candle_close_time": 1798565339999,
@@ -2009,6 +2009,11 @@
       "candle_close_time": 1798567499999,
       "sent_at": 1798567573,
       "score": 62
+    },
+    "USD-M Futures:PUMPUSDT:LONG": {
+      "candle_close_time": 1798567859999,
+      "sent_at": 1798567901,
+      "score": 64
     }
   }
 }
