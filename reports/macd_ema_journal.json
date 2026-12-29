@@ -22,7 +22,7 @@
       },
       "created_at": "2026-12-29T14:08:51.382927+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T15:28:00.566249+00:00"
+      "last_evaluated_at": "2026-12-29T15:33:13.360802+00:00"
     },
     {
       "id": "GUSDT:SHORT:1798549200000",
@@ -45,7 +45,7 @@
       },
       "created_at": "2026-12-29T14:19:35.165256+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T15:28:00.969531+00:00"
+      "last_evaluated_at": "2026-12-29T15:33:13.997643+00:00"
     },
     {
       "id": "DOODUSDT:LONG:1798549200000",
@@ -68,7 +68,7 @@
       },
       "created_at": "2026-12-29T14:24:42.467377+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T15:28:01.171110+00:00"
+      "last_evaluated_at": "2026-12-29T15:33:14.208579+00:00"
     },
     {
       "id": "CAPUSDT:LONG:1798549200000",
@@ -91,7 +91,7 @@
       },
       "created_at": "2026-12-29T14:40:46.854401+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-29T15:28:01.355985+00:00"
+      "last_evaluated_at": "2026-12-29T15:33:14.418425+00:00"
     },
     {
       "id": "MPUSDT:LONG:1798552800000",
@@ -143,7 +143,7 @@
     "total_r": 0.0,
     "outcome_model": "50% at TP1=1.5R, 50% at TP2=2.5R; SL before TP1=-1R; TP1 then SL=+0.25R; stop-first for same-candle ambiguity; 72h timeout mark-to-market."
   },
-  "updated_at": "2026-12-29T15:28:01.786322+00:00",
+  "updated_at": "2026-12-29T15:33:14.851636+00:00",
   "setups": [
     {
       "setup_id": "GUSDT:1798549200000:SHORT",
