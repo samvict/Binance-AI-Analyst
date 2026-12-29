@@ -18,6 +18,7 @@ from smart_money import analyze_smart_money
 from volume_profile import analyze_volume_profile
 from candle_delta import analyze_candle_delta
 from long_short_ratio import add_long_short_ratios
+from macd_ema_strategy import analyze_macd_ema
 
 TIMEOUT = 20
 TOP_N = 8
@@ -534,6 +535,7 @@ def add_indicators(market, market_type, scan_state):
                 "volume_profile": analyze_volume_profile(candles),
                 "candle_delta": analyze_candle_delta(candles),
                 "strategy_analysis": analyze_methods(candles, price),
+                "macd_ema_setup": analyze_macd_ema(candles),
             }
             cache[symbol] = {"updated_at": now.isoformat(), "data": record}
         except urllib.error.HTTPError as exc:
@@ -1651,6 +1653,17 @@ def main():
     except (FileNotFoundError, json.JSONDecodeError):
         journal = {"signals": []}
     build_entry_setups(futures, journal)
+    macd_ema_rows = []
+    for item in futures.get("technical_indicators", []):
+        setup = item.get("macd_ema_setup", {})
+        if setup.get("status") == "WATCH":
+            macd_ema_rows.append({"symbol": item["symbol"], **setup})
+    futures["macd_ema_setups"] = sorted(
+        macd_ema_rows, key=lambda x: (x["volume_ratio"], x["direction"] == "LONG"), reverse=True
+    )[:15]
+    futures["macd_ema_setups_note"] = (
+        "Експериментальна стратегія; лише закриті 1h свічки, не впливає на основні LONG/SHORT-фільтри."
+    )
     # Persist rotation cursors and the two-hour indicator cache for the next run.
     scan_state_path.write_text(
         json.dumps(scan_state, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
