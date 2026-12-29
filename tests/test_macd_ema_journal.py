@@ -16,6 +16,7 @@ def candle(open_time, high, low, close):
     return {
         "symbol": "BTCUSDT", "candle_open_time": open_time,
         "candle_close_time": open_time + 3_599_999,
+        "kline_data_source": "test",
         "last_candle": {"high": high, "low": low, "close": close},
     }
 
