@@ -67,9 +67,11 @@ def main():
     sent_now = 0
     for score, key, item in candidates[:8]:
         direction = "🟢 LONG WATCH" if item["direction"] == "LONG" else "🔴 SHORT WATCH"
+        source_label = "Binance Spot" if item["market"] == "Spot" else "Bybit linear — проксі для Binance USD-M"
         tags = "\n".join("• " + html.escape(x) for x in item.get("tags", [])[:5])
         message = (
             f"⚡ <b>РАННІЙ ІМПУЛЬС — {html.escape(item['symbol'])}</b>\n"
+            f"Джерело: {html.escape(source_label)}\n"
             f"{direction} · <b>{html.escape(item['label'])}</b>\n"
             f"Оцінка: <b>{score}/100</b>\n"
             f"Ціна: <b>{item['price']}</b>\n"
