@@ -486,9 +486,9 @@
       "score": 87
     },
     "USD-M Futures:BTCUSDT:SHORT": {
-      "candle_close_time": 1798583699999,
-      "sent_at": 1798583734,
-      "score": 62
+      "candle_close_time": 1798586519999,
+      "sent_at": 1798586595,
+      "score": 68
     },
     "USD-M Futures:CCUSDT:LONG": {
       "candle_close_time": 1798540319999,
@@ -531,9 +531,9 @@
       "score": 55
     },
     "USD-M Futures:ETHUSDT:SHORT": {
-      "candle_close_time": 1798560599999,
-      "sent_at": 1798560658,
-      "score": 66
+      "candle_close_time": 1798586519999,
+      "sent_at": 1798586595,
+      "score": 63
     },
     "Spot:REQUSDT:LONG": {
       "candle_close_time": 1798540619999,
@@ -2764,6 +2764,11 @@
       "candle_close_time": 1798585619999,
       "sent_at": 1798585664,
       "score": 62
+    },
+    "Spot:BTCUSDT:SHORT": {
+      "candle_close_time": 1798586519999,
+      "sent_at": 1798586595,
+      "score": 69
     }
   }
 }
