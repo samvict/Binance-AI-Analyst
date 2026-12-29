@@ -171,9 +171,18 @@ def _okx_positioning(symbol):
             raise RuntimeError(f"OKX funding code={funding_payload.get('code')}")
         funding_row = funding_payload["data"][0]
         funding_timestamp = int(funding_row.get("ts") or funding_row.get("fundingTime") or 0)
-        result["funding_rate_pct"] = round(float(
+        funding_rate_pct = float(
             funding_row.get("fundingRate") or funding_row.get("settFundingRate") or 0
-        ) * 100, 5)
+        ) * 100
+        funding_time = int(funding_row.get("fundingTime") or 0)
+        next_funding_time = int(funding_row.get("nextFundingTime") or 0)
+        interval_hours = (
+            (next_funding_time - funding_time) / 3_600_000
+            if next_funding_time > funding_time else 8.0
+        )
+        result["funding_rate_pct"] = round(funding_rate_pct, 5)
+        result["funding_interval_hours"] = round(interval_hours, 2)
+        result["funding_rate_8h_pct"] = round(funding_rate_pct * 8 / interval_hours, 5)
         result["funding_age_seconds"] = (
             round((now_ms - funding_timestamp) / 1000, 1) if funding_timestamp else None
         )
@@ -226,9 +235,13 @@ def _bitget_positioning(symbol):
             raise RuntimeError(f"Bitget funding code={funding_payload.get('code')}")
         funding_row = funding_payload["data"][0]
         funding_timestamp = int(funding_payload.get("requestTime") or 0)
-        result["funding_rate_pct"] = round(
-            float(funding_row.get("fundingRate") or 0) * 100, 5
-        )
+        funding_rate_pct = float(funding_row.get("fundingRate") or 0) * 100
+        interval_hours = float(funding_row.get("fundingRateInterval") or 8)
+        if interval_hours <= 0:
+            interval_hours = 8.0
+        result["funding_rate_pct"] = round(funding_rate_pct, 5)
+        result["funding_interval_hours"] = round(interval_hours, 2)
+        result["funding_rate_8h_pct"] = round(funding_rate_pct * 8 / interval_hours, 5)
         result["funding_age_seconds"] = (
             round((now_ms - funding_timestamp) / 1000, 1) if funding_timestamp else None
         )
@@ -277,8 +290,8 @@ def _enrich_futures_positioning(items):
             if data.get("oi_change_5m_pct") is not None
         ]
         funding_values = [
-            data["funding_rate_pct"] for data in fresh_feeds.values()
-            if data.get("funding_rate_pct") is not None
+            data["funding_rate_8h_pct"] for data in fresh_feeds.values()
+            if data.get("funding_rate_8h_pct") is not None
         ]
         if len(oi_values) >= 2:
             if all(value >= 0.2 for value in oi_values):
@@ -292,7 +305,7 @@ def _enrich_futures_positioning(items):
 
         if len(funding_values) >= 2:
             funding_avg = sum(funding_values) / len(funding_values)
-            item["funding_rate_avg_pct"] = round(funding_avg, 5)
+            item["funding_rate_8h_avg_pct"] = round(funding_avg, 5)
             if max(funding_values) - min(funding_values) >= 0.03:
                 item["tags"].append("Funding помітно розходиться між біржами")
             if item["direction"] == "LONG" and funding_avg >= 0.05:
