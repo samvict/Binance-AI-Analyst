@@ -3,6 +3,7 @@
 import json
 import math
 import time
+import threading
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -14,9 +15,30 @@ REPORT = Path("reports/latest.json")
 STATE = Path("reports/early_impulse_scan_state.json")
 TIMEOUT = 12
 SPOT_LIMIT = 30
-FUTURES_LIMIT = 60
+FUTURES_LIMIT = 300
 MIN_CANDLES = 22
 MAX_CANDLE_AGE_SECONDS = 150
+FUTURES_PRIORITY_REPEAT = 40
+
+
+class _RateLimiter:
+    """Simple per-provider pacing to stay below public REST limits."""
+    def __init__(self, interval_seconds=0.055):
+        self.interval = interval_seconds
+        self.lock = threading.Lock()
+        self.next_allowed = 0.0
+
+    def wait(self):
+        with self.lock:
+            now = time.monotonic()
+            delay = max(0.0, self.next_allowed - now)
+            self.next_allowed = max(now, self.next_allowed) + self.interval
+        if delay:
+            time.sleep(delay)
+
+
+OKX_LIMITER = _RateLimiter()
+BITGET_LIMITER = _RateLimiter()
 
 
 def _spot_klines(symbol):
@@ -57,6 +79,7 @@ def _okx_klines(symbol):
     base = symbol[:-4] if symbol.endswith("USDT") else symbol
     inst_id = f"{base}-USDT-SWAP"
     query = urllib.parse.urlencode({"instId": inst_id, "bar": "1m", "limit": 30})
+    OKX_LIMITER.wait()
     payload = _request_json("https://www.okx.com/api/v5/market/candles?" + query)
     if payload.get("code") != "0":
         raise RuntimeError(f"OKX code={payload.get('code')}")
@@ -85,6 +108,7 @@ def _bitget_klines(symbol):
         "category": "USDT-FUTURES", "symbol": symbol,
         "interval": "1m", "type": "market", "limit": 30,
     })
+    BITGET_LIMITER.wait()
     payload = _request_json("https://api.bitget.com/api/v3/market/candles?" + query)
     if payload.get("code") != "00000":
         raise RuntimeError(f"Bitget code={payload.get('code')}")
@@ -151,10 +175,21 @@ def _candidate_symbols(market, limit, state):
         return []
     cursors = state.setdefault("cursors", {})
     market_name = market.get("market", "")
-    cursor = int(cursors.get(market_name, 0)) % len(rows)
-    selected = (rows + rows)[cursor:cursor + min(limit, len(rows))]
-    cursors[market_name] = (cursor + len(selected)) % len(rows)
-    return selected
+    # Revisit the highest-priority Futures contracts every cycle, while
+    # rotating through the rest of the full 930+ contract universe.
+    repeat_count = min(
+        FUTURES_PRIORITY_REPEAT if market_name == "USD-M Futures" else 10,
+        len(rows), limit,
+    )
+    priority = rows[:repeat_count]
+    rotating = rows[repeat_count:]
+    rotation_limit = min(max(0, limit - repeat_count), len(rotating))
+    if not rotating or rotation_limit <= 0:
+        return priority
+    cursor = int(cursors.get(market_name, 0)) % len(rotating)
+    selected = (rotating + rotating)[cursor:cursor + rotation_limit]
+    cursors[market_name] = (cursor + len(selected)) % len(rotating)
+    return priority + selected
 
 
 def _score_symbol(symbol, rows, market_name, quote_volume=0):
@@ -283,7 +318,7 @@ def main():
             # Use two independent USDT-perpetual venues as clearly labelled
             # cross-exchange WATCH feeds; never call them Binance-native data.
             candles_by_symbol = {}
-            with ThreadPoolExecutor(max_workers=16) as pool:
+            with ThreadPoolExecutor(max_workers=24) as pool:
                 jobs = {}
                 for item in candidates:
                     symbol = item["symbol"]
@@ -366,11 +401,13 @@ def main():
             )
             data_source = "OKX USDT-SWAP + Bitget USDT-FUTURES (cross-exchange WATCH only)"
         result["markets"][name] = {
-            "status": "available" if symbols_with_data else "unavailable",
+            "status": "available" if fresh_count else ("stale" if symbols_with_data else "unavailable"),
             "universe_candidates": len(candidates),
             "symbols_with_1m_data": symbols_with_data,
             "fresh_symbols": fresh_count,
             "signals_count": len(impulses),
+            "cross_confirmed_count": sum(1 for item in impulses if item.get("source_count", 1) >= 2),
+            "single_source_watch_count": sum(1 for item in impulses if item.get("source_count", 1) == 1),
             "data_source": data_source,
             "source_coverage": {
                 "OKX": sum(1 for feeds in candles_by_symbol.values() if "OKX" in feeds),
