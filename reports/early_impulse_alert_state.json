@@ -1,0 +1,14 @@
+{
+  "sent": {
+    "Spot:ZRXUSDT:LONG": {
+      "candle_close_time": 1798526999999,
+      "sent_at": 1798527046,
+      "score": 90
+    },
+    "Spot:AEVOUSDT:SHORT": {
+      "candle_close_time": 1798526999999,
+      "sent_at": 1798527046,
+      "score": 77
+    }
+  }
+}
