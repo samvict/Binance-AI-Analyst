@@ -36,9 +36,9 @@
       "score": 85
     },
     "Spot:FFUSDT:SHORT": {
-      "candle_close_time": 1798527959999,
-      "sent_at": 1798527989,
-      "score": 55
+      "candle_close_time": 1798656119999,
+      "sent_at": 1798656167,
+      "score": 85
     },
     "Spot:XLMUSDT:SHORT": {
       "candle_close_time": 1798528559999,
@@ -2946,9 +2946,9 @@
       "score": 62
     },
     "USD-M Futures:SYRUPUSDT:LONG": {
-      "candle_close_time": 1798593539999,
-      "sent_at": 1798593558,
-      "score": 76
+      "candle_close_time": 1798656119999,
+      "sent_at": 1798656167,
+      "score": 90
     },
     "USD-M Futures:WLDUSDT:LONG": {
       "candle_close_time": 1798618979999,
