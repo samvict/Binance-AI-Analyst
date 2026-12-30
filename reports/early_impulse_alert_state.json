@@ -111,9 +111,9 @@
       "score": 96
     },
     "USD-M Futures:PIEVERSEUSDT:LONG": {
-      "candle_close_time": 1798603259999,
-      "sent_at": 1798603324,
-      "score": 80
+      "candle_close_time": 1798605479999,
+      "sent_at": 1798605526,
+      "score": 63
     },
     "Spot:BARUSDT:SHORT": {
       "candle_close_time": 1798532999999,
@@ -256,9 +256,9 @@
       "score": 98
     },
     "USD-M Futures:OUSDT:LONG": {
-      "candle_close_time": 1798597919999,
-      "sent_at": 1798597945,
-      "score": 52
+      "candle_close_time": 1798605479999,
+      "sent_at": 1798605526,
+      "score": 63
     },
     "Spot:BANKUSDT:SHORT": {
       "candle_close_time": 1798565939999,
@@ -646,9 +646,9 @@
       "score": 76
     },
     "USD-M Futures:ZROUSDT:LONG": {
-      "candle_close_time": 1798599479999,
-      "sent_at": 1798599536,
-      "score": 93
+      "candle_close_time": 1798605479999,
+      "sent_at": 1798605526,
+      "score": 56
     },
     "USD-M Futures:GPSUSDT:LONG": {
       "candle_close_time": 1798560299999,
@@ -1156,9 +1156,9 @@
       "score": 93
     },
     "USD-M Futures:ROBOUSDT:LONG": {
-      "candle_close_time": 1798599179999,
-      "sent_at": 1798599227,
-      "score": 64
+      "candle_close_time": 1798605479999,
+      "sent_at": 1798605526,
+      "score": 63
     },
     "USD-M Futures:HOMEUSDT:LONG": {
       "candle_close_time": 1798604819999,
@@ -1196,9 +1196,9 @@
       "score": 82
     },
     "USD-M Futures:TRUSTUSDT:SHORT": {
-      "candle_close_time": 1798601999999,
-      "sent_at": 1798602065,
-      "score": 63
+      "candle_close_time": 1798605479999,
+      "sent_at": 1798605526,
+      "score": 81
     },
     "USD-M Futures:WETUSDT:LONG": {
       "candle_close_time": 1798580819999,
@@ -3194,6 +3194,21 @@
       "candle_close_time": 1798605119999,
       "sent_at": 1798605203,
       "score": 72
+    },
+    "USD-M Futures:SENTUSDT:SHORT": {
+      "candle_close_time": 1798605479999,
+      "sent_at": 1798605526,
+      "score": 92
+    },
+    "Spot:STEEMUSDT:LONG": {
+      "candle_close_time": 1798605479999,
+      "sent_at": 1798605526,
+      "score": 72
+    },
+    "Spot:SOLVUSDT:LONG": {
+      "candle_close_time": 1798605479999,
+      "sent_at": 1798605526,
+      "score": 62
     }
   }
 }
