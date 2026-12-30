@@ -59,5 +59,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_coinboss_data.py' -v
       - name: Run LSVE experimental strategy tests
         run: python -m unittest discover -s tests -p 'test_lsve_*.py' -v
+      - name: Run multi-timeframe support/resistance tests
+        run: python -m unittest discover -s tests -p 'test_mtf_support_resistance.py' -v
       - name: Compile Telegram and data modules
-        run: python -m py_compile telegram_notify.py telegram_commands.py etherscan_onchain.py marketlight_data.py coinboss_data.py analyst.py lsve_strategy.py lsve_tracker.py
+        run: python -m py_compile telegram_notify.py telegram_commands.py etherscan_onchain.py marketlight_data.py coinboss_data.py analyst.py alternative_futures_klines.py lsve_strategy.py lsve_tracker.py
