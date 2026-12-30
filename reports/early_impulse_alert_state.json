@@ -3629,6 +3629,11 @@
       "candle_close_time": 1798658339999,
       "sent_at": 1798658362,
       "score": 94
+    },
+    "USD-M Futures:FETUSDT:LONG": {
+      "candle_close_time": 1798658639999,
+      "sent_at": 1798658702,
+      "score": 98
     }
   }
 }
