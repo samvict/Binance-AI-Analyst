@@ -2141,9 +2141,9 @@
       "score": 82
     },
     "USD-M Futures:VVVUSDT:LONG": {
-      "candle_close_time": 1798626299999,
-      "sent_at": 1798626347,
-      "score": 98
+      "candle_close_time": 1798669019999,
+      "sent_at": 1798669064,
+      "score": 92
     },
     "USD-M Futures:WLDUSDT:SHORT": {
       "candle_close_time": 1798569719999,
@@ -3734,6 +3734,11 @@
       "candle_close_time": 1798668719999,
       "sent_at": 1798668787,
       "score": 98
+    },
+    "USD-M Futures:EIGENUSDT:LONG": {
+      "candle_close_time": 1798669019999,
+      "sent_at": 1798669064,
+      "score": 88
     }
   }
 }
