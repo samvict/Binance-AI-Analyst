@@ -306,9 +306,9 @@
       "score": 60
     },
     "USD-M Futures:BANANAUSDT:LONG": {
-      "candle_close_time": 1798663379999,
-      "sent_at": 1798663418,
-      "score": 96
+      "candle_close_time": 1798667759999,
+      "sent_at": 1798667840,
+      "score": 89
     },
     "USD-M Futures:BARDUSDT:SHORT": {
       "candle_close_time": 1798663979999,
@@ -531,9 +531,9 @@
       "score": 85
     },
     "USD-M Futures:ETHUSDT:SHORT": {
-      "candle_close_time": 1798586519999,
-      "sent_at": 1798586595,
-      "score": 63
+      "candle_close_time": 1798667759999,
+      "sent_at": 1798667840,
+      "score": 89
     },
     "Spot:REQUSDT:LONG": {
       "candle_close_time": 1798540619999,
@@ -1566,9 +1566,9 @@
       "score": 65
     },
     "USD-M Futures:SOLUSDT:SHORT": {
-      "candle_close_time": 1798566239999,
-      "sent_at": 1798566323,
-      "score": 95
+      "candle_close_time": 1798667759999,
+      "sent_at": 1798667840,
+      "score": 96
     },
     "USD-M Futures:RAVEUSDT:SHORT": {
       "candle_close_time": 1798661459999,
@@ -3381,9 +3381,9 @@
       "score": 90
     },
     "USD-M Futures:REDUSDT:LONG": {
-      "candle_close_time": 1798626599999,
-      "sent_at": 1798626669,
-      "score": 96
+      "candle_close_time": 1798667759999,
+      "sent_at": 1798667840,
+      "score": 88
     },
     "Spot:NEXOUSDT:LONG": {
       "candle_close_time": 1798624439999,
@@ -3656,9 +3656,9 @@
       "score": 90
     },
     "USD-M Futures:ETCUSDT:SHORT": {
-      "candle_close_time": 1798663679999,
-      "sent_at": 1798663748,
-      "score": 94
+      "candle_close_time": 1798667759999,
+      "sent_at": 1798667840,
+      "score": 88
     },
     "USD-M Futures:LINEAUSDT:SHORT": {
       "candle_close_time": 1798663679999,
@@ -3709,6 +3709,16 @@
       "candle_close_time": 1798667519999,
       "sent_at": 1798667550,
       "score": 88
+    },
+    "Spot:SOLUSDT:SHORT": {
+      "candle_close_time": 1798667759999,
+      "sent_at": 1798667840,
+      "score": 90
+    },
+    "Spot:ETHUSDT:SHORT": {
+      "candle_close_time": 1798667759999,
+      "sent_at": 1798667840,
+      "score": 85
     }
   }
 }
