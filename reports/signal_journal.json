@@ -389,8 +389,8 @@
       },
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-30T03:46:02.314581+00:00",
-      "last_observed_price": 0.06583,
-      "last_observed_at": "2026-12-30T13:57:49.660182+00:00"
+      "last_observed_price": 0.06595,
+      "last_observed_at": "2026-12-30T14:02:48.734132+00:00"
     },
     {
       "id": "WLDUSDT:SHORT:1798590600000",
@@ -469,8 +469,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T12:36:00.666964+00:00",
-      "last_observed_price": 60.34,
-      "last_observed_at": "2026-12-30T13:57:49.660215+00:00"
+      "last_observed_price": 60.41,
+      "last_observed_at": "2026-12-30T14:02:48.734150+00:00"
     },
     {
       "id": "XMRUSDT:LONG:1798632900000",
@@ -553,7 +553,7 @@
       "last_observed_at": "2026-12-30T13:57:49.660223+00:00"
     }
   ],
-  "updated_at": "2026-12-30T13:57:49.660281+00:00",
+  "updated_at": "2026-12-30T14:02:48.734219+00:00",
   "summary": {
     "1h": {
       "evaluated": 7,
@@ -588,14 +588,5 @@
       "win_rate_pct": 0.0
     }
   },
-  "lifecycle_changes": [
-    {
-      "id": "XMRUSDT:LONG:1798632900000",
-      "symbol": "XMRUSDT",
-      "direction": "LONG",
-      "from": "ACTIVE",
-      "to": "SL_PRICE_TOUCHED",
-      "price": 394.65
-    }
-  ]
+  "lifecycle_changes": []
 }
