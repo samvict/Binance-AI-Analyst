@@ -265,10 +265,10 @@
         "15m candle currently moving downward"
       ],
       "evaluations": {},
-      "lifecycle": "ACTIVE",
-      "lifecycle_updated_at": "2026-12-29T19:23:28.576515+00:00",
-      "last_observed_price": 0.001854,
-      "last_observed_at": "2026-12-29T19:36:06.082051+00:00"
+      "lifecycle": "SL_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2026-12-30T00:45:52.901915+00:00",
+      "last_observed_price": 0.001905,
+      "last_observed_at": "2026-12-30T00:45:52.901913+00:00"
     },
     {
       "id": "EIGENUSDT:SHORT:1798581600000",
@@ -309,9 +309,49 @@
       "lifecycle_updated_at": "2026-12-29T22:28:30.940959+00:00",
       "last_observed_price": 0.06506,
       "last_observed_at": "2026-12-29T22:40:38.325888+00:00"
+    },
+    {
+      "id": "WLDUSDT:SHORT:1798590600000",
+      "symbol": "WLDUSDT",
+      "direction": "SHORT",
+      "signal": "SHORT",
+      "signal_time": 1798591500000,
+      "candle_15m_open_time": 1798590600000,
+      "entry_reference": 0.2402,
+      "stop_loss": 0.24373567,
+      "take_profit_1": 0.23666433,
+      "take_profit_2": 0.23312866,
+      "confidence_score": 91,
+      "base_technical_score": 84,
+      "adaptive_score_adjustments": {
+        "4h_confluence": 7,
+        "btc_regime": 0,
+        "market_breadth": 0,
+        "open_interest": 0,
+        "funding_positioning": 0,
+        "learned_factor_feedback": 0,
+        "historical_edge": 0
+      },
+      "historical_performance": {
+        "sample": 0,
+        "source": "insufficient_history",
+        "win_rate_pct": null
+      },
+      "rsi_1h": 45.64,
+      "volume_vs_20h_avg": 1.19,
+      "reasons": [
+        "1h price/EMA structure bearish",
+        "1h MACD negative; RSI is not deeply oversold",
+        "15m candle currently moving downward"
+      ],
+      "evaluations": {},
+      "lifecycle": "ACTIVE",
+      "lifecycle_updated_at": "2026-12-30T00:45:52.901879+00:00",
+      "last_observed_price": 0.2402,
+      "last_observed_at": "2026-12-30T00:45:52.901919+00:00"
     }
   ],
-  "updated_at": "2026-12-30T00:42:50.049402+00:00",
+  "updated_at": "2026-12-30T00:45:54.658146+00:00",
   "summary": {
     "1h": {
       "evaluated": 1,
@@ -346,5 +386,14 @@
       "win_rate_pct": null
     }
   },
-  "lifecycle_changes": []
+  "lifecycle_changes": [
+    {
+      "id": "1000BONKUSDT:SHORT:1798570800000",
+      "symbol": "1000BONKUSDT",
+      "direction": "SHORT",
+      "from": "ACTIVE",
+      "to": "SL_PRICE_TOUCHED",
+      "price": 0.001905
+    }
+  ]
 }
