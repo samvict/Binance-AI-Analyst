@@ -626,9 +626,9 @@
       "score": 57
     },
     "USD-M Futures:HUSDT:LONG": {
-      "candle_close_time": 1798596059999,
-      "sent_at": 1798596083,
-      "score": 89
+      "candle_close_time": 1798620899999,
+      "sent_at": 1798620939,
+      "score": 98
     },
     "Spot:MASKUSDT:LONG": {
       "candle_close_time": 1798559639999,
@@ -2786,9 +2786,9 @@
       "score": 62
     },
     "USD-M Futures:LQTYUSDT:LONG": {
-      "candle_close_time": 1798587179999,
-      "sent_at": 1798587207,
-      "score": 83
+      "candle_close_time": 1798620899999,
+      "sent_at": 1798620939,
+      "score": 98
     },
     "USD-M Futures:IRYSUSDT:LONG": {
       "candle_close_time": 1798587539999,
