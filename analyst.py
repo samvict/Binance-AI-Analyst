@@ -629,6 +629,11 @@ def add_indicators(market, market_type, scan_state):
             indicators = calculate_indicators(candles)
             four_hour = calculate_compact_trend(aggregate_ohlcv(candles, 4), "4h")
             price = float(coin.get("last_price") or indicators["close"])
+            support_resistance_watch = calculate_mtf_support_resistance(
+                candles, price,
+                daily_rows=(futures_mtf_by_symbol.get(symbol, {}).get("daily_rows", []) if market_type == "USD-M Futures" else None),
+                four_hour_rows=(futures_mtf_by_symbol.get(symbol, {}).get("four_hour_rows", []) if market_type == "USD-M Futures" else None),
+            )
             record = {
                 "symbol": symbol, "last_price": round(price, 8), **indicators,
                 "kline_data_source": (
@@ -639,11 +644,7 @@ def add_indicators(market, market_type, scan_state):
                 "candle_close_time": kline_close_time(candles[-1]),
                 "multi_timeframe": {"1h": indicators.get("trend"), "4h": four_hour},
                 "market_structure": calculate_market_structure(candles, price),
-                "support_resistance_watch": calculate_mtf_support_resistance(
-                    candles, price,
-                    daily_rows=(futures_mtf_by_symbol.get(symbol, {}).get("daily_rows", []) if market_type == "USD-M Futures" else None),
-                    four_hour_rows=(futures_mtf_by_symbol.get(symbol, {}).get("four_hour_rows", []) if market_type == "USD-M Futures" else None),
-                ),
+                "support_resistance_watch": support_resistance_watch,
                 "smart_money": analyze_smart_money(candles),
                 "volume_profile": analyze_volume_profile(candles),
                 "candle_delta": (
@@ -660,6 +661,7 @@ def add_indicators(market, market_type, scan_state):
                         candles,
                         four_hour_rows=futures_mtf_by_symbol.get(symbol, {}).get("four_hour_rows", []),
                         daily_rows=futures_mtf_by_symbol.get(symbol, {}).get("daily_rows", []),
+                        nearby_levels=support_resistance_watch.get("levels", []),
                     )
                     if market_type == "USD-M Futures" else {"version": "v2", "status": "not_applicable"}
                 ),
