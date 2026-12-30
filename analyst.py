@@ -628,7 +628,6 @@ def add_indicators(market, market_type, scan_state):
                 "support_resistance_watch": calculate_mtf_support_resistance(candles, price),
                 "smart_money": analyze_smart_money(candles),
                 "volume_profile": analyze_volume_profile(candles),
-                        "smart_money": analyze_smart_money(candles),
                 "candle_delta": (
                     analyze_candle_delta(candles) if market_type == "Spot" else {
                         "status": "unavailable",
@@ -643,6 +642,7 @@ def add_indicators(market, market_type, scan_state):
                         **positioning_by_symbol.get(symbol, {}),
                         **order_flow_by_symbol.get(symbol, {}),
                         "volume_profile": analyze_volume_profile(candles),
+                        "smart_money": analyze_smart_money(candles),
                     })
                     if market_type == "USD-M Futures" else {"status": "not_applicable"}
                 ),
