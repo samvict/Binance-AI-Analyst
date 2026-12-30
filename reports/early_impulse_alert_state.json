@@ -241,9 +241,9 @@
       "score": 92
     },
     "USD-M Futures:MORPHOUSDT:LONG": {
-      "candle_close_time": 1798604519999,
-      "sent_at": 1798604555,
-      "score": 84
+      "candle_close_time": 1798673459999,
+      "sent_at": 1798673518,
+      "score": 98
     },
     "USD-M Futures:BANDUSDT:SHORT": {
       "candle_close_time": 1798613639999,
@@ -876,9 +876,9 @@
       "score": 64
     },
     "USD-M Futures:FIGHTUSDT:SHORT": {
-      "candle_close_time": 1798653839999,
-      "sent_at": 1798653921,
-      "score": 98
+      "candle_close_time": 1798673459999,
+      "sent_at": 1798673518,
+      "score": 92
     },
     "USD-M Futures:GPROUSDT:LONG": {
       "candle_close_time": 1798580519999,
@@ -3754,6 +3754,11 @@
       "candle_close_time": 1798672859999,
       "sent_at": 1798672913,
       "score": 89
+    },
+    "USD-M Futures:BIGTIMEUSDT:LONG": {
+      "candle_close_time": 1798673459999,
+      "sent_at": 1798673518,
+      "score": 90
     }
   }
 }
