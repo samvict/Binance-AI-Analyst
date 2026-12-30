@@ -8,8 +8,8 @@ from macd_ema_strategy import analyze_macd_ema
 def make_rows():
     prices = []
     price = 100.0
-    for i in range(90):
-        drift = -0.0015 if i < 65 else 0.008
+    for i in range(260):
+        drift = -0.0015 if i < 235 else 0.008
         price *= 1 + drift + 0.0002 * math.sin(i)
         prices.append(price)
     start = int(time.time() * 1000) - 100 * 3_600_000
@@ -27,7 +27,7 @@ def make_rows():
 class MacdEmaStrategyTests(unittest.TestCase):
     def test_output_is_watch_only_and_has_risk_levels_when_cross_qualifies(self):
         result = analyze_macd_ema(make_rows(), min_volume_ratio=1.0)
-        self.assertIn(result["status"], ("WATCH", "no_fresh_cross", "rejected_volume_or_atr"))
+        self.assertIn(result["status"], ("WATCH", "no_fresh_cross", "rejected_volume_or_atr", "rejected_trend_filter"))
         if result["status"] == "WATCH":
             self.assertIn(result["direction"], ("LONG", "SHORT"))
             self.assertGreater(result["entry"], 0)
