@@ -414,7 +414,11 @@ message = (
         f"{futures.get('macd_ema_performance', {}).get('open', 0)} відкрито; "
         f"win rate {futures.get('macd_ema_performance', {}).get('win_rate_pct') if futures.get('macd_ema_performance', {}).get('win_rate_pct') is not None else '—'}%; "
         f"середній результат {futures.get('macd_ema_performance', {}).get('average_r') if futures.get('macd_ema_performance', {}).get('average_r') is not None else '—'}R; "
-        f"сукупно {futures.get('macd_ema_performance', {}).get('total_r', 0)}R."
+        f"сукупно {futures.get('macd_ema_performance', {}).get('total_r', 0)}R. "
+        f"Зовнішні proxy окремо: {futures.get('macd_ema_performance', {}).get('proxy_resolved', 0)} завершено / "
+        f"{futures.get('macd_ema_performance', {}).get('proxy_open', 0)} відкрито; "
+        f"win rate {futures.get('macd_ema_performance', {}).get('proxy_win_rate_pct') if futures.get('macd_ema_performance', {}).get('proxy_win_rate_pct') is not None else '—'}%; "
+        f"результат {futures.get('macd_ema_performance', {}).get('proxy_total_r', 0)}R."
     )
     + "\nЦе експериментальні WATCH-сценарії, не основні сигнали й не команда відкривати угоду."
     + "\n\n🎯 <b>Сценарії Futures</b>\n"
