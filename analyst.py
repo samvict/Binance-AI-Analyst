@@ -585,6 +585,7 @@ def add_indicators(market, market_type, scan_state):
                     analyze_lsve(candles, context={
                         **positioning_by_symbol.get(symbol, {}),
                         **order_flow_by_symbol.get(symbol, {}),
+                        "volume_profile": analyze_volume_profile(candles),
                     })
                     if market_type == "USD-M Futures" else {"status": "not_applicable"}
                 ),
