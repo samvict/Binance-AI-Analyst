@@ -1456,9 +1456,9 @@
       "score": 56
     },
     "USD-M Futures:MEITUANUSDT:SHORT": {
-      "candle_close_time": 1798555859999,
-      "sent_at": 1798555927,
-      "score": 76
+      "candle_close_time": 1798601399999,
+      "sent_at": 1798601423,
+      "score": 98
     },
     "USD-M Futures:CCUSDT:SHORT": {
       "candle_close_time": 1798566239999,
@@ -2726,9 +2726,9 @@
       "score": 70
     },
     "USD-M Futures:PONSUSDT:SHORT": {
-      "candle_close_time": 1798584959999,
-      "sent_at": 1798585013,
-      "score": 63
+      "candle_close_time": 1798601339999,
+      "sent_at": 1798601423,
+      "score": 90
     },
     "USD-M Futures:KORUUSDT:LONG": {
       "candle_close_time": 1798585259999,
@@ -2961,9 +2961,9 @@
       "score": 80
     },
     "USD-M Futures:MINIMAXUSDT:SHORT": {
-      "candle_close_time": 1798599179999,
-      "sent_at": 1798599227,
-      "score": 93
+      "candle_close_time": 1798601339999,
+      "sent_at": 1798601423,
+      "score": 68
     },
     "USD-M Futures:POPMARTUSDT:LONG": {
       "candle_close_time": 1798594799999,
