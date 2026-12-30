@@ -1556,8 +1556,8 @@
       "score": 70
     },
     "Spot:STRKUSDT:LONG": {
-      "candle_close_time": 1798639019999,
-      "sent_at": 1798639073,
+      "candle_close_time": 1798662059999,
+      "sent_at": 1798662152,
       "score": 90
     },
     "USD-M Futures:ARMUSDT:LONG": {
@@ -3649,6 +3649,11 @@
       "candle_close_time": 1798661459999,
       "sent_at": 1798661536,
       "score": 96
+    },
+    "Spot:CTSIUSDT:LONG": {
+      "candle_close_time": 1798662059999,
+      "sent_at": 1798662152,
+      "score": 90
     }
   }
 }
