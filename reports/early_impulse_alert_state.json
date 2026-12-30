@@ -961,9 +961,9 @@
       "score": 62
     },
     "USD-M Futures:ANTUSDT:LONG": {
-      "candle_close_time": 1798588799999,
-      "sent_at": 1798588838,
-      "score": 65
+      "candle_close_time": 1798607939999,
+      "sent_at": 1798608019,
+      "score": 84
     },
     "USD-M Futures:TIAUSDT:LONG": {
       "candle_close_time": 1798593479999,
@@ -1626,9 +1626,9 @@
       "score": 62
     },
     "USD-M Futures:KGENUSDT:LONG": {
-      "candle_close_time": 1798603559999,
-      "sent_at": 1798603616,
-      "score": 73
+      "candle_close_time": 1798607939999,
+      "sent_at": 1798608019,
+      "score": 92
     },
     "USD-M Futures:OKLOUSDT:SHORT": {
       "candle_close_time": 1798559039999,
@@ -1686,14 +1686,14 @@
       "score": 76
     },
     "USD-M Futures:CETUSUSDT:LONG": {
-      "candle_close_time": 1798604159999,
-      "sent_at": 1798604240,
-      "score": 98
+      "candle_close_time": 1798607939999,
+      "sent_at": 1798608019,
+      "score": 96
     },
     "Spot:KSTRBUSDT:LONG": {
-      "candle_close_time": 1798560299999,
-      "sent_at": 1798560347,
-      "score": 64
+      "candle_close_time": 1798607939999,
+      "sent_at": 1798608019,
+      "score": 80
     },
     "Spot:BANANAUSDT:SHORT": {
       "candle_close_time": 1798594139999,
@@ -2461,9 +2461,9 @@
       "score": 62
     },
     "USD-M Futures:ZHONGJIUSDT:LONG": {
-      "candle_close_time": 1798591319999,
-      "sent_at": 1798591372,
-      "score": 70
+      "candle_close_time": 1798607939999,
+      "sent_at": 1798608019,
+      "score": 96
     },
     "USD-M Futures:SMRUSDT:LONG": {
       "candle_close_time": 1798576679999,
@@ -3101,9 +3101,9 @@
       "score": 64
     },
     "USD-M Futures:KSTRUSDT:LONG": {
-      "candle_close_time": 1798600439999,
-      "sent_at": 1798600495,
-      "score": 96
+      "candle_close_time": 1798607939999,
+      "sent_at": 1798608019,
+      "score": 86
     },
     "Spot:GTCUSDT:SHORT": {
       "candle_close_time": 1798601039999,
@@ -3254,6 +3254,16 @@
       "candle_close_time": 1798607639999,
       "sent_at": 1798607694,
       "score": 82
+    },
+    "Spot:KNCUSDT:LONG": {
+      "candle_close_time": 1798607939999,
+      "sent_at": 1798608019,
+      "score": 90
+    },
+    "USD-M Futures:MEWUSDT:LONG": {
+      "candle_close_time": 1798607939999,
+      "sent_at": 1798608019,
+      "score": 86
     }
   }
 }
