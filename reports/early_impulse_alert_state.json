@@ -3434,6 +3434,16 @@
       "candle_close_time": 1798628519999,
       "sent_at": 1798628576,
       "score": 89
+    },
+    "USD-M Futures:IOTAUSDT:SHORT": {
+      "candle_close_time": 1798628819999,
+      "sent_at": 1798628883,
+      "score": 96
+    },
+    "USD-M Futures:MOODENGUSDT:SHORT": {
+      "candle_close_time": 1798628819999,
+      "sent_at": 1798628883,
+      "score": 92
     }
   }
 }

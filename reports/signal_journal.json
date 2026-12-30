@@ -389,8 +389,8 @@
       },
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-30T03:46:02.314581+00:00",
-      "last_observed_price": 0.06675,
-      "last_observed_at": "2026-12-30T11:02:51.399965+00:00"
+      "last_observed_price": 0.0666,
+      "last_observed_at": "2026-12-30T11:07:59.625648+00:00"
     },
     {
       "id": "WLDUSDT:SHORT:1798590600000",
@@ -433,7 +433,7 @@
       "last_observed_at": "2026-12-30T05:46:03.547575+00:00"
     }
   ],
-  "updated_at": "2026-12-30T11:02:51.400030+00:00",
+  "updated_at": "2026-12-30T11:07:59.625710+00:00",
   "summary": {
     "1h": {
       "evaluated": 7,
