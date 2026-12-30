@@ -2111,8 +2111,8 @@
       "score": 64
     },
     "USD-M Futures:LITUSDT:LONG": {
-      "candle_close_time": 1798655159999,
-      "sent_at": 1798655186,
+      "candle_close_time": 1798660859999,
+      "sent_at": 1798660910,
       "score": 93
     },
     "USD-M Futures:BIOUSDT:LONG": {
@@ -2516,9 +2516,9 @@
       "score": 56
     },
     "USD-M Futures:ONEUSDT:LONG": {
-      "candle_close_time": 1798577939999,
-      "sent_at": 1798578012,
-      "score": 77
+      "candle_close_time": 1798660859999,
+      "sent_at": 1798660910,
+      "score": 89
     },
     "Spot:FIDAUSDT:LONG": {
       "candle_close_time": 1798577939999,
@@ -3096,9 +3096,9 @@
       "score": 65
     },
     "USD-M Futures:POLUSDT:LONG": {
-      "candle_close_time": 1798600139999,
-      "sent_at": 1798600182,
-      "score": 64
+      "candle_close_time": 1798660859999,
+      "sent_at": 1798660910,
+      "score": 92
     },
     "USD-M Futures:KSTRUSDT:LONG": {
       "candle_close_time": 1798607939999,
