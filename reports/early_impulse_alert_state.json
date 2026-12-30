@@ -3739,6 +3739,11 @@
       "candle_close_time": 1798669019999,
       "sent_at": 1798669064,
       "score": 88
+    },
+    "USD-M Futures:SKYUSDT:SHORT": {
+      "candle_close_time": 1798670939999,
+      "sent_at": 1798670982,
+      "score": 94
     }
   }
 }
