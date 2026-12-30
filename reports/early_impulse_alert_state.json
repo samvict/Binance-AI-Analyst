@@ -3309,6 +3309,11 @@
       "candle_close_time": 1798613039999,
       "sent_at": 1798613109,
       "score": 86
+    },
+    "USD-M Futures:PENDLEUSDT:SHORT": {
+      "candle_close_time": 1798614599999,
+      "sent_at": 1798614686,
+      "score": 98
     }
   }
 }
