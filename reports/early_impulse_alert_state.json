@@ -2596,9 +2596,9 @@
       "score": 65
     },
     "USD-M Futures:OPNUSDT:LONG": {
-      "candle_close_time": 1798581179999,
-      "sent_at": 1798581217,
-      "score": 78
+      "candle_close_time": 1798613039999,
+      "sent_at": 1798613109,
+      "score": 92
     },
     "USD-M Futures:OPGUSDT:SHORT": {
       "candle_close_time": 1798581179999,
@@ -3304,6 +3304,11 @@
       "candle_close_time": 1798612079999,
       "sent_at": 1798612156,
       "score": 90
+    },
+    "USD-M Futures:PUMPUSDT:SHORT": {
+      "candle_close_time": 1798613039999,
+      "sent_at": 1798613109,
+      "score": 86
     }
   }
 }
