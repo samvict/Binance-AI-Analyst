@@ -201,7 +201,6 @@ for item in futures.get("technical_indicators", []):
             f"відстань {level.get('distance_pct', 0):.3f}% "
             f"(1D рівень / 4H підтвердження / 1H контроль)"
         )
-proximity_lines.sort(key=lambda line: float(line.rsplit(" ", 1)[-1].rstrip("%")) if line.rsplit(" ", 1)[-1].endswith("%") else 99)
 structure_lines = []
 for item in futures.get("technical_indicators", []):
     st = item.get("market_structure", {})
