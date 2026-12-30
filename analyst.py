@@ -638,7 +638,11 @@ def add_indicators(market, market_type, scan_state):
                 "candle_close_time": kline_close_time(candles[-1]),
                 "multi_timeframe": {"1h": indicators.get("trend"), "4h": four_hour},
                 "market_structure": calculate_market_structure(candles, price),
-                "support_resistance_watch": calculate_mtf_support_resistance(candles, price, **(futures_mtf_by_symbol.get(symbol, {}) if market_type == "USD-M Futures" else {})),
+                "support_resistance_watch": calculate_mtf_support_resistance(
+                    candles, price,
+                    daily_rows=(futures_mtf_by_symbol.get(symbol, {}).get("daily_rows", []) if market_type == "USD-M Futures" else None),
+                    four_hour_rows=(futures_mtf_by_symbol.get(symbol, {}).get("four_hour_rows", []) if market_type == "USD-M Futures" else None),
+                ),
                 "smart_money": analyze_smart_money(candles),
                 "volume_profile": analyze_volume_profile(candles),
                 "candle_delta": (
