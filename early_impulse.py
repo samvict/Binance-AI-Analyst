@@ -707,16 +707,16 @@ def main():
             "universe_total": int(scan_state.get("universe_sizes", {}).get(name, len(candidates))),
             "symbols_with_1m_data": symbols_with_data,
             "fresh_symbols": fresh_count,
-            "signals_count": len(impulses),
-            "cross_confirmed_count": sum(1 for item in impulses if item.get("source_count", 1) >= 2),
-            "single_source_watch_count": sum(1 for item in impulses if item.get("source_count", 1) == 1),
+            "signals_count": sum(1 for item in impulses if item.get("score", 0) >= 85),
+            "cross_confirmed_count": sum(1 for item in impulses if item.get("score", 0) >= 85 and item.get("source_count", 1) >= 2),
+            "single_source_watch_count": sum(1 for item in impulses if item.get("score", 0) >= 85 and item.get("source_count", 1) == 1),
             "data_source": data_source,
             "source_coverage": {
                 "OKX": sum(1 for feeds in candles_by_symbol.values() if "OKX" in feeds),
                 "Bitget": sum(1 for feeds in candles_by_symbol.values() if "Bitget" in feeds),
                 "Gate": sum(1 for feeds in candles_by_symbol.values() if "Gate" in feeds),
             } if name == "USD-M Futures" else {"Binance Spot": symbols_with_data},
-            "candidates": impulses[:15],
+            "candidates": [item for item in impulses if item.get("score", 0) >= 85][:15],
             "errors": errors[:5],
         }
     available = [x for x in result["markets"].values() if x["status"] == "available"]
