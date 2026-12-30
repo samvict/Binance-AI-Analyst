@@ -1,5 +1,5 @@
 import unittest
-from macd_ema_tracker import evaluate_candles
+from macd_ema_tracker import evaluate_candles, _summary
 
 def row(ts,high,low,close):
     return [str(ts),"100",str(high),str(low),str(close),"1000",str(ts+3_599_999),"0","0","0","0","0"]
@@ -20,6 +20,26 @@ class MacdEmaTrackerTests(unittest.TestCase):
     def test_same_candle_stop_and_target_is_stop_first(self):
         out=evaluate_candles(signal(),[row(3_600_000,106,97,101)],now_ms=7_300_000)
         self.assertEqual(out["result"],"SL"); self.assertEqual(out["realized_r"],-1.0)
+
+    def test_summary_separates_same_venue_from_external_proxy(self):
+        signals = [
+            {
+                "signal_data_source": "OKX USDT-SWAP 1h",
+                "evaluation_source": "OKX USDT-SWAP 1h",
+                "outcome": {"status": "RESOLVED", "realized_r": 2.0},
+            },
+            {
+                "signal_data_source": "Binance USD-M Futures REST",
+                "evaluation_source": "OKX USDT-SWAP 1h",
+                "outcome": {"status": "RESOLVED", "realized_r": -1.0},
+            },
+        ]
+        summary = _summary(signals)
+        self.assertEqual(summary["resolved"], 1)
+        self.assertEqual(summary["total_r"], 2.0)
+        self.assertEqual(summary["proxy_resolved"], 1)
+        self.assertEqual(summary["proxy_total_r"], -1.0)
+
     def test_ignores_signal_candle(self):
         out=evaluate_candles(signal(),[row(0,106,97,101)],now_ms=7_300_000)
         self.assertIsNone(out)
