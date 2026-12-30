@@ -281,9 +281,9 @@
       "score": 55
     },
     "USD-M Futures:FRAXUSDT:SHORT": {
-      "candle_close_time": 1798588799999,
-      "sent_at": 1798588838,
-      "score": 83
+      "candle_close_time": 1798594139999,
+      "sent_at": 1798594197,
+      "score": 98
     },
     "Spot:BELUSDT:SHORT": {
       "candle_close_time": 1798538099999,
@@ -441,9 +441,9 @@
       "score": 60
     },
     "USD-M Futures:ICNTUSDT:LONG": {
-      "candle_close_time": 1798592279999,
-      "sent_at": 1798592308,
-      "score": 43
+      "candle_close_time": 1798594139999,
+      "sent_at": 1798594197,
+      "score": 76
     },
     "Spot:PUMPUSDT:LONG": {
       "candle_close_time": 1798583279999,
@@ -481,9 +481,9 @@
       "score": 95
     },
     "USD-M Futures:COAIUSDT:LONG": {
-      "candle_close_time": 1798548239999,
-      "sent_at": 1798548301,
-      "score": 87
+      "candle_close_time": 1798594139999,
+      "sent_at": 1798594197,
+      "score": 56
     },
     "USD-M Futures:BTCUSDT:SHORT": {
       "candle_close_time": 1798586519999,
@@ -996,9 +996,9 @@
       "score": 62
     },
     "USD-M Futures:BANANAUSDT:SHORT": {
-      "candle_close_time": 1798591499999,
-      "sent_at": 1798591557,
-      "score": 54
+      "candle_close_time": 1798594139999,
+      "sent_at": 1798594197,
+      "score": 56
     },
     "USD-M Futures:TRIAUSDT:LONG": {
       "candle_close_time": 1798548599999,
@@ -1041,9 +1041,9 @@
       "score": 96
     },
     "USD-M Futures:CRMLUSDT:SHORT": {
-      "candle_close_time": 1798577639999,
-      "sent_at": 1798577704,
-      "score": 54
+      "candle_close_time": 1798594139999,
+      "sent_at": 1798594197,
+      "score": 96
     },
     "USD-M Futures:EGLDUSDT:LONG": {
       "candle_close_time": 1798549199999,
@@ -1696,9 +1696,9 @@
       "score": 64
     },
     "Spot:BANANAUSDT:SHORT": {
-      "candle_close_time": 1798591499999,
-      "sent_at": 1798591557,
-      "score": 65
+      "candle_close_time": 1798594139999,
+      "sent_at": 1798594197,
+      "score": 55
     },
     "USD-M Futures:BMNRUSDT:SHORT": {
       "candle_close_time": 1798560599999,
