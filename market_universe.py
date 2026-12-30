@@ -20,6 +20,8 @@ FUTURES_EXCHANGE_INFO = [
     "https://fapi2.binance.com/fapi/v1/exchangeInfo",
     "https://fapi3.binance.com/fapi/v1/exchangeInfo",
     "https://fapi4.binance.com/fapi/v1/exchangeInfo",
+    # The www host can route public Futures REST even when fapi edge hosts return 451/202.
+    "https://www.binance.com/fapi/v1/exchangeInfo",
 ]
 FUTURES_TICKER_24H = [
     "https://fapi.binance.com/fapi/v1/ticker/24hr",
@@ -27,6 +29,8 @@ FUTURES_TICKER_24H = [
     "https://fapi2.binance.com/fapi/v1/ticker/24hr",
     "https://fapi3.binance.com/fapi/v1/ticker/24hr",
     "https://fapi4.binance.com/fapi/v1/ticker/24hr",
+    # Keep the complete 24h snapshot as the preferred source; never substitute changed-only WS rows.
+    "https://www.binance.com/fapi/v1/ticker/24hr",
 ]
 
 
