@@ -547,10 +547,10 @@
         "15m candle currently moving downward"
       ],
       "evaluations": {},
-      "lifecycle": "ACTIVE",
-      "lifecycle_updated_at": "2026-12-30T12:36:00.666991+00:00",
-      "last_observed_price": 0.0237,
-      "last_observed_at": "2026-12-30T19:03:23.630410+00:00"
+      "lifecycle": "TP1_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2026-12-30T19:08:51.913202+00:00",
+      "last_observed_price": 0.02359,
+      "last_observed_at": "2026-12-30T19:08:51.913185+00:00"
     },
     {
       "id": "SOLUSDT:LONG:1798639200000",
@@ -707,10 +707,10 @@
         "15m candle currently moving upward"
       ],
       "evaluations": {},
-      "lifecycle": "ACTIVE",
-      "lifecycle_updated_at": "2026-12-30T14:22:25.027510+00:00",
-      "last_observed_price": 0.00983,
-      "last_observed_at": "2026-12-30T19:03:23.630430+00:00"
+      "lifecycle": "SL_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2026-12-30T19:08:51.913211+00:00",
+      "last_observed_price": 0.00978,
+      "last_observed_at": "2026-12-30T19:08:51.913209+00:00"
     },
     {
       "id": "KAVAUSDT:SHORT:1798639200000",
@@ -789,8 +789,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027518+00:00",
-      "last_observed_price": 0.1211,
-      "last_observed_at": "2026-12-30T19:03:23.630435+00:00"
+      "last_observed_price": 0.121,
+      "last_observed_at": "2026-12-30T19:08:51.913215+00:00"
     },
     {
       "id": "ZKPUSDT:LONG:1798639200000",
@@ -873,7 +873,7 @@
       "last_observed_at": "2026-12-30T19:03:23.630438+00:00"
     }
   ],
-  "updated_at": "2026-12-30T19:03:23.630549+00:00",
+  "updated_at": "2026-12-30T19:08:51.913300+00:00",
   "summary": {
     "1h": {
       "evaluated": 7,
@@ -910,12 +910,20 @@
   },
   "lifecycle_changes": [
     {
-      "id": "BRUSDT:SHORT:1798639200000",
-      "symbol": "BRUSDT",
+      "id": "QUSDT:SHORT:1798632900000",
+      "symbol": "QUSDT",
       "direction": "SHORT",
       "from": "ACTIVE",
-      "to": "TP2_PRICE_TOUCHED",
-      "price": 0.3085
+      "to": "TP1_PRICE_TOUCHED",
+      "price": 0.02359
+    },
+    {
+      "id": "GOATUSDT:LONG:1798639200000",
+      "symbol": "GOATUSDT",
+      "direction": "LONG",
+      "from": "ACTIVE",
+      "to": "SL_PRICE_TOUCHED",
+      "price": 0.00978
     }
   ]
 }
