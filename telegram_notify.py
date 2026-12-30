@@ -190,6 +190,18 @@ for item in opportunities[:5]:
         + (f" | {safe(', '.join(tags))}" if tags else "")
     )
 
+proximity_lines = []
+for item in futures.get("technical_indicators", []):
+    watch = item.get("support_resistance_watch", {})
+    for level in watch.get("levels", []):
+        proximity_lines.append(
+            f"• <b>{safe(item['symbol'])}</b> — "
+            f"{'підтримка' if level.get('type') == 'support' else 'опір'} "
+            f"{fmt_price(level.get('price', 0))}; ціна {fmt_price(item.get('last_price', item.get('close', 0)))}; "
+            f"відстань {level.get('distance_pct', 0):.3f}% "
+            f"(1D рівень / 4H підтвердження / 1H контроль)"
+        )
+proximity_lines.sort(key=lambda line: float(line.rsplit(" ", 1)[-1].rstrip("%")) if line.rsplit(" ", 1)[-1].endswith("%") else 99)
 structure_lines = []
 for item in futures.get("technical_indicators", []):
     st = item.get("market_structure", {})
@@ -376,8 +388,8 @@ message = (
         f"≈ {x['notional_usdt']:,.0f} USDT ({x['orders']} орд.)"
         for x in futures.get("large_liquidations", [])[:5]
     ) if futures.get("large_liquidations") else "Великі ліквідації не зафіксовані у вікні спостереження.")
-    + "\n\n📐 <b>Підтримка / опір (48h)</b>\n"
-    + ("\n".join(structure_lines[:5]) if structure_lines else "Рівні поки недоступні.")
+    + "\n\n🎯 <b>Наближення до ключових рівнів (WATCH, ≤0,5%)</b>\n"
+    + ("\n".join(proximity_lines[:10]) if proximity_lines else "Немає Futures-монет у межах 0,5% від підтверджених 1D рівнів підтримки/опору.")
     + "\n\n" + "\n".join(performance_lines)
     + "\n\n🧭 <b>Мультистратегічні сигнали — WATCH</b>\n"
     + ("\n".join(
