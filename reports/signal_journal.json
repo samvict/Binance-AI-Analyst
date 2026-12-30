@@ -185,10 +185,10 @@
         "15m candle currently moving downward"
       ],
       "evaluations": {},
-      "lifecycle": "ACTIVE",
-      "lifecycle_updated_at": "2026-12-29T19:23:28.576507+00:00",
-      "last_observed_price": 0.005993,
-      "last_observed_at": "2026-12-29T21:53:34.919694+00:00"
+      "lifecycle": "SL_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2026-12-30T05:25:32.850177+00:00",
+      "last_observed_price": 0.006178,
+      "last_observed_at": "2026-12-30T05:25:32.850162+00:00"
     },
     {
       "id": "MUSDT:SHORT:1798570800000",
@@ -351,7 +351,7 @@
       "last_observed_at": "2026-12-30T03:46:02.314585+00:00"
     }
   ],
-  "updated_at": "2026-12-30T05:20:16.586079+00:00",
+  "updated_at": "2026-12-30T05:25:34.468354+00:00",
   "summary": {
     "1h": {
       "evaluated": 1,
@@ -386,5 +386,14 @@
       "win_rate_pct": null
     }
   },
-  "lifecycle_changes": []
+  "lifecycle_changes": [
+    {
+      "id": "ZKUSDT:SHORT:1798570800000",
+      "symbol": "ZKUSDT",
+      "direction": "SHORT",
+      "from": "ACTIVE",
+      "to": "SL_PRICE_TOUCHED",
+      "price": 0.006178
+    }
+  ]
 }
