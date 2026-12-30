@@ -3744,6 +3744,11 @@
       "candle_close_time": 1798670939999,
       "sent_at": 1798670982,
       "score": 94
+    },
+    "USD-M Futures:POPCATUSDT:LONG": {
+      "candle_close_time": 1798672199999,
+      "sent_at": 1798672259,
+      "score": 93
     }
   }
 }
