@@ -469,8 +469,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T12:36:00.666964+00:00",
-      "last_observed_price": 60.68,
-      "last_observed_at": "2026-12-30T14:29:13.751434+00:00"
+      "last_observed_price": 60.67,
+      "last_observed_at": "2026-12-30T14:34:57.584270+00:00"
     },
     {
       "id": "XMRUSDT:LONG:1798632900000",
@@ -549,8 +549,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T12:36:00.666991+00:00",
-      "last_observed_price": 0.02389,
-      "last_observed_at": "2026-12-30T14:29:13.751453+00:00"
+      "last_observed_price": 0.02388,
+      "last_observed_at": "2026-12-30T14:34:57.584289+00:00"
     },
     {
       "id": "SOLUSDT:LONG:1798639200000",
@@ -589,8 +589,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027475+00:00",
-      "last_observed_price": 60.68,
-      "last_observed_at": "2026-12-30T14:29:13.751457+00:00"
+      "last_observed_price": 60.67,
+      "last_observed_at": "2026-12-30T14:34:57.584291+00:00"
     },
     {
       "id": "TRUMPUSDT:LONG:1798639200000",
@@ -629,8 +629,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027498+00:00",
-      "last_observed_price": 0.771,
-      "last_observed_at": "2026-12-30T14:29:13.751460+00:00"
+      "last_observed_price": 0.768,
+      "last_observed_at": "2026-12-30T14:34:57.584293+00:00"
     },
     {
       "id": "CYSUSDT:LONG:1798639200000",
@@ -669,8 +669,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027505+00:00",
-      "last_observed_price": 0.04302,
-      "last_observed_at": "2026-12-30T14:29:13.751462+00:00"
+      "last_observed_price": 0.04305,
+      "last_observed_at": "2026-12-30T14:34:57.584294+00:00"
     },
     {
       "id": "GOATUSDT:LONG:1798639200000",
@@ -709,8 +709,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027510+00:00",
-      "last_observed_price": 0.01001,
-      "last_observed_at": "2026-12-30T14:29:13.751480+00:00"
+      "last_observed_price": 0.00995,
+      "last_observed_at": "2026-12-30T14:34:57.584297+00:00"
     },
     {
       "id": "KAVAUSDT:SHORT:1798639200000",
@@ -749,8 +749,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027514+00:00",
-      "last_observed_price": 0.02663,
-      "last_observed_at": "2026-12-30T14:29:13.751483+00:00"
+      "last_observed_price": 0.02659,
+      "last_observed_at": "2026-12-30T14:34:57.584299+00:00"
     },
     {
       "id": "GRVTUSDT:SHORT:1798639200000",
@@ -789,8 +789,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027518+00:00",
-      "last_observed_price": 0.1203,
-      "last_observed_at": "2026-12-30T14:29:13.751485+00:00"
+      "last_observed_price": 0.1199,
+      "last_observed_at": "2026-12-30T14:34:57.584300+00:00"
     },
     {
       "id": "ZKPUSDT:LONG:1798639200000",
@@ -829,8 +829,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027524+00:00",
-      "last_observed_price": 0.02296,
-      "last_observed_at": "2026-12-30T14:29:13.751488+00:00"
+      "last_observed_price": 0.02287,
+      "last_observed_at": "2026-12-30T14:34:57.584301+00:00"
     },
     {
       "id": "BRUSDT:SHORT:1798639200000",
@@ -869,11 +869,11 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027528+00:00",
-      "last_observed_price": 0.3124,
-      "last_observed_at": "2026-12-30T14:29:13.751490+00:00"
+      "last_observed_price": 0.3118,
+      "last_observed_at": "2026-12-30T14:34:57.584302+00:00"
     }
   ],
-  "updated_at": "2026-12-30T14:29:13.751604+00:00",
+  "updated_at": "2026-12-30T14:34:57.584379+00:00",
   "summary": {
     "1h": {
       "evaluated": 7,

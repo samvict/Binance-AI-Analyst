@@ -1571,9 +1571,9 @@
       "score": 95
     },
     "USD-M Futures:RAVEUSDT:SHORT": {
-      "candle_close_time": 1798559939999,
-      "sent_at": 1798560010,
-      "score": 49
+      "candle_close_time": 1798641239999,
+      "sent_at": 1798641302,
+      "score": 89
     },
     "USD-M Futures:SOFIUSDT:SHORT": {
       "candle_close_time": 1798557719999,
@@ -3569,6 +3569,16 @@
       "candle_close_time": 1798640879999,
       "sent_at": 1798640960,
       "score": 85
+    },
+    "USD-M Futures:AUCTIONUSDT:SHORT": {
+      "candle_close_time": 1798641239999,
+      "sent_at": 1798641302,
+      "score": 98
+    },
+    "USD-M Futures:PROVEUSDT:SHORT": {
+      "candle_close_time": 1798641239999,
+      "sent_at": 1798641302,
+      "score": 98
     }
   }
 }
