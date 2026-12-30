@@ -3614,6 +3614,11 @@
       "candle_close_time": 1798656719999,
       "sent_at": 1798656781,
       "score": 92
+    },
+    "Spot:NEARUSDT:LONG": {
+      "candle_close_time": 1798657319999,
+      "sent_at": 1798657407,
+      "score": 85
     }
   }
 }

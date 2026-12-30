@@ -549,8 +549,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T12:36:00.666991+00:00",
-      "last_observed_price": 0.02366,
-      "last_observed_at": "2026-12-30T18:58:05.977047+00:00"
+      "last_observed_price": 0.0237,
+      "last_observed_at": "2026-12-30T19:03:23.630410+00:00"
     },
     {
       "id": "SOLUSDT:LONG:1798639200000",
@@ -709,8 +709,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027510+00:00",
-      "last_observed_price": 0.00986,
-      "last_observed_at": "2026-12-30T18:58:05.977070+00:00"
+      "last_observed_price": 0.00983,
+      "last_observed_at": "2026-12-30T19:03:23.630430+00:00"
     },
     {
       "id": "KAVAUSDT:SHORT:1798639200000",
@@ -790,7 +790,7 @@
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027518+00:00",
       "last_observed_price": 0.1211,
-      "last_observed_at": "2026-12-30T18:58:05.977078+00:00"
+      "last_observed_at": "2026-12-30T19:03:23.630435+00:00"
     },
     {
       "id": "ZKPUSDT:LONG:1798639200000",
@@ -867,13 +867,13 @@
         "15m candle currently moving downward"
       ],
       "evaluations": {},
-      "lifecycle": "ACTIVE",
-      "lifecycle_updated_at": "2026-12-30T14:22:25.027528+00:00",
-      "last_observed_price": 0.3118,
-      "last_observed_at": "2026-12-30T14:34:57.584302+00:00"
+      "lifecycle": "TP2_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2026-12-30T19:03:23.630440+00:00",
+      "last_observed_price": 0.3085,
+      "last_observed_at": "2026-12-30T19:03:23.630438+00:00"
     }
   ],
-  "updated_at": "2026-12-30T18:58:05.977179+00:00",
+  "updated_at": "2026-12-30T19:03:23.630549+00:00",
   "summary": {
     "1h": {
       "evaluated": 7,
@@ -910,12 +910,12 @@
   },
   "lifecycle_changes": [
     {
-      "id": "KAVAUSDT:SHORT:1798639200000",
-      "symbol": "KAVAUSDT",
+      "id": "BRUSDT:SHORT:1798639200000",
+      "symbol": "BRUSDT",
       "direction": "SHORT",
       "from": "ACTIVE",
       "to": "TP2_PRICE_TOUCHED",
-      "price": 0.02591
+      "price": 0.3085
     }
   ]
 }
