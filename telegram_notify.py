@@ -342,25 +342,28 @@ message = (
     + "\n\n"
     "🏆 <b>TOP монет для спостереження (не сигнали)</b>\n"
     + ("\n".join(opportunity_lines) if opportunity_lines else "Поки немає монет із достатньою технічною узгодженістю.")
-    + "\n\n⚡ <b>Радар ранніх імпульсів — WATCH</b>\n"
-    + ("\n".join(
+    + "\\n\\n⚡ <b>Радар ранніх імпульсів — WATCH (оцінка від 85/100)</b>\\n"
+    + ("\\n".join(
         f"• <b>{safe(x['symbol'])}</b> — {safe(x['direction'])}, {x['score']}/100; "
-        f"24h {x['change_24h_pct']:+.2f}%; обсяг {x['volume_ratio_1h']:.2f}x; "
+        f"ціна {fmt_price(x.get('price', 0))}; "
         + (f"SL {x['forecast_levels']['stop_loss']:g} / TP1 {x['forecast_levels']['take_profit_1']:g} / "
            f"TP2 {x['forecast_levels']['take_profit_2']:g}"
            if x.get("forecast_levels") else "рівні не розраховані") + "; "
-        f"{safe(', '.join(x.get('tags', [])))}"
+        f"{safe(', '.join(x.get('tags', []))}"
         for x in sorted(
-            futures.get("early_impulses", []),
-            key=lambda x: (
-                -x.get("score", 0),
-                -x.get("volume_ratio_1h", 0),
-                -abs(x.get("change_24h_pct", 0)),
-                -x.get("volume_24h_usdt", 0),
-                x.get("symbol", ""),
-            ),
-        )[:4]
-    ) if futures.get("early_impulses") else "Немає ранніх імпульсів за порогами.")
+            [
+                candidate
+                for radar_market in report.get("early_impulse_radar", {}).get("markets", {}).values()
+                for candidate in radar_market.get("candidates", [])
+                if candidate.get("score", 0) >= 85
+            ],
+            key=lambda x: (-x.get("score", 0), -x.get("volume_ratio_1m", 0), x.get("symbol", "")),
+        )[:5]
+    ) if any(
+        candidate.get("score", 0) >= 85
+        for radar_market in report.get("early_impulse_radar", {}).get("markets", {}).values()
+        for candidate in radar_market.get("candidates", [])
+    ) else "Немає ранніх імпульсів з оцінкою 85/100 або вище.")
     + "\n\n🚩 <b>Аномалії Spot — перевірка, не доказ маніпуляції</b>\n"
     + ("\n".join(
         f"• <b>{safe(x['symbol'])}</b> — {safe(x['severity'])}; обсяг {x['volume_ratio']:.2f}x; "
