@@ -45,3 +45,34 @@ class MacdEmaTrackerTests(unittest.TestCase):
         self.assertIsNone(out)
 
 if __name__=="__main__": unittest.main()
+
+
+class TelegramApiResilienceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import os
+        os.environ.setdefault("TELEGRAM_BOT_TOKEN", "test-token")
+        os.environ.setdefault("TELEGRAM_CHAT_ID", "12345")
+        import telegram_commands
+        cls.telegram_commands = telegram_commands
+
+    def test_get_updates_retries_transient_connection_resets(self):
+        from unittest.mock import patch, MagicMock
+        from urllib.error import URLError
+        import time
+        def response():
+            ctx = MagicMock()
+            ctx.__enter__.return_value.read.return_value = b'{"ok": true, "result": []}'
+            return ctx
+        with patch("telegram_commands.time.sleep"), patch("telegram_commands.urllib.request.urlopen", side_effect=[URLError("reset"), URLError("reset"), response()]) as urlopen:
+            result = self.telegram_commands.api("getUpdates", {"offset": 0})
+        self.assertEqual(result, [])
+        self.assertEqual(urlopen.call_count, 3)
+
+    def test_send_message_is_not_retried_to_avoid_duplicate_replies(self):
+        from unittest.mock import patch
+        from urllib.error import URLError
+        with patch("telegram_commands.urllib.request.urlopen", side_effect=URLError("reset")) as urlopen:
+            with self.assertRaises(URLError):
+                self.telegram_commands.api("sendMessage", {"chat_id": "123", "text": "test"})
+        self.assertEqual(urlopen.call_count, 1)
