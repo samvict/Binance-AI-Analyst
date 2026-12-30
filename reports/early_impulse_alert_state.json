@@ -1081,9 +1081,9 @@
       "score": 55
     },
     "USD-M Futures:STRKUSDT:LONG": {
-      "candle_close_time": 1798637759999,
-      "sent_at": 1798637797,
-      "score": 88
+      "candle_close_time": 1798639019999,
+      "sent_at": 1798639073,
+      "score": 98
     },
     "USD-M Futures:ANTHROPICUSDT:LONG": {
       "candle_close_time": 1798588799999,
@@ -1556,9 +1556,9 @@
       "score": 70
     },
     "Spot:STRKUSDT:LONG": {
-      "candle_close_time": 1798607639999,
-      "sent_at": 1798607694,
-      "score": 85
+      "candle_close_time": 1798639019999,
+      "sent_at": 1798639073,
+      "score": 90
     },
     "USD-M Futures:ARMUSDT:LONG": {
       "candle_close_time": 1798597619999,
@@ -2471,9 +2471,9 @@
       "score": 65
     },
     "USD-M Futures:PLUMEUSDT:LONG": {
-      "candle_close_time": 1798576679999,
-      "sent_at": 1798576749,
-      "score": 60
+      "candle_close_time": 1798639019999,
+      "sent_at": 1798639073,
+      "score": 98
     },
     "Spot:IOTXUSDT:SHORT": {
       "candle_close_time": 1798576979999,
@@ -2886,9 +2886,9 @@
       "score": 72
     },
     "USD-M Futures:AAVEUSDT:LONG": {
-      "candle_close_time": 1798591319999,
-      "sent_at": 1798591372,
-      "score": 72
+      "candle_close_time": 1798639019999,
+      "sent_at": 1798639073,
+      "score": 92
     },
     "USD-M Futures:SOXSUSDT:SHORT": {
       "candle_close_time": 1798608599999,
@@ -3211,9 +3211,9 @@
       "score": 62
     },
     "USD-M Futures:YBUSDT:SHORT": {
-      "candle_close_time": 1798632059999,
-      "sent_at": 1798632100,
-      "score": 98
+      "candle_close_time": 1798639019999,
+      "sent_at": 1798639073,
+      "score": 93
     },
     "USD-M Futures:LDOUSDT:LONG": {
       "candle_close_time": 1798605779999,
@@ -3539,6 +3539,21 @@
       "candle_close_time": 1798638719999,
       "sent_at": 1798638750,
       "score": 86
+    },
+    "USD-M Futures:ZESTUSDT:LONG": {
+      "candle_close_time": 1798639019999,
+      "sent_at": 1798639073,
+      "score": 98
+    },
+    "Spot:PLUMEUSDT:LONG": {
+      "candle_close_time": 1798639019999,
+      "sent_at": 1798639073,
+      "score": 90
+    },
+    "Spot:PYTHUSDT:LONG": {
+      "candle_close_time": 1798639019999,
+      "sent_at": 1798639073,
+      "score": 90
     }
   }
 }
