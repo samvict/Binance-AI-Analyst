@@ -225,10 +225,10 @@
         "15m candle currently moving downward"
       ],
       "evaluations": {},
-      "lifecycle": "ACTIVE",
-      "lifecycle_updated_at": "2026-12-29T19:23:28.576511+00:00",
-      "last_observed_price": 0.4694,
-      "last_observed_at": "2026-12-29T22:35:30.676511+00:00"
+      "lifecycle": "SL_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2026-12-30T04:43:54.283797+00:00",
+      "last_observed_price": 0.485,
+      "last_observed_at": "2026-12-30T04:43:54.283776+00:00"
     },
     {
       "id": "1000BONKUSDT:SHORT:1798570800000",
@@ -307,8 +307,8 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-30T03:46:02.314581+00:00",
-      "last_observed_price": 0.06433,
-      "last_observed_at": "2026-12-30T04:38:42.633316+00:00"
+      "last_observed_price": 0.06438,
+      "last_observed_at": "2026-12-30T04:43:54.283803+00:00"
     },
     {
       "id": "WLDUSDT:SHORT:1798590600000",
@@ -351,7 +351,7 @@
       "last_observed_at": "2026-12-30T03:46:02.314585+00:00"
     }
   ],
-  "updated_at": "2026-12-30T04:38:44.154338+00:00",
+  "updated_at": "2026-12-30T04:43:56.069410+00:00",
   "summary": {
     "1h": {
       "evaluated": 1,
@@ -386,5 +386,14 @@
       "win_rate_pct": null
     }
   },
-  "lifecycle_changes": []
+  "lifecycle_changes": [
+    {
+      "id": "MUSDT:SHORT:1798570800000",
+      "symbol": "MUSDT",
+      "direction": "SHORT",
+      "from": "ACTIVE",
+      "to": "SL_PRICE_TOUCHED",
+      "price": 0.485
+    }
+  ]
 }
