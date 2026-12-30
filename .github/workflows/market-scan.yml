@@ -147,6 +147,9 @@ jobs:
           if [ -f reports/coinboss_state.json ]; then git add reports/coinboss_state.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Update Binance market snapshot"
+            # The fresh report is retained as a one-day artifact, not committed.
+            # Restore tracked copies before rebasing the persistent state commit.
+            git restore --worktree -- reports/latest.json reports/latest.md
             for attempt in 1 2 3; do
               git pull --rebase -X theirs origin main
               if git push; then
