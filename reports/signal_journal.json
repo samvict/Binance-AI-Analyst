@@ -56,6 +56,11 @@
           "price_at_horizon": 5321.7,
           "move_pct": -0.0732,
           "evaluated_at": 1798531476900
+        },
+        "24h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798619354790
         }
       },
       "lifecycle": "ACTIVE",
@@ -144,7 +149,20 @@
         "1h MACD negative; RSI is not deeply oversold",
         "15m candle currently moving downward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.117,
+          "move_pct": -0.9491,
+          "evaluated_at": 1798619355067
+        },
+        "4h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798619355067
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-29T21:48:19.890630+00:00",
       "last_observed_price": 0.12,
@@ -264,7 +282,20 @@
         "1h MACD negative; RSI is not deeply oversold",
         "15m candle currently moving downward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.001869,
+          "move_pct": -0.4299,
+          "evaluated_at": 1798619355444
+        },
+        "4h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798619355444
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-30T00:45:52.901915+00:00",
       "last_observed_price": 0.001905,
@@ -304,7 +335,15 @@
         "1h MACD negative; RSI is not deeply oversold",
         "15m candle currently moving downward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.06538,
+          "move_pct": 0.3506,
+          "evaluated_at": 1798619355582
+        }
+      },
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-30T03:46:02.314581+00:00",
       "last_observed_price": 0.06562,
@@ -351,23 +390,23 @@
       "last_observed_at": "2026-12-30T05:46:03.547575+00:00"
     }
   ],
-  "updated_at": "2026-12-30T08:24:14.748686+00:00",
+  "updated_at": "2026-12-30T08:29:15.582764+00:00",
   "summary": {
     "1h": {
-      "evaluated": 1,
+      "evaluated": 4,
       "wins": 0,
       "stops": 0,
       "partial_tp1_then_stop": 0,
-      "open": 1,
+      "open": 4,
       "win_rate_pct": null
     },
     "4h": {
-      "evaluated": 1,
+      "evaluated": 3,
       "wins": 0,
-      "stops": 0,
+      "stops": 2,
       "partial_tp1_then_stop": 0,
       "open": 1,
-      "win_rate_pct": null
+      "win_rate_pct": 0.0
     },
     "12h": {
       "evaluated": 1,
@@ -378,12 +417,12 @@
       "win_rate_pct": null
     },
     "24h": {
-      "evaluated": 0,
+      "evaluated": 1,
       "wins": 0,
-      "stops": 0,
+      "stops": 1,
       "partial_tp1_then_stop": 0,
       "open": 0,
-      "win_rate_pct": null
+      "win_rate_pct": 0.0
     }
   },
   "lifecycle_changes": []
