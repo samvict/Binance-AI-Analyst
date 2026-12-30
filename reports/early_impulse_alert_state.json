@@ -2691,9 +2691,9 @@
       "score": 55
     },
     "USD-M Futures:NEARUSDT:SHORT": {
-      "candle_close_time": 1798603559999,
-      "sent_at": 1798603616,
-      "score": 72
+      "candle_close_time": 1798620299999,
+      "sent_at": 1798620347,
+      "score": 93
     },
     "Spot:MVLLBUSDT:SHORT": {
       "candle_close_time": 1798584299999,
@@ -3141,9 +3141,9 @@
       "score": 80
     },
     "USD-M Futures:FILUSDT:SHORT": {
-      "candle_close_time": 1798602599999,
-      "sent_at": 1798602673,
-      "score": 78
+      "candle_close_time": 1798620299999,
+      "sent_at": 1798620347,
+      "score": 88
     },
     "USD-M Futures:ALLOUSDT:SHORT": {
       "candle_close_time": 1798602959999,
