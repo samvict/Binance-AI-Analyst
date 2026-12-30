@@ -550,7 +550,7 @@
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-30T19:08:51.913202+00:00",
       "last_observed_price": 0.02359,
-      "last_observed_at": "2026-12-30T19:08:51.913185+00:00"
+      "last_observed_at": "2026-12-30T19:14:09.023313+00:00"
     },
     {
       "id": "SOLUSDT:LONG:1798639200000",
@@ -790,7 +790,7 @@
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027518+00:00",
       "last_observed_price": 0.121,
-      "last_observed_at": "2026-12-30T19:08:51.913215+00:00"
+      "last_observed_at": "2026-12-30T19:14:09.023334+00:00"
     },
     {
       "id": "ZKPUSDT:LONG:1798639200000",
@@ -873,7 +873,7 @@
       "last_observed_at": "2026-12-30T19:03:23.630438+00:00"
     }
   ],
-  "updated_at": "2026-12-30T19:08:51.913300+00:00",
+  "updated_at": "2026-12-30T19:14:09.023421+00:00",
   "summary": {
     "1h": {
       "evaluated": 7,
@@ -908,22 +908,5 @@
       "win_rate_pct": 0.0
     }
   },
-  "lifecycle_changes": [
-    {
-      "id": "QUSDT:SHORT:1798632900000",
-      "symbol": "QUSDT",
-      "direction": "SHORT",
-      "from": "ACTIVE",
-      "to": "TP1_PRICE_TOUCHED",
-      "price": 0.02359
-    },
-    {
-      "id": "GOATUSDT:LONG:1798639200000",
-      "symbol": "GOATUSDT",
-      "direction": "LONG",
-      "from": "ACTIVE",
-      "to": "SL_PRICE_TOUCHED",
-      "price": 0.00978
-    }
-  ]
+  "lifecycle_changes": []
 }
