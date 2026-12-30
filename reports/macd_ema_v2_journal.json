@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "signals": [],
+  "summary": {
+    "total_candidates": 0,
+    "resolved": 0,
+    "open": 0,
+    "wins": 0,
+    "losses": 0,
+    "win_rate_pct": null,
+    "average_r": null,
+    "total_r": 0.0,
+    "proxy_total_candidates": 0,
+    "proxy_resolved": 0,
+    "proxy_open": 0,
+    "proxy_wins": 0,
+    "proxy_losses": 0,
+    "proxy_win_rate_pct": null,
+    "proxy_average_r": null,
+    "proxy_total_r": 0.0,
+    "performance_note": "Primary statistics include only same-venue outcomes. External venue proxy outcomes are reported separately and must not be combined.",
+    "outcome_model": "50% at TP1=2R, 50% at TP2=2.5R; SL before TP1=-1R; TP1 then SL=+0.5R; stop-first for same-candle ambiguity; 72h timeout mark-to-market."
+  },
+  "updated_at": "2026-12-30T18:36:43.318654+00:00"
+}
