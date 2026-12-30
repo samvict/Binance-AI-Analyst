@@ -56,7 +56,7 @@ def analyze_macd_ema_v2(rows, four_hour_rows=None, daily_rows=None, min_volume_r
     diagnostics={"ema200_slope_pct_10h":round(slope,4),"ema200_crosses_last20":crosses,
                  "macd_hist_atr_ratio":round(hist_ratio,4),"trend_4h_confirmed":h4_ok,
                  "context_1d_confirmed":d1_ok,"ema21_pullback_reclaim":touched and reclaimed,
-                 "rejection_reasons":reasons}
+                 "adverse_level_block":adverse_level_block,"rejection_reasons":reasons}
     if reasons: return {"version":"v2","status":"REJECTED_V2_FILTERS","direction":direction,"diagnostics":diagnostics}
     return {"version":"v2","status":"WATCH","direction":direction,"entry":base["entry"],
             "stop_loss":base["stop_loss"],"take_profit_1":round(base["entry"] + (2.0 * abs(base["entry"] - base["stop_loss"])) * (1 if direction == "LONG" else -1), 10),
