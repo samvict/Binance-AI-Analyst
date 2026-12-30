@@ -61,9 +61,9 @@
       "score": 59
     },
     "Spot:QNTUSDT:LONG": {
-      "candle_close_time": 1798529819999,
-      "sent_at": 1798529879,
-      "score": 62
+      "candle_close_time": 1798638719999,
+      "sent_at": 1798638750,
+      "score": 90
     },
     "Spot:POWRUSDT:SHORT": {
       "candle_close_time": 1798530119999,
@@ -3534,6 +3534,11 @@
       "candle_close_time": 1798638059999,
       "sent_at": 1798638114,
       "score": 90
+    },
+    "USD-M Futures:GPSUSDT:SHORT": {
+      "candle_close_time": 1798638719999,
+      "sent_at": 1798638750,
+      "score": 86
     }
   }
 }
