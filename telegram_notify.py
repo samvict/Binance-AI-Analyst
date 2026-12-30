@@ -455,6 +455,16 @@ message = (
     )
     + "\nV2 використовує 4H/1D, фільтр боковика та відкат EMA21; статистика V1 до V2 не переноситься."
     + (
+        "\nСтатистика V2 (окремий журнал): "
+        f"{futures.get('macd_ema_v2_performance', {}).get('resolved', 0)} завершено / "
+        f"{futures.get('macd_ema_v2_performance', {}).get('open', 0)} відкрито; "
+        f"win rate {futures.get('macd_ema_v2_performance', {}).get('win_rate_pct') if futures.get('macd_ema_v2_performance', {}).get('win_rate_pct') is not None else '—'}%; "
+        f"результат {futures.get('macd_ema_v2_performance', {}).get('total_r', 0)}R. "
+        f"Proxy окремо: {futures.get('macd_ema_v2_performance', {}).get('proxy_resolved', 0)} завершено / "
+        f"{futures.get('macd_ema_v2_performance', {}).get('proxy_open', 0)} відкрито; "
+        f"{futures.get('macd_ema_v2_performance', {}).get('proxy_total_r', 0)}R."
+    )
+    + (
         "\nСтатистика експерименту: "
         f"{futures.get('macd_ema_performance', {}).get('resolved', 0)} завершено / "
         f"{futures.get('macd_ema_performance', {}).get('open', 0)} відкрито; "
