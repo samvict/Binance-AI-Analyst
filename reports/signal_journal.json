@@ -467,10 +467,10 @@
         "15m candle currently moving upward"
       ],
       "evaluations": {},
-      "lifecycle": "ACTIVE",
-      "lifecycle_updated_at": "2026-12-30T12:36:00.666964+00:00",
-      "last_observed_price": 60.67,
-      "last_observed_at": "2026-12-30T14:34:57.584270+00:00"
+      "lifecycle": "SL_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2026-12-30T18:15:21.037780+00:00",
+      "last_observed_price": 58.56,
+      "last_observed_at": "2026-12-30T18:15:21.037762+00:00"
     },
     {
       "id": "XMRUSDT:LONG:1798632900000",
@@ -587,10 +587,10 @@
         "15m candle currently moving upward"
       ],
       "evaluations": {},
-      "lifecycle": "ACTIVE",
-      "lifecycle_updated_at": "2026-12-30T14:22:25.027475+00:00",
-      "last_observed_price": 60.67,
-      "last_observed_at": "2026-12-30T14:34:57.584291+00:00"
+      "lifecycle": "SL_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2026-12-30T18:15:21.037788+00:00",
+      "last_observed_price": 58.56,
+      "last_observed_at": "2026-12-30T18:15:21.037786+00:00"
     },
     {
       "id": "TRUMPUSDT:LONG:1798639200000",
@@ -669,8 +669,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027505+00:00",
-      "last_observed_price": 0.04293,
-      "last_observed_at": "2026-12-30T18:10:30.863883+00:00"
+      "last_observed_price": 0.04258,
+      "last_observed_at": "2026-12-30T18:15:21.037791+00:00"
     },
     {
       "id": "GOATUSDT:LONG:1798639200000",
@@ -873,7 +873,7 @@
       "last_observed_at": "2026-12-30T14:34:57.584302+00:00"
     }
   ],
-  "updated_at": "2026-12-30T18:10:30.863956+00:00",
+  "updated_at": "2026-12-30T18:15:21.037887+00:00",
   "summary": {
     "1h": {
       "evaluated": 7,
@@ -908,5 +908,22 @@
       "win_rate_pct": 0.0
     }
   },
-  "lifecycle_changes": []
+  "lifecycle_changes": [
+    {
+      "id": "SOLUSDT:LONG:1798632900000",
+      "symbol": "SOLUSDT",
+      "direction": "LONG",
+      "from": "ACTIVE",
+      "to": "SL_PRICE_TOUCHED",
+      "price": 58.56
+    },
+    {
+      "id": "SOLUSDT:LONG:1798639200000",
+      "symbol": "SOLUSDT",
+      "direction": "LONG",
+      "from": "ACTIVE",
+      "to": "SL_PRICE_TOUCHED",
+      "price": 58.56
+    }
+  ]
 }
