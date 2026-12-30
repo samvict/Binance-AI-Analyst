@@ -291,9 +291,9 @@
       "score": 57
     },
     "USD-M Futures:ATUSDT:SHORT": {
-      "candle_close_time": 1798653539999,
-      "sent_at": 1798653589,
-      "score": 98
+      "candle_close_time": 1798673819999,
+      "sent_at": 1798673862,
+      "score": 92
     },
     "USD-M Futures:AKEUSDT:SHORT": {
       "candle_close_time": 1798673159999,
@@ -3396,9 +3396,9 @@
       "score": 85
     },
     "USD-M Futures:TAOUSDT:SHORT": {
-      "candle_close_time": 1798626599999,
-      "sent_at": 1798626669,
-      "score": 89
+      "candle_close_time": 1798673819999,
+      "sent_at": 1798673862,
+      "score": 87
     },
     "USD-M Futures:GRAMUSDT:LONG": {
       "candle_close_time": 1798627259999,
