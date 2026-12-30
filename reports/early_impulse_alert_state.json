@@ -2321,9 +2321,9 @@
       "score": 82
     },
     "USD-M Futures:EIGENUSDT:SHORT": {
-      "candle_close_time": 1798572899999,
-      "sent_at": 1798572969,
-      "score": 79
+      "candle_close_time": 1798629479999,
+      "sent_at": 1798629529,
+      "score": 98
     },
     "USD-M Futures:ETHFIUSDT:SHORT": {
       "candle_close_time": 1798580519999,
@@ -3443,6 +3443,11 @@
     "USD-M Futures:MOODENGUSDT:SHORT": {
       "candle_close_time": 1798628819999,
       "sent_at": 1798628883,
+      "score": 92
+    },
+    "USD-M Futures:NMRUSDT:SHORT": {
+      "candle_close_time": 1798629479999,
+      "sent_at": 1798629529,
       "score": 92
     }
   }
