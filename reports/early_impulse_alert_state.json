@@ -391,9 +391,9 @@
       "score": 63
     },
     "USD-M Futures:MAGMAUSDT:LONG": {
-      "candle_close_time": 1798632659999,
-      "sent_at": 1798632714,
-      "score": 98
+      "candle_close_time": 1798668119999,
+      "sent_at": 1798668164,
+      "score": 93
     },
     "USD-M Futures:BANUSDT:SHORT": {
       "candle_close_time": 1798623119999,
@@ -3719,6 +3719,11 @@
       "candle_close_time": 1798667759999,
       "sent_at": 1798667840,
       "score": 85
+    },
+    "USD-M Futures:XTZUSDT:LONG": {
+      "candle_close_time": 1798668119999,
+      "sent_at": 1798668164,
+      "score": 98
     }
   }
 }
