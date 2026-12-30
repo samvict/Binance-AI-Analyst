@@ -438,6 +438,22 @@ message = (
         if futures.get("macd_ema_setups")
         else "Немає свіжого підтвердженого перетину EMA 9/21 з підтвердженням MACD та обсягу."
     )
+    + "\n\n🧪 <b>MACD + EMA v2 — окремий експеримент (WATCH)</b>\n"
+    + (
+        "\n".join(
+            f"• <b>{safe(x['symbol'])} — {safe(x['direction'])}</b> | "
+            f"вхід {fmt_price(x['entry'])} | SL {fmt_price(x['stop_loss'])} | "
+            f"TP1 {fmt_price(x['take_profit_1'])} (2R) | TP2 {fmt_price(x['take_profit_2'])} (2.5R) | "
+            f"обсяг {x.get('volume_ratio', 0):.2f}x"
+            for x in futures.get("macd_ema_v2_setups", [])[:5]
+        )
+        if futures.get("macd_ema_v2_setups")
+        else (
+            "Немає підтверджених v2-кандидатів. Статуси фільтрів: "
+            + safe(str(futures.get("macd_ema_v2_audit", {}).get("status_counts", {})))
+        )
+    )
+    + "\nV2 використовує 4H/1D, фільтр боковика та відкат EMA21; статистика V1 до V2 не переноситься."
     + (
         "\nСтатистика експерименту: "
         f"{futures.get('macd_ema_performance', {}).get('resolved', 0)} завершено / "
