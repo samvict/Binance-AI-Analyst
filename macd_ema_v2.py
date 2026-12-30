@@ -13,7 +13,7 @@ def _values(rows, minimum):
     return out if len(out)>=minimum else []
 
 
-def analyze_macd_ema_v2(rows, four_hour_rows=None, daily_rows=None, min_volume_ratio=1.10):
+def analyze_macd_ema_v2(rows, four_hour_rows=None, daily_rows=None, min_volume_ratio=1.10, nearby_levels=None):
     base=analyze_macd_ema(rows,min_volume_ratio=min_volume_ratio)
     if base.get("status")!="WATCH":
         return {"version":"v2","status":"v1_no_candidate","v1_status":base.get("status")}
@@ -36,6 +36,17 @@ def analyze_macd_ema_v2(rows, four_hour_rows=None, daily_rows=None, min_volume_r
     touched=any(lows[i]<=e21[i]*1.003 and highs[i]>=e21[i]*0.997 for i in range(-7,-1))
     reclaimed=closes[-1]>e21[-1] if direction=="LONG" else closes[-1]<e21[-1]
     reasons=[]
+    adverse_level_block = False
+    for level in nearby_levels or []:
+        try:
+            level_type = str(level.get("type", "")).lower()
+            distance_pct = float(level.get("distance_pct", 999))
+            adverse_type = "resistance" if direction == "LONG" else "support"
+            if level_type == adverse_type and distance_pct <= 0.5:
+                adverse_level_block = True
+                reasons.append(f"too close to confirmed 1D/4H {adverse_type} ({distance_pct:.3f}%)")
+        except (AttributeError, TypeError, ValueError):
+            continue
     if sign*slope<0.015: reasons.append("EMA200 slope flat or against direction")
     if crosses>3: reasons.append("too many EMA200 crosses in last 20 candles")
     if hist_ratio<0.02: reasons.append("MACD histogram too close to zero versus ATR")
