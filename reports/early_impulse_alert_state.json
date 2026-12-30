@@ -3374,6 +3374,11 @@
       "candle_close_time": 1798622519999,
       "sent_at": 1798622579,
       "score": 86
+    },
+    "Spot:SHELLUSDT:SHORT": {
+      "candle_close_time": 1798622819999,
+      "sent_at": 1798622904,
+      "score": 90
     }
   }
 }
