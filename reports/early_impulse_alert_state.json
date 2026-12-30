@@ -311,9 +311,9 @@
       "score": 96
     },
     "USD-M Futures:BARDUSDT:SHORT": {
-      "candle_close_time": 1798662419999,
-      "sent_at": 1798662496,
-      "score": 90
+      "candle_close_time": 1798663979999,
+      "sent_at": 1798664057,
+      "score": 96
     },
     "USD-M Futures:ACHUSDT:SHORT": {
       "candle_close_time": 1798637759999,
@@ -3669,6 +3669,11 @@
       "candle_close_time": 1798663679999,
       "sent_at": 1798663748,
       "score": 89
+    },
+    "USD-M Futures:CHZUSDT:SHORT": {
+      "candle_close_time": 1798663979999,
+      "sent_at": 1798664057,
+      "score": 86
     }
   }
 }
