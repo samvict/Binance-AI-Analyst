@@ -342,8 +342,8 @@ message = (
     + "\n\n"
     "🏆 <b>TOP монет для спостереження (не сигнали)</b>\n"
     + ("\n".join(opportunity_lines) if opportunity_lines else "Поки немає монет із достатньою технічною узгодженістю.")
-    + "\\n\\n⚡ <b>Радар ранніх імпульсів — WATCH (оцінка від 85/100)</b>\\n"
-    + ("\\n".join(
+    + "\n\n⚡ <b>Радар ранніх імпульсів — WATCH (оцінка від 85/100)</b>\n"
+    + ("\n".join(
         f"• <b>{safe(x['symbol'])}</b> — {safe(x['direction'])}, {x['score']}/100; "
         f"ціна {fmt_price(x.get('price', 0))}; "
         + (f"SL {x['forecast_levels']['stop_loss']:g} / TP1 {x['forecast_levels']['take_profit_1']:g} / "
