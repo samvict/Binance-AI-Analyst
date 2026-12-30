@@ -345,13 +345,13 @@
         "15m candle currently moving downward"
       ],
       "evaluations": {},
-      "lifecycle": "ACTIVE",
-      "lifecycle_updated_at": "2026-12-30T00:45:52.901879+00:00",
-      "last_observed_price": 0.2389,
-      "last_observed_at": "2026-12-30T03:46:02.314585+00:00"
+      "lifecycle": "SL_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2026-12-30T05:46:03.547589+00:00",
+      "last_observed_price": 0.2461,
+      "last_observed_at": "2026-12-30T05:46:03.547575+00:00"
     }
   ],
-  "updated_at": "2026-12-30T05:41:12.502883+00:00",
+  "updated_at": "2026-12-30T05:46:05.412015+00:00",
   "summary": {
     "1h": {
       "evaluated": 1,
@@ -386,5 +386,14 @@
       "win_rate_pct": null
     }
   },
-  "lifecycle_changes": []
+  "lifecycle_changes": [
+    {
+      "id": "WLDUSDT:SHORT:1798590600000",
+      "symbol": "WLDUSDT",
+      "direction": "SHORT",
+      "from": "ACTIVE",
+      "to": "SL_PRICE_TOUCHED",
+      "price": 0.2461
+    }
+  ]
 }
