@@ -1669,6 +1669,8 @@ def main():
     except (FileNotFoundError, json.JSONDecodeError):
         scan_state = {}
     spot = spot_scan()
+    # Spot is retained for supplementary cross-market research only; Futures is primary.
+    spot["analysis_role"] = "supplementary_context_only"
     futures = futures_scan()
     add_indicators(spot, "Spot", scan_state)
     add_indicators(futures, "USD-M Futures", scan_state)
@@ -1720,6 +1722,8 @@ def main():
             "Binance exchangeInfo active-universe metadata + Spot REST + USD-M Futures REST/WebSocket; "
             "Spot klines REST + USD-M Futures public daily data archives + public mark-price stream and OI endpoints"
         ),
+        "primary_market": "USD-M Futures",
+        "additional_analysis": {"spot": spot},
         "markets": [spot, futures],
         "note": (
             "The 24h market universe is sourced from Binance exchangeInfo and filtered by TRADING status, USDT quote asset, Spot permission, and USD-M contract type. Ticker coverage and missing symbols are audited separately; missing ticker rows are never silently treated as valid prices. Deep 1h/4h technical analysis rotates "
