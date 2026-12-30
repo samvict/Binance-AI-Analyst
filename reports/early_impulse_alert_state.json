@@ -3499,6 +3499,11 @@
       "candle_close_time": 1798634099999,
       "sent_at": 1798634163,
       "score": 98
+    },
+    "USD-M Futures:ARXUSDT:LONG": {
+      "candle_close_time": 1798634879999,
+      "sent_at": 1798634922,
+      "score": 98
     }
   }
 }
