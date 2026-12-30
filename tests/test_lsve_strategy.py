@@ -29,7 +29,8 @@ class LsveStrategyTests(unittest.TestCase):
         prior_low=min(float(x[3]) for x in rows[-21:-1])
         ts=rows[-1][0]+3_600_000
         rows.append(candle(ts, prior_low+0.1, prior_low+0.6, prior_low-1.2, prior_low+0.5, 300))
-        ctx={"taker_delta_usdt_sample":10000,"open_interest_change_24h_pct":2,"funding_rate_pct":-0.01,\n             "smart_money":{"order_block":{"direction":"BULLISH","low":99.5,"high":100.5}}}
+        ctx={"taker_delta_usdt_sample":10000,"open_interest_change_24h_pct":2,"funding_rate_pct":-0.01,
+             "smart_money":{"order_block":{"direction":"BULLISH","low":99.5,"high":100.5}}}
         result=analyze_lsve(rows, context=ctx, now_ms=ts+3_600_000+1)
         self.assertEqual(result["status"], "WATCH")
         self.assertEqual(result["direction"], "LONG")
