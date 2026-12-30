@@ -12,7 +12,7 @@ def make_rows():
         drift = -0.0015 if i < 235 else 0.008
         price *= 1 + drift + 0.0002 * math.sin(i)
         prices.append(price)
-    start = int(time.time() * 1000) - 100 * 3_600_000
+    start = int(time.time() * 1000) - 300 * 3_600_000
     rows = []
     for i, close in enumerate(prices):
         prior = prices[i-1] if i else close
