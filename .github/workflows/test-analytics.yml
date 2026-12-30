@@ -27,6 +27,8 @@ on:
       - "volume_profile.py"
       - "candle_delta.py"
       - "order_flow.py"
+      - "lsve_strategy.py"
+      - "lsve_tracker.py"
       - "tests/**"
       - ".github/workflows/test-analytics.yml"
 
