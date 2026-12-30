@@ -891,9 +891,9 @@
       "score": 59
     },
     "USD-M Futures:FOGOUSDT:SHORT": {
-      "candle_close_time": 1798580519999,
-      "sent_at": 1798580575,
-      "score": 55
+      "candle_close_time": 1798626599999,
+      "sent_at": 1798626669,
+      "score": 88
     },
     "Spot:ARTYBUSDT:LONG": {
       "candle_close_time": 1798546979999,
@@ -3381,9 +3381,9 @@
       "score": 90
     },
     "USD-M Futures:REDUSDT:LONG": {
-      "candle_close_time": 1798623779999,
-      "sent_at": 1798623838,
-      "score": 93
+      "candle_close_time": 1798626599999,
+      "sent_at": 1798626669,
+      "score": 96
     },
     "Spot:NEXOUSDT:LONG": {
       "candle_close_time": 1798624439999,
@@ -3394,6 +3394,11 @@
       "candle_close_time": 1798625999999,
       "sent_at": 1798626056,
       "score": 85
+    },
+    "USD-M Futures:TAOUSDT:SHORT": {
+      "candle_close_time": 1798626599999,
+      "sent_at": 1798626669,
+      "score": 89
     }
   }
 }
