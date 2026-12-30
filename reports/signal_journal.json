@@ -669,8 +669,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027505+00:00",
-      "last_observed_price": 0.04258,
-      "last_observed_at": "2026-12-30T18:15:21.037791+00:00"
+      "last_observed_price": 0.04269,
+      "last_observed_at": "2026-12-30T18:21:03.573288+00:00"
     },
     {
       "id": "GOATUSDT:LONG:1798639200000",
@@ -873,7 +873,7 @@
       "last_observed_at": "2026-12-30T14:34:57.584302+00:00"
     }
   ],
-  "updated_at": "2026-12-30T18:15:21.037887+00:00",
+  "updated_at": "2026-12-30T18:21:03.573412+00:00",
   "summary": {
     "1h": {
       "evaluated": 7,
@@ -908,22 +908,5 @@
       "win_rate_pct": 0.0
     }
   },
-  "lifecycle_changes": [
-    {
-      "id": "SOLUSDT:LONG:1798632900000",
-      "symbol": "SOLUSDT",
-      "direction": "LONG",
-      "from": "ACTIVE",
-      "to": "SL_PRICE_TOUCHED",
-      "price": 58.56
-    },
-    {
-      "id": "SOLUSDT:LONG:1798639200000",
-      "symbol": "SOLUSDT",
-      "direction": "LONG",
-      "from": "ACTIVE",
-      "to": "SL_PRICE_TOUCHED",
-      "price": 58.56
-    }
-  ]
+  "lifecycle_changes": []
 }
