@@ -20,6 +20,7 @@ from candle_delta import analyze_candle_delta
 from long_short_ratio import add_long_short_ratios
 from macd_ema_strategy import analyze_macd_ema
 from lsve_strategy import analyze_lsve
+from report_retention import cleanup_expired_reports
 
 TIMEOUT = 20
 TOP_N = 8
@@ -1735,6 +1736,7 @@ def build_manipulation_watch(futures_market):
 
 def main():
     Path("reports").mkdir(exist_ok=True)
+    cleanup_expired_reports()
     scan_state_path = Path("reports/scan_state.json")
     try:
         scan_state = json.loads(scan_state_path.read_text(encoding="utf-8"))
