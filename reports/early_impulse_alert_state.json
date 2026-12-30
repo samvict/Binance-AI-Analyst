@@ -3389,6 +3389,11 @@
       "candle_close_time": 1798624439999,
       "sent_at": 1798624477,
       "score": 90
+    },
+    "USD-M Futures:ONEUSDT:SHORT": {
+      "candle_close_time": 1798625999999,
+      "sent_at": 1798626056,
+      "score": 85
     }
   }
 }
