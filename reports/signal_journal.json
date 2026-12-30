@@ -217,7 +217,20 @@
         "1h MACD negative; RSI is not deeply oversold",
         "15m candle currently moving downward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.00595,
+          "move_pct": -0.1515,
+          "evaluated_at": 1798621918081
+        },
+        "4h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798621918081
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-30T05:25:32.850177+00:00",
       "last_observed_price": 0.006178,
@@ -376,8 +389,8 @@
       },
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-30T03:46:02.314581+00:00",
-      "last_observed_price": 0.06661,
-      "last_observed_at": "2026-12-30T09:06:27.734045+00:00"
+      "last_observed_price": 0.06663,
+      "last_observed_at": "2026-12-30T09:11:57.926390+00:00"
     },
     {
       "id": "WLDUSDT:SHORT:1798590600000",
@@ -420,20 +433,20 @@
       "last_observed_at": "2026-12-30T05:46:03.547575+00:00"
     }
   ],
-  "updated_at": "2026-12-30T09:06:28.671542+00:00",
+  "updated_at": "2026-12-30T09:11:58.081535+00:00",
   "summary": {
     "1h": {
-      "evaluated": 6,
+      "evaluated": 7,
       "wins": 0,
       "stops": 0,
       "partial_tp1_then_stop": 0,
-      "open": 6,
+      "open": 7,
       "win_rate_pct": null
     },
     "4h": {
-      "evaluated": 5,
+      "evaluated": 6,
       "wins": 0,
-      "stops": 2,
+      "stops": 3,
       "partial_tp1_then_stop": 0,
       "open": 3,
       "win_rate_pct": 0.0
