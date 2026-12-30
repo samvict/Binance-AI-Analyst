@@ -1583,7 +1583,7 @@ def build_early_impulses(futures_market):
         if volume_24h < 250000:
             score -= 20
             tags.append("низька ліквідність")
-        if score >= 35 and direction != "NEUTRAL":
+        if score >= 85 and direction != "NEUTRAL":
             candidates.append({
                 "symbol": symbol, "direction": direction,
                 "score": max(0, min(100, score)),
