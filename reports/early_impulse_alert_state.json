@@ -3156,9 +3156,9 @@
       "score": 90
     },
     "USD-M Futures:MANAUSDT:SHORT": {
-      "candle_close_time": 1798603559999,
-      "sent_at": 1798603616,
-      "score": 72
+      "candle_close_time": 1798636799999,
+      "sent_at": 1798636867,
+      "score": 98
     },
     "USD-M Futures:SSVUSDT:LONG": {
       "candle_close_time": 1798604219999,
@@ -3306,9 +3306,9 @@
       "score": 90
     },
     "USD-M Futures:PUMPUSDT:SHORT": {
-      "candle_close_time": 1798613039999,
-      "sent_at": 1798613109,
-      "score": 86
+      "candle_close_time": 1798636799999,
+      "sent_at": 1798636867,
+      "score": 98
     },
     "USD-M Futures:PENDLEUSDT:SHORT": {
       "candle_close_time": 1798614599999,
