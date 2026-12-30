@@ -3,6 +3,8 @@
 import html
 import json
 import os
+import urllib.error
+import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -19,11 +21,25 @@ API = f"https://api.telegram.org/bot{TOKEN}/"
 def api(method, params=None):
     data = urllib.parse.urlencode(params or {}).encode()
     request = urllib.request.Request(API + method, data=data, method="POST")
-    with urllib.request.urlopen(request, timeout=15) as response:
-        result = json.loads(response.read().decode("utf-8"))
-    if not result.get("ok"):
-        raise RuntimeError(f"Telegram API error: {method}")
-    return result.get("result")
+    # Polling and command registration are idempotent; retry transient network/5xx
+    # failures so one Telegram edge reset cannot suppress the entire market report.
+    retryable = method in {"getUpdates", "setMyCommands"}
+    attempts = 3 if retryable else 1
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(request, timeout=15) as response:
+                result = json.loads(response.read().decode("utf-8"))
+            if not result.get("ok"):
+                raise RuntimeError(f"Telegram API error: {method}")
+            return result.get("result")
+        except urllib.error.HTTPError as exc:
+            if not retryable or (exc.code != 429 and exc.code < 500) or attempt + 1 >= attempts:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if not retryable or attempt + 1 >= attempts:
+                raise
+        time.sleep(1.5 * (attempt + 1))
+    raise RuntimeError(f"Telegram API request failed after retries: {method}")
 
 
 def send(chat_id, message):
