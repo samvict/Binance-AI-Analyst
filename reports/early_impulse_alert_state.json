@@ -3334,6 +3334,16 @@
       "candle_close_time": 1798616159999,
       "sent_at": 1798616218,
       "score": 96
+    },
+    "USD-M Futures:ARKMUSDT:LONG": {
+      "candle_close_time": 1798617719999,
+      "sent_at": 1798617796,
+      "score": 98
+    },
+    "USD-M Futures:TENCENTUSDT:LONG": {
+      "candle_close_time": 1798617779999,
+      "sent_at": 1798617796,
+      "score": 86
     }
   }
 }
