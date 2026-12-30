@@ -107,8 +107,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-29T19:23:28.576475+00:00",
-      "last_observed_price": 0.06101,
-      "last_observed_at": "2026-12-30T03:30:17.334178+00:00"
+      "last_observed_price": 0.06091,
+      "last_observed_at": "2026-12-30T03:35:43.701937+00:00"
     },
     {
       "id": "PONSUSDT:SHORT:1798570800000",
@@ -307,8 +307,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-29T22:28:30.940959+00:00",
-      "last_observed_price": 0.06454,
-      "last_observed_at": "2026-12-30T03:30:17.334201+00:00"
+      "last_observed_price": 0.0644,
+      "last_observed_at": "2026-12-30T03:35:43.701958+00:00"
     },
     {
       "id": "WLDUSDT:SHORT:1798590600000",
@@ -347,11 +347,11 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T00:45:52.901879+00:00",
-      "last_observed_price": 0.2393,
-      "last_observed_at": "2026-12-30T03:30:17.334205+00:00"
+      "last_observed_price": 0.2389,
+      "last_observed_at": "2026-12-30T03:35:43.701963+00:00"
     }
   ],
-  "updated_at": "2026-12-30T03:30:20.570347+00:00",
+  "updated_at": "2026-12-30T03:35:46.817358+00:00",
   "summary": {
     "1h": {
       "evaluated": 1,
