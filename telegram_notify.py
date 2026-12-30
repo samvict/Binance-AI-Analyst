@@ -349,7 +349,7 @@ message = (
         + (f"SL {x['forecast_levels']['stop_loss']:g} / TP1 {x['forecast_levels']['take_profit_1']:g} / "
            f"TP2 {x['forecast_levels']['take_profit_2']:g}"
            if x.get("forecast_levels") else "рівні не розраховані") + "; "
-        f"{safe(', '.join(x.get('tags', []))}"
+        f"{safe(', '.join(x.get('tags', [])))}"
         for x in sorted(
             [
                 candidate
