@@ -61,6 +61,9 @@ jobs:
       - name: Track experimental MACD+EMA outcomes
         run: python macd_ema_tracker.py
 
+      - name: Track experimental MACD+EMA v2 outcomes
+        run: python macd_ema_v2_tracker.py
+
       - name: Track experimental LSVE outcomes
         run: python lsve_tracker.py
 
@@ -138,6 +141,7 @@ jobs:
           git add reports/signal_journal.json reports/scan_state.json
           # Experimental strategy journals are durable state, not disposable reports.
           if [ -f reports/macd_ema_journal.json ]; then git add reports/macd_ema_journal.json; fi
+          if [ -f reports/macd_ema_v2_journal.json ]; then git add reports/macd_ema_v2_journal.json; fi
           if [ -f reports/lsve_journal.json ]; then git add reports/lsve_journal.json; fi
           if [ -f reports/bot_commands_state.json ]; then git add reports/bot_commands_state.json; fi
           if [ -f reports/alert_state.json ]; then git add reports/alert_state.json; fi
