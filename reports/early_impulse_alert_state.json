@@ -3344,6 +3344,11 @@
       "candle_close_time": 1798617779999,
       "sent_at": 1798617796,
       "score": 86
+    },
+    "USD-M Futures:REUSDT:SHORT": {
+      "candle_close_time": 1798618079999,
+      "sent_at": 1798618128,
+      "score": 96
     }
   }
 }
