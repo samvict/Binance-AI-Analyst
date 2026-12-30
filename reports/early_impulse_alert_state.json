@@ -3356,9 +3356,9 @@
       "score": 92
     },
     "USD-M Futures:ACUUSDT:LONG": {
-      "candle_close_time": 1798632059999,
-      "sent_at": 1798632100,
-      "score": 98
+      "candle_close_time": 1798658939999,
+      "sent_at": 1798659001,
+      "score": 89
     },
     "USD-M Futures:BATUSDT:LONG": {
       "candle_close_time": 1798658339999,
@@ -3634,6 +3634,11 @@
       "candle_close_time": 1798658639999,
       "sent_at": 1798658702,
       "score": 98
+    },
+    "Spot:TAOUSDT:LONG": {
+      "candle_close_time": 1798658939999,
+      "sent_at": 1798659001,
+      "score": 85
     }
   }
 }
