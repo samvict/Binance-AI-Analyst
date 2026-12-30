@@ -790,7 +790,7 @@
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027518+00:00",
       "last_observed_price": 0.1203,
-      "last_observed_at": "2026-12-30T21:04:19.323857+00:00"
+      "last_observed_at": "2026-12-30T21:09:51.397767+00:00"
     },
     {
       "id": "ZKPUSDT:LONG:1798639200000",
@@ -873,7 +873,7 @@
       "last_observed_at": "2026-12-30T19:03:23.630438+00:00"
     }
   ],
-  "updated_at": "2026-12-30T21:04:19.323959+00:00",
+  "updated_at": "2026-12-30T21:09:51.397858+00:00",
   "summary": {
     "1h": {
       "evaluated": 7,
