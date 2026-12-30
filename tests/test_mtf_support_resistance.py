@@ -18,6 +18,16 @@ class MultiTimeframeSupportResistanceTests(unittest.TestCase):
         self.assertEqual(result["daily_candles"], 10)
         self.assertEqual(result["levels"], [])
 
+    def test_futures_without_native_frames_never_falls_back_to_hourly_aggregates(self):
+        long_hourly = [candle(i * 3_600_000, 99, 102, 101, 3_600_000) for i in range(1000)]
+        result = calculate_mtf_support_resistance(
+            long_hourly, 100.1, daily_rows=[], four_hour_rows=[]
+        )
+        self.assertEqual(result["status"], "insufficient_history")
+        self.assertEqual(result["daily_candles"], 0)
+        self.assertEqual(result["four_hour_candles"], 0)
+        self.assertEqual(result["levels"], [])
+
     def test_requires_thirty_native_daily_and_four_hour_candles(self):
         now = int(time.time() * 1000)
         daily = [candle(now - (40-i) * 86_400_000, 101, 103, 102) for i in range(40)]
