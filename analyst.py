@@ -21,6 +21,7 @@ from long_short_ratio import add_long_short_ratios
 from macd_ema_strategy import analyze_macd_ema
 from lsve_strategy import analyze_lsve
 from report_retention import cleanup_expired_reports
+from alternative_futures_klines import fetch_okx_futures_mtf_klines
 
 TIMEOUT = 20
 TOP_N = 8
@@ -595,7 +596,6 @@ def add_indicators(market, market_type, scan_state):
         if missing:
             try:
                 from alternative_futures_klines import fetch_alternative_futures_klines
-from alternative_futures_klines import fetch_okx_futures_mtf_klines
                 alt_candles, alt_sources, alternative_status = fetch_alternative_futures_klines(missing)
                 for symbol, rows in alt_candles.items():
                     if rows:
