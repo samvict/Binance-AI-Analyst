@@ -411,16 +411,20 @@ def calculate_compact_trend(rows, timeframe):
     }
 
 
-def calculate_mtf_support_resistance(rows, current_price):
-    """Daily swing levels, confirmed by 4h pivots; 1h price proximity is checked at 0.5%."""
-    if not current_price or len(rows) < 120:
+def calculate_mtf_support_resistance(rows, current_price, daily_rows=None, four_hour_rows=None):
+    """Use native 1D levels, 4H confirmation and 1H proximity; never label hourly aggregates as 1D."""
+    if not current_price or len(rows) < 24:
         return {"status": "insufficient_history", "levels": []}
-
-    daily = aggregate_ohlcv(rows, 24)
-    four_hour = aggregate_ohlcv(rows, 4)
-    if len(daily) < 5 or len(four_hour) < 7:
-        return {"status": "insufficient_history", "daily_candles": len(daily),
-                "four_hour_candles": len(four_hour), "levels": []}
+    daily = closed_klines(daily_rows) if daily_rows is not None else aggregate_ohlcv(rows, 24)
+    four_hour = closed_klines(four_hour_rows) if four_hour_rows is not None else aggregate_ohlcv(rows, 4)
+    if len(daily) < 30 or len(four_hour) < 30:
+        return {
+            "status": "insufficient_history",
+            "daily_candles": len(daily),
+            "four_hour_candles": len(four_hour),
+            "levels": [],
+            "reason": "Requires at least 30 closed 1D candles and 30 closed 4H candles.",
+        }
 
     def pivots(candles, side):
         found = []
@@ -461,6 +465,8 @@ def calculate_mtf_support_resistance(rows, current_price):
         "status": "available",
         "daily_candles": len(daily),
         "four_hour_candles": len(four_hour),
+        "daily_source": "native 1D candles" if daily_rows is not None else "hourly aggregate",
+        "four_hour_source": "native 4H candles" if four_hour_rows is not None else "hourly aggregate",
         "levels": levels,
     }
 
@@ -515,6 +521,7 @@ def add_indicators(market, market_type, scan_state):
     selected = indicator_universe(market, market_type, scan_state)
     futures_candles = {}
     futures_source_by_symbol = {}
+    futures_mtf_by_symbol = {}
     koinju_status = None
     positioning_by_symbol = {
         x.get("symbol"): x for x in market.get("positioning_metrics", [])
@@ -588,6 +595,7 @@ def add_indicators(market, market_type, scan_state):
         if missing:
             try:
                 from alternative_futures_klines import fetch_alternative_futures_klines
+from alternative_futures_klines import fetch_okx_futures_mtf_klines
                 alt_candles, alt_sources, alternative_status = fetch_alternative_futures_klines(missing)
                 for symbol, rows in alt_candles.items():
                     if rows:
@@ -599,6 +607,11 @@ def add_indicators(market, market_type, scan_state):
         for symbol in symbols:
             if futures_candles.get(symbol) and symbol not in futures_source_by_symbol:
                 futures_source_by_symbol[symbol] = "Koinju ClickHouse / Binance USD-M Futures"
+        # Native higher-timeframe structure feed, separate from the 1H signal feed.
+        try:
+            futures_mtf_by_symbol = fetch_okx_futures_mtf_klines(symbols)
+        except Exception as exc:
+            errors.append(f"Futures MTF structure feed: {type(exc).__name__}: {str(exc)[:160]}")
 
     for coin in selected:
         symbol = coin["symbol"]
@@ -625,7 +638,7 @@ def add_indicators(market, market_type, scan_state):
                 "candle_close_time": kline_close_time(candles[-1]),
                 "multi_timeframe": {"1h": indicators.get("trend"), "4h": four_hour},
                 "market_structure": calculate_market_structure(candles, price),
-                "support_resistance_watch": calculate_mtf_support_resistance(candles, price),
+                "support_resistance_watch": calculate_mtf_support_resistance(candles, price, **(futures_mtf_by_symbol.get(symbol, {}) if market_type == "USD-M Futures" else {})),
                 "smart_money": analyze_smart_money(candles),
                 "volume_profile": analyze_volume_profile(candles),
                 "candle_delta": (
