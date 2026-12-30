@@ -306,9 +306,9 @@
       "score": 60
     },
     "USD-M Futures:BANANAUSDT:LONG": {
-      "candle_close_time": 1798616159999,
-      "sent_at": 1798616218,
-      "score": 96
+      "candle_close_time": 1798627919999,
+      "sent_at": 1798627961,
+      "score": 86
     },
     "USD-M Futures:BARDUSDT:SHORT": {
       "candle_close_time": 1798624439999,
@@ -1596,9 +1596,9 @@
       "score": 68
     },
     "USD-M Futures:BOMEUSDT:LONG": {
-      "candle_close_time": 1798574159999,
-      "sent_at": 1798574233,
-      "score": 86
+      "candle_close_time": 1798627919999,
+      "sent_at": 1798627961,
+      "score": 88
     },
     "Spot:PSGUSDT:SHORT": {
       "candle_close_time": 1798558379999,
@@ -1626,9 +1626,9 @@
       "score": 62
     },
     "USD-M Futures:KGENUSDT:LONG": {
-      "candle_close_time": 1798607939999,
-      "sent_at": 1798608019,
-      "score": 92
+      "candle_close_time": 1798627919999,
+      "sent_at": 1798627961,
+      "score": 87
     },
     "USD-M Futures:OKLOUSDT:SHORT": {
       "candle_close_time": 1798559039999,
@@ -2116,9 +2116,9 @@
       "score": 98
     },
     "USD-M Futures:BIOUSDT:LONG": {
-      "candle_close_time": 1798609259999,
-      "sent_at": 1798609274,
-      "score": 96
+      "candle_close_time": 1798627919999,
+      "sent_at": 1798627961,
+      "score": 98
     },
     "USD-M Futures:SOLUSDT:LONG": {
       "candle_close_time": 1798583279999,
@@ -2241,9 +2241,9 @@
       "score": 60
     },
     "USD-M Futures:MAGICUSDT:LONG": {
-      "candle_close_time": 1798571579999,
-      "sent_at": 1798571662,
-      "score": 68
+      "candle_close_time": 1798627919999,
+      "sent_at": 1798627961,
+      "score": 86
     },
     "USD-M Futures:GIGGLEUSDT:LONG": {
       "candle_close_time": 1798599479999,
@@ -3409,6 +3409,16 @@
       "candle_close_time": 1798627259999,
       "sent_at": 1798627331,
       "score": 86
+    },
+    "Spot:BIOUSDT:LONG": {
+      "candle_close_time": 1798627919999,
+      "sent_at": 1798627961,
+      "score": 90
+    },
+    "Spot:BONKUSDT:LONG": {
+      "candle_close_time": 1798627919999,
+      "sent_at": 1798627961,
+      "score": 90
     }
   }
 }
