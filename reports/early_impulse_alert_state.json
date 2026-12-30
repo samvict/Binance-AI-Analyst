@@ -3519,6 +3519,11 @@
       "candle_close_time": 1798635839999,
       "sent_at": 1798635883,
       "score": 90
+    },
+    "Spot:INITUSDT:SHORT": {
+      "candle_close_time": 1798636439999,
+      "sent_at": 1798636522,
+      "score": 90
     }
   }
 }
