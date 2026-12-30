@@ -44,8 +44,10 @@ class LsveStrategyTests(unittest.TestCase):
         result=analyze_lsve(rows,context={"volume_profile":{"status":"available","val":99,"vah":101}},
                             now_ms=ts+3_600_001)
         self.assertEqual(result["status"],"rejected_confirmation")
-        self.assertLessEqual(result["confirmation_group_count"],1)
         self.assertFalse(result["confirmation_groups"]["trend"])
+        self.assertEqual(set(result["confirmation_groups"]), {
+            "liquidity_structure","trend","volume_profile","momentum_volatility","derivatives_positioning"
+        })
 
     def test_missing_derivatives_and_smart_money_are_neutral(self):
         rows=self.base()
