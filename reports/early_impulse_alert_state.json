@@ -311,9 +311,9 @@
       "score": 92
     },
     "USD-M Futures:BARDUSDT:SHORT": {
-      "candle_close_time": 1798624439999,
-      "sent_at": 1798624477,
-      "score": 96
+      "candle_close_time": 1798662419999,
+      "sent_at": 1798662496,
+      "score": 90
     },
     "USD-M Futures:ACHUSDT:SHORT": {
       "candle_close_time": 1798637759999,
@@ -781,9 +781,9 @@
       "score": 92
     },
     "USD-M Futures:VVVUSDT:SHORT": {
-      "candle_close_time": 1798640519999,
-      "sent_at": 1798640548,
-      "score": 93
+      "candle_close_time": 1798662419999,
+      "sent_at": 1798662496,
+      "score": 98
     },
     "USD-M Futures:ZHONGJIUSDT:SHORT": {
       "candle_close_time": 1798612439999,
