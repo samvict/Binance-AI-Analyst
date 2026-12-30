@@ -549,8 +549,8 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-30T19:08:51.913202+00:00",
-      "last_observed_price": 0.02359,
-      "last_observed_at": "2026-12-30T23:21:50.824883+00:00"
+      "last_observed_price": 0.02361,
+      "last_observed_at": "2026-12-30T23:26:58.871102+00:00"
     },
     {
       "id": "SOLUSDT:LONG:1798639200000",
@@ -949,8 +949,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T21:29:16.650177+00:00",
-      "last_observed_price": 0.000383,
-      "last_observed_at": "2026-12-30T23:21:50.824906+00:00"
+      "last_observed_price": 0.0003829,
+      "last_observed_at": "2026-12-30T23:26:58.871123+00:00"
     },
     {
       "id": "GRVTUSDT:SHORT:1798664400000",
@@ -1069,8 +1069,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T21:29:16.650189+00:00",
-      "last_observed_price": 0.09727,
-      "last_observed_at": "2026-12-30T23:21:50.824909+00:00"
+      "last_observed_price": 0.09728,
+      "last_observed_at": "2026-12-30T23:26:58.871128+00:00"
     },
     {
       "id": "4USDT:LONG:1798664400000",
@@ -1109,8 +1109,8 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-30T22:17:39.267467+00:00",
-      "last_observed_price": 0.009037,
-      "last_observed_at": "2026-12-30T23:21:50.824912+00:00"
+      "last_observed_price": 0.009033,
+      "last_observed_at": "2026-12-30T23:26:58.871131+00:00"
     },
     {
       "id": "SYNUSDT:SHORT:1798664400000",
@@ -1149,11 +1149,11 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T21:29:16.650193+00:00",
-      "last_observed_price": 0.07158,
-      "last_observed_at": "2026-12-30T23:21:50.824914+00:00"
+      "last_observed_price": 0.07157,
+      "last_observed_at": "2026-12-30T23:26:58.871133+00:00"
     }
   ],
-  "updated_at": "2026-12-30T23:21:50.825023+00:00",
+  "updated_at": "2026-12-30T23:26:58.871275+00:00",
   "summary": {
     "1h": {
       "evaluated": 7,
