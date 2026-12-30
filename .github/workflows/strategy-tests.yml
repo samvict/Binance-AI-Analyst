@@ -13,7 +13,9 @@ on:
       - 'tests/test_order_flow.py'
       - 'analyst.py'
       - 'macd_ema_strategy.py'
+      - 'macd_ema_v2.py'
       - 'tests/test_macd_ema_strategy.py'
+      - 'tests/test_macd_ema_v2.py'
       - 'smart_money.py'
       - 'tests/test_smart_money.py'
       - 'tests/test_strategy_engine.py'
@@ -41,4 +43,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run strategy, market-universe, order-flow, Smart Money, long/short ratio and MACD+EMA tests
-        run: python -m unittest tests/test_strategy_engine.py tests/test_market_universe.py tests/test_order_flow.py tests/test_smart_money.py tests/test_long_short_ratio.py tests/test_futures_closed_kline.py tests/test_macd_ema_strategy.py tests/test_alternative_futures_klines.py tests/test_macd_ema_tracker.py tests/test_lsve_strategy.py tests/test_lsve_tracker.py -v
+        run: python -m unittest tests/test_strategy_engine.py tests/test_market_universe.py tests/test_order_flow.py tests/test_smart_money.py tests/test_long_short_ratio.py tests/test_futures_closed_kline.py tests/test_macd_ema_strategy.py tests/test_macd_ema_v2.py tests/test_alternative_futures_klines.py tests/test_macd_ema_tracker.py tests/test_lsve_strategy.py tests/test_lsve_tracker.py -v
