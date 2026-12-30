@@ -322,8 +322,8 @@ message = (
     f"{build_forecast(futures)}\n\n" +
     "🤖 <b>Binance AI Analyst — новий звіт</b>\n"
     + f"🕒 {safe(report.get('generated_at', 'час невідомий'))}\n\n"
-    f"{market_summary(spot)}\n\n"
     f"{market_summary(futures)}\n\n"
+    "ℹ️ Spot не входить до основного аналізу та формування сигналів; дані Spot збережені окремо для додаткового контексту.\n\n"
     + "🛰 <b>Доступність свіжих 1m-даних радара</b>\n"
     + "\n".join(
         f"• <b>{safe(name)}</b>: {safe(item.get('status', 'невідомо'))}; джерело: {safe(item.get('data_source', 'не визначено'))}; "
@@ -364,12 +364,6 @@ message = (
         for radar_market in report.get("early_impulse_radar", {}).get("markets", {}).values()
         for candidate in radar_market.get("candidates", [])
     ) else "Немає ранніх імпульсів з оцінкою 85/100 або вище.")
-    + "\n\n🚩 <b>Аномалії Spot — перевірка, не доказ маніпуляції</b>\n"
-    + ("\n".join(
-        f"• <b>{safe(x['symbol'])}</b> — {safe(x['severity'])}; обсяг {x['volume_ratio']:.2f}x; "
-        f"{safe(', '.join(x.get('tags', [])))}"
-        for x in spot.get("market_anomalies", [])[:3]
-    ) if spot.get("market_anomalies") else "Немає комбінацій ознак вище порогів.")
     + "\n\n🚩 <b>Аномалії Futures — перевірка, не доказ маніпуляції</b>\n"
     + ("\n".join(
         f"• <b>{safe(x['symbol'])}</b> — {safe(x['severity'])}; обсяг {x['volume_ratio']:.2f}x; "
