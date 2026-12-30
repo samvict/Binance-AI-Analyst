@@ -242,7 +242,22 @@
         "1h MACD negative; RSI is not deeply oversold",
         "15m candle currently moving downward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.4668,
+          "move_pct": -0.1072,
+          "evaluated_at": 1798620026246
+        },
+        "4h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.4677,
+          "move_pct": -0.3002,
+          "evaluated_at": 1798620026246
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-30T04:43:54.283797+00:00",
       "last_observed_price": 0.485,
@@ -390,22 +405,22 @@
       "last_observed_at": "2026-12-30T05:46:03.547575+00:00"
     }
   ],
-  "updated_at": "2026-12-30T08:35:19.051476+00:00",
+  "updated_at": "2026-12-30T08:40:26.246610+00:00",
   "summary": {
     "1h": {
-      "evaluated": 4,
+      "evaluated": 5,
       "wins": 0,
       "stops": 0,
       "partial_tp1_then_stop": 0,
-      "open": 4,
+      "open": 5,
       "win_rate_pct": null
     },
     "4h": {
-      "evaluated": 3,
+      "evaluated": 4,
       "wins": 0,
       "stops": 2,
       "partial_tp1_then_stop": 0,
-      "open": 1,
+      "open": 2,
       "win_rate_pct": 0.0
     },
     "12h": {
