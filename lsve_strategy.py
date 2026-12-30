@@ -123,6 +123,14 @@ def analyze_lsve(rows, context=None, now_ms=None):
         "oi_funding_positioning": bool(positioning_ok),
         "rsi_divergence": bool(divergence),
         "bollinger_squeeze": bool(squeeze),
+        "volume_profile": bool(
+            ctx.get("volume_profile", {}).get("status") == "available"
+            and (
+                last["close"] > float(ctx["volume_profile"].get("val", 0))
+                if direction == "LONG"
+                else last["close"] < float(ctx["volume_profile"].get("vah", float("inf")))
+            )
+        ),
     }
     # Sweep + reclaim is mandatory; require volume and at least two independent confirmations.
     score = 35 + (15 if volume_ratio >= 1.15 else 0) + sum(8 for x in confirmations.values() if x)
@@ -152,6 +160,7 @@ def analyze_lsve(rows, context=None, now_ms=None):
         "ema50": round(e50, 10), "ema200": round(e200, 10),
         "bollinger_squeeze": squeeze, "rsi_divergence": divergence,
         "confirmations": confirmations, "confirmation_count": sum(confirmations.values()),
+        "volume_profile": ctx.get("volume_profile", {}),
         "signal_candle_open_time": last["open_time"], "signal_candle_close_time": last["close_time"],
         "signal_time": last["close_time"] + 1,
         "note": "Experimental WATCH only. Requires a 20h liquidity sweep/reclaim, >=1.15x volume and >=2 independent confirmations. Missing OI/funding/order-flow data is neutral, never fabricated.",
