@@ -1,5 +1,5 @@
 import unittest
-from lsve_strategy import analyze_lsve
+from lsve_strategy import analyze_lsve, _adx, _stoch_rsi
 
 
 def candle(ts, o, h, l, c, v=100):
@@ -35,6 +35,31 @@ class LsveStrategyTests(unittest.TestCase):
         self.assertEqual(result["direction"], "LONG")
         self.assertLess(result["stop_loss"], result["entry"])
         self.assertGreater(result["take_profit_2"], result["take_profit_1"])
+
+    def test_correlated_trend_indicators_count_as_one_group(self):
+        rows=self.base()
+        prior_low=min(float(x[3]) for x in rows[-21:-1])
+        ts=rows[-1][0]+3_600_000
+        rows.append(candle(ts,prior_low+0.1,prior_low+0.6,prior_low-1.2,prior_low+0.5,300))
+        result=analyze_lsve(rows,context={"volume_profile":{"status":"available","val":99,"vah":101}},
+                            now_ms=ts+3_600_001)
+        self.assertEqual(result["status"],"rejected_confirmation")
+        self.assertLessEqual(result["confirmation_group_count"],1)
+        self.assertFalse(result["confirmation_groups"]["trend"])
+
+    def test_missing_derivatives_and_smart_money_are_neutral(self):
+        rows=self.base()
+        prior_low=min(float(x[3]) for x in rows[-21:-1])
+        ts=rows[-1][0]+3_600_000
+        rows.append(candle(ts,prior_low+0.1,prior_low+0.6,prior_low-1.2,prior_low+0.5,300))
+        result=analyze_lsve(rows,context={},now_ms=ts+3_600_001)
+        self.assertFalse(result["confirmation_groups"]["derivatives_positioning"])
+        self.assertFalse(result["confirmation_groups"]["liquidity_structure"])
+
+    def test_adx_and_stoch_rsi_are_calculated(self):
+        candles=[{"high":100+i*1.2,"low":99+i*1.2,"close":99.8+i*1.2} for i in range(80)]
+        self.assertGreater(_adx(candles),18)
+        self.assertIsNotNone(_stoch_rsi([100+i+(i%3)*0.2 for i in range(80)]))
 
 
 if __name__ == "__main__":
