@@ -646,9 +646,9 @@
       "score": 76
     },
     "USD-M Futures:ZROUSDT:LONG": {
-      "candle_close_time": 1798595699999,
-      "sent_at": 1798595771,
-      "score": 61
+      "candle_close_time": 1798599479999,
+      "sent_at": 1798599536,
+      "score": 93
     },
     "USD-M Futures:GPSUSDT:LONG": {
       "candle_close_time": 1798560299999,
@@ -906,9 +906,9 @@
       "score": 93
     },
     "USD-M Futures:YBUSDT:LONG": {
-      "candle_close_time": 1798598879999,
-      "sent_at": 1798598916,
-      "score": 72
+      "candle_close_time": 1798599479999,
+      "sent_at": 1798599536,
+      "score": 90
     },
     "USD-M Futures:AEVOUSDT:LONG": {
       "candle_close_time": 1798547279999,
@@ -1391,9 +1391,9 @@
       "score": 98
     },
     "USD-M Futures:FILUSDT:LONG": {
-      "candle_close_time": 1798574819999,
-      "sent_at": 1798574849,
-      "score": 93
+      "candle_close_time": 1798599479999,
+      "sent_at": 1798599536,
+      "score": 98
     },
     "USD-M Futures:BOTUSDT:SHORT": {
       "candle_close_time": 1798598519999,
@@ -1736,9 +1736,9 @@
       "score": 85
     },
     "USD-M Futures:INJUSDT:LONG": {
-      "candle_close_time": 1798590719999,
-      "sent_at": 1798590738,
-      "score": 68
+      "candle_close_time": 1798599479999,
+      "sent_at": 1798599536,
+      "score": 80
     },
     "USD-M Futures:ESPUSDT:LONG": {
       "candle_close_time": 1798597259999,
@@ -2111,8 +2111,8 @@
       "score": 64
     },
     "USD-M Futures:LITUSDT:LONG": {
-      "candle_close_time": 1798574159999,
-      "sent_at": 1798574233,
+      "candle_close_time": 1798599479999,
+      "sent_at": 1798599536,
       "score": 98
     },
     "USD-M Futures:BIOUSDT:LONG": {
@@ -2246,9 +2246,9 @@
       "score": 68
     },
     "USD-M Futures:GIGGLEUSDT:LONG": {
-      "candle_close_time": 1798595039999,
-      "sent_at": 1798595116,
-      "score": 90
+      "candle_close_time": 1798599479999,
+      "sent_at": 1798599536,
+      "score": 84
     },
     "Spot:AGLDUSDT:LONG": {
       "candle_close_time": 1798571579999,
@@ -3074,6 +3074,16 @@
       "candle_close_time": 1798599179999,
       "sent_at": 1798599227,
       "score": 62
+    },
+    "USD-M Futures:ETCUSDT:LONG": {
+      "candle_close_time": 1798599479999,
+      "sent_at": 1798599536,
+      "score": 92
+    },
+    "USD-M Futures:GASUSDT:LONG": {
+      "candle_close_time": 1798599479999,
+      "sent_at": 1798599536,
+      "score": 84
     }
   }
 }
