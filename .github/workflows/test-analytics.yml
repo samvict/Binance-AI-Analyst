@@ -11,6 +11,8 @@ on:
       - "volume_profile.py"
       - "candle_delta.py"
       - "order_flow.py"
+      - "lsve_strategy.py"
+      - "lsve_tracker.py"
       - "tests/**"
       - ".github/workflows/test-analytics.yml"
   push:
@@ -53,5 +55,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_marketlight_data.py' -v
       - name: Run CoinBoss derivatives data tests
         run: python -m unittest discover -s tests -p 'test_coinboss_data.py' -v
+      - name: Run LSVE experimental strategy tests
+        run: python -m unittest discover -s tests -p 'test_lsve_*.py' -v
       - name: Compile Telegram and data modules
-        run: python -m py_compile telegram_notify.py telegram_commands.py etherscan_onchain.py marketlight_data.py coinboss_data.py
+        run: python -m py_compile telegram_notify.py telegram_commands.py etherscan_onchain.py marketlight_data.py coinboss_data.py analyst.py lsve_strategy.py lsve_tracker.py
