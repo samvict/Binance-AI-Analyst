@@ -388,6 +388,31 @@ message = (
         for x in futures.get("strategy_opportunities", [])[:5]
     ) if futures.get("strategy_opportunities") else "Немає узгоджених сигналів від незалежних методик.")
     + "\nWATCH — окремий аналіз, не команда відкривати угоду. Деталі: /methods"
+    + "\n\n🧬 <b>Суперексперимент LSVE — Liquidity Sweep + Volatility Expansion (WATCH)</b>\n"
+    + (
+        "\n".join(
+            f"• <b>{safe(x['symbol'])} — {safe(x['direction'])}</b> | score {x.get('score', 0)}/100 | "
+            f"вхід {fmt_price(x['entry'])} | SL {fmt_price(x['stop_loss'])} | "
+            f"TP1 {fmt_price(x['take_profit_1'])} | TP2 {fmt_price(x['take_profit_2'])} | "
+            f"обсяг {x.get('volume_ratio', 0):.2f}x | підтвердження {x.get('confirmation_count', 0)}/7"
+            for x in futures.get("lsve_setups", [])[:5]
+        )
+        if futures.get("lsve_setups")
+        else "Немає свіжого sweep/reclaim із потрібним обсягом та підтвердженнями."
+    )
+    + (
+        "\nСтатистика LSVE (same-venue): "
+        f"{futures.get('lsve_performance', {}).get('resolved', 0)} завершено / "
+        f"{futures.get('lsve_performance', {}).get('open', 0)} відкрито; "
+        f"win rate {futures.get('lsve_performance', {}).get('win_rate_pct') if futures.get('lsve_performance', {}).get('win_rate_pct') is not None else '—'}%; "
+        f"середній результат {futures.get('lsve_performance', {}).get('average_r') if futures.get('lsve_performance', {}).get('average_r') is not None else '—'}R; "
+        f"сукупно {futures.get('lsve_performance', {}).get('total_r', 0)}R. "
+        f"Proxy окремо: {futures.get('lsve_proxy_performance', {}).get('resolved', 0)} завершено / "
+        f"{futures.get('lsve_proxy_performance', {}).get('open', 0)} відкрито; "
+        f"результат {futures.get('lsve_proxy_performance', {}).get('total_r', 0)}R."
+    )
+    + "\nМетодика: sweep/reclaim 20h, обсяг ≥1.15x, мінімум 2 незалежні підтвердження; OI/Funding/дельта враховуються лише за наявності. "
+    + "\nЛише WATCH — не впливає на основні сигнали. "
     + "\n\n🧪 <b>Експериментальна стратегія MACD + EMA (окремо, WATCH)</b>\n"
     + (
         "\n".join(
