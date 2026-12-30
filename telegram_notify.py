@@ -394,7 +394,7 @@ message = (
             f"• <b>{safe(x['symbol'])} — {safe(x['direction'])}</b> | score {x.get('score', 0)}/100 | "
             f"вхід {fmt_price(x['entry'])} | SL {fmt_price(x['stop_loss'])} | "
             f"TP1 {fmt_price(x['take_profit_1'])} | TP2 {fmt_price(x['take_profit_2'])} | "
-            f"обсяг {x.get('volume_ratio', 0):.2f}x | підтвердження {x.get('confirmation_count', 0)}/7"
+            f"обсяг {x.get('volume_ratio', 0):.2f}x | підтвердження {x.get('confirmation_count', 0)}/8"
             for x in futures.get("lsve_setups", [])[:5]
         )
         if futures.get("lsve_setups")
