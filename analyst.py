@@ -410,6 +410,60 @@ def calculate_compact_trend(rows, timeframe):
     }
 
 
+def calculate_mtf_support_resistance(rows, current_price):
+    """Daily swing levels, confirmed by 4h pivots; 1h price proximity is checked at 0.5%."""
+    if not current_price or len(rows) < 120:
+        return {"status": "insufficient_history", "levels": []}
+
+    daily = aggregate_ohlcv(rows, 24)
+    four_hour = aggregate_ohlcv(rows, 4)
+    if len(daily) < 5 or len(four_hour) < 7:
+        return {"status": "insufficient_history", "daily_candles": len(daily),
+                "four_hour_candles": len(four_hour), "levels": []}
+
+    def pivots(candles, side):
+        found = []
+        for i in range(2, len(candles) - 2):
+            try:
+                value = float(candles[i][2] if side == "resistance" else candles[i][3])
+                neighbors = candles[i-2:i] + candles[i+1:i+3]
+                values = [float(x[2] if side == "resistance" else x[3]) for x in neighbors]
+                if side == "resistance" and value >= max(values):
+                    found.append(value)
+                elif side == "support" and value <= min(values):
+                    found.append(value)
+            except (IndexError, TypeError, ValueError):
+                continue
+        return found
+
+    levels = []
+    for side in ("support", "resistance"):
+        daily_levels = pivots(daily, side)
+        four_hour_levels = pivots(four_hour, side)
+        eligible = [
+            level for level in daily_levels
+            if (level < current_price if side == "support" else level > current_price)
+            and any(abs(confirm - level) / level * 100 <= 0.75 for confirm in four_hour_levels)
+        ]
+        if not eligible:
+            continue
+        level = max(eligible) if side == "support" else min(eligible)
+        distance = abs(current_price - level) / level * 100
+        if distance <= 0.5:
+            levels.append({
+                "type": side, "price": round(level, 8),
+                "distance_pct": round(distance, 3),
+                "daily_timeframe": "1D", "confirmation_timeframe": "4H",
+                "proximity_timeframe": "1H",
+            })
+    return {
+        "status": "available",
+        "daily_candles": len(daily),
+        "four_hour_candles": len(four_hour),
+        "levels": levels,
+    }
+
+
 def calculate_market_structure(rows, current_price):
     """Find rolling 24h/48h levels and conservative breakout/retest states."""
     clean = []
@@ -570,6 +624,7 @@ def add_indicators(market, market_type, scan_state):
                 "candle_close_time": kline_close_time(candles[-1]),
                 "multi_timeframe": {"1h": indicators.get("trend"), "4h": four_hour},
                 "market_structure": calculate_market_structure(candles, price),
+                "support_resistance_watch": calculate_mtf_support_resistance(candles, price),
                 "smart_money": analyze_smart_money(candles),
                 "volume_profile": analyze_volume_profile(candles),
                 "candle_delta": (
