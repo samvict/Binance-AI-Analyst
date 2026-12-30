@@ -3311,9 +3311,9 @@
       "score": 98
     },
     "USD-M Futures:PENDLEUSDT:SHORT": {
-      "candle_close_time": 1798614599999,
-      "sent_at": 1798614686,
-      "score": 98
+      "candle_close_time": 1798663679999,
+      "sent_at": 1798663748,
+      "score": 92
     },
     "USD-M Futures:SIGNUSDT:LONG": {
       "candle_close_time": 1798615559999,
@@ -3654,6 +3654,21 @@
       "candle_close_time": 1798662059999,
       "sent_at": 1798662152,
       "score": 90
+    },
+    "USD-M Futures:ETCUSDT:SHORT": {
+      "candle_close_time": 1798663679999,
+      "sent_at": 1798663748,
+      "score": 94
+    },
+    "USD-M Futures:LINEAUSDT:SHORT": {
+      "candle_close_time": 1798663679999,
+      "sent_at": 1798663748,
+      "score": 90
+    },
+    "USD-M Futures:RENDERUSDT:SHORT": {
+      "candle_close_time": 1798663679999,
+      "sent_at": 1798663748,
+      "score": 89
     }
   }
 }
