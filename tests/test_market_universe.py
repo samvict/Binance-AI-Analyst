@@ -1,9 +1,13 @@
 import unittest
 
-from market_universe import active_usdt_symbols, build_market_snapshot, _is_usdt_contract_symbol, is_authoritative_exchange_metadata
+from market_universe import active_usdt_symbols, build_market_snapshot, _is_usdt_contract_symbol, is_authoritative_exchange_metadata, FUTURES_EXCHANGE_INFO, FUTURES_TICKER_24H
 
 
 class MarketUniverseTests(unittest.TestCase):
+    def test_www_host_is_available_as_full_futures_rest_fallback(self):
+        self.assertIn("https://www.binance.com/fapi/v1/exchangeInfo", FUTURES_EXCHANGE_INFO)
+        self.assertIn("https://www.binance.com/fapi/v1/ticker/24hr", FUTURES_TICKER_24H)
+
     def test_stream_discovery_is_not_authoritative_exchange_metadata(self):
         self.assertFalse(is_authoritative_exchange_metadata("Binance USD-M public !markPrice@arr@1s stream; exchangeInfo unavailable"))
         self.assertFalse(is_authoritative_exchange_metadata("public stream discovery fallback"))
