@@ -60,6 +60,24 @@ class MacdEmaV2Tests(unittest.TestCase):
         self.assertEqual(result["status"], "REJECTED_V2_FILTERS")
         self.assertTrue(result["diagnostics"]["rejection_reasons"])
 
+    def test_long_is_blocked_near_confirmed_resistance(self):
+        h1 = make_trend_rows(260, step=0.001)
+        htf = make_trend_rows(80, step=0.01)
+        level = [{"type": "resistance", "price": 150.5, "distance_pct": 0.3}]
+        with patch("macd_ema_v2.analyze_macd_ema", return_value=self.base):
+            result = analyze_macd_ema_v2(h1, htf, htf, nearby_levels=level)
+        self.assertEqual(result["status"], "REJECTED_V2_FILTERS")
+        self.assertTrue(result["diagnostics"]["adverse_level_block"])
+
+    def test_long_is_not_blocked_by_nearby_support(self):
+        h1 = make_trend_rows(260, step=0.001)
+        htf = make_trend_rows(80, step=0.01)
+        level = [{"type": "support", "price": 149.5, "distance_pct": 0.3}]
+        with patch("macd_ema_v2.analyze_macd_ema", return_value=self.base):
+            result = analyze_macd_ema_v2(h1, htf, htf, nearby_levels=level)
+        self.assertEqual(result["status"], "WATCH")
+        self.assertFalse(result["diagnostics"]["adverse_level_block"])
+
     def test_aligned_trend_can_pass_and_tp1_is_at_least_two_r(self):
         h1 = make_trend_rows(260, step=0.001)
         htf = make_trend_rows(80, step=0.01)
