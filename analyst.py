@@ -19,6 +19,7 @@ from volume_profile import analyze_volume_profile
 from candle_delta import analyze_candle_delta
 from long_short_ratio import add_long_short_ratios
 from macd_ema_strategy import analyze_macd_ema
+from lsve_strategy import analyze_lsve
 
 TIMEOUT = 20
 TOP_N = 8
@@ -460,6 +461,14 @@ def add_indicators(market, market_type, scan_state):
     futures_candles = {}
     futures_source_by_symbol = {}
     koinju_status = None
+    positioning_by_symbol = {
+        x.get("symbol"): x for x in market.get("positioning_metrics", [])
+        if x.get("symbol")
+    } if market_type == "USD-M Futures" else {}
+    order_flow_by_symbol = {
+        x.get("symbol"): x for x in market.get("order_flow", [])
+        if x.get("symbol")
+    } if market_type == "USD-M Futures" else {}
     if market_type == "USD-M Futures" and selected:
         symbols = [coin["symbol"] for coin in selected]
         retry_after_raw = scan_state.get("koinju_retry_after")
@@ -572,6 +581,13 @@ def add_indicators(market, market_type, scan_state):
                 ),
                 "strategy_analysis": analyze_methods(candles, price),
                 "macd_ema_setup": analyze_macd_ema(candles),
+                "lsve_setup": (
+                    analyze_lsve(candles, context={
+                        **positioning_by_symbol.get(symbol, {}),
+                        **order_flow_by_symbol.get(symbol, {}),
+                    })
+                    if market_type == "USD-M Futures" else {"status": "not_applicable"}
+                ),
             }
             cache[symbol] = {"updated_at": now.isoformat(), "data": record}
         except urllib.error.HTTPError as exc:
@@ -1672,11 +1688,12 @@ def main():
     # Spot is retained for supplementary cross-market research only; Futures is primary.
     spot["analysis_role"] = "supplementary_context_only"
     futures = futures_scan()
-    add_indicators(spot, "Spot", scan_state)
-    add_indicators(futures, "USD-M Futures", scan_state)
+    # Futures derivatives context is collected before technical setup evaluation.
     add_futures_positioning(futures)
     add_order_flow(futures, max_symbols=8)
     add_long_short_ratios(futures, max_symbols=8)
+    add_indicators(spot, "Spot", scan_state)
+    add_indicators(futures, "USD-M Futures", scan_state)
     try:
         futures["large_liquidations"] = futures_liquidation_stream()
         futures["liquidations_status"] = "available"
@@ -1709,6 +1726,23 @@ def main():
     )[:15]
     futures["macd_ema_setups_note"] = (
         "Експериментальна стратегія; лише закриті 1h свічки, не впливає на основні LONG/SHORT-фільтри."
+    )
+    lsve_rows = []
+    for item in futures.get("technical_indicators", []):
+        setup = item.get("lsve_setup", {})
+        if float(item.get("indicator_age_minutes", 999) or 999) > 65:
+            continue
+        if setup.get("status") == "WATCH":
+            lsve_rows.append({
+                "symbol": item["symbol"],
+                "data_source": item.get("kline_data_source", "unknown"),
+                **setup,
+            })
+    futures["lsve_setups"] = sorted(
+        lsve_rows, key=lambda x: (x.get("score", 0), x.get("confirmation_count", 0)), reverse=True
+    )[:15]
+    futures["lsve_setups_note"] = (
+        "Liquidity Sweep + Volatility Expansion: експериментальний WATCH; sweep/reclaim + обсяг + незалежні підтвердження."
     )
     # Persist rotation cursors and the two-hour indicator cache for the next run.
     scan_state_path.write_text(
