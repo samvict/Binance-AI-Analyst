@@ -549,8 +549,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T12:36:00.666991+00:00",
-      "last_observed_price": 0.02376,
-      "last_observed_at": "2026-12-30T18:47:53.881022+00:00"
+      "last_observed_price": 0.02374,
+      "last_observed_at": "2026-12-30T18:52:57.257382+00:00"
     },
     {
       "id": "SOLUSDT:LONG:1798639200000",
@@ -669,8 +669,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027505+00:00",
-      "last_observed_price": 0.04278,
-      "last_observed_at": "2026-12-30T18:47:53.881044+00:00"
+      "last_observed_price": 0.04277,
+      "last_observed_at": "2026-12-30T18:52:57.257401+00:00"
     },
     {
       "id": "GOATUSDT:LONG:1798639200000",
@@ -710,7 +710,7 @@
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027510+00:00",
       "last_observed_price": 0.00987,
-      "last_observed_at": "2026-12-30T18:47:53.881047+00:00"
+      "last_observed_at": "2026-12-30T18:52:57.257403+00:00"
     },
     {
       "id": "KAVAUSDT:SHORT:1798639200000",
@@ -789,8 +789,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027518+00:00",
-      "last_observed_price": 0.1216,
-      "last_observed_at": "2026-12-30T18:47:53.881049+00:00"
+      "last_observed_price": 0.1211,
+      "last_observed_at": "2026-12-30T18:52:57.257406+00:00"
     },
     {
       "id": "ZKPUSDT:LONG:1798639200000",
@@ -873,7 +873,7 @@
       "last_observed_at": "2026-12-30T14:34:57.584302+00:00"
     }
   ],
-  "updated_at": "2026-12-30T18:47:53.881162+00:00",
+  "updated_at": "2026-12-30T18:52:57.257477+00:00",
   "summary": {
     "1h": {
       "evaluated": 7,
@@ -908,14 +908,5 @@
       "win_rate_pct": 0.0
     }
   },
-  "lifecycle_changes": [
-    {
-      "id": "ZKPUSDT:LONG:1798639200000",
-      "symbol": "ZKPUSDT",
-      "direction": "LONG",
-      "from": "ACTIVE",
-      "to": "SL_PRICE_TOUCHED",
-      "price": 0.02228
-    }
-  ]
+  "lifecycle_changes": []
 }
