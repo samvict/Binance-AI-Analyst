@@ -2286,9 +2286,9 @@
       "score": 79
     },
     "USD-M Futures:KMNOUSDT:SHORT": {
-      "candle_close_time": 1798603559999,
-      "sent_at": 1798603616,
-      "score": 93
+      "candle_close_time": 1798635179999,
+      "sent_at": 1798635242,
+      "score": 88
     },
     "USD-M Futures:LABUSDT:SHORT": {
       "candle_close_time": 1798572179999,
@@ -3504,6 +3504,11 @@
       "candle_close_time": 1798634879999,
       "sent_at": 1798634922,
       "score": 98
+    },
+    "USD-M Futures:ONTUSDT:LONG": {
+      "candle_close_time": 1798635179999,
+      "sent_at": 1798635242,
+      "score": 88
     }
   }
 }
