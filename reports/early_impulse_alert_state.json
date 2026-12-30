@@ -571,19 +571,19 @@
       "score": 88
     },
     "USD-M Futures:ANTUSDT:SHORT": {
-      "candle_close_time": 1798599179999,
-      "sent_at": 1798599227,
-      "score": 57
+      "candle_close_time": 1798602959999,
+      "sent_at": 1798603021,
+      "score": 82
     },
     "USD-M Futures:ZECUSDT:SHORT": {
-      "candle_close_time": 1798598219999,
-      "sent_at": 1798598273,
-      "score": 85
+      "candle_close_time": 1798602959999,
+      "sent_at": 1798603021,
+      "score": 81
     },
     "USD-M Futures:ZROUSDT:SHORT": {
-      "candle_close_time": 1798584959999,
-      "sent_at": 1798585013,
-      "score": 66
+      "candle_close_time": 1798602959999,
+      "sent_at": 1798603021,
+      "score": 81
     },
     "Spot:OPGUSDT:SHORT": {
       "candle_close_time": 1798541219999,
@@ -1276,9 +1276,9 @@
       "score": 78
     },
     "USD-M Futures:ZRXUSDT:LONG": {
-      "candle_close_time": 1798600439999,
-      "sent_at": 1798600495,
-      "score": 92
+      "candle_close_time": 1798602959999,
+      "sent_at": 1798603021,
+      "score": 85
     },
     "USD-M Futures:STXUSDT:LONG": {
       "candle_close_time": 1798600139999,
@@ -1586,9 +1586,9 @@
       "score": 94
     },
     "USD-M Futures:LITUSDT:SHORT": {
-      "candle_close_time": 1798600139999,
-      "sent_at": 1798600182,
-      "score": 93
+      "candle_close_time": 1798602959999,
+      "sent_at": 1798603021,
+      "score": 98
     },
     "USD-M Futures:CHIPUSDT:SHORT": {
       "candle_close_time": 1798575119999,
@@ -2796,9 +2796,9 @@
       "score": 60
     },
     "USD-M Futures:ANTHROPICUSDT:SHORT": {
-      "candle_close_time": 1798587839999,
-      "sent_at": 1798587871,
-      "score": 78
+      "candle_close_time": 1798602959999,
+      "sent_at": 1798603021,
+      "score": 82
     },
     "Spot:BARUSDT:LONG": {
       "candle_close_time": 1798587779999,
@@ -3144,6 +3144,16 @@
       "candle_close_time": 1798602599999,
       "sent_at": 1798602673,
       "score": 78
+    },
+    "USD-M Futures:ALLOUSDT:SHORT": {
+      "candle_close_time": 1798602959999,
+      "sent_at": 1798603021,
+      "score": 93
+    },
+    "Spot:BROCCOLI714USDT:SHORT": {
+      "candle_close_time": 1798602959999,
+      "sent_at": 1798603021,
+      "score": 90
     }
   }
 }
