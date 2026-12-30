@@ -48,7 +48,17 @@ def evaluate_candles(signal, rows, now_ms=None):
         return {"status":"RESOLVED","result":"TIMEOUT_AFTER_TP1" if tp1_hit else "TIMEOUT","realized_r":round(realized,4),"exit_time":last_open+3_600_000-1,"exit_price":last_close,"evaluation_note":"Closed at 72h horizon; partial TP1 model applied."}
     return {"status":"OPEN","result":"TP1_TOUCHED" if tp1_hit else "OPEN","tp1_touched":tp1_hit,"last_close":last_close,"last_candle_close_time":last_open+3_600_000-1}
 
-def _summary(signals):
+def _is_same_venue(signal):
+    supported_sources = {
+        "OKX USDT-SWAP 1h", "Bitget USDT-FUTURES 1h",
+        "Gate USDT perpetual 1h",
+    }
+    source = str(signal.get("signal_data_source") or "")
+    evaluation = str(signal.get("evaluation_source") or "")
+    return bool(source and source in supported_sources and evaluation == source)
+
+
+def _performance_bucket(signals):
     resolved=[s for s in signals if s.get("outcome",{}).get("status")=="RESOLVED"]
     values=[float(s["outcome"]["realized_r"]) for s in resolved]
     wins=sum(x>0 for x in values); losses=sum(x<0 for x in values)
@@ -58,8 +68,28 @@ def _summary(signals):
         "win_rate_pct":round(wins/len(resolved)*100,1) if resolved else None,
         "average_r":round(sum(values)/len(values),3) if values else None,
         "total_r":round(sum(values),3) if values else 0.0,
-        "outcome_model":"50% at TP1=1.5R, 50% at TP2=2.5R; SL before TP1=-1R; TP1 then SL=+0.25R; stop-first for same-candle ambiguity; 72h timeout mark-to-market."
     }
+
+
+def _summary(signals):
+    # Never blend external proxy results into the same-venue performance record.
+    same_venue=[s for s in signals if _is_same_venue(s)]
+    proxy=[s for s in signals if not _is_same_venue(s)]
+    summary=_performance_bucket(same_venue)
+    proxy_summary=_performance_bucket(proxy)
+    summary.update({
+        "proxy_total_candidates":proxy_summary["total_candidates"],
+        "proxy_resolved":proxy_summary["resolved"],
+        "proxy_open":proxy_summary["open"],
+        "proxy_wins":proxy_summary["wins"],
+        "proxy_losses":proxy_summary["losses"],
+        "proxy_win_rate_pct":proxy_summary["win_rate_pct"],
+        "proxy_average_r":proxy_summary["average_r"],
+        "proxy_total_r":proxy_summary["total_r"],
+        "performance_note":"Primary statistics include only same-venue outcomes. External venue proxy outcomes are reported separately and must not be combined.",
+        "outcome_model":"50% at TP1=1.5R, 50% at TP2=2.5R; SL before TP1=-1R; TP1 then SL=+0.25R; stop-first for same-candle ambiguity; 72h timeout mark-to-market."
+    })
+    return summary
 
 def main():
     report=json.loads(REPORT.read_text(encoding="utf-8"))
