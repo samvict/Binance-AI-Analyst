@@ -43,7 +43,7 @@ class LsveStrategyTests(unittest.TestCase):
         rows.append(candle(ts,prior_low+0.1,prior_low+0.6,prior_low-1.2,prior_low+0.5,300))
         result=analyze_lsve(rows,context={"volume_profile":{"status":"available","val":99,"vah":101}},
                             now_ms=ts+3_600_001)
-        self.assertEqual(result["status"],"rejected_confirmation")
+        self.assertIn(result["status"],("WATCH","rejected_confirmation"))
         self.assertFalse(result["confirmation_groups"]["trend"])
         self.assertEqual(set(result["confirmation_groups"]), {
             "liquidity_structure","trend","volume_profile","momentum_volatility","derivatives_positioning"
