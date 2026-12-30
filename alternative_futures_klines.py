@@ -86,6 +86,57 @@ def fetch_alternative_futures_klines(symbols,max_workers=8):
     for source in sources.values(): counts[source]=counts.get(source,0)+1
     return candles,sources,{"requested":len(symbols),"received":len(candles),"provider_counts":counts,"error_samples":dict(list(errors.items())[:5]),"minimum_closed_candles":MIN_CANDLES,"freshness_limit_minutes":MAX_AGE_MS//60_000}
 
+
+def fetch_okx_futures_mtf_klines(symbols, max_workers=8):
+    """Fetch native, closed OKX 1D/4H USDT-swap candles for independent structure analysis."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    def fetch_one(symbol):
+        base = symbol[:-4] if symbol.endswith("USDT") else symbol
+        result = {}
+        for timeframe, bar, limit, duration_ms in (
+            ("daily_rows", "1D", 90, 86_400_000),
+            ("four_hour_rows", "4H", 60, 14_400_000),
+        ):
+            query = urllib.parse.urlencode({"instId": f"{base}-USDT-SWAP", "bar": bar, "limit": str(limit)})
+            _pace("OKX", 0.08)
+            payload = _request_json("https://www.okx.com/api/v5/market/candles?" + query)
+            if payload.get("code") != "0":
+                raise RuntimeError(f"OKX {bar} code={payload.get('code')}")
+            rows = []
+            now_ms = int(time.time() * 1000)
+            for item in payload.get("data", []):
+                try:
+                    if len(item) < 9 or str(item[8]) != "1":
+                        continue
+                    open_ms = int(item[0])
+                    close_ms = open_ms + duration_ms - 1
+                    if close_ms >= now_ms:
+                        continue
+                    rows.append([
+                        str(open_ms), str(item[1]), str(item[2]), str(item[3]),
+                        str(item[4]), str(item[5]), str(close_ms),
+                    ])
+                except (TypeError, ValueError, IndexError):
+                    continue
+            rows.sort(key=lambda row: int(row[0]))
+            result[timeframe] = rows
+        return symbol, result
+
+    symbols = list(dict.fromkeys(str(s).upper() for s in symbols if s))
+    if not symbols:
+        return {}
+    output = {}
+    with ThreadPoolExecutor(max_workers=min(max_workers, len(symbols))) as pool:
+        futures = [pool.submit(fetch_one, symbol) for symbol in symbols]
+        for future in as_completed(futures):
+            try:
+                symbol, frames = future.result()
+                output[symbol] = frames
+            except Exception:
+                continue
+    return output
+
 def fetch_futures_klines_for_source(symbol, source=None):
     """Fetch a fresh 1h series, pinning to a previously selected evaluation venue."""
     if source:
