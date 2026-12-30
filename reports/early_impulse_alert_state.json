@@ -841,9 +841,9 @@
       "score": 70
     },
     "USD-M Futures:MAGMAUSDT:SHORT": {
-      "candle_close_time": 1798666859999,
-      "sent_at": 1798666913,
-      "score": 98
+      "candle_close_time": 1798670279999,
+      "sent_at": 1798670344,
+      "score": 96
     },
     "USD-M Futures:NOTUSDT:SHORT": {
       "candle_close_time": 1798564379999,
@@ -1196,9 +1196,9 @@
       "score": 82
     },
     "USD-M Futures:TRUSTUSDT:SHORT": {
-      "candle_close_time": 1798654439999,
-      "sent_at": 1798654525,
-      "score": 93
+      "candle_close_time": 1798670279999,
+      "sent_at": 1798670344,
+      "score": 89
     },
     "USD-M Futures:WETUSDT:LONG": {
       "candle_close_time": 1798580819999,
@@ -1831,8 +1831,8 @@
       "score": 85
     },
     "USD-M Futures:SAPIENUSDT:SHORT": {
-      "candle_close_time": 1798663079999,
-      "sent_at": 1798663109,
+      "candle_close_time": 1798670279999,
+      "sent_at": 1798670344,
       "score": 98
     },
     "USD-M Futures:GRASSUSDT:SHORT": {
