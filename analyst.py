@@ -19,6 +19,7 @@ from volume_profile import analyze_volume_profile
 from candle_delta import analyze_candle_delta
 from long_short_ratio import add_long_short_ratios
 from macd_ema_strategy import analyze_macd_ema
+from macd_ema_v2 import analyze_macd_ema_v2
 from lsve_strategy import analyze_lsve
 from report_retention import cleanup_expired_reports
 from alternative_futures_klines import fetch_okx_futures_mtf_klines
@@ -654,6 +655,14 @@ def add_indicators(market, market_type, scan_state):
                 ),
                 "strategy_analysis": analyze_methods(candles, price),
                 "macd_ema_setup": analyze_macd_ema(candles),
+                "macd_ema_v2_setup": (
+                    analyze_macd_ema_v2(
+                        candles,
+                        four_hour_rows=futures_mtf_by_symbol.get(symbol, {}).get("four_hour_rows", []),
+                        daily_rows=futures_mtf_by_symbol.get(symbol, {}).get("daily_rows", []),
+                    )
+                    if market_type == "USD-M Futures" else {"version": "v2", "status": "not_applicable"}
+                ),
                 "lsve_setup": (
                     analyze_lsve(candles, context={
                         **positioning_by_symbol.get(symbol, {}),
