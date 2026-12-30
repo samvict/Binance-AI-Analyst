@@ -32,6 +32,44 @@ def _rsi(values, period=14):
     return result
 
 
+
+def _adx(candles, period=14):
+    if len(candles) < 2*period+1: return None
+    tr=[]; pdm=[]; mdm=[]
+    for a,b in zip(candles,candles[1:]):
+        up=b["high"]-a["high"]; down=a["low"]-b["low"]
+        tr.append(max(b["high"]-b["low"],abs(b["high"]-a["close"]),abs(b["low"]-a["close"])))
+        pdm.append(up if up>down and up>0 else 0.0)
+        mdm.append(down if down>up and down>0 else 0.0)
+    t,p,m=sum(tr[:period]),sum(pdm[:period]),sum(mdm[:period]); dx=[]
+    for i in range(period,len(tr)):
+        t+=tr[i]-t/period; p+=pdm[i]-p/period; m+=mdm[i]-m/period
+        pi,mi=(100*p/t,100*m/t) if t else (0,0)
+        dx.append(100*abs(pi-mi)/(pi+mi) if pi+mi else 0)
+    if len(dx)<period: return None
+    out=sum(dx[:period])/period
+    for x in dx[period:]: out=(out*(period-1)+x)/period
+    return out
+
+
+def _stoch_rsi(values, period=14, smooth=3):
+    r=[x for x in _rsi(values,period) if x is not None]
+    if len(r)<period+smooth+1: return None
+    raw=[]
+    for i in range(period-1,len(r)):
+        w=r[i-period+1:i+1]; lo,hi=min(w),max(w)
+        raw.append((r[i]-lo)/(hi-lo) if hi>lo else 0.5)
+    return {"k":sum(raw[-smooth:])/smooth,"d":sum(raw[-smooth-1:-1])/smooth}
+
+
+def _zone_ok(zone,direction,price):
+    if not isinstance(zone,dict): return False
+    try:
+        lo,hi=sorted((float(zone["low"]),float(zone["high"])))
+        expected="BULLISH" if direction=="LONG" else "BEARISH"
+        return zone.get("direction")==expected and lo*0.985<=price<=hi*1.015
+    except (KeyError,TypeError,ValueError): return False
+
 def analyze_lsve(rows, context=None, now_ms=None):
     """Detect stop-run reclaim setups on closed 1h candles; missing derivatives data stays neutral."""
     now_ms = int(now_ms if now_ms is not None else time.time() * 1000)
@@ -115,31 +153,42 @@ def analyze_lsve(rows, context=None, now_ms=None):
         # Crowded positioning against the reclaim is a supporting, not mandatory, clue.
         positioning_ok = (float(oi) > 0 and float(funding) < 0) if direction == "LONG" else (float(oi) > 0 and float(funding) > 0)
 
-    confirmations = {
-        "vwap": bool(vwap and (last["close"] > vwap if direction == "LONG" else last["close"] < vwap)),
-        "ema200": last["close"] > e200 if direction == "LONG" else last["close"] < e200,
-        "ema50": last["close"] > e50 if direction == "LONG" else last["close"] < e50,
-        "sampled_delta": bool(delta_ok),
-        "oi_funding_positioning": bool(positioning_ok),
-        "rsi_divergence": bool(divergence),
-        "bollinger_squeeze": bool(squeeze),
-        "volume_profile": bool(
-            ctx.get("volume_profile", {}).get("status") == "available"
-            and (
-                last["close"] > float(ctx["volume_profile"].get("val", 0))
-                if direction == "LONG"
-                else last["close"] < float(ctx["volume_profile"].get("vah", float("inf")))
-            )
-        ),
-    }
-    # Sweep + reclaim is mandatory; require volume and at least two independent confirmations.
-    score = 35 + (15 if volume_ratio >= 1.15 else 0) + sum(8 for x in confirmations.values() if x)
-    if volume_ratio < 1.15 or sum(confirmations.values()) < 2 or score < 58:
-        return {
-            "status": "rejected_confirmation", "timeframe": "1h", "direction": direction,
-            "volume_ratio": round(volume_ratio, 2), "confirmations": confirmations,
-            "confirmation_count": sum(confirmations.values()), "score": min(100, score),
-        }
+    adx = _adx(candles)
+    stoch = _stoch_rsi(closes)
+    obv=[0.0]
+    for i in range(1,len(candles)):
+        obv.append(obv[-1]+(volumes[i] if closes[i]>closes[i-1] else -volumes[i] if closes[i]<closes[i-1] else 0))
+    obv_recent,obv_prior=obv[-1]-obv[-6],obv[-6]-obv[-11]
+    obv_ok=obv_recent>obv_prior if direction=="LONG" else obv_recent<obv_prior
+    ctx=context or {}; delta=ctx.get("taker_delta_usdt_sample")
+    try: delta_ok=delta is not None and (float(delta)>0 if direction=="LONG" else float(delta)<0)
+    except (TypeError,ValueError): delta_ok=False
+    oi,funding=ctx.get("open_interest_change_24h_pct"),ctx.get("funding_rate_pct")
+    try: positioning_ok=oi is not None and funding is not None and float(oi)>0 and (float(funding)<0 if direction=="LONG" else float(funding)>0)
+    except (TypeError,ValueError): positioning_ok=False
+    vp=ctx.get("volume_profile") or {}
+    try: profile_ok=vp.get("status")=="available" and (last["close"]>float(vp["val"]) if direction=="LONG" else last["close"]<float(vp["vah"]))
+    except (KeyError,TypeError,ValueError): profile_ok=False
+    sm=ctx.get("smart_money") or {}
+    structure_ok=_zone_ok(sm.get("order_block"),direction,last["close"]) or _zone_ok(sm.get("fair_value_gap"),direction,last["close"])
+    # EMA50/EMA200/VWAP/ADX are correlated evidence and count as one trend group.
+    trend_price=last["close"]>e200 if direction=="LONG" else last["close"]<e200
+    trend_fast=(last["close"]>e50 if direction=="LONG" else last["close"]<e50) or (vwap is not None and (last["close"]>vwap if direction=="LONG" else last["close"]<vwap))
+    trend_ok=bool(trend_price and trend_fast and adx is not None and adx>=18)
+    stoch_ok=bool(stoch and (stoch["k"]>stoch["d"] if direction=="LONG" else stoch["k"]<stoch["d"]))
+    momentum_ok=bool(stoch_ok or divergence or squeeze)
+    volume_ok=bool(obv_ok or profile_ok)
+    derivatives_ok=bool(delta_ok or positioning_ok)
+    groups={"liquidity_structure":bool(structure_ok),"trend":trend_ok,"volume_profile":volume_ok,"momentum_volatility":momentum_ok,"derivatives_positioning":derivatives_ok}
+    confirmed_groups=sum(groups.values())
+    confirmations={"trend_group":trend_ok,"adx_14":round(adx,2) if adx is not None else None,
+        "obv":bool(obv_ok),"volume_profile":bool(profile_ok),"stoch_rsi":({k:round(v,3) for k,v in stoch.items()} if stoch else None),
+        "rsi_divergence":bool(divergence),"bollinger_squeeze":bool(squeeze),"smart_money_zone":bool(structure_ok),
+        "sampled_delta":bool(delta_ok),"oi_funding_positioning":bool(positioning_ok)}
+    score=min(100,35+(15 if volume_ratio>=1.15 else 0)+12*confirmed_groups)
+    if volume_ratio<1.15 or confirmed_groups<2 or score<58:
+        return {"status":"rejected_confirmation","timeframe":"1h","direction":direction,"volume_ratio":round(volume_ratio,2),
+            "confirmation_groups":groups,"confirmation_group_count":confirmed_groups,"confirmations":confirmations,"score":score}
     entry = last["close"]
     structural_stop = (last["low"] - 0.15*atr) if direction == "LONG" else (last["high"] + 0.15*atr)
     risk = abs(entry - structural_stop)
@@ -155,13 +204,13 @@ def analyze_lsve(rows, context=None, now_ms=None):
         "take_profit_2": round(entry + sign*2.5*risk, 10),
         "risk_pct": round(risk/entry*100, 3),
         "risk_atr": round(risk/atr, 2), "risk_reward_tp1": "1:1.5", "risk_reward_tp2": "1:2.5",
-        "score": min(100, score), "volume_ratio": round(volume_ratio, 2),
+        "score": score, "volume_ratio": round(volume_ratio, 2),
         "atr": round(atr, 10), "vwap_24h": round(vwap, 10) if vwap else None,
         "ema50": round(e50, 10), "ema200": round(e200, 10),
         "bollinger_squeeze": squeeze, "rsi_divergence": divergence,
-        "confirmations": confirmations, "confirmation_count": sum(confirmations.values()),
+        "confirmations": confirmations, "confirmation_groups": groups, "confirmation_group_count": confirmed_groups, "adx_14": confirmations["adx_14"], "stoch_rsi": confirmations["stoch_rsi"], "obv_confirmation": bool(obv_ok),
         "volume_profile": ctx.get("volume_profile", {}),
         "signal_candle_open_time": last["open_time"], "signal_candle_close_time": last["close_time"],
         "signal_time": last["close_time"] + 1,
-        "note": "Experimental WATCH only. Requires a 20h liquidity sweep/reclaim, >=1.15x volume and >=2 independent confirmations. Missing OI/funding/order-flow data is neutral, never fabricated.",
+        "note": "Experimental WATCH only. Closed 1h sweep/reclaim, >=1.15x volume and >=2 independent confirmation groups; correlated trend measures count once. Missing external data is neutral.",
     }
