@@ -351,7 +351,7 @@
       "last_observed_at": "2026-12-30T03:46:02.314585+00:00"
     }
   ],
-  "updated_at": "2026-12-30T05:25:34.468354+00:00",
+  "updated_at": "2026-12-30T05:31:09.148200+00:00",
   "summary": {
     "1h": {
       "evaluated": 1,
@@ -386,14 +386,5 @@
       "win_rate_pct": null
     }
   },
-  "lifecycle_changes": [
-    {
-      "id": "ZKUSDT:SHORT:1798570800000",
-      "symbol": "ZKUSDT",
-      "direction": "SHORT",
-      "from": "ACTIVE",
-      "to": "SL_PRICE_TOUCHED",
-      "price": 0.006178
-    }
-  ]
+  "lifecycle_changes": []
 }
