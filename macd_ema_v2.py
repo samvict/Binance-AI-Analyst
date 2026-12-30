@@ -48,6 +48,6 @@ def analyze_macd_ema_v2(rows, four_hour_rows=None, daily_rows=None, min_volume_r
                  "rejection_reasons":reasons}
     if reasons: return {"version":"v2","status":"REJECTED_V2_FILTERS","direction":direction,"diagnostics":diagnostics}
     return {"version":"v2","status":"WATCH","direction":direction,"entry":base["entry"],
-            "stop_loss":base["stop_loss"],"take_profit_1":base["take_profit_1"],
+            "stop_loss":base["stop_loss"],"take_profit_1":round(base["entry"] + (2.0 * abs(base["entry"] - base["stop_loss"])) * (1 if direction == "LONG" else -1), 10),
             "take_profit_2":base["take_profit_2"],"risk_pct":base.get("risk_pct"),
-            "volume_ratio":base.get("volume_ratio"),"diagnostics":diagnostics}
+            "volume_ratio":base.get("volume_ratio"),"risk_reward_tp1":"1:2.0","risk_reward_tp2":"1:2.5","diagnostics":diagnostics}
