@@ -351,7 +351,7 @@
       "last_observed_at": "2026-12-30T05:46:03.547575+00:00"
     }
   ],
-  "updated_at": "2026-12-30T05:46:05.412015+00:00",
+  "updated_at": "2026-12-30T05:51:31.855702+00:00",
   "summary": {
     "1h": {
       "evaluated": 1,
@@ -386,14 +386,5 @@
       "win_rate_pct": null
     }
   },
-  "lifecycle_changes": [
-    {
-      "id": "WLDUSDT:SHORT:1798590600000",
-      "symbol": "WLDUSDT",
-      "direction": "SHORT",
-      "from": "ACTIVE",
-      "to": "SL_PRICE_TOUCHED",
-      "price": 0.2461
-    }
-  ]
+  "lifecycle_changes": []
 }
