@@ -1301,9 +1301,9 @@
       "score": 90
     },
     "USD-M Futures:NIGHTUSDT:LONG": {
-      "candle_close_time": 1798607639999,
-      "sent_at": 1798607694,
-      "score": 98
+      "candle_close_time": 1798615559999,
+      "sent_at": 1798615593,
+      "score": 96
     },
     "Spot:BOMEUSDT:LONG": {
       "candle_close_time": 1798553639999,
@@ -2726,9 +2726,9 @@
       "score": 70
     },
     "USD-M Futures:PONSUSDT:SHORT": {
-      "candle_close_time": 1798601339999,
-      "sent_at": 1798601423,
-      "score": 90
+      "candle_close_time": 1798615559999,
+      "sent_at": 1798615593,
+      "score": 86
     },
     "USD-M Futures:KORUUSDT:LONG": {
       "candle_close_time": 1798585259999,
@@ -3313,6 +3313,11 @@
     "USD-M Futures:PENDLEUSDT:SHORT": {
       "candle_close_time": 1798614599999,
       "sent_at": 1798614686,
+      "score": 98
+    },
+    "USD-M Futures:SIGNUSDT:LONG": {
+      "candle_close_time": 1798615559999,
+      "sent_at": 1798615593,
       "score": 98
     }
   }
