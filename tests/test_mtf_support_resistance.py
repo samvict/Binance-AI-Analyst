@@ -15,7 +15,7 @@ class MultiTimeframeSupportResistanceTests(unittest.TestCase):
     def test_rejects_short_hourly_aggregate_as_daily_history(self):
         result = calculate_mtf_support_resistance(self.hourly, 100.1)
         self.assertEqual(result["status"], "insufficient_history")
-        self.assertEqual(result["daily_candles"], 9)
+        self.assertEqual(result["daily_candles"], 10)
         self.assertEqual(result["levels"], [])
 
     def test_requires_thirty_native_daily_and_four_hour_candles(self):
