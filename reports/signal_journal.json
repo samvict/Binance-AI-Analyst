@@ -549,8 +549,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T12:36:00.666991+00:00",
-      "last_observed_price": 0.02388,
-      "last_observed_at": "2026-12-30T14:34:57.584289+00:00"
+      "last_observed_price": 0.02376,
+      "last_observed_at": "2026-12-30T18:47:53.881022+00:00"
     },
     {
       "id": "SOLUSDT:LONG:1798639200000",
@@ -669,8 +669,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027505+00:00",
-      "last_observed_price": 0.04286,
-      "last_observed_at": "2026-12-30T18:42:43.459621+00:00"
+      "last_observed_price": 0.04278,
+      "last_observed_at": "2026-12-30T18:47:53.881044+00:00"
     },
     {
       "id": "GOATUSDT:LONG:1798639200000",
@@ -709,8 +709,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027510+00:00",
-      "last_observed_price": 0.00995,
-      "last_observed_at": "2026-12-30T14:34:57.584297+00:00"
+      "last_observed_price": 0.00987,
+      "last_observed_at": "2026-12-30T18:47:53.881047+00:00"
     },
     {
       "id": "KAVAUSDT:SHORT:1798639200000",
@@ -790,7 +790,7 @@
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027518+00:00",
       "last_observed_price": 0.1216,
-      "last_observed_at": "2026-12-30T18:42:43.459624+00:00"
+      "last_observed_at": "2026-12-30T18:47:53.881049+00:00"
     },
     {
       "id": "ZKPUSDT:LONG:1798639200000",
@@ -827,10 +827,10 @@
         "15m candle currently moving upward"
       ],
       "evaluations": {},
-      "lifecycle": "ACTIVE",
-      "lifecycle_updated_at": "2026-12-30T14:22:25.027524+00:00",
-      "last_observed_price": 0.02287,
-      "last_observed_at": "2026-12-30T14:34:57.584301+00:00"
+      "lifecycle": "SL_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2026-12-30T18:47:53.881052+00:00",
+      "last_observed_price": 0.02228,
+      "last_observed_at": "2026-12-30T18:47:53.881051+00:00"
     },
     {
       "id": "BRUSDT:SHORT:1798639200000",
@@ -873,7 +873,7 @@
       "last_observed_at": "2026-12-30T14:34:57.584302+00:00"
     }
   ],
-  "updated_at": "2026-12-30T18:42:43.459708+00:00",
+  "updated_at": "2026-12-30T18:47:53.881162+00:00",
   "summary": {
     "1h": {
       "evaluated": 7,
@@ -910,12 +910,12 @@
   },
   "lifecycle_changes": [
     {
-      "id": "TRUMPUSDT:LONG:1798639200000",
-      "symbol": "TRUMPUSDT",
+      "id": "ZKPUSDT:LONG:1798639200000",
+      "symbol": "ZKPUSDT",
       "direction": "LONG",
       "from": "ACTIVE",
       "to": "SL_PRICE_TOUCHED",
-      "price": 0.7567
+      "price": 0.02228
     }
   ]
 }

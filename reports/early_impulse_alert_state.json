@@ -3599,6 +3599,16 @@
       "candle_close_time": 1798654439999,
       "sent_at": 1798654525,
       "score": 85
+    },
+    "USD-M Futures:ENJUSDT:LONG": {
+      "candle_close_time": 1798656419999,
+      "sent_at": 1798656478,
+      "score": 98
+    },
+    "USD-M Futures:ACUUSDT:SHORT": {
+      "candle_close_time": 1798656419999,
+      "sent_at": 1798656478,
+      "score": 86
     }
   }
 }
