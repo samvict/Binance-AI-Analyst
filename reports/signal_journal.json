@@ -105,10 +105,10 @@
         "15m candle currently moving downward"
       ],
       "evaluations": {},
-      "lifecycle": "ACTIVE",
-      "lifecycle_updated_at": "2026-12-29T19:23:28.576475+00:00",
-      "last_observed_price": 0.06099,
-      "last_observed_at": "2026-12-30T04:38:42.633298+00:00"
+      "lifecycle": "SL_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2026-12-30T06:34:32.720724+00:00",
+      "last_observed_price": 0.06162,
+      "last_observed_at": "2026-12-30T06:34:32.720708+00:00"
     },
     {
       "id": "PONSUSDT:SHORT:1798570800000",
@@ -307,8 +307,8 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-30T03:46:02.314581+00:00",
-      "last_observed_price": 0.06601,
-      "last_observed_at": "2026-12-30T06:29:10.683030+00:00"
+      "last_observed_price": 0.06602,
+      "last_observed_at": "2026-12-30T06:34:32.720734+00:00"
     },
     {
       "id": "WLDUSDT:SHORT:1798590600000",
@@ -351,7 +351,7 @@
       "last_observed_at": "2026-12-30T05:46:03.547575+00:00"
     }
   ],
-  "updated_at": "2026-12-30T06:29:13.152301+00:00",
+  "updated_at": "2026-12-30T06:34:34.946871+00:00",
   "summary": {
     "1h": {
       "evaluated": 1,
@@ -386,5 +386,14 @@
       "win_rate_pct": null
     }
   },
-  "lifecycle_changes": []
+  "lifecycle_changes": [
+    {
+      "id": "OPUSDT:SHORT:1798570800000",
+      "symbol": "OPUSDT",
+      "direction": "SHORT",
+      "from": "ACTIVE",
+      "to": "SL_PRICE_TOUCHED",
+      "price": 0.06162
+    }
+  ]
 }
