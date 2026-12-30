@@ -101,9 +101,9 @@
       "score": 55
     },
     "USD-M Futures:HOMEUSDT:SHORT": {
-      "candle_close_time": 1798583999999,
-      "sent_at": 1798584041,
-      "score": 63
+      "candle_close_time": 1798623779999,
+      "sent_at": 1798623838,
+      "score": 96
     },
     "USD-M Futures:ZHIPUUSDT:LONG": {
       "candle_close_time": 1798607339999,
@@ -236,9 +236,9 @@
       "score": 66
     },
     "USD-M Futures:ORDERUSDT:LONG": {
-      "candle_close_time": 1798537799999,
-      "sent_at": 1798537836,
-      "score": 84
+      "candle_close_time": 1798623779999,
+      "sent_at": 1798623838,
+      "score": 92
     },
     "USD-M Futures:MORPHOUSDT:LONG": {
       "candle_close_time": 1798604519999,
@@ -366,9 +366,9 @@
       "score": 96
     },
     "USD-M Futures:ICNTUSDT:SHORT": {
-      "candle_close_time": 1798623119999,
-      "sent_at": 1798623201,
-      "score": 86
+      "candle_close_time": 1798623779999,
+      "sent_at": 1798623838,
+      "score": 92
     },
     "USD-M Futures:MAGICUSDT:SHORT": {
       "candle_close_time": 1798603559999,
@@ -621,9 +621,9 @@
       "score": 62
     },
     "Spot:HOMEUSDT:SHORT": {
-      "candle_close_time": 1798607039999,
-      "sent_at": 1798607079,
-      "score": 57
+      "candle_close_time": 1798623779999,
+      "sent_at": 1798623838,
+      "score": 85
     },
     "USD-M Futures:HUSDT:LONG": {
       "candle_close_time": 1798620899999,
@@ -1156,9 +1156,9 @@
       "score": 93
     },
     "USD-M Futures:ROBOUSDT:LONG": {
-      "candle_close_time": 1798605479999,
-      "sent_at": 1798605526,
-      "score": 63
+      "candle_close_time": 1798623779999,
+      "sent_at": 1798623838,
+      "score": 96
     },
     "USD-M Futures:HOMEUSDT:LONG": {
       "candle_close_time": 1798622219999,
@@ -1651,9 +1651,9 @@
       "score": 79
     },
     "USD-M Futures:SHELLUSDT:LONG": {
-      "candle_close_time": 1798592519999,
-      "sent_at": 1798592600,
-      "score": 93
+      "candle_close_time": 1798623779999,
+      "sent_at": 1798623838,
+      "score": 96
     },
     "USD-M Futures:SHAZUSDT:SHORT": {
       "candle_close_time": 1798559639999,
@@ -3379,6 +3379,11 @@
       "candle_close_time": 1798622819999,
       "sent_at": 1798622904,
       "score": 90
+    },
+    "USD-M Futures:REDUSDT:LONG": {
+      "candle_close_time": 1798623779999,
+      "sent_at": 1798623838,
+      "score": 93
     }
   }
 }
