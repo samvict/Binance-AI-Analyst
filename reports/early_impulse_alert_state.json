@@ -691,8 +691,8 @@
       "score": 62
     },
     "Spot:HOMEUSDT:LONG": {
-      "candle_close_time": 1798604459999,
-      "sent_at": 1798604555,
+      "candle_close_time": 1798622219999,
+      "sent_at": 1798622256,
       "score": 90
     },
     "USD-M Futures:TRUMPUSDT:LONG": {
@@ -1161,9 +1161,9 @@
       "score": 63
     },
     "USD-M Futures:HOMEUSDT:LONG": {
-      "candle_close_time": 1798619279999,
-      "sent_at": 1798619359,
-      "score": 90
+      "candle_close_time": 1798622219999,
+      "sent_at": 1798622256,
+      "score": 96
     },
     "USD-M Futures:MEMEUSDT:LONG": {
       "candle_close_time": 1798606739999,
