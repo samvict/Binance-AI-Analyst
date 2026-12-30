@@ -891,9 +891,9 @@
       "score": 59
     },
     "USD-M Futures:FOGOUSDT:SHORT": {
-      "candle_close_time": 1798626599999,
-      "sent_at": 1798626669,
-      "score": 88
+      "candle_close_time": 1798640279999,
+      "sent_at": 1798640343,
+      "score": 98
     },
     "Spot:ARTYBUSDT:LONG": {
       "candle_close_time": 1798546979999,
@@ -3554,6 +3554,11 @@
       "candle_close_time": 1798639019999,
       "sent_at": 1798639073,
       "score": 90
+    },
+    "USD-M Futures:ONDOUSDT:LONG": {
+      "candle_close_time": 1798640279999,
+      "sent_at": 1798640343,
+      "score": 89
     }
   }
 }

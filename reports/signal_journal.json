@@ -387,10 +387,10 @@
           "evaluated_at": 1798619355582
         }
       },
-      "lifecycle": "TP1_PRICE_TOUCHED",
-      "lifecycle_updated_at": "2026-12-30T03:46:02.314581+00:00",
-      "last_observed_price": 0.06605,
-      "last_observed_at": "2026-12-30T14:13:47.528118+00:00"
+      "lifecycle": "SL_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2026-12-30T14:19:00.676920+00:00",
+      "last_observed_price": 0.06747,
+      "last_observed_at": "2026-12-30T14:19:00.676902+00:00"
     },
     {
       "id": "WLDUSDT:SHORT:1798590600000",
@@ -469,8 +469,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T12:36:00.666964+00:00",
-      "last_observed_price": 60.42,
-      "last_observed_at": "2026-12-30T14:13:47.528139+00:00"
+      "last_observed_price": 60.5,
+      "last_observed_at": "2026-12-30T14:19:00.676925+00:00"
     },
     {
       "id": "XMRUSDT:LONG:1798632900000",
@@ -553,7 +553,7 @@
       "last_observed_at": "2026-12-30T13:57:49.660223+00:00"
     }
   ],
-  "updated_at": "2026-12-30T14:13:47.528200+00:00",
+  "updated_at": "2026-12-30T14:19:00.676973+00:00",
   "summary": {
     "1h": {
       "evaluated": 7,
@@ -588,5 +588,14 @@
       "win_rate_pct": 0.0
     }
   },
-  "lifecycle_changes": []
+  "lifecycle_changes": [
+    {
+      "id": "EIGENUSDT:SHORT:1798581600000",
+      "symbol": "EIGENUSDT",
+      "direction": "SHORT",
+      "from": "TP1_PRICE_TOUCHED",
+      "to": "SL_PRICE_TOUCHED",
+      "price": 0.06747
+    }
+  ]
 }
