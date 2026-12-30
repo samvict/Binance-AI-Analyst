@@ -1812,6 +1812,36 @@ def main():
     futures["macd_ema_setups_note"] = (
         "Експериментальна стратегія; лише закриті 1h свічки, не впливає на основні LONG/SHORT-фільтри."
     )
+    macd_ema_v2_rows = []
+    macd_ema_v2_status_counts = {}
+    for item in futures.get("technical_indicators", []):
+        if float(item.get("indicator_age_minutes", 999) or 999) > 65:
+            continue
+        setup = item.get("macd_ema_v2_setup", {})
+        status = setup.get("status", "missing")
+        macd_ema_v2_status_counts[status] = macd_ema_v2_status_counts.get(status, 0) + 1
+        if status == "WATCH":
+            macd_ema_v2_rows.append({
+                "symbol": item["symbol"],
+                "candle_open_time": item.get("candle_open_time"),
+                "data_source": item.get("kline_data_source", "unknown"),
+                **setup,
+            })
+    futures["macd_ema_v2_setups"] = sorted(
+        macd_ema_v2_rows,
+        key=lambda x: (x.get("volume_ratio", 0), x.get("direction") == "LONG"),
+        reverse=True,
+    )[:15]
+    futures["macd_ema_v2_audit"] = {
+        "evaluated": sum(macd_ema_v2_status_counts.values()),
+        "status_counts": macd_ema_v2_status_counts,
+        "mode": "isolated_watch_only",
+    }
+    futures["macd_ema_v2_setups_note"] = (
+        "Окрема експериментальна версія: нативні закриті 4H/1D OKX свічки, "
+        "фільтр EMA200/флету, MACD відносно ATR, відкат EMA21; TP1 не менше 2R. "
+        "Не впливає на v1 або основні сигнали."
+    )
     lsve_rows = []
     for item in futures.get("technical_indicators", []):
         setup = item.get("lsve_setup", {})
@@ -1994,6 +2024,26 @@ def main():
             lines += [
                 "- Candidates are WATCH observations, not confirmed trade signals.",
             ]
+            macd_v2_rows = market.get("macd_ema_v2_setups", []) if market["market"] == "USD-M Futures" else []
+            v2_audit = market.get("macd_ema_v2_audit", {})
+            lines += [
+                "",
+                "### Experimental strategy: MACD + EMA v2 (WATCH only; separate from v1)",
+                f"- Fresh v2 candidates: **{len(macd_v2_rows)}**; evaluated: {v2_audit.get('evaluated', 0)}.",
+                "- Rules under validation: closed 1H trigger, native closed 4H/1D alignment, EMA200 slope/chop filter, MACD histogram/ATR and EMA21 pullback/reclaim.",
+                "- TP1 is set at 2R and TP2 at 2.5R. This version has a separate candidate list and is not included in v1 outcome statistics.",
+            ]
+            if macd_v2_rows:
+                for item in macd_v2_rows:
+                    lines.append(
+                        f"- **{item['symbol']} — {item['direction']}**: entry {item['entry']}; "
+                        f"SL {item['stop_loss']}; TP1 {item['take_profit_1']} (2R); "
+                        f"TP2 {item['take_profit_2']} (2.5R); volume {item.get('volume_ratio', '—')}x."
+                    )
+            else:
+                lines.append(
+                    f"- No qualifying v2 candidates. Filter statuses: {v2_audit.get('status_counts', {})}."
+                )
         lines += [""]
     lines += ["---", report["note"], ""]
     Path("reports/latest.md").write_text("\n".join(lines), encoding="utf-8")
