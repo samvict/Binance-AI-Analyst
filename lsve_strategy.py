@@ -143,16 +143,6 @@ def analyze_lsve(rows, context=None, now_ms=None):
         else:
             divergence = highs[-1] > max(highs[-8:-1]) and rsi[-1] < max(x for x in rsi[-8:-1] if x is not None)
 
-    ctx = context or {}
-    delta = ctx.get("taker_delta_usdt_sample")
-    delta_ok = (delta is not None and float(delta) > 0) if direction == "LONG" else (delta is not None and float(delta) < 0)
-    oi = ctx.get("open_interest_change_24h_pct")
-    funding = ctx.get("funding_rate_pct")
-    positioning_ok = False
-    if oi is not None and funding is not None:
-        # Crowded positioning against the reclaim is a supporting, not mandatory, clue.
-        positioning_ok = (float(oi) > 0 and float(funding) < 0) if direction == "LONG" else (float(oi) > 0 and float(funding) > 0)
-
     adx = _adx(candles)
     stoch = _stoch_rsi(closes)
     obv=[0.0]
