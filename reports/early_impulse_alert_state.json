@@ -366,9 +366,9 @@
       "score": 66
     },
     "USD-M Futures:ICNTUSDT:SHORT": {
-      "candle_close_time": 1798592879999,
-      "sent_at": 1798592933,
-      "score": 62
+      "candle_close_time": 1798595399999,
+      "sent_at": 1798595448,
+      "score": 60
     },
     "USD-M Futures:MAGICUSDT:SHORT": {
       "candle_close_time": 1798559039999,
@@ -841,9 +841,9 @@
       "score": 76
     },
     "USD-M Futures:MAGMAUSDT:SHORT": {
-      "candle_close_time": 1798592519999,
-      "sent_at": 1798592600,
-      "score": 88
+      "candle_close_time": 1798595399999,
+      "sent_at": 1798595448,
+      "score": 49
     },
     "USD-M Futures:NOTUSDT:SHORT": {
       "candle_close_time": 1798564379999,
@@ -1811,9 +1811,9 @@
       "score": 69
     },
     "USD-M Futures:XPDUSDT:LONG": {
-      "candle_close_time": 1798562819999,
-      "sent_at": 1798562863,
-      "score": 76
+      "candle_close_time": 1798595399999,
+      "sent_at": 1798595448,
+      "score": 52
     },
     "USD-M Futures:ZKCUSDT:SHORT": {
       "candle_close_time": 1798563119999,
@@ -1841,9 +1841,9 @@
       "score": 75
     },
     "USD-M Futures:HYPEUSDT:SHORT": {
-      "candle_close_time": 1798591499999,
-      "sent_at": 1798591557,
-      "score": 54
+      "candle_close_time": 1798595399999,
+      "sent_at": 1798595448,
+      "score": 58
     },
     "USD-M Futures:GPROUSDT:SHORT": {
       "candle_close_time": 1798591919999,
@@ -2974,6 +2974,26 @@
       "candle_close_time": 1798595039999,
       "sent_at": 1798595116,
       "score": 59
+    },
+    "Spot:BEAMXUSDT:SHORT": {
+      "candle_close_time": 1798595399999,
+      "sent_at": 1798595448,
+      "score": 64
+    },
+    "Spot:HYPEUSDT:SHORT": {
+      "candle_close_time": 1798595399999,
+      "sent_at": 1798595448,
+      "score": 61
+    },
+    "Spot:BMTUSDT:LONG": {
+      "candle_close_time": 1798595399999,
+      "sent_at": 1798595448,
+      "score": 55
+    },
+    "USD-M Futures:XAUUSDT:LONG": {
+      "candle_close_time": 1798595399999,
+      "sent_at": 1798595448,
+      "score": 51
     }
   }
 }
