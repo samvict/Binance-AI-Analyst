@@ -107,8 +107,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-29T19:23:28.576475+00:00",
-      "last_observed_price": 0.06085,
-      "last_observed_at": "2026-12-30T03:41:01.399619+00:00"
+      "last_observed_price": 0.06078,
+      "last_observed_at": "2026-12-30T03:46:02.314557+00:00"
     },
     {
       "id": "PONSUSDT:SHORT:1798570800000",
@@ -305,10 +305,10 @@
         "15m candle currently moving downward"
       ],
       "evaluations": {},
-      "lifecycle": "ACTIVE",
-      "lifecycle_updated_at": "2026-12-29T22:28:30.940959+00:00",
-      "last_observed_price": 0.06435,
-      "last_observed_at": "2026-12-30T03:41:01.399636+00:00"
+      "lifecycle": "TP1_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2026-12-30T03:46:02.314581+00:00",
+      "last_observed_price": 0.06429,
+      "last_observed_at": "2026-12-30T03:46:02.314579+00:00"
     },
     {
       "id": "WLDUSDT:SHORT:1798590600000",
@@ -347,11 +347,11 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T00:45:52.901879+00:00",
-      "last_observed_price": 0.2387,
-      "last_observed_at": "2026-12-30T03:41:01.399638+00:00"
+      "last_observed_price": 0.2389,
+      "last_observed_at": "2026-12-30T03:46:02.314585+00:00"
     }
   ],
-  "updated_at": "2026-12-30T03:41:03.447602+00:00",
+  "updated_at": "2026-12-30T03:46:03.806914+00:00",
   "summary": {
     "1h": {
       "evaluated": 1,
@@ -386,5 +386,14 @@
       "win_rate_pct": null
     }
   },
-  "lifecycle_changes": []
+  "lifecycle_changes": [
+    {
+      "id": "EIGENUSDT:SHORT:1798581600000",
+      "symbol": "EIGENUSDT",
+      "direction": "SHORT",
+      "from": "ACTIVE",
+      "to": "TP1_PRICE_TOUCHED",
+      "price": 0.06429
+    }
+  ]
 }

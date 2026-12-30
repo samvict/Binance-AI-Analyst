@@ -1011,9 +1011,9 @@
       "score": 58
     },
     "USD-M Futures:SKYAIUSDT:LONG": {
-      "candle_close_time": 1798587839999,
-      "sent_at": 1798587871,
-      "score": 66
+      "candle_close_time": 1798602299999,
+      "sent_at": 1798602367,
+      "score": 43
     },
     "USD-M Futures:MPUSDT:SHORT": {
       "candle_close_time": 1798548899999,
@@ -1686,9 +1686,9 @@
       "score": 76
     },
     "USD-M Futures:CETUSUSDT:LONG": {
-      "candle_close_time": 1798564679999,
-      "sent_at": 1798564737,
-      "score": 89
+      "candle_close_time": 1798602299999,
+      "sent_at": 1798602367,
+      "score": 58
     },
     "Spot:KSTRBUSDT:LONG": {
       "candle_close_time": 1798560299999,
@@ -1886,9 +1886,9 @@
       "score": 80
     },
     "USD-M Futures:RECALLUSDT:LONG": {
-      "candle_close_time": 1798564079999,
-      "sent_at": 1798564125,
-      "score": 68
+      "candle_close_time": 1798602299999,
+      "sent_at": 1798602367,
+      "score": 85
     },
     "USD-M Futures:OPUSDT:SHORT": {
       "candle_close_time": 1798564379999,
@@ -2956,8 +2956,8 @@
       "score": 70
     },
     "USD-M Futures:NAVERUSDT:SHORT": {
-      "candle_close_time": 1798593779999,
-      "sent_at": 1798593839,
+      "candle_close_time": 1798602299999,
+      "sent_at": 1798602367,
       "score": 80
     },
     "USD-M Futures:MINIMAXUSDT:SHORT": {
@@ -3134,6 +3134,11 @@
       "candle_close_time": 1798601699999,
       "sent_at": 1798601749,
       "score": 82
+    },
+    "Spot:CYBERUSDT:SHORT": {
+      "candle_close_time": 1798602299999,
+      "sent_at": 1798602367,
+      "score": 80
     }
   }
 }
