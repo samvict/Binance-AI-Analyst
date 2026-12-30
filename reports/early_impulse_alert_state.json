@@ -1301,8 +1301,8 @@
       "score": 90
     },
     "USD-M Futures:NIGHTUSDT:LONG": {
-      "candle_close_time": 1798615559999,
-      "sent_at": 1798615593,
+      "candle_close_time": 1798619699999,
+      "sent_at": 1798619721,
       "score": 96
     },
     "Spot:BOMEUSDT:LONG": {
@@ -2641,9 +2641,9 @@
       "score": 82
     },
     "USD-M Futures:LAUSDT:LONG": {
-      "candle_close_time": 1798604519999,
-      "sent_at": 1798604555,
-      "score": 84
+      "candle_close_time": 1798619699999,
+      "sent_at": 1798619721,
+      "score": 96
     },
     "USD-M Futures:ASTERUSDT:LONG": {
       "candle_close_time": 1798582739999,
