@@ -311,9 +311,9 @@
       "score": 43
     },
     "USD-M Futures:BARDUSDT:SHORT": {
-      "candle_close_time": 1798579559999,
-      "sent_at": 1798579621,
-      "score": 64
+      "candle_close_time": 1798593179999,
+      "sent_at": 1798593232,
+      "score": 70
     },
     "USD-M Futures:ACHUSDT:SHORT": {
       "candle_close_time": 1798588799999,
@@ -391,9 +391,9 @@
       "score": 63
     },
     "USD-M Futures:MAGMAUSDT:LONG": {
-      "candle_close_time": 1798587839999,
-      "sent_at": 1798587871,
-      "score": 86
+      "candle_close_time": 1798593179999,
+      "sent_at": 1798593232,
+      "score": 58
     },
     "USD-M Futures:BANUSDT:SHORT": {
       "candle_close_time": 1798549499999,
@@ -501,9 +501,9 @@
       "score": 96
     },
     "USD-M Futures:ALLOUSDT:LONG": {
-      "candle_close_time": 1798584659999,
-      "sent_at": 1798584705,
-      "score": 52
+      "candle_close_time": 1798593179999,
+      "sent_at": 1798593232,
+      "score": 56
     },
     "USD-M Futures:XPTUSDT:SHORT": {
       "candle_close_time": 1798556459999,
@@ -1876,9 +1876,9 @@
       "score": 78
     },
     "USD-M Futures:ZORAUSDT:LONG": {
-      "candle_close_time": 1798583039999,
-      "sent_at": 1798583125,
-      "score": 90
+      "candle_close_time": 1798593179999,
+      "sent_at": 1798593232,
+      "score": 60
     },
     "USD-M Futures:SECZUSDT:LONG": {
       "candle_close_time": 1798590359999,
@@ -2421,9 +2421,9 @@
       "score": 98
     },
     "USD-M Futures:AIOUSDT:SHORT": {
-      "candle_close_time": 1798589399999,
-      "sent_at": 1798589435,
-      "score": 80
+      "candle_close_time": 1798593179999,
+      "sent_at": 1798593232,
+      "score": 76
     },
     "USD-M Futures:ETHFIUSDT:LONG": {
       "candle_close_time": 1798585259999,
@@ -2938,6 +2938,11 @@
     "USD-M Futures:EGLDUSDT:SHORT": {
       "candle_close_time": 1798592879999,
       "sent_at": 1798592933,
+      "score": 62
+    },
+    "Spot:ICPUSDT:LONG": {
+      "candle_close_time": 1798593179999,
+      "sent_at": 1798593232,
       "score": 62
     }
   }
