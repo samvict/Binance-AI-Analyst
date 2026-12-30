@@ -616,9 +616,9 @@
       "score": 94
     },
     "USD-M Futures:APRUSDT:SHORT": {
-      "candle_close_time": 1798664939999,
-      "sent_at": 1798664993,
-      "score": 98
+      "candle_close_time": 1798670639999,
+      "sent_at": 1798670691,
+      "score": 85
     },
     "Spot:HOMEUSDT:SHORT": {
       "candle_close_time": 1798623779999,
@@ -1946,9 +1946,9 @@
       "score": 62
     },
     "USD-M Futures:KGENUSDT:SHORT": {
-      "candle_close_time": 1798664939999,
-      "sent_at": 1798664993,
-      "score": 95
+      "candle_close_time": 1798670639999,
+      "sent_at": 1798670691,
+      "score": 96
     },
     "Spot:ROSEUSDT:LONG": {
       "candle_close_time": 1798565939999,
@@ -3606,9 +3606,9 @@
       "score": 98
     },
     "USD-M Futures:ACUUSDT:SHORT": {
-      "candle_close_time": 1798660199999,
-      "sent_at": 1798660262,
-      "score": 89
+      "candle_close_time": 1798670639999,
+      "sent_at": 1798670691,
+      "score": 90
     },
     "USD-M Futures:SUSHIUSDT:LONG": {
       "candle_close_time": 1798663379999,
