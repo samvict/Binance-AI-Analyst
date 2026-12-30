@@ -628,6 +628,7 @@ def add_indicators(market, market_type, scan_state):
                 "support_resistance_watch": calculate_mtf_support_resistance(candles, price),
                 "smart_money": analyze_smart_money(candles),
                 "volume_profile": analyze_volume_profile(candles),
+                        "smart_money": analyze_smart_money(candles),
                 "candle_delta": (
                     analyze_candle_delta(candles) if market_type == "Spot" else {
                         "status": "unavailable",
