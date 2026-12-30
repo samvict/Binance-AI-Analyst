@@ -121,11 +121,21 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python telegram_alerts.py
 
+      - name: Retain the current report as a one-day artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-report-${{ github.run_id }}
+          path: |
+            reports/latest.json
+            reports/latest.md
+          retention-days: 1
+          if-no-files-found: error
+
       - name: Save latest reports
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/latest.json reports/latest.md reports/signal_journal.json reports/scan_state.json
+          git add reports/signal_journal.json reports/scan_state.json
           if [ -f reports/lsve_journal.json ]; then git add reports/lsve_journal.json; fi
           if [ -f reports/bot_commands_state.json ]; then git add reports/bot_commands_state.json; fi
           if [ -f reports/alert_state.json ]; then git add reports/alert_state.json; fi
