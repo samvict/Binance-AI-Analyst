@@ -12,14 +12,16 @@
       "signal_data_source": "Koinju ClickHouse / Binance USD-M Futures",
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
-        "status": "OPEN",
-        "result": "OPEN",
-        "tp1_touched": false,
-        "last_close": 1.969
+        "status": "RESOLVED",
+        "result": "SL",
+        "realized_r": -1.0,
+        "exit_time": 1798725599999,
+        "exit_price": 1.9775571429,
+        "evaluation_note": "Conservative stop-first when stop and target occur in same candle."
       },
       "created_at": "2026-12-31T07:20:27.417139+00:00",
       "evaluation_source_note": "External venue proxy; excluded from native/same-venue performance",
-      "last_evaluated_at": "2026-12-31T13:57:48.266938+00:00"
+      "last_evaluated_at": "2026-12-31T14:03:25.327267+00:00"
     }
   ],
   "summary": {
@@ -34,13 +36,13 @@
   },
   "proxy_summary": {
     "candidates": 1,
-    "resolved": 0,
-    "open": 1,
+    "resolved": 1,
+    "open": 0,
     "wins": 0,
-    "losses": 0,
-    "win_rate_pct": null,
-    "average_r": null,
-    "total_r": 0
+    "losses": 1,
+    "win_rate_pct": 0.0,
+    "average_r": -1.0,
+    "total_r": -1.0
   },
-  "updated_at": "2026-12-31T13:57:48.266967+00:00"
+  "updated_at": "2026-12-31T14:03:25.327320+00:00"
 }
