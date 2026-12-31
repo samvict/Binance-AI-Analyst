@@ -19,7 +19,7 @@
       },
       "created_at": "2026-12-31T07:20:27.417139+00:00",
       "evaluation_source_note": "External venue proxy; excluded from native/same-venue performance",
-      "last_evaluated_at": "2026-12-31T13:04:04.625079+00:00"
+      "last_evaluated_at": "2026-12-31T13:09:40.453706+00:00"
     }
   ],
   "summary": {
@@ -42,5 +42,5 @@
     "average_r": null,
     "total_r": 0
   },
-  "updated_at": "2026-12-31T13:04:04.625110+00:00"
+  "updated_at": "2026-12-31T13:09:40.453740+00:00"
 }
