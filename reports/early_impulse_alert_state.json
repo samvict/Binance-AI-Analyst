@@ -101,9 +101,9 @@
       "score": 55
     },
     "USD-M Futures:HOMEUSDT:SHORT": {
-      "candle_close_time": 1798692419999,
-      "sent_at": 1798692462,
-      "score": 88
+      "candle_close_time": 1798700639999,
+      "sent_at": 1798700725,
+      "score": 96
     },
     "USD-M Futures:ZHIPUUSDT:LONG": {
       "candle_close_time": 1798607339999,
@@ -2331,8 +2331,8 @@
       "score": 88
     },
     "USD-M Futures:BARDUSDT:LONG": {
-      "candle_close_time": 1798693379999,
-      "sent_at": 1798693418,
+      "candle_close_time": 1798700639999,
+      "sent_at": 1798700725,
       "score": 98
     },
     "USD-M Futures:COMPUSDT:SHORT": {
