@@ -3381,9 +3381,9 @@
       "score": 90
     },
     "USD-M Futures:REDUSDT:LONG": {
-      "candle_close_time": 1798689839999,
-      "sent_at": 1798689931,
-      "score": 86
+      "candle_close_time": 1798690199999,
+      "sent_at": 1798690235,
+      "score": 93
     },
     "Spot:NEXOUSDT:LONG": {
       "candle_close_time": 1798624439999,
@@ -3701,9 +3701,9 @@
       "score": 90
     },
     "USD-M Futures:UBUSDT:SHORT": {
-      "candle_close_time": 1798667519999,
-      "sent_at": 1798667550,
-      "score": 98
+      "candle_close_time": 1798690199999,
+      "sent_at": 1798690235,
+      "score": 90
     },
     "USD-M Futures:ZESTUSDT:SHORT": {
       "candle_close_time": 1798667519999,
@@ -3854,6 +3854,11 @@
       "candle_close_time": 1798688279999,
       "sent_at": 1798688355,
       "score": 88
+    },
+    "USD-M Futures:KAITOUSDT:SHORT": {
+      "candle_close_time": 1798690199999,
+      "sent_at": 1798690235,
+      "score": 86
     }
   }
 }
