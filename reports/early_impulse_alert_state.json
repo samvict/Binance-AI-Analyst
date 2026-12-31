@@ -366,9 +366,9 @@
       "score": 96
     },
     "USD-M Futures:ICNTUSDT:SHORT": {
-      "candle_close_time": 1798676639999,
-      "sent_at": 1798676678,
-      "score": 92
+      "candle_close_time": 1798676939999,
+      "sent_at": 1798677012,
+      "score": 98
     },
     "USD-M Futures:MAGICUSDT:SHORT": {
       "candle_close_time": 1798603559999,
@@ -3336,9 +3336,9 @@
       "score": 88
     },
     "USD-M Futures:ARKMUSDT:LONG": {
-      "candle_close_time": 1798675379999,
-      "sent_at": 1798675445,
-      "score": 88
+      "candle_close_time": 1798676939999,
+      "sent_at": 1798677012,
+      "score": 98
     },
     "USD-M Futures:TENCENTUSDT:LONG": {
       "candle_close_time": 1798617779999,
