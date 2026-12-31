@@ -35,6 +35,7 @@ on:
       - 'tests/test_ema_rsi_strategy.py'
       - 'tests/test_ema_rsi_tracker.py'
       - 'tests/test_ema_rsi_backtest.py'
+      - 'telegram_notify.py'
       - '.github/workflows/strategy-tests.yml'
   pull_request:
     branches: [main]
