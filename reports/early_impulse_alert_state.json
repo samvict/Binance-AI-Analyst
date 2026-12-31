@@ -251,9 +251,9 @@
       "score": 90
     },
     "USD-M Futures:JCTUSDT:LONG": {
-      "candle_close_time": 1798544759999,
-      "sent_at": 1798544813,
-      "score": 98
+      "candle_close_time": 1798711079999,
+      "sent_at": 1798711118,
+      "score": 89
     },
     "USD-M Futures:OUSDT:LONG": {
       "candle_close_time": 1798653239999,
@@ -3876,9 +3876,9 @@
       "score": 90
     },
     "USD-M Futures:ENSOUSDT:SHORT": {
-      "candle_close_time": 1798694999999,
-      "sent_at": 1798695043,
-      "score": 90
+      "candle_close_time": 1798711079999,
+      "sent_at": 1798711118,
+      "score": 98
     },
     "USD-M Futures:FARTCOINUSDT:SHORT": {
       "candle_close_time": 1798704419999,
