@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install websocket fallback dependency
+        run: pip install websocket-client
       - name: Run EMA RSI unit tests
         run: python -m unittest tests/test_ema_rsi_strategy.py tests/test_ema_rsi_tracker.py tests/test_ema_rsi_backtest.py -v
       - name: Backtest all active USD-M Futures USDT contracts
