@@ -1,5 +1,5 @@
 import unittest
-from ema_rsi_backtest import metrics
+from ema_rsi_backtest import metrics, _btc_follow_at
 class EmaRsiBacktestTests(unittest.TestCase):
     def test_net_r_metrics(self):
         r=metrics([{"net_r":2.0},{"net_r":-1.0},{"net_r":.5},{"net_r":-.25}])
@@ -8,4 +8,23 @@ class EmaRsiBacktestTests(unittest.TestCase):
         self.assertGreater(r["max_drawdown_r"],0)
     def test_empty_metrics(self):
         r=metrics([]);self.assertEqual(r["trades"],0);self.assertIsNone(r["win_rate_pct"]);self.assertEqual(r["total_r"],0.0)
+    def test_btc_lagged_follower_is_detected(self):
+        btc_returns={}; btc_prices=[100.0]
+        coin_prices=[80.0]
+        for i in range(1,240):
+            ret=((i*37)%101-50)/10000.0
+            btc_returns[i*3600000]=ret
+            btc_prices.append(btc_prices[-1]*(1+ret))
+            coin_ret=btc_returns.get((i-1)*3600000,ret)
+            coin_prices.append(coin_prices[-1]*(1+coin_ret))
+        def rows(prices):
+            result=[]
+            for i,p in enumerate(prices):
+                result.append([str(i*3600000),str(p),str(p*1.002),str(p*.998),str(p),"1000",str(i*3600000+3599999)])
+            return result
+        result=_btc_follow_at(rows(coin_prices),btc_returns,239)
+        self.assertEqual(result["status"],"available")
+        self.assertEqual(result["best_follow_lag_hours"],1)
+        self.assertTrue(result["lagged_follower"])
+
 if __name__=="__main__":unittest.main()
