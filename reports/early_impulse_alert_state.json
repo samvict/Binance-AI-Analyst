@@ -306,9 +306,9 @@
       "score": 60
     },
     "USD-M Futures:BANANAUSDT:LONG": {
-      "candle_close_time": 1798667759999,
-      "sent_at": 1798667840,
-      "score": 89
+      "candle_close_time": 1798702259999,
+      "sent_at": 1798702304,
+      "score": 86
     },
     "USD-M Futures:BARDUSDT:SHORT": {
       "candle_close_time": 1798663979999,
@@ -2426,9 +2426,9 @@
       "score": 92
     },
     "USD-M Futures:ETHFIUSDT:LONG": {
-      "candle_close_time": 1798585259999,
-      "sent_at": 1798585319,
-      "score": 92
+      "candle_close_time": 1798702259999,
+      "sent_at": 1798702304,
+      "score": 94
     },
     "Spot:MUBARAKUSDT:SHORT": {
       "candle_close_time": 1798576019999,
