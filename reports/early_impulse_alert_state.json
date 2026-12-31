@@ -3764,6 +3764,11 @@
       "candle_close_time": 1798676639999,
       "sent_at": 1798676678,
       "score": 93
+    },
+    "USD-M Futures:FUSDT:LONG": {
+      "candle_close_time": 1798677899999,
+      "sent_at": 1798677947,
+      "score": 90
     }
   }
 }
