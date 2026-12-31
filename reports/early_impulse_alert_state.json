@@ -3216,9 +3216,9 @@
       "score": 89
     },
     "USD-M Futures:LDOUSDT:LONG": {
-      "candle_close_time": 1798693079999,
-      "sent_at": 1798693122,
-      "score": 88
+      "candle_close_time": 1798708499999,
+      "sent_at": 1798708578,
+      "score": 90
     },
     "Spot:RADUSDT:LONG": {
       "candle_close_time": 1798606379999,
@@ -3984,6 +3984,11 @@
       "candle_close_time": 1798707839999,
       "sent_at": 1798707926,
       "score": 86
+    },
+    "USD-M Futures:BLURUSDT:LONG": {
+      "candle_close_time": 1798708559999,
+      "sent_at": 1798708578,
+      "score": 90
     }
   }
 }
