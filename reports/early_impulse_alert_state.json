@@ -1801,9 +1801,9 @@
       "score": 85
     },
     "USD-M Futures:CETUSUSDT:SHORT": {
-      "candle_close_time": 1798606379999,
-      "sent_at": 1798606452,
-      "score": 56
+      "candle_close_time": 1798691459999,
+      "sent_at": 1798691543,
+      "score": 98
     },
     "USD-M Futures:CYPHUSDT:LONG": {
       "candle_close_time": 1798595039999,
@@ -3606,8 +3606,8 @@
       "score": 88
     },
     "USD-M Futures:ACUUSDT:SHORT": {
-      "candle_close_time": 1798674719999,
-      "sent_at": 1798674794,
+      "candle_close_time": 1798691459999,
+      "sent_at": 1798691543,
       "score": 96
     },
     "USD-M Futures:SUSHIUSDT:LONG": {
