@@ -3929,6 +3929,11 @@
       "candle_close_time": 1798698719999,
       "sent_at": 1798698801,
       "score": 98
+    },
+    "USD-M Futures:METISUSDT:LONG": {
+      "candle_close_time": 1798699379999,
+      "sent_at": 1798699435,
+      "score": 88
     }
   }
 }
