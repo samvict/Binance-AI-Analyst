@@ -1725,7 +1725,7 @@
       "last_observed_at": "2026-12-31T09:26:31.877096+00:00"
     }
   ],
-  "updated_at": "2026-12-31T20:03:13.892529+00:00",
+  "updated_at": "2026-12-31T20:08:25.949863+00:00",
   "summary": {
     "1h": {
       "evaluated": 26,
@@ -1760,14 +1760,5 @@
       "win_rate_pct": 0.0
     }
   },
-  "lifecycle_changes": [
-    {
-      "id": "CROSSUSDT:LONG:1798664400000",
-      "symbol": "CROSSUSDT",
-      "direction": "LONG",
-      "from": "TP1_PRICE_TOUCHED",
-      "to": "TP2_PRICE_TOUCHED",
-      "price": 0.10396
-    }
-  ]
+  "lifecycle_changes": []
 }
