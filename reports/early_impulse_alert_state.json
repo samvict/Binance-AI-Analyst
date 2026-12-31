@@ -2176,9 +2176,9 @@
       "score": 74
     },
     "USD-M Futures:NEARUSDT:LONG": {
-      "candle_close_time": 1798589399999,
-      "sent_at": 1798589435,
-      "score": 98
+      "candle_close_time": 1798679459999,
+      "sent_at": 1798679533,
+      "score": 88
     },
     "Spot:BROCCOLI714USDT:LONG": {
       "candle_close_time": 1798595039999,
@@ -2561,9 +2561,9 @@
       "score": 76
     },
     "USD-M Futures:PONSUSDT:LONG": {
-      "candle_close_time": 1798668719999,
-      "sent_at": 1798668787,
-      "score": 98
+      "candle_close_time": 1798679459999,
+      "sent_at": 1798679533,
+      "score": 96
     },
     "Spot:BBUSDT:SHORT": {
       "candle_close_time": 1798579259999,
