@@ -126,10 +126,13 @@ def run():
         if len(rows)>=200+MAX_HOLD_BARS+2:usable+=1
         trades.extend(simulate_symbol(symbol,rows))
     trades.sort(key=lambda x:x["signal_time"]);cutoff=None
-    if trades:cutoff=trades[min(len(trades)-1,int(len(trades)*0.8))]["signal_time"]
+    if trades:
+        first_time,last_time=trades[0]["signal_time"],trades[-1]["signal_time"]
+        cutoff=first_time+int((last_time-first_time)*0.8)
     ins=[x for x in trades if cutoff is not None and x["signal_time"]<cutoff]
     oos=[x for x in trades if cutoff is not None and x["signal_time"]>=cutoff]
     by_dir={d:metrics([x for x in trades if x["direction"]==d]) for d in ("LONG","SHORT")}
+    by_dir_oos={d:metrics([x for x in oos if x["direction"]==d]) for d in ("LONG","SHORT")}
     report={"generated_at":datetime.now(timezone.utc).isoformat(),"strategy":"EMA ALIGNMENT + RSI RISING",
         "classification":"isolated experimental WATCH research; not a trading instruction",
         "market":"Binance USD-M Futures active USDT contracts","lookback_days":LOOKBACK_DAYS,
@@ -142,13 +145,13 @@ def run():
             "fees_per_side":FEE_PER_SIDE,"slippage_per_side":SLIPPAGE_PER_SIDE,"costs_included":True,
             "overlapping_trades":"one open scenario per symbol at a time"},
         "all_period":metrics(trades),"in_sample_80pct":metrics(ins),"out_of_sample_20pct":metrics(oos),
-        "by_direction":by_dir,"trade_log":trades[:2000],"trade_log_truncated":len(trades)>2000,
+        "by_direction":by_dir,"out_of_sample_by_direction":by_dir_oos,"trade_log":trades[:2000],"trade_log_truncated":len(trades)>2000,
         "limitations":["Missing archive days are counted, not filled.","No funding or liquidation simulation; fees/slippage are fixed assumptions.",
-            "Chronological 80/20 split; parameters were not optimized on this sample.",
+            "Chronological 80/20 calendar-time split; parameters were not optimized on this sample. Sequential trade-R drawdown is not a portfolio simulation.",
             "EMA stack order, 2/3-bar RSI persistence and volume are diagnostics, not filters."]}
     OUT.parent.mkdir(exist_ok=True);OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"generated_at":report["generated_at"],"universe":report["universe"],
         "all_period":report["all_period"],"in_sample_80pct":report["in_sample_80pct"],
-        "out_of_sample_20pct":report["out_of_sample_20pct"],"by_direction":by_dir},ensure_ascii=False))
+        "out_of_sample_20pct":report["out_of_sample_20pct"],"by_direction":by_dir,"out_of_sample_by_direction":by_dir_oos},ensure_ascii=False))
 
 if __name__=="__main__":run()
