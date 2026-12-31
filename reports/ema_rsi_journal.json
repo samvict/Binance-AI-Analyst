@@ -23,7 +23,7 @@
       },
       "created_at": "2026-12-31T09:58:02.494950+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T10:50:47.149097+00:00"
+      "last_evaluated_at": "2026-12-31T10:56:14.905120+00:00"
     },
     {
       "id": "KSMUSDT:LONG:1798704000000",
@@ -46,7 +46,7 @@
       },
       "created_at": "2026-12-31T09:58:02.494988+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T10:50:47.344586+00:00"
+      "last_evaluated_at": "2026-12-31T10:56:15.078529+00:00"
     },
     {
       "id": "UMAUSDT:LONG:1798704000000",
@@ -69,7 +69,7 @@
       },
       "created_at": "2026-12-31T09:58:02.494994+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T10:50:47.546129+00:00"
+      "last_evaluated_at": "2026-12-31T10:56:15.308328+00:00"
     },
     {
       "id": "STOUSDT:LONG:1798704000000",
@@ -92,7 +92,7 @@
       },
       "created_at": "2026-12-31T09:58:02.495001+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T10:50:47.762611+00:00"
+      "last_evaluated_at": "2026-12-31T10:56:15.495176+00:00"
     },
     {
       "id": "BATUSDT:LONG:1798704000000",
@@ -115,7 +115,7 @@
       },
       "created_at": "2026-12-31T09:58:02.495005+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T10:50:47.970604+00:00"
+      "last_evaluated_at": "2026-12-31T10:56:15.681671+00:00"
     },
     {
       "id": "NAORISUSDT:LONG:1798704000000",
@@ -138,7 +138,7 @@
       },
       "created_at": "2026-12-31T09:58:02.495012+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T10:50:48.200127+00:00"
+      "last_evaluated_at": "2026-12-31T10:56:15.854285+00:00"
     },
     {
       "id": "ZETAUSDT:LONG:1798704000000",
@@ -161,7 +161,7 @@
       },
       "created_at": "2026-12-31T09:58:02.495015+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T10:50:48.403797+00:00"
+      "last_evaluated_at": "2026-12-31T10:56:16.052909+00:00"
     },
     {
       "id": "OGUSDT:LONG:1798704000000",
@@ -184,7 +184,7 @@
       },
       "created_at": "2026-12-31T09:58:02.495018+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T10:50:48.630767+00:00"
+      "last_evaluated_at": "2026-12-31T10:56:16.234371+00:00"
     },
     {
       "id": "HANAUSDT:SHORT:1798704000000",
@@ -255,7 +255,7 @@
       },
       "created_at": "2026-12-31T09:58:02.495027+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T10:50:49.289936+00:00"
+      "last_evaluated_at": "2026-12-31T10:56:16.969362+00:00"
     },
     {
       "id": "KAVAUSDT:SHORT:1798704000000",
@@ -278,7 +278,7 @@
       },
       "created_at": "2026-12-31T09:58:02.495032+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T10:50:49.496587+00:00"
+      "last_evaluated_at": "2026-12-31T10:56:17.159782+00:00"
     },
     {
       "id": "CAPUSDT:SHORT:1798704000000",
@@ -301,7 +301,7 @@
       },
       "created_at": "2026-12-31T09:58:02.495038+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T10:50:49.719518+00:00"
+      "last_evaluated_at": "2026-12-31T10:56:17.335888+00:00"
     },
     {
       "id": "SAPIENUSDT:SHORT:1798704000000",
@@ -324,7 +324,7 @@
       },
       "created_at": "2026-12-31T09:58:02.495043+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T10:50:49.906231+00:00"
+      "last_evaluated_at": "2026-12-31T10:56:17.532443+00:00"
     },
     {
       "id": "2ZUSDT:LONG:1798707600000",
@@ -1497,5 +1497,5 @@
     "performance_note": "Same-venue and external proxy outcomes are separate; LONG and SHORT are separate.",
     "outcome_model": "50% at TP1=1.5R, 50% at TP2=2.5R; SL=-1R; TP1 then SL=+0.25R; stop-first; 72h timeout."
   },
-  "updated_at": "2026-12-31T10:51:03.741861+00:00"
+  "updated_at": "2026-12-31T10:56:30.540487+00:00"
 }

@@ -2481,9 +2481,9 @@
       "score": 67
     },
     "USD-M Futures:IRYSUSDT:SHORT": {
-      "candle_close_time": 1798583279999,
-      "sent_at": 1798583313,
-      "score": 72
+      "candle_close_time": 1798714559999,
+      "sent_at": 1798714622,
+      "score": 98
     },
     "USD-M Futures:HBARUSDT:LONG": {
       "candle_close_time": 1798576979999,
@@ -2751,9 +2751,9 @@
       "score": 86
     },
     "USD-M Futures:BIGTIMEUSDT:SHORT": {
-      "candle_close_time": 1798585619999,
-      "sent_at": 1798585664,
-      "score": 72
+      "candle_close_time": 1798714559999,
+      "sent_at": 1798714622,
+      "score": 98
     },
     "Spot:HMSTRUSDT:LONG": {
       "candle_close_time": 1798585619999,
@@ -3111,9 +3111,9 @@
       "score": 60
     },
     "USD-M Futures:CVXUSDT:SHORT": {
-      "candle_close_time": 1798601699999,
-      "sent_at": 1798601749,
-      "score": 98
+      "candle_close_time": 1798714559999,
+      "sent_at": 1798714622,
+      "score": 86
     },
     "Spot:ETHFIUSDT:SHORT": {
       "candle_close_time": 1798601699999,
@@ -4004,6 +4004,11 @@
       "candle_close_time": 1798713599999,
       "sent_at": 1798713665,
       "score": 98
+    },
+    "USD-M Futures:KATUSDT:SHORT": {
+      "candle_close_time": 1798714559999,
+      "sent_at": 1798714622,
+      "score": 92
     }
   }
 }
