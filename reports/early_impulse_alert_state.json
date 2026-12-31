@@ -3919,6 +3919,16 @@
       "candle_close_time": 1798698119999,
       "sent_at": 1798698198,
       "score": 88
+    },
+    "USD-M Futures:SYRUPUSDT:SHORT": {
+      "candle_close_time": 1798698719999,
+      "sent_at": 1798698801,
+      "score": 98
+    },
+    "USD-M Futures:IMXUSDT:LONG": {
+      "candle_close_time": 1798698719999,
+      "sent_at": 1798698801,
+      "score": 98
     }
   }
 }
