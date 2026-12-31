@@ -3491,9 +3491,9 @@
       "score": 98
     },
     "USD-M Futures:ARKMUSDT:SHORT": {
-      "candle_close_time": 1798730459999,
-      "sent_at": 1798730503,
-      "score": 96
+      "candle_close_time": 1798751879999,
+      "sent_at": 1798751947,
+      "score": 88
     },
     "USD-M Futures:REDUSDT:SHORT": {
       "candle_close_time": 1798696859999,
@@ -4156,8 +4156,8 @@
       "score": 85
     },
     "USD-M Futures:IOTAUSDT:LONG": {
-      "candle_close_time": 1798748939999,
-      "sent_at": 1798749012,
+      "candle_close_time": 1798751879999,
+      "sent_at": 1798751947,
       "score": 86
     }
   }
