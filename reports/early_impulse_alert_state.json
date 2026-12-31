@@ -1466,9 +1466,9 @@
       "score": 86
     },
     "USD-M Futures:ACTUSDT:SHORT": {
-      "candle_close_time": 1798636199999,
-      "sent_at": 1798636224,
-      "score": 94
+      "candle_close_time": 1798699679999,
+      "sent_at": 1798699761,
+      "score": 89
     },
     "Spot:ZENUSDT:SHORT": {
       "candle_close_time": 1798556159999,
@@ -3371,9 +3371,9 @@
       "score": 90
     },
     "USD-M Futures:ZAMAUSDT:SHORT": {
-      "candle_close_time": 1798622519999,
-      "sent_at": 1798622579,
-      "score": 86
+      "candle_close_time": 1798699679999,
+      "sent_at": 1798699761,
+      "score": 90
     },
     "Spot:SHELLUSDT:SHORT": {
       "candle_close_time": 1798622819999,
