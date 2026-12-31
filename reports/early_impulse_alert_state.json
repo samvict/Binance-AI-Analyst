@@ -986,9 +986,9 @@
       "score": 72
     },
     "USD-M Futures:FOGOUSDT:LONG": {
-      "candle_close_time": 1798566899999,
-      "sent_at": 1798566953,
-      "score": 70
+      "candle_close_time": 1798740479999,
+      "sent_at": 1798740530,
+      "score": 88
     },
     "Spot:USUALUSDT:LONG": {
       "candle_close_time": 1798547939999,
@@ -4129,6 +4129,11 @@
       "candle_close_time": 1798740119999,
       "sent_at": 1798740186,
       "score": 88
+    },
+    "USD-M Futures:BCHUSDT:LONG": {
+      "candle_close_time": 1798740479999,
+      "sent_at": 1798740530,
+      "score": 90
     }
   }
 }
