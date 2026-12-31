@@ -46,7 +46,7 @@ def btc_follow_metrics(rows, btc_rows, window=72, max_lag=3):
     if not rows or not btc_rows:
         return {"status": "unavailable", "reason": "BTC or asset candles missing"}
     def returns(source):
-        clean = _closed_candles(source, float("inf"))
+        clean = _closed_candles(source, int(time.time()*1000))
         values = {}
         for previous, current in zip(clean, clean[1:]):
             if previous["close"] > 0 and current["close"] > 0:
