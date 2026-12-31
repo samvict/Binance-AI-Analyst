@@ -556,9 +556,9 @@
       "score": 92
     },
     "USD-M Futures:SEIUSDT:SHORT": {
-      "candle_close_time": 1798540979999,
-      "sent_at": 1798541012,
-      "score": 82
+      "candle_close_time": 1798709159999,
+      "sent_at": 1798709196,
+      "score": 90
     },
     "Spot:POLYXUSDT:SHORT": {
       "candle_close_time": 1798540919999,
@@ -1571,9 +1571,9 @@
       "score": 95
     },
     "USD-M Futures:RAVEUSDT:SHORT": {
-      "candle_close_time": 1798661459999,
-      "sent_at": 1798661536,
-      "score": 96
+      "candle_close_time": 1798709159999,
+      "sent_at": 1798709196,
+      "score": 94
     },
     "USD-M Futures:SOFIUSDT:SHORT": {
       "candle_close_time": 1798557719999,
@@ -3566,9 +3566,9 @@
       "score": 90
     },
     "Spot:IRENBUSDT:SHORT": {
-      "candle_close_time": 1798640879999,
-      "sent_at": 1798640960,
-      "score": 85
+      "candle_close_time": 1798709159999,
+      "sent_at": 1798709196,
+      "score": 90
     },
     "USD-M Futures:AUCTIONUSDT:SHORT": {
       "candle_close_time": 1798641239999,
