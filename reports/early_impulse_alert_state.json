@@ -1006,9 +1006,9 @@
       "score": 80
     },
     "USD-M Futures:ZKPUSDT:LONG": {
-      "candle_close_time": 1798548599999,
-      "sent_at": 1798548625,
-      "score": 58
+      "candle_close_time": 1798697819999,
+      "sent_at": 1798697881,
+      "score": 98
     },
     "USD-M Futures:SKYAIUSDT:LONG": {
       "candle_close_time": 1798606379999,
@@ -2156,8 +2156,8 @@
       "score": 88
     },
     "Spot:STRKUSDT:SHORT": {
-      "candle_close_time": 1798672859999,
-      "sent_at": 1798672913,
+      "candle_close_time": 1798697819999,
+      "sent_at": 1798697881,
       "score": 85
     },
     "USD-M Futures:SUSDT:SHORT": {
@@ -2506,9 +2506,9 @@
       "score": 62
     },
     "USD-M Futures:STRKUSDT:SHORT": {
-      "candle_close_time": 1798691159999,
-      "sent_at": 1798691200,
-      "score": 96
+      "candle_close_time": 1798697819999,
+      "sent_at": 1798697881,
+      "score": 95
     },
     "USD-M Futures:RESOLVUSDT:SHORT": {
       "candle_close_time": 1798597919999,
@@ -2936,9 +2936,9 @@
       "score": 90
     },
     "USD-M Futures:EGLDUSDT:SHORT": {
-      "candle_close_time": 1798592879999,
-      "sent_at": 1798592933,
-      "score": 62
+      "candle_close_time": 1798697819999,
+      "sent_at": 1798697881,
+      "score": 98
     },
     "Spot:ICPUSDT:LONG": {
       "candle_close_time": 1798593179999,
@@ -3881,8 +3881,8 @@
       "score": 90
     },
     "USD-M Futures:FARTCOINUSDT:SHORT": {
-      "candle_close_time": 1798695599999,
-      "sent_at": 1798695650,
+      "candle_close_time": 1798697819999,
+      "sent_at": 1798697881,
       "score": 98
     },
     "USD-M Futures:SPXUSDT:LONG": {
@@ -3894,6 +3894,16 @@
       "candle_close_time": 1798696859999,
       "sent_at": 1798696932,
       "score": 85
+    },
+    "USD-M Futures:MINAUSDT:LONG": {
+      "candle_close_time": 1798697819999,
+      "sent_at": 1798697881,
+      "score": 98
+    },
+    "USD-M Futures:ESPUSDT:SHORT": {
+      "candle_close_time": 1798697819999,
+      "sent_at": 1798697881,
+      "score": 94
     }
   }
 }
