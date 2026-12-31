@@ -22,7 +22,7 @@
       },
       "created_at": "2026-12-30T18:09:57.341122+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-31T14:03:20.989458+00:00"
+      "last_evaluated_at": "2026-12-31T14:09:00.795660+00:00"
     },
     {
       "id": "SOLUSDT:SHORT:1798650000000",
@@ -213,7 +213,7 @@
       },
       "created_at": "2026-12-30T19:08:12.433417+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-31T14:03:21.721584+00:00"
+      "last_evaluated_at": "2026-12-31T14:09:01.597643+00:00"
     },
     {
       "id": "CELRUSDT:SHORT:1798653600000",
@@ -476,7 +476,7 @@
       },
       "created_at": "2026-12-31T06:11:39.172678+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-31T14:03:22.486225+00:00"
+      "last_evaluated_at": "2026-12-31T14:09:02.397755+00:00"
     },
     {
       "id": "XPINUSDT:SHORT:1798704000000",
@@ -499,7 +499,7 @@
       },
       "created_at": "2026-12-31T09:15:39.359653+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-31T14:03:22.714097+00:00"
+      "last_evaluated_at": "2026-12-31T14:09:02.600447+00:00"
     },
     {
       "id": "BEAMXUSDT:SHORT:1798707600000",
@@ -570,7 +570,7 @@
       },
       "created_at": "2026-12-31T12:32:03.754768+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-31T14:03:24.212229+00:00"
+      "last_evaluated_at": "2026-12-31T14:09:03.397767+00:00"
     },
     {
       "id": "INUSDT:SHORT:1798718400000",
@@ -593,7 +593,7 @@
       },
       "created_at": "2026-12-31T13:20:27.770935+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-31T14:03:24.399020+00:00"
+      "last_evaluated_at": "2026-12-31T14:09:03.671633+00:00"
     }
   ],
   "summary": {
@@ -616,5 +616,5 @@
     "performance_note": "Primary statistics include only same-venue outcomes. External venue proxy outcomes are reported separately and must not be combined.",
     "outcome_model": "50% at TP1=1.5R, 50% at TP2=2.5R; SL before TP1=-1R; TP1 then SL=+0.25R; stop-first for same-candle ambiguity; 72h timeout mark-to-market."
   },
-  "updated_at": "2026-12-31T14:03:24.399091+00:00"
+  "updated_at": "2026-12-31T14:09:03.671708+00:00"
 }
