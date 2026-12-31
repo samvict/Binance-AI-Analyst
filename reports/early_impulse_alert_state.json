@@ -306,9 +306,9 @@
       "score": 60
     },
     "USD-M Futures:BANANAUSDT:LONG": {
-      "candle_close_time": 1798718399999,
-      "sent_at": 1798718484,
-      "score": 93
+      "candle_close_time": 1798733999999,
+      "sent_at": 1798734087,
+      "score": 98
     },
     "USD-M Futures:BARDUSDT:SHORT": {
       "candle_close_time": 1798718099999,
@@ -3081,9 +3081,9 @@
       "score": 92
     },
     "USD-M Futures:GASUSDT:LONG": {
-      "candle_close_time": 1798605779999,
-      "sent_at": 1798605838,
-      "score": 67
+      "candle_close_time": 1798734059999,
+      "sent_at": 1798734087,
+      "score": 94
     },
     "Spot:MMTUSDT:SHORT": {
       "candle_close_time": 1798599779999,
