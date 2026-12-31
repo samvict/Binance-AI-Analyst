@@ -3799,6 +3799,11 @@
       "candle_close_time": 1798680719999,
       "sent_at": 1798680776,
       "score": 94
+    },
+    "Spot:ZKUSDT:SHORT": {
+      "candle_close_time": 1798681019999,
+      "sent_at": 1798681060,
+      "score": 85
     }
   }
 }
