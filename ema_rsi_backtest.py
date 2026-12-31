@@ -107,10 +107,12 @@ def _post_stop_followthrough(direction, entry, risk, rows, exit_idx, windows=(24
     result={}
     for hours in windows:
         future=rows[exit_idx+1:min(len(rows),exit_idx+1+hours)]
-        if not future:
+        result[f"observed_bars_{hours}h"]=len(future)
+        # Do not classify a truncated horizon as a failed continuation.
+        if len(future)<hours:
             result[f"mfe_{hours}h_r"]=None
-            result[f"reached_1_5r_{hours}h"]=False
-            result[f"reached_2_5r_{hours}h"]=False
+            result[f"reached_1_5r_{hours}h"]=None
+            result[f"reached_2_5r_{hours}h"]=None
             continue
         favorable=max((float(row[2]) if sign==1 else -float(row[3])) for row in future)
         mfe=sign*(favorable-entry)/risk
@@ -203,6 +205,28 @@ def metrics(trades):
         "profit_factor":round(sum(wins)/sum(losses),3) if losses else ("infinite" if wins else None),
         "max_drawdown_r":round(dd,3),"total_r":round(sum(values),3)}
 
+def _post_stop_summary(trades):
+    summary={}
+    for direction in ("LONG","SHORT","ALL"):
+        stopped=[t for t in trades if t["exit_reason"]=="SL" and (direction=="ALL" or t["direction"]==direction)]
+        item={"stop_exits":len(stopped),"windows":{}}
+        for hours in (24,48,72):
+            key=f"reached_1_5r_{hours}h"
+            complete=[t for t in stopped if t.get("post_stop_followthrough") and t["post_stop_followthrough"].get(key) is not None]
+            reached_15=sum(bool(t["post_stop_followthrough"][key]) for t in complete)
+            reached_25=sum(bool(t["post_stop_followthrough"][f"reached_2_5r_{hours}h"]) for t in complete)
+            item["windows"][f"{hours}h"]={
+                "complete_observations":len(complete),
+                "incomplete_observations":len(stopped)-len(complete),
+                "reached_1_5r":reached_15,
+                "reached_1_5r_pct":round(reached_15/len(complete)*100,2) if complete else None,
+                "reached_2_5r":reached_25,
+                "reached_2_5r_pct":round(reached_25/len(complete)*100,2) if complete else None,
+            }
+        summary[direction]=item
+    return summary
+
+
 def run():
     symbols=active_usdt_symbols();history,archive_errors=load_history(symbols)
     btc_rows=history.get("BTCUSDT",[])
@@ -278,7 +302,8 @@ def run():
         "all_period":metrics(trades),"in_sample_80pct":metrics(ins),"out_of_sample_20pct":metrics(oos),
         "by_direction":by_dir,"out_of_sample_by_direction":by_dir_oos,
         "filter_ablation":filter_results,"daily_volatility_stop_research":stop_variant_results,
-        "post_stop_analysis_note":"For baseline SL exits, measure whether price later reaches +1.5R/+2.5R in the original trade direction within 24/48/72 hours; diagnostic only, not proof that a wider stop would have survived the path.",
+        "post_stop_analysis":_post_stop_summary(trades),
+        "post_stop_analysis_note":"For baseline SL exits, measure whether price later reaches +1.5R/+2.5R in the original trade direction within 24/48/72 complete hourly bars. Incomplete horizons are excluded from rates and reported separately; diagnostic only, not proof that a wider stop would have survived the path.",
         "filter_ablation_note":"BTC correlation uses 72 trailing hourly returns; positive lag means the asset return is compared with BTC from 1-3 hours earlier. BTC filters are diagnostic screening only. Filters are evaluated on the same baseline trade stream; outcomes are not recomputed after signal suppression. Use OOS metrics and retained sample size; this is a screening comparison, not proof of profitability.",
         "trade_log":trades[:2000],"trade_log_truncated":len(trades)>2000,
         "limitations":["Missing archive days are counted, not filled.","No funding or liquidation simulation; fees/slippage are fixed assumptions.",
