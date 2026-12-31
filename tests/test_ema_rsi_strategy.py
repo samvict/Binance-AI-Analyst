@@ -34,6 +34,13 @@ class EmaRsiStrategyTests(unittest.TestCase):
         self.assertEqual(result["status"],"available")
         self.assertGreater(result["correlation_0h"],0.8)
         self.assertIn("best_follow_lag_hours",result)
+    def test_analyze_passes_normalized_candles_to_btc_metrics(self):
+        c=[100+i*.1+((i%7)-3)*.03 for i in range(240)]
+        btc=[200+i*.08+((i%7)-3)*.02 for i in range(240)]
+        result=analyze_ema_rsi(rows_for(c),btc_rows=rows_for(btc))
+        self.assertIn(result["btc_follow"]["status"],("available","insufficient_history"))
+        self.assertNotEqual(result["btc_follow"].get("reason"),"BTC or asset candles missing")
+
     def test_missing_btc_is_not_fabricated(self):
         r=analyze_ema_rsi(rows_for([100+i*.03+((i%5)-2)*.12 for i in range(240)]))
         self.assertEqual(r["btc_follow"]["status"],"unavailable")
