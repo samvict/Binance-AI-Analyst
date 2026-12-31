@@ -1151,9 +1151,9 @@
       "score": 86
     },
     "USD-M Futures:RIVERUSDT:LONG": {
-      "candle_close_time": 1798581179999,
-      "sent_at": 1798581217,
-      "score": 93
+      "candle_close_time": 1798709819999,
+      "sent_at": 1798709849,
+      "score": 89
     },
     "USD-M Futures:ROBOUSDT:LONG": {
       "candle_close_time": 1798665239999,
@@ -2596,9 +2596,9 @@
       "score": 65
     },
     "USD-M Futures:OPNUSDT:LONG": {
-      "candle_close_time": 1798613039999,
-      "sent_at": 1798613109,
-      "score": 92
+      "candle_close_time": 1798709819999,
+      "sent_at": 1798709849,
+      "score": 98
     },
     "USD-M Futures:OPGUSDT:SHORT": {
       "candle_close_time": 1798698119999,
