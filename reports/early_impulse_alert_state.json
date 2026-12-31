@@ -4029,6 +4029,11 @@
       "candle_close_time": 1798721639999,
       "sent_at": 1798721683,
       "score": 85
+    },
+    "USD-M Futures:JUPUSDT:SHORT": {
+      "candle_close_time": 1798723259999,
+      "sent_at": 1798723331,
+      "score": 98
     }
   }
 }
