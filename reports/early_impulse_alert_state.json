@@ -1071,9 +1071,9 @@
       "score": 63
     },
     "USD-M Futures:TAOUSDT:LONG": {
-      "candle_close_time": 1798596659999,
-      "sent_at": 1798596704,
-      "score": 60
+      "candle_close_time": 1798694639999,
+      "sent_at": 1798694715,
+      "score": 89
     },
     "USD-M Futures:ARXUSDT:SHORT": {
       "candle_close_time": 1798654799999,
@@ -3636,8 +3636,8 @@
       "score": 86
     },
     "Spot:TAOUSDT:LONG": {
-      "candle_close_time": 1798658939999,
-      "sent_at": 1798659001,
+      "candle_close_time": 1798694639999,
+      "sent_at": 1798694715,
       "score": 85
     },
     "Spot:MARSCOINUSDT:LONG": {
