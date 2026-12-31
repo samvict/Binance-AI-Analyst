@@ -406,9 +406,9 @@
       "score": 90
     },
     "USD-M Futures:ALGOUSDT:SHORT": {
-      "candle_close_time": 1798718759999,
-      "sent_at": 1798718795,
-      "score": 98
+      "candle_close_time": 1798733639999,
+      "sent_at": 1798733710,
+      "score": 94
     },
     "Spot:TOWNSUSDT:LONG": {
       "candle_close_time": 1798539359999,
@@ -1586,9 +1586,9 @@
       "score": 94
     },
     "USD-M Futures:LITUSDT:SHORT": {
-      "candle_close_time": 1798703819999,
-      "sent_at": 1798703858,
-      "score": 92
+      "candle_close_time": 1798733639999,
+      "sent_at": 1798733710,
+      "score": 89
     },
     "USD-M Futures:CHIPUSDT:SHORT": {
       "candle_close_time": 1798630799999,
@@ -3746,9 +3746,9 @@
       "score": 94
     },
     "USD-M Futures:POPCATUSDT:LONG": {
-      "candle_close_time": 1798697219999,
-      "sent_at": 1798697259,
-      "score": 93
+      "candle_close_time": 1798733639999,
+      "sent_at": 1798733710,
+      "score": 96
     },
     "USD-M Futures:MUBARAKUSDT:LONG": {
       "candle_close_time": 1798672859999,
