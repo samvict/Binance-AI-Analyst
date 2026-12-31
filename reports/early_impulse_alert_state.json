@@ -331,9 +331,9 @@
       "score": 86
     },
     "USD-M Futures:RIVERUSDT:SHORT": {
-      "candle_close_time": 1798676039999,
-      "sent_at": 1798676080,
-      "score": 85
+      "candle_close_time": 1798697519999,
+      "sent_at": 1798697549,
+      "score": 89
     },
     "USD-M Futures:CATIUSDT:SHORT": {
       "candle_close_time": 1798560899999,
@@ -1791,9 +1791,9 @@
       "score": 51
     },
     "USD-M Futures:ZAMAUSDT:LONG": {
-      "candle_close_time": 1798685159999,
-      "sent_at": 1798685222,
-      "score": 95
+      "candle_close_time": 1798697459999,
+      "sent_at": 1798697549,
+      "score": 85
     },
     "Spot:BICOUSDT:LONG": {
       "candle_close_time": 1798562819999,
