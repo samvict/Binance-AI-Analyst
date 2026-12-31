@@ -1141,9 +1141,9 @@
       "score": 67
     },
     "USD-M Futures:BICOUSDT:SHORT": {
-      "candle_close_time": 1798553039999,
-      "sent_at": 1798553064,
-      "score": 90
+      "candle_close_time": 1798744019999,
+      "sent_at": 1798744091,
+      "score": 92
     },
     "USD-M Futures:USARUSDT:LONG": {
       "candle_close_time": 1798574459999,
@@ -4149,6 +4149,11 @@
       "candle_close_time": 1798743059999,
       "sent_at": 1798743098,
       "score": 90
+    },
+    "Spot:BICOUSDT:SHORT": {
+      "candle_close_time": 1798744019999,
+      "sent_at": 1798744091,
+      "score": 85
     }
   }
 }
