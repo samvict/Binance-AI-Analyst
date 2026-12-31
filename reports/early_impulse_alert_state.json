@@ -171,9 +171,9 @@
       "score": 86
     },
     "USD-M Futures:ENAUSDT:SHORT": {
-      "candle_close_time": 1798595099999,
-      "sent_at": 1798595116,
-      "score": 63
+      "candle_close_time": 1798682639999,
+      "sent_at": 1798682680,
+      "score": 98
     },
     "USD-M Futures:AZTECUSDT:SHORT": {
       "candle_close_time": 1798537199999,
@@ -1261,9 +1261,9 @@
       "score": 85
     },
     "USD-M Futures:ARUSDT:SHORT": {
-      "candle_close_time": 1798553039999,
-      "sent_at": 1798553064,
-      "score": 92
+      "candle_close_time": 1798682639999,
+      "sent_at": 1798682680,
+      "score": 94
     },
     "USD-M Futures:BLURUSDT:SHORT": {
       "candle_close_time": 1798601699999,
@@ -1706,9 +1706,9 @@
       "score": 72
     },
     "USD-M Futures:牛来USDT:SHORT": {
-      "candle_close_time": 1798657679999,
-      "sent_at": 1798657736,
-      "score": 94
+      "candle_close_time": 1798682639999,
+      "sent_at": 1798682680,
+      "score": 92
     },
     "USD-M Futures:BOMEUSDT:SHORT": {
       "candle_close_time": 1798608299999,
@@ -2016,9 +2016,9 @@
       "score": 85
     },
     "USD-M Futures:EDGEUSDT:SHORT": {
-      "candle_close_time": 1798568159999,
-      "sent_at": 1798568205,
-      "score": 92
+      "candle_close_time": 1798682639999,
+      "sent_at": 1798682680,
+      "score": 98
     },
     "USD-M Futures:DOSUSDT:SHORT": {
       "candle_close_time": 1798681319999,
@@ -3266,9 +3266,9 @@
       "score": 86
     },
     "USD-M Futures:BEATUSDT:SHORT": {
-      "candle_close_time": 1798661159999,
-      "sent_at": 1798661228,
-      "score": 88
+      "candle_close_time": 1798682639999,
+      "sent_at": 1798682680,
+      "score": 87
     },
     "USD-M Futures:CFXUSDT:SHORT": {
       "candle_close_time": 1798608299999,
@@ -3804,6 +3804,16 @@
       "candle_close_time": 1798681019999,
       "sent_at": 1798681060,
       "score": 85
+    },
+    "USD-M Futures:AIXBTUSDT:SHORT": {
+      "candle_close_time": 1798682639999,
+      "sent_at": 1798682680,
+      "score": 92
+    },
+    "USD-M Futures:AGLDUSDT:SHORT": {
+      "candle_close_time": 1798682639999,
+      "sent_at": 1798682680,
+      "score": 88
     }
   }
 }
