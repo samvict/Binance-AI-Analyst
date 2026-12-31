@@ -1,5 +1,5 @@
 import unittest
-from ema_rsi_backtest import metrics, _btc_follow_at, _daily_atr_from_hourly
+from ema_rsi_backtest import metrics, _btc_follow_at, _daily_atr_from_hourly, _post_stop_followthrough
 class EmaRsiBacktestTests(unittest.TestCase):
     def test_net_r_metrics(self):
         r=metrics([{"net_r":2.0},{"net_r":-1.0},{"net_r":.5},{"net_r":-.25}])
@@ -19,6 +19,16 @@ class EmaRsiBacktestTests(unittest.TestCase):
         value=_daily_atr_from_hourly(rows,16*24+12,14)
         self.assertIsNotNone(value)
         self.assertAlmostEqual(value,4.0,places=6)
+
+    def test_post_stop_followthrough_detects_trend_resumption(self):
+        rows=[]
+        prices=[100,99,98,99,101,103,105,106]
+        for i,p in enumerate(prices):
+            rows.append([str(i*3600000),str(p),str(p+0.5),str(p-0.5),str(p),"1000",str(i*3600000+3599999)])
+        result=_post_stop_followthrough("LONG",100,2,rows,2)
+        self.assertTrue(result["reached_1_5r_24h"])
+        self.assertTrue(result["reached_2_5r_24h"])
+        self.assertGreaterEqual(result["mfe_24h_r"],2.5)
 
     def test_btc_lagged_follower_is_detected(self):
         btc_returns={}; btc_prices=[100.0]
