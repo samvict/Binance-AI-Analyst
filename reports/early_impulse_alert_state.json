@@ -521,14 +521,14 @@
       "score": 72
     },
     "USD-M Futures:ZECUSDT:LONG": {
-      "candle_close_time": 1798616159999,
-      "sent_at": 1798616218,
-      "score": 98
+      "candle_close_time": 1798678499999,
+      "sent_at": 1798678560,
+      "score": 86
     },
     "Spot:ZECUSDT:LONG": {
-      "candle_close_time": 1798625339999,
-      "sent_at": 1798625411,
-      "score": 85
+      "candle_close_time": 1798678499999,
+      "sent_at": 1798678560,
+      "score": 90
     },
     "USD-M Futures:ETHUSDT:SHORT": {
       "candle_close_time": 1798667759999,
@@ -1111,9 +1111,9 @@
       "score": 50
     },
     "USD-M Futures:HYPEUSDT:LONG": {
-      "candle_close_time": 1798607039999,
-      "sent_at": 1798607079,
-      "score": 86
+      "candle_close_time": 1798678499999,
+      "sent_at": 1798678560,
+      "score": 96
     },
     "USD-M Futures:牛来USDT:LONG": {
       "candle_close_time": 1798597619999,
@@ -2341,9 +2341,9 @@
       "score": 63
     },
     "USD-M Futures:BASEDUSDT:LONG": {
-      "candle_close_time": 1798663379999,
-      "sent_at": 1798663418,
-      "score": 92
+      "candle_close_time": 1798678499999,
+      "sent_at": 1798678560,
+      "score": 96
     },
     "USD-M Futures:WMTUSDT:LONG": {
       "candle_close_time": 1798573199999,
@@ -2836,9 +2836,9 @@
       "score": 80
     },
     "USD-M Futures:METUSDT:LONG": {
-      "candle_close_time": 1798666499999,
-      "sent_at": 1798666574,
-      "score": 85
+      "candle_close_time": 1798678499999,
+      "sent_at": 1798678560,
+      "score": 86
     },
     "USD-M Futures:JTOUSDT:SHORT": {
       "candle_close_time": 1798612439999,
@@ -3231,9 +3231,9 @@
       "score": 82
     },
     "Spot:HYPEUSDT:LONG": {
-      "candle_close_time": 1798607039999,
-      "sent_at": 1798607079,
-      "score": 77
+      "candle_close_time": 1798678499999,
+      "sent_at": 1798678560,
+      "score": 90
     },
     "USD-M Futures:APLDUSDT:LONG": {
       "candle_close_time": 1798607339999,
@@ -3769,6 +3769,16 @@
       "candle_close_time": 1798677899999,
       "sent_at": 1798677947,
       "score": 90
+    },
+    "Spot:DOLOUSDT:LONG": {
+      "candle_close_time": 1798678499999,
+      "sent_at": 1798678560,
+      "score": 90
+    },
+    "Spot:ESPUSDT:LONG": {
+      "candle_close_time": 1798678499999,
+      "sent_at": 1798678560,
+      "score": 85
     }
   }
 }
