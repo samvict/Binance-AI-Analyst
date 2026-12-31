@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor,as_completed
 from datetime import datetime,timedelta,timezone
 from pathlib import Path
 from ema_rsi_strategy import ema_series,rsi_series
+from market_universe import load_market_metadata, active_usdt_symbols as filter_active_usdt_symbols
 
 BASE="https://data.binance.vision/data/futures/um/daily/klines"
 LOOKBACK_DAYS=int(os.getenv("EMA_RSI_LOOKBACK_DAYS","30"))
@@ -15,17 +16,13 @@ SLIPPAGE_PER_SIDE=0.0003
 OUT=Path("reports/ema_rsi_backtest_latest.json")
 
 def active_usdt_symbols():
-    errors=[]
-    for url in ("https://fapi.binance.com/fapi/v1/exchangeInfo","https://fapi1.binance.com/fapi/v1/exchangeInfo","https://fapi2.binance.com/fapi/v1/exchangeInfo"):
-        try:
-            req=urllib.request.Request(url,headers={"User-Agent":"Binance-AI-Analyst/EMA-RSI-Backtest"})
-            with urllib.request.urlopen(req,timeout=20) as response: info=json.loads(response.read().decode("utf-8"))
-            allowed={"PERPETUAL","CURRENT_QUARTER","NEXT_QUARTER"}
-            return sorted({str(x.get("symbol","")).upper() for x in info.get("symbols",[])
-                if x.get("status")=="TRADING" and x.get("quoteAsset")=="USDT"
-                and x.get("contractType") in allowed and x.get("symbol")})
-        except Exception as exc:errors.append(f"{type(exc).__name__}: {exc}")
-    raise RuntimeError("Binance Futures exchangeInfo unavailable: "+"; ".join(errors))
+    # Reuse the same complete exchangeInfo + mark-price-stream fallback as the live scanner.
+    metadata, metadata_source = load_market_metadata("USD-M Futures")
+    symbols = sorted(filter_active_usdt_symbols(metadata, "USD-M Futures"))
+    if not symbols:
+        raise RuntimeError(f"No active USDT Futures contracts found via {metadata_source}")
+    print(json.dumps({"universe_source": metadata_source, "active_usdt_contracts": len(symbols)}, ensure_ascii=False))
+    return symbols
 
 def download_day(symbol,day):
     tag=day.strftime("%Y-%m-%d");filename=f"{symbol}-1h-{tag}.zip"
