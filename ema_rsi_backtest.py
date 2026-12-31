@@ -58,6 +58,32 @@ def _atr(highs,lows,closes,index,period=14):
     tr=[max(highs[i]-lows[i],abs(highs[i]-closes[i-1]),abs(lows[i]-closes[i-1])) for i in range(start,index+1)]
     return sum(tr)/len(tr) if tr else 0.0
 
+def _daily_atr_from_hourly(rows, index, period=14):
+    """ATR from completed UTC daily bars only; no partial/current-day lookahead."""
+    days={}
+    for row in rows[:index+1]:
+        try:
+            ts=int(row[0]); day=ts//86400000
+            item=days.setdefault(day,{"high":float(row[2]),"low":float(row[3]),"close":float(row[4])})
+            item["high"]=max(item["high"],float(row[2]))
+            item["low"]=min(item["low"],float(row[3]))
+            item["close"]=float(row[4])
+        except (ValueError,TypeError,IndexError):
+            continue
+    completed=sorted(days.items())
+    if len(completed)<period+1:return None
+    # Exclude the UTC day containing the signal candle.
+    signal_day=int(rows[index][0])//86400000
+    completed=[item for item in completed if item[0]<signal_day]
+    if len(completed)<period+1:return None
+    true_ranges=[]
+    for j in range(1,len(completed)):
+        prev_close=completed[j-1][1]["close"]; bar=completed[j][1]
+        true_ranges.append(max(bar["high"]-bar["low"],abs(bar["high"]-prev_close),abs(bar["low"]-prev_close)))
+    values=true_ranges[-period:]
+    return sum(values)/len(values) if len(values)==period else None
+
+
 def _resolve(direction,entry,stop,risk,rows,start,max_bars=MAX_HOLD_BARS):
     sign=1 if direction=="LONG" else -1
     tp1,tp2=entry+sign*1.5*risk,entry+sign*2.5*risk
@@ -116,6 +142,18 @@ def simulate_symbol(symbol,rows,btc_returns=None):
         risk=structural if 0.8*atr<=structural<=2.5*atr else 1.5*atr
         sign=1 if direction=="LONG" else -1;stop=entry-sign*risk
         outcome=_resolve(direction,entry,stop,risk,rows,i+1)
+        daily_atr=_daily_atr_from_hourly(rows,i)
+        stop_research={}
+        if daily_atr and daily_atr>0:
+            for label,multiple in (("daily_atr_0_25",0.25),("daily_atr_0_35",0.35),("daily_atr_0_50",0.50)):
+                variant_risk=max(risk,daily_atr*multiple)
+                variant_stop=entry-sign*variant_risk
+                variant_outcome=_resolve(direction,entry,variant_stop,variant_risk,rows,i+1)
+                if variant_outcome is not None:
+                    vg,vp,vr,vi=variant_outcome
+                    vc=cost_rate*(entry+vp)/variant_risk
+                    stop_research[label]={"net_r":round(vg-vc,4),"risk_pct":round(variant_risk/entry*100,4),
+                        "exit_reason":vr,"exit_time":int(rows[vi][6])}
         if outcome is None:continue
         gross,exit_price,reason,exit_idx=outcome
         cost=cost_rate*(entry+exit_price)/risk;net=gross-cost
@@ -127,6 +165,7 @@ def simulate_symbol(symbol,rows,btc_returns=None):
         trades.append({"symbol":symbol,"direction":direction,"signal_time":int(rows[i][6])+1,
             "entry_time":int(entry_row[0]),"exit_time":int(rows[exit_idx][6]),"entry":entry,
             "stop":stop,"exit":exit_price,"exit_reason":reason,"rsi14":round(rsi[i],2),
+            "daily_atr_pct":round(daily_atr/entry*100,4) if daily_atr else None,"stop_research":stop_research,
             "ema_stack_aligned":bool(ema_stack),"btc_follow":btc_follow,"btc_corr_72":btc_follow.get("correlation_0h"),"btc_lagged_follower":bool(btc_follow.get("lagged_follower",False)),"rsi_persistence_2":bool(rsi_rising_2),
             "rsi_persistence_3":bool(rsi_rising_3),"rsi_midline_confirmed":bool(rsi_midline),
             "gross_r":round(gross,4),"cost_r":round(cost,4),"net_r":round(net,4)})
@@ -192,6 +231,16 @@ def run():
             "out_of_sample_by_direction": {d: metrics([x for x in selected_oos if x["direction"] == d]) for d in ("LONG", "SHORT")},
             "retained_trade_pct": round(len(selected) / len(trades) * 100, 2) if trades else 0.0,
         }
+    stop_variant_results={}
+    for variant in ("daily_atr_0_25","daily_atr_0_35","daily_atr_0_50"):
+        selected=[{"net_r":x["stop_research"][variant]["net_r"],"direction":x["direction"],"signal_time":x["signal_time"]}
+                  for x in trades if variant in x.get("stop_research",{})]
+        selected_oos=[x for x in selected if cutoff is not None and x["signal_time"]>=cutoff]
+        stop_variant_results[variant]={
+            "all_period":metrics(selected),"out_of_sample_20pct":metrics(selected_oos),
+            "by_direction":{d:metrics([x for x in selected if x["direction"]==d]) for d in ("LONG","SHORT")},
+            "out_of_sample_by_direction":{d:metrics([x for x in selected_oos if x["direction"]==d]) for d in ("LONG","SHORT")},
+            "retained_trade_pct":round(len(selected)/len(trades)*100,2) if trades else 0.0}
     report={"generated_at":datetime.now(timezone.utc).isoformat(),"strategy":"EMA ALIGNMENT + RSI RISING",
         "classification":"isolated experimental WATCH research; not a trading instruction",
         "market":"Binance USD-M Futures active USDT contracts","lookback_days":LOOKBACK_DAYS,
@@ -200,12 +249,13 @@ def run():
             "archive_errors_by_symbol":{k:v for k,v in archive_errors.items() if v}},
         "execution_model":{"signal":"closed 1h close above/below EMA20/50/200 and RSI14 rising/falling vs previous closed bar",
             "entry":"next 1h open","stop":"10-candle swing +/- 0.1 ATR; fallback 1.5 ATR if structural risk outside 0.8-2.5 ATR",
+            "daily_volatility_stop_research":"Compare max(baseline risk, 0.25/0.35/0.50 x trailing ATR14 from completed UTC daily bars); experimental only, position size must be reduced inversely with stop distance",
             "targets":"50% at 1.5R, 50% at 2.5R","same_candle_ambiguity":"stop first","max_hold_hours":72,
             "fees_per_side":FEE_PER_SIDE,"slippage_per_side":SLIPPAGE_PER_SIDE,"costs_included":True,
             "overlapping_trades":"one open scenario per symbol at a time"},
         "all_period":metrics(trades),"in_sample_80pct":metrics(ins),"out_of_sample_20pct":metrics(oos),
         "by_direction":by_dir,"out_of_sample_by_direction":by_dir_oos,
-        "filter_ablation":filter_results,
+        "filter_ablation":filter_results,"daily_volatility_stop_research":stop_variant_results,
         "filter_ablation_note":"BTC correlation uses 72 trailing hourly returns; positive lag means the asset return is compared with BTC from 1-3 hours earlier. BTC filters are diagnostic screening only. Filters are evaluated on the same baseline trade stream; outcomes are not recomputed after signal suppression. Use OOS metrics and retained sample size; this is a screening comparison, not proof of profitability.",
         "trade_log":trades[:2000],"trade_log_truncated":len(trades)>2000,
         "limitations":["Missing archive days are counted, not filled.","No funding or liquidation simulation; fees/slippage are fixed assumptions.",
