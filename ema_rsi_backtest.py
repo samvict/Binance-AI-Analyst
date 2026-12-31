@@ -96,9 +96,15 @@ def simulate_symbol(symbol,rows):
         if outcome is None:continue
         gross,exit_price,reason,exit_idx=outcome
         cost=cost_rate*(entry+exit_price)/risk;net=gross-cost
+        ema_stack = (e20[i] > e50[i] > e200[i]) if direction == "LONG" else (e20[i] < e50[i] < e200[i])
+        rsi_rising_2 = (rsi[i] > rsi[i-1] > rsi[i-2]) if direction == "LONG" else (rsi[i] < rsi[i-1] < rsi[i-2])
+        rsi_rising_3 = (rsi[i] > rsi[i-1] > rsi[i-2] > rsi[i-3]) if direction == "LONG" else (rsi[i] < rsi[i-1] < rsi[i-2] < rsi[i-3])
+        rsi_midline = (rsi[i] > 50) if direction == "LONG" else (rsi[i] < 50)
         trades.append({"symbol":symbol,"direction":direction,"signal_time":int(rows[i][6])+1,
             "entry_time":int(entry_row[0]),"exit_time":int(rows[exit_idx][6]),"entry":entry,
             "stop":stop,"exit":exit_price,"exit_reason":reason,"rsi14":round(rsi[i],2),
+            "ema_stack_aligned":bool(ema_stack),"rsi_persistence_2":bool(rsi_rising_2),
+            "rsi_persistence_3":bool(rsi_rising_3),"rsi_midline_confirmed":bool(rsi_midline),
             "gross_r":round(gross,4),"cost_r":round(cost,4),"net_r":round(net,4)})
         next_entry=exit_idx+1
     return trades
@@ -130,6 +136,28 @@ def run():
     oos=[x for x in trades if cutoff is not None and x["signal_time"]>=cutoff]
     by_dir={d:metrics([x for x in trades if x["direction"]==d]) for d in ("LONG","SHORT")}
     by_dir_oos={d:metrics([x for x in oos if x["direction"]==d]) for d in ("LONG","SHORT")}
+    # Filter ablation: compare each rule independently and in combinations against the unchanged baseline.
+    filter_defs = {
+        "baseline": lambda x: True,
+        "ema_stack": lambda x: x["ema_stack_aligned"],
+        "rsi_persistence_2": lambda x: x["rsi_persistence_2"],
+        "rsi_persistence_3": lambda x: x["rsi_persistence_3"],
+        "rsi_midline_50": lambda x: x["rsi_midline_confirmed"],
+        "ema_stack_and_rsi2": lambda x: x["ema_stack_aligned"] and x["rsi_persistence_2"],
+        "ema_stack_and_rsi_midline": lambda x: x["ema_stack_aligned"] and x["rsi_midline_confirmed"],
+        "ema_stack_rsi2_midline": lambda x: x["ema_stack_aligned"] and x["rsi_persistence_2"] and x["rsi_midline_confirmed"],
+    }
+    filter_results = {}
+    for name, predicate in filter_defs.items():
+        selected = [x for x in trades if predicate(x)]
+        selected_oos = [x for x in oos if predicate(x)]
+        filter_results[name] = {
+            "all_period": metrics(selected),
+            "out_of_sample_20pct": metrics(selected_oos),
+            "by_direction": {d: metrics([x for x in selected if x["direction"] == d]) for d in ("LONG", "SHORT")},
+            "out_of_sample_by_direction": {d: metrics([x for x in selected_oos if x["direction"] == d]) for d in ("LONG", "SHORT")},
+            "retained_trade_pct": round(len(selected) / len(trades) * 100, 2) if trades else 0.0,
+        }
     report={"generated_at":datetime.now(timezone.utc).isoformat(),"strategy":"EMA ALIGNMENT + RSI RISING",
         "classification":"isolated experimental WATCH research; not a trading instruction",
         "market":"Binance USD-M Futures active USDT contracts","lookback_days":LOOKBACK_DAYS,
@@ -142,7 +170,10 @@ def run():
             "fees_per_side":FEE_PER_SIDE,"slippage_per_side":SLIPPAGE_PER_SIDE,"costs_included":True,
             "overlapping_trades":"one open scenario per symbol at a time"},
         "all_period":metrics(trades),"in_sample_80pct":metrics(ins),"out_of_sample_20pct":metrics(oos),
-        "by_direction":by_dir,"out_of_sample_by_direction":by_dir_oos,"trade_log":trades[:2000],"trade_log_truncated":len(trades)>2000,
+        "by_direction":by_dir,"out_of_sample_by_direction":by_dir_oos,
+        "filter_ablation":filter_results,
+        "filter_ablation_note":"Filters are evaluated on the same baseline trade stream; outcomes are not recomputed after signal suppression. Use OOS metrics and retained sample size; this is a screening comparison, not proof of profitability.",
+        "trade_log":trades[:2000],"trade_log_truncated":len(trades)>2000,
         "limitations":["Missing archive days are counted, not filled.","No funding or liquidation simulation; fees/slippage are fixed assumptions.",
             "Chronological 80/20 calendar-time split; parameters were not optimized on this sample. Sequential trade-R drawdown is not a portfolio simulation.",
             "EMA stack order, 2/3-bar RSI persistence and volume are diagnostics, not filters."]}
