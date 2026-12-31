@@ -1345,10 +1345,10 @@
           "evaluated_at": 1798704134997
         }
       },
-      "lifecycle": "TP1_PRICE_TOUCHED",
-      "lifecycle_updated_at": "2026-12-31T03:33:47.657294+00:00",
-      "last_observed_price": 0.10355,
-      "last_observed_at": "2026-12-31T19:56:55.741982+00:00"
+      "lifecycle": "TP2_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2026-12-31T20:03:13.892386+00:00",
+      "last_observed_price": 0.10396,
+      "last_observed_at": "2026-12-31T20:03:13.892369+00:00"
     },
     {
       "id": "4USDT:LONG:1798664400000",
@@ -1725,7 +1725,7 @@
       "last_observed_at": "2026-12-31T09:26:31.877096+00:00"
     }
   ],
-  "updated_at": "2026-12-31T19:56:55.742126+00:00",
+  "updated_at": "2026-12-31T20:03:13.892529+00:00",
   "summary": {
     "1h": {
       "evaluated": 26,
@@ -1760,5 +1760,14 @@
       "win_rate_pct": 0.0
     }
   },
-  "lifecycle_changes": []
+  "lifecycle_changes": [
+    {
+      "id": "CROSSUSDT:LONG:1798664400000",
+      "symbol": "CROSSUSDT",
+      "direction": "LONG",
+      "from": "TP1_PRICE_TOUCHED",
+      "to": "TP2_PRICE_TOUCHED",
+      "price": 0.10396
+    }
+  ]
 }
