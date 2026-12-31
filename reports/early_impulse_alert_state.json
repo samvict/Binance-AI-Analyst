@@ -706,9 +706,9 @@
       "score": 85
     },
     "USD-M Futures:PENGUUSDT:SHORT": {
-      "candle_close_time": 1798656719999,
-      "sent_at": 1798656781,
-      "score": 98
+      "candle_close_time": 1798686779999,
+      "sent_at": 1798686819,
+      "score": 96
     },
     "USD-M Futures:CTUSDT:LONG": {
       "candle_close_time": 1798581539999,
@@ -3834,6 +3834,11 @@
       "candle_close_time": 1798685459999,
       "sent_at": 1798685495,
       "score": 92
+    },
+    "Spot:EDENUSDT:SHORT": {
+      "candle_close_time": 1798686719999,
+      "sent_at": 1798686819,
+      "score": 85
     }
   }
 }
