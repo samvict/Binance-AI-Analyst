@@ -3291,9 +3291,9 @@
       "score": 90
     },
     "Spot:ENJUSDT:SHORT": {
-      "candle_close_time": 1798609499999,
-      "sent_at": 1798609568,
-      "score": 90
+      "candle_close_time": 1798716779999,
+      "sent_at": 1798716865,
+      "score": 85
     },
     "USD-M Futures:FLOCKUSDT:SHORT": {
       "candle_close_time": 1798610159999,
@@ -4009,6 +4009,11 @@
       "candle_close_time": 1798714559999,
       "sent_at": 1798714622,
       "score": 92
+    },
+    "USD-M Futures:TURBOUSDT:SHORT": {
+      "candle_close_time": 1798716779999,
+      "sent_at": 1798716865,
+      "score": 93
     }
   }
 }
