@@ -281,9 +281,9 @@
       "score": 55
     },
     "USD-M Futures:FRAXUSDT:SHORT": {
-      "candle_close_time": 1798606079999,
-      "sent_at": 1798606122,
-      "score": 55
+      "candle_close_time": 1798696859999,
+      "sent_at": 1798696932,
+      "score": 96
     },
     "Spot:BELUSDT:SHORT": {
       "candle_close_time": 1798538099999,
@@ -1096,8 +1096,8 @@
       "score": 82
     },
     "USD-M Futures:ZKUSDT:LONG": {
-      "candle_close_time": 1798690859999,
-      "sent_at": 1798690907,
+      "candle_close_time": 1798696859999,
+      "sent_at": 1798696932,
       "score": 98
     },
     "USD-M Futures:SAHARAUSDT:LONG": {
@@ -3496,9 +3496,9 @@
       "score": 98
     },
     "USD-M Futures:REDUSDT:SHORT": {
-      "candle_close_time": 1798675679999,
-      "sent_at": 1798675754,
-      "score": 96
+      "candle_close_time": 1798696859999,
+      "sent_at": 1798696932,
+      "score": 88
     },
     "USD-M Futures:ARXUSDT:LONG": {
       "candle_close_time": 1798677599999,
@@ -3884,6 +3884,16 @@
       "candle_close_time": 1798695599999,
       "sent_at": 1798695650,
       "score": 98
+    },
+    "USD-M Futures:SPXUSDT:LONG": {
+      "candle_close_time": 1798696859999,
+      "sent_at": 1798696932,
+      "score": 92
+    },
+    "USD-M Futures:BICOUSDT:LONG": {
+      "candle_close_time": 1798696859999,
+      "sent_at": 1798696932,
+      "score": 85
     }
   }
 }
