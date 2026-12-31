@@ -1,5 +1,5 @@
 import unittest
-from ema_rsi_backtest import metrics, _btc_follow_at
+from ema_rsi_backtest import metrics, _btc_follow_at, _daily_atr_from_hourly
 class EmaRsiBacktestTests(unittest.TestCase):
     def test_net_r_metrics(self):
         r=metrics([{"net_r":2.0},{"net_r":-1.0},{"net_r":.5},{"net_r":-.25}])
@@ -8,6 +8,18 @@ class EmaRsiBacktestTests(unittest.TestCase):
         self.assertGreater(r["max_drawdown_r"],0)
     def test_empty_metrics(self):
         r=metrics([]);self.assertEqual(r["trades"],0);self.assertIsNone(r["win_rate_pct"]);self.assertEqual(r["total_r"],0.0)
+    def test_daily_atr_uses_only_completed_utc_days(self):
+        rows=[]
+        for day in range(17):
+            for hour in range(24):
+                ts=(day*24+hour)*3600000
+                price=100.0+day
+                rows.append([str(ts),str(price),str(price+2),str(price-2),str(price+0.1),"1000",str(ts+3599999)])
+        # Index is in UTC day 16: that unfinished day must not enter daily ATR.
+        value=_daily_atr_from_hourly(rows,16*24+12,14)
+        self.assertIsNotNone(value)
+        self.assertAlmostEqual(value,4.0,places=6)
+
     def test_btc_lagged_follower_is_detected(self):
         btc_returns={}; btc_prices=[100.0]
         coin_prices=[80.0]
