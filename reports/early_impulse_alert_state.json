@@ -2396,9 +2396,9 @@
       "score": 96
     },
     "USD-M Futures:BTWUSDT:SHORT": {
-      "candle_close_time": 1798574159999,
-      "sent_at": 1798574233,
-      "score": 84
+      "candle_close_time": 1798726499999,
+      "sent_at": 1798726552,
+      "score": 89
     },
     "USD-M Futures:SKHYNIXUSDT:SHORT": {
       "candle_close_time": 1798593539999,
@@ -4044,6 +4044,11 @@
       "candle_close_time": 1798725479999,
       "sent_at": 1798725561,
       "score": 98
+    },
+    "USD-M Futures:BATUSDT:SHORT": {
+      "candle_close_time": 1798726499999,
+      "sent_at": 1798726552,
+      "score": 85
     }
   }
 }
