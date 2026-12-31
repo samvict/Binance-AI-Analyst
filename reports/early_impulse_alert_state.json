@@ -101,9 +101,9 @@
       "score": 55
     },
     "USD-M Futures:HOMEUSDT:SHORT": {
-      "candle_close_time": 1798739159999,
-      "sent_at": 1798739195,
-      "score": 98
+      "candle_close_time": 1798752959999,
+      "sent_at": 1798752995,
+      "score": 96
     },
     "USD-M Futures:ZHIPUUSDT:LONG": {
       "candle_close_time": 1798607339999,
@@ -331,8 +331,8 @@
       "score": 86
     },
     "USD-M Futures:RIVERUSDT:SHORT": {
-      "candle_close_time": 1798740119999,
-      "sent_at": 1798740186,
+      "candle_close_time": 1798752959999,
+      "sent_at": 1798752995,
       "score": 93
     },
     "USD-M Futures:CATIUSDT:SHORT": {
@@ -621,8 +621,8 @@
       "score": 85
     },
     "Spot:HOMEUSDT:SHORT": {
-      "candle_close_time": 1798739159999,
-      "sent_at": 1798739195,
+      "candle_close_time": 1798752959999,
+      "sent_at": 1798752995,
       "score": 90
     },
     "USD-M Futures:HUSDT:LONG": {
@@ -766,8 +766,8 @@
       "score": 74
     },
     "USD-M Futures:PIEVERSEUSDT:SHORT": {
-      "candle_close_time": 1798732439999,
-      "sent_at": 1798732476,
+      "candle_close_time": 1798752959999,
+      "sent_at": 1798752995,
       "score": 96
     },
     "USD-M Futures:PENGUUSDT:LONG": {
@@ -1876,9 +1876,9 @@
       "score": 98
     },
     "USD-M Futures:ZORAUSDT:LONG": {
-      "candle_close_time": 1798677599999,
-      "sent_at": 1798677638,
-      "score": 90
+      "candle_close_time": 1798752959999,
+      "sent_at": 1798752995,
+      "score": 86
     },
     "USD-M Futures:SECZUSDT:LONG": {
       "candle_close_time": 1798590359999,
