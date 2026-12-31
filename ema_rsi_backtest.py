@@ -101,6 +101,24 @@ def _resolve(direction,entry,stop,risk,rows,start,max_bars=MAX_HOLD_BARS):
     return (0.75+0.5*move if tp1_done else move,exit_price,
             "TIMEOUT_AFTER_TP1" if tp1_done else "TIMEOUT",end-1)
 
+def _post_stop_followthrough(direction, entry, risk, rows, exit_idx, windows=(24,48,72)):
+    """Measure whether price resumes the original direction after a baseline stop."""
+    sign=1 if direction=="LONG" else -1
+    result={}
+    for hours in windows:
+        future=rows[exit_idx+1:min(len(rows),exit_idx+1+hours)]
+        if not future:
+            result[f"mfe_{hours}h_r"]=None
+            result[f"reached_1_5r_{hours}h"]=False
+            result[f"reached_2_5r_{hours}h"]=False
+            continue
+        favorable=max((float(row[2]) if sign==1 else -float(row[3])) for row in future)
+        mfe=sign*(favorable-entry)/risk
+        result[f"mfe_{hours}h_r"]=round(mfe,4)
+        result[f"reached_1_5r_{hours}h"]=mfe>=1.5
+        result[f"reached_2_5r_{hours}h"]=mfe>=2.5
+    return result
+
 def _btc_follow_at(rows, btc_returns, index, window=72, max_lag=3):
     asset_returns={}
     for j in range(max(1,index-window-max_lag),index+1):
@@ -157,6 +175,7 @@ def simulate_symbol(symbol,rows,btc_returns=None):
         if outcome is None:continue
         gross,exit_price,reason,exit_idx=outcome
         cost=cost_rate*(entry+exit_price)/risk;net=gross-cost
+        post_stop_followthrough = _post_stop_followthrough(direction,entry,risk,rows,exit_idx) if reason=="SL" else None
         ema_stack = (e20[i] > e50[i] > e200[i]) if direction == "LONG" else (e20[i] < e50[i] < e200[i])
         btc_follow = _btc_follow_at(rows, btc_returns or {}, i) if btc_returns else {"status":"unavailable"}
         rsi_rising_2 = (rsi[i] > rsi[i-1] > rsi[i-2]) if direction == "LONG" else (rsi[i] < rsi[i-1] < rsi[i-2])
@@ -165,7 +184,7 @@ def simulate_symbol(symbol,rows,btc_returns=None):
         trades.append({"symbol":symbol,"direction":direction,"signal_time":int(rows[i][6])+1,
             "entry_time":int(entry_row[0]),"exit_time":int(rows[exit_idx][6]),"entry":entry,
             "stop":stop,"exit":exit_price,"exit_reason":reason,"rsi14":round(rsi[i],2),
-            "daily_atr_pct":round(daily_atr/entry*100,4) if daily_atr else None,"baseline_risk_pct":round(risk/entry*100,4),"stop_research":stop_research,
+            "daily_atr_pct":round(daily_atr/entry*100,4) if daily_atr else None,"baseline_risk_pct":round(risk/entry*100,4),"post_stop_followthrough":post_stop_followthrough,"stop_research":stop_research,
             "ema_stack_aligned":bool(ema_stack),"btc_follow":btc_follow,"btc_corr_72":btc_follow.get("correlation_0h"),"btc_lagged_follower":bool(btc_follow.get("lagged_follower",False)),"rsi_persistence_2":bool(rsi_rising_2),
             "rsi_persistence_3":bool(rsi_rising_3),"rsi_midline_confirmed":bool(rsi_midline),
             "gross_r":round(gross,4),"cost_r":round(cost,4),"net_r":round(net,4)})
@@ -259,6 +278,7 @@ def run():
         "all_period":metrics(trades),"in_sample_80pct":metrics(ins),"out_of_sample_20pct":metrics(oos),
         "by_direction":by_dir,"out_of_sample_by_direction":by_dir_oos,
         "filter_ablation":filter_results,"daily_volatility_stop_research":stop_variant_results,
+        "post_stop_analysis_note":"For baseline SL exits, measure whether price later reaches +1.5R/+2.5R in the original trade direction within 24/48/72 hours; diagnostic only, not proof that a wider stop would have survived the path.",
         "filter_ablation_note":"BTC correlation uses 72 trailing hourly returns; positive lag means the asset return is compared with BTC from 1-3 hours earlier. BTC filters are diagnostic screening only. Filters are evaluated on the same baseline trade stream; outcomes are not recomputed after signal suppression. Use OOS metrics and retained sample size; this is a screening comparison, not proof of profitability.",
         "trade_log":trades[:2000],"trade_log_truncated":len(trades)>2000,
         "limitations":["Missing archive days are counted, not filled.","No funding or liquidation simulation; fees/slippage are fixed assumptions.",
