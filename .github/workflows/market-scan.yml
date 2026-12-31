@@ -67,6 +67,9 @@ jobs:
       - name: Track experimental LSVE outcomes
         run: python lsve_tracker.py
 
+      - name: Track experimental EMA Alignment + RSI Rising outcomes
+        run: python ema_rsi_tracker.py
+
       - name: Detect fresh 1m early impulses
         env:
           KOINJU_DB_HOST: ${{ secrets.KOINJU_DB_HOST }}
@@ -143,6 +146,7 @@ jobs:
           if [ -f reports/macd_ema_journal.json ]; then git add reports/macd_ema_journal.json; fi
           if [ -f reports/macd_ema_v2_journal.json ]; then git add reports/macd_ema_v2_journal.json; fi
           if [ -f reports/lsve_journal.json ]; then git add reports/lsve_journal.json; fi
+          if [ -f reports/ema_rsi_journal.json ]; then git add reports/ema_rsi_journal.json; fi
           if [ -f reports/bot_commands_state.json ]; then git add reports/bot_commands_state.json; fi
           if [ -f reports/alert_state.json ]; then git add reports/alert_state.json; fi
           if [ -f reports/lifecycle_alert_state.json ]; then git add reports/lifecycle_alert_state.json; fi
