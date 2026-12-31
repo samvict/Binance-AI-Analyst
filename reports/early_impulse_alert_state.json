@@ -2116,9 +2116,9 @@
       "score": 85
     },
     "USD-M Futures:BIOUSDT:LONG": {
-      "candle_close_time": 1798627919999,
-      "sent_at": 1798627961,
-      "score": 98
+      "candle_close_time": 1798724579999,
+      "sent_at": 1798724631,
+      "score": 86
     },
     "USD-M Futures:SOLUSDT:LONG": {
       "candle_close_time": 1798583279999,
@@ -4034,6 +4034,11 @@
       "candle_close_time": 1798723259999,
       "sent_at": 1798723331,
       "score": 98
+    },
+    "Spot:SOXLBUSDT:LONG": {
+      "candle_close_time": 1798724579999,
+      "sent_at": 1798724631,
+      "score": 90
     }
   }
 }
