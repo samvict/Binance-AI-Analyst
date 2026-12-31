@@ -1001,9 +1001,9 @@
       "score": 94
     },
     "USD-M Futures:TRIAUSDT:LONG": {
-      "candle_close_time": 1798713959999,
-      "sent_at": 1798713994,
-      "score": 96
+      "candle_close_time": 1798738199999,
+      "sent_at": 1798738238,
+      "score": 95
     },
     "USD-M Futures:ZKPUSDT:LONG": {
       "candle_close_time": 1798697819999,
@@ -3356,9 +3356,9 @@
       "score": 92
     },
     "USD-M Futures:ACUUSDT:LONG": {
-      "candle_close_time": 1798658939999,
-      "sent_at": 1798659001,
-      "score": 89
+      "candle_close_time": 1798738199999,
+      "sent_at": 1798738238,
+      "score": 93
     },
     "USD-M Futures:BATUSDT:LONG": {
       "candle_close_time": 1798658339999,
