@@ -1,5 +1,5 @@
 import unittest
-from ema_rsi_backtest import metrics, _btc_follow_at, _daily_atr_from_hourly, _post_stop_followthrough
+from ema_rsi_backtest import metrics, _btc_follow_at, _daily_atr_from_hourly, _post_stop_followthrough, _post_stop_summary
 class EmaRsiBacktestTests(unittest.TestCase):
     def test_net_r_metrics(self):
         r=metrics([{"net_r":2.0},{"net_r":-1.0},{"net_r":.5},{"net_r":-.25}])
@@ -22,13 +22,33 @@ class EmaRsiBacktestTests(unittest.TestCase):
 
     def test_post_stop_followthrough_detects_trend_resumption(self):
         rows=[]
-        prices=[100,99,98,99,101,103,105,106]
+        prices=[100,99,98]+[99+i*0.5 for i in range(27)]
         for i,p in enumerate(prices):
             rows.append([str(i*3600000),str(p),str(p+0.5),str(p-0.5),str(p),"1000",str(i*3600000+3599999)])
         result=_post_stop_followthrough("LONG",100,2,rows,2)
         self.assertTrue(result["reached_1_5r_24h"])
         self.assertTrue(result["reached_2_5r_24h"])
         self.assertGreaterEqual(result["mfe_24h_r"],2.5)
+
+    def test_post_stop_incomplete_horizon_is_not_a_failure(self):
+        rows=[]
+        for i,p in enumerate([100,99,98,99,100,101,102,103]):
+            rows.append([str(i*3600000),str(p),str(p+0.5),str(p-0.5),str(p),"1000",str(i*3600000+3599999)])
+        result=_post_stop_followthrough("LONG",100,2,rows,2)
+        self.assertEqual(result["observed_bars_24h"],5)
+        self.assertIsNone(result["reached_1_5r_24h"])
+        self.assertIsNone(result["reached_2_5r_24h"])
+
+    def test_post_stop_summary_reports_coverage(self):
+        trades=[
+            {"direction":"LONG","exit_reason":"SL","post_stop_followthrough":{"reached_1_5r_24h":True,"reached_2_5r_24h":False}},
+            {"direction":"SHORT","exit_reason":"SL","post_stop_followthrough":{"reached_1_5r_24h":None,"reached_2_5r_24h":None}},
+        ]
+        summary=_post_stop_summary(trades)
+        self.assertEqual(summary["ALL"]["stop_exits"],2)
+        self.assertEqual(summary["ALL"]["windows"]["24h"]["complete_observations"],1)
+        self.assertEqual(summary["ALL"]["windows"]["24h"]["incomplete_observations"],1)
+        self.assertEqual(summary["ALL"]["windows"]["24h"]["reached_1_5r_pct"],100.0)
 
     def test_btc_lagged_follower_is_detected(self):
         btc_returns={}; btc_prices=[100.0]
