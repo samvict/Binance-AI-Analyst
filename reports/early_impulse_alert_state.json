@@ -306,9 +306,9 @@
       "score": 60
     },
     "USD-M Futures:BANANAUSDT:LONG": {
-      "candle_close_time": 1798702259999,
-      "sent_at": 1798702304,
-      "score": 86
+      "candle_close_time": 1798710419999,
+      "sent_at": 1798710491,
+      "score": 98
     },
     "USD-M Futures:BARDUSDT:SHORT": {
       "candle_close_time": 1798663979999,
@@ -3981,8 +3981,8 @@
       "score": 98
     },
     "USD-M Futures:MINAUSDT:SHORT": {
-      "candle_close_time": 1798707839999,
-      "sent_at": 1798707926,
+      "candle_close_time": 1798710419999,
+      "sent_at": 1798710491,
       "score": 86
     },
     "USD-M Futures:BLURUSDT:LONG": {
