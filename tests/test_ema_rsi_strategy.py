@@ -1,5 +1,5 @@
 import unittest
-from ema_rsi_strategy import analyze_ema_rsi
+from ema_rsi_strategy import analyze_ema_rsi, btc_follow_metrics
 
 def rows_for(closes):
     rows=[]
@@ -27,6 +27,16 @@ class EmaRsiStrategyTests(unittest.TestCase):
     def test_open_candle_is_excluded(self):
         rows=rows_for([100+i*.02 for i in range(220)])
         r=analyze_ema_rsi(rows,now_ms=int(rows[-1][6]));self.assertEqual(r["candles"],219)
+    def test_btc_follow_metrics_detects_aligned_series(self):
+        c=[100+i*.1+((i%7)-3)*.03 for i in range(240)]
+        btc=[200+i*.08+((i%7)-3)*.02 for i in range(240)]
+        result=btc_follow_metrics(rows_for(c),rows_for(btc))
+        self.assertEqual(result["status"],"available")
+        self.assertGreater(result["correlation_0h"],0.8)
+        self.assertIn("best_follow_lag_hours",result)
+    def test_missing_btc_is_not_fabricated(self):
+        r=analyze_ema_rsi(rows_for([100+i*.03+((i%5)-2)*.12 for i in range(240)]))
+        self.assertEqual(r["btc_follow"]["status"],"unavailable")
     def test_insufficient_history(self):
         r=analyze_ema_rsi(rows_for([100+i for i in range(199)]))
         self.assertEqual(r["status"],"insufficient_history")
