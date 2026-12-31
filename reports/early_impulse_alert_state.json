@@ -1096,9 +1096,9 @@
       "score": 82
     },
     "USD-M Futures:ZKUSDT:LONG": {
-      "candle_close_time": 1798668419999,
-      "sent_at": 1798668463,
-      "score": 96
+      "candle_close_time": 1798690859999,
+      "sent_at": 1798690907,
+      "score": 98
     },
     "USD-M Futures:SAHARAUSDT:LONG": {
       "candle_close_time": 1798674419999,
@@ -2581,9 +2581,9 @@
       "score": 75
     },
     "USD-M Futures:PIPPINUSDT:SHORT": {
-      "candle_close_time": 1798590359999,
-      "sent_at": 1798590418,
-      "score": 75
+      "candle_close_time": 1798690859999,
+      "sent_at": 1798690907,
+      "score": 90
     },
     "USD-M Futures:BEATUSDT:LONG": {
       "candle_close_time": 1798669319999,
