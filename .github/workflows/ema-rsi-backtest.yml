@@ -1,7 +1,7 @@
 name: EMA RSI Full-Universe Historical Backtest
 on:
   push:
-    branches: [main]
+    branches: [main, 'research/**']
     paths:
       - 'ema_rsi_strategy.py'
       - 'ema_rsi_backtest.py'
