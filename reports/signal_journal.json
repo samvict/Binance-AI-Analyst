@@ -679,8 +679,8 @@
       },
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-30T19:08:51.913202+00:00",
-      "last_observed_price": 0.02401,
-      "last_observed_at": "2026-12-31T22:29:14.069180+00:00"
+      "last_observed_price": 0.02399,
+      "last_observed_at": "2026-12-31T22:34:32.038380+00:00"
     },
     {
       "id": "SOLUSDT:LONG:1798639200000",
@@ -1481,8 +1481,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-31T03:42:52.282728+00:00",
-      "last_observed_price": 0.2402,
-      "last_observed_at": "2026-12-31T22:29:14.069203+00:00"
+      "last_observed_price": 0.2404,
+      "last_observed_at": "2026-12-31T22:34:32.038403+00:00"
     },
     {
       "id": "LABUSDT:LONG:1798686900000",
@@ -1761,8 +1761,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-31T22:10:13.235410+00:00",
-      "last_observed_price": 7.486,
-      "last_observed_at": "2026-12-31T22:29:14.069208+00:00"
+      "last_observed_price": 7.467,
+      "last_observed_at": "2026-12-31T22:34:32.038408+00:00"
     },
     {
       "id": "ICPUSDT:SHORT:1798753500000",
@@ -1801,8 +1801,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-31T22:10:13.235436+00:00",
-      "last_observed_price": 1.405,
-      "last_observed_at": "2026-12-31T22:29:14.069210+00:00"
+      "last_observed_price": 1.403,
+      "last_observed_at": "2026-12-31T22:34:32.038410+00:00"
     },
     {
       "id": "IOTAUSDT:SHORT:1798753500000",
@@ -1841,8 +1841,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-31T22:10:13.235443+00:00",
-      "last_observed_price": 0.02245,
-      "last_observed_at": "2026-12-31T22:29:14.069212+00:00"
+      "last_observed_price": 0.02243,
+      "last_observed_at": "2026-12-31T22:34:32.038412+00:00"
     },
     {
       "id": "SKLUSDT:SHORT:1798753500000",
@@ -1885,7 +1885,7 @@
       "last_observed_at": "2026-12-31T22:23:43.148969+00:00"
     }
   ],
-  "updated_at": "2026-12-31T22:29:14.069331+00:00",
+  "updated_at": "2026-12-31T22:34:32.038565+00:00",
   "summary": {
     "1h": {
       "evaluated": 26,
