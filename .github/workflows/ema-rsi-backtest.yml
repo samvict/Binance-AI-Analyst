@@ -1,0 +1,52 @@
+name: EMA RSI Full-Universe Historical Backtest
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ema_rsi_strategy.py'
+      - 'ema_rsi_backtest.py'
+      - 'tests/test_ema_rsi_backtest.py'
+      - '.github/workflows/ema-rsi-backtest.yml'
+  schedule:
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ema-rsi-full-universe-backtest
+  cancel-in-progress: false
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run EMA RSI unit tests
+        run: python -m unittest tests/test_ema_rsi_strategy.py tests/test_ema_rsi_tracker.py tests/test_ema_rsi_backtest.py -v
+      - name: Backtest all active USD-M Futures USDT contracts
+        env:
+          EMA_RSI_LOOKBACK_DAYS: "30"
+          EMA_RSI_BACKTEST_WORKERS: "20"
+        run: python ema_rsi_backtest.py
+      - name: Save historical research report
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/ema_rsi_backtest_latest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update EMA RSI full-universe backtest"
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase -X theirs origin/main
+              if git push origin HEAD:main; then
+                echo "EMA RSI backtest report saved."
+                break
+              fi
+              if [ "$attempt" -eq 5 ]; then exit 1; fi
+              sleep 3
+            done
+          fi
