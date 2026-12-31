@@ -521,13 +521,13 @@
       "score": 72
     },
     "USD-M Futures:ZECUSDT:LONG": {
-      "candle_close_time": 1798678499999,
-      "sent_at": 1798678560,
-      "score": 86
+      "candle_close_time": 1798684199999,
+      "sent_at": 1798684263,
+      "score": 90
     },
     "Spot:ZECUSDT:LONG": {
-      "candle_close_time": 1798678499999,
-      "sent_at": 1798678560,
+      "candle_close_time": 1798684199999,
+      "sent_at": 1798684263,
       "score": 90
     },
     "USD-M Futures:ETHUSDT:SHORT": {
@@ -2651,9 +2651,9 @@
       "score": 65
     },
     "USD-M Futures:DOSUSDT:LONG": {
-      "candle_close_time": 1798627259999,
-      "sent_at": 1798627331,
-      "score": 98
+      "candle_close_time": 1798684199999,
+      "sent_at": 1798684263,
+      "score": 85
     },
     "USD-M Futures:BZUSDT:LONG": {
       "candle_close_time": 1798582739999,
