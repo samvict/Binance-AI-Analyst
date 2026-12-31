@@ -186,6 +186,16 @@
           "result": "SL",
           "realized_gross_r": -1.0,
           "evaluated_at": 1798619355067
+        },
+        "12h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798705414483
+        },
+        "24h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798705414483
         }
       },
       "lifecycle": "SL_PRICE_TOUCHED",
@@ -613,8 +623,8 @@
       },
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-30T19:08:51.913202+00:00",
-      "last_observed_price": 0.02349,
-      "last_observed_at": "2026-12-31T08:17:55.687750+00:00"
+      "last_observed_price": 0.02353,
+      "last_observed_at": "2026-12-31T08:23:33.807795+00:00"
     },
     {
       "id": "SOLUSDT:LONG:1798639200000",
@@ -690,7 +700,20 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.7698,
+          "move_pct": -0.2591,
+          "evaluated_at": 1798705415823
+        },
+        "4h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798705415823
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-30T18:42:43.459615+00:00",
       "last_observed_price": 0.7567,
@@ -1089,7 +1112,15 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.0003868,
+          "move_pct": 0.2332,
+          "evaluated_at": 1798705416275
+        }
+      },
       "lifecycle": "TP2_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-31T03:33:47.657287+00:00",
       "last_observed_price": 0.0003981,
@@ -1234,8 +1265,8 @@
       },
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-31T03:33:47.657294+00:00",
-      "last_observed_price": 0.09955,
-      "last_observed_at": "2026-12-31T08:17:55.687776+00:00"
+      "last_observed_price": 0.0998,
+      "last_observed_at": "2026-12-31T08:23:33.807814+00:00"
     },
     {
       "id": "4USDT:LONG:1798664400000",
@@ -1362,8 +1393,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-31T03:42:52.282728+00:00",
-      "last_observed_price": 0.235,
-      "last_observed_at": "2026-12-31T08:17:55.687779+00:00"
+      "last_observed_price": 0.2334,
+      "last_observed_at": "2026-12-31T08:23:33.807817+00:00"
     },
     {
       "id": "LABUSDT:LONG:1798686900000",
@@ -1602,40 +1633,40 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-31T04:00:00.764868+00:00",
-      "last_observed_price": 0.0005614,
-      "last_observed_at": "2026-12-31T08:17:55.687783+00:00"
+      "last_observed_price": 0.0005633,
+      "last_observed_at": "2026-12-31T08:23:33.807820+00:00"
     }
   ],
-  "updated_at": "2026-12-31T08:17:57.962024+00:00",
+  "updated_at": "2026-12-31T08:23:36.585786+00:00",
   "summary": {
     "1h": {
-      "evaluated": 18,
+      "evaluated": 20,
       "wins": 2,
       "stops": 2,
       "partial_tp1_then_stop": 0,
-      "open": 14,
+      "open": 16,
       "win_rate_pct": 50.0
     },
     "4h": {
-      "evaluated": 13,
+      "evaluated": 14,
       "wins": 2,
-      "stops": 3,
+      "stops": 4,
       "partial_tp1_then_stop": 0,
       "open": 8,
-      "win_rate_pct": 40.0
+      "win_rate_pct": 33.3
     },
     "12h": {
-      "evaluated": 5,
+      "evaluated": 6,
       "wins": 1,
-      "stops": 3,
+      "stops": 4,
       "partial_tp1_then_stop": 0,
       "open": 1,
-      "win_rate_pct": 25.0
+      "win_rate_pct": 20.0
     },
     "24h": {
-      "evaluated": 5,
+      "evaluated": 6,
       "wins": 0,
-      "stops": 4,
+      "stops": 5,
       "partial_tp1_then_stop": 1,
       "open": 0,
       "win_rate_pct": 0.0
