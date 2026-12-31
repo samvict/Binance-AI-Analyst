@@ -596,9 +596,9 @@
       "score": 90
     },
     "USD-M Futures:KMNOUSDT:LONG": {
-      "candle_close_time": 1798666499999,
-      "sent_at": 1798666574,
-      "score": 96
+      "candle_close_time": 1798754939999,
+      "sent_at": 1798755016,
+      "score": 90
     },
     "USD-M Futures:ZILUSDT:SHORT": {
       "candle_close_time": 1798704419999,
@@ -4159,6 +4159,11 @@
       "candle_close_time": 1798751879999,
       "sent_at": 1798751947,
       "score": 86
+    },
+    "Spot:1MBABYDOGEUSDT:LONG": {
+      "candle_close_time": 1798754939999,
+      "sent_at": 1798755016,
+      "score": 90
     }
   }
 }
