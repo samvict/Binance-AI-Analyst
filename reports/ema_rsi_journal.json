@@ -3,102 +3,6 @@
   "strategy": "EMA ALIGNMENT + RSI RISING",
   "signals": [
     {
-      "id": "PIPPINUSDT:LONG:1798707600000",
-      "symbol": "PIPPINUSDT",
-      "direction": "LONG",
-      "signal_time": 1798711200000,
-      "signal_candle_open_time": 1798707600000,
-      "entry": 0.010575,
-      "stop_loss": 0.01028685,
-      "take_profit_1": 0.011007225,
-      "take_profit_2": 0.011295375,
-      "signal_data_source": "OKX USDT-SWAP 1h",
-      "evaluation_source": "OKX USDT-SWAP 1h",
-      "outcome": {
-        "status": "RESOLVED",
-        "result": "SL",
-        "realized_r": -1.0,
-        "exit_time": 1798718399999,
-        "exit_price": 0.01028685,
-        "evaluation_note": "Stop-first on same-candle ambiguity."
-      },
-      "created_at": "2026-12-31T10:29:49.886129+00:00",
-      "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T12:00:37.849422+00:00"
-    },
-    {
-      "id": "ARKUSDT:LONG:1798707600000",
-      "symbol": "ARKUSDT",
-      "direction": "LONG",
-      "signal_time": 1798711200000,
-      "signal_candle_open_time": 1798707600000,
-      "entry": 0.1339,
-      "stop_loss": 0.132175,
-      "take_profit_1": 0.1364875,
-      "take_profit_2": 0.1382125,
-      "signal_data_source": "Bitget USDT-FUTURES 1h",
-      "evaluation_source": "Bitget USDT-FUTURES 1h",
-      "outcome": {
-        "status": "RESOLVED",
-        "result": "SL",
-        "realized_r": -1.0,
-        "exit_time": 1798732799999,
-        "exit_price": 0.132175,
-        "evaluation_note": "Stop-first on same-candle ambiguity."
-      },
-      "created_at": "2026-12-31T10:29:49.886131+00:00",
-      "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T16:03:28.859390+00:00"
-    },
-    {
-      "id": "PLUMEUSDT:LONG:1798707600000",
-      "symbol": "PLUMEUSDT",
-      "direction": "LONG",
-      "signal_time": 1798711200000,
-      "signal_candle_open_time": 1798707600000,
-      "entry": 0.008466,
-      "stop_loss": 0.0083130071,
-      "take_profit_1": 0.0086954893,
-      "take_profit_2": 0.0088484821,
-      "signal_data_source": "OKX USDT-SWAP 1h",
-      "evaluation_source": "OKX USDT-SWAP 1h",
-      "outcome": {
-        "status": "RESOLVED",
-        "result": "TP1_THEN_SL",
-        "realized_r": 0.25,
-        "exit_time": 1798732799999,
-        "exit_price": 0.0083130071,
-        "evaluation_note": "Stop-first on same-candle ambiguity."
-      },
-      "created_at": "2026-12-31T10:29:49.886156+00:00",
-      "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T16:03:29.089849+00:00"
-    },
-    {
-      "id": "OPNUSDT:LONG:1798707600000",
-      "symbol": "OPNUSDT",
-      "direction": "LONG",
-      "signal_time": 1798711200000,
-      "signal_candle_open_time": 1798707600000,
-      "entry": 0.02423,
-      "stop_loss": 0.0236364286,
-      "take_profit_1": 0.0251203571,
-      "take_profit_2": 0.0257139286,
-      "signal_data_source": "OKX USDT-SWAP 1h",
-      "evaluation_source": "OKX USDT-SWAP 1h",
-      "outcome": {
-        "status": "RESOLVED",
-        "result": "SL",
-        "realized_r": -1.0,
-        "exit_time": 1798729199999,
-        "exit_price": 0.0236364286,
-        "evaluation_note": "Stop-first on same-candle ambiguity."
-      },
-      "created_at": "2026-12-31T10:34:58.471303+00:00",
-      "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T15:04:02.043746+00:00"
-    },
-    {
       "id": "ZORAUSDT:LONG:1798707600000",
       "symbol": "ZORAUSDT",
       "direction": "LONG",
@@ -287,7 +191,7 @@
       },
       "created_at": "2026-12-31T10:40:20.763448+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:21.224138+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:52.034310+00:00"
     },
     {
       "id": "REZUSDT:LONG:1798707600000",
@@ -430,7 +334,7 @@
       },
       "created_at": "2026-12-31T11:06:22.886877+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:21.416247+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:52.224119+00:00"
     },
     {
       "id": "JELLYJELLYUSDT:LONG:1798711200000",
@@ -501,7 +405,7 @@
       },
       "created_at": "2026-12-31T11:06:22.886884+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:21.603758+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:52.429896+00:00"
     },
     {
       "id": "STRKUSDT:LONG:1798711200000",
@@ -596,7 +500,7 @@
       },
       "created_at": "2026-12-31T11:06:22.886891+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:21.789393+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:52.619270+00:00"
     },
     {
       "id": "POPCATUSDT:LONG:1798711200000",
@@ -643,7 +547,7 @@
       },
       "created_at": "2026-12-31T11:06:22.886898+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:22.478198+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:53.312695+00:00"
     },
     {
       "id": "ICNTUSDT:SHORT:1798711200000",
@@ -714,7 +618,7 @@
       },
       "created_at": "2026-12-31T11:06:22.886906+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:22.670737+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:53.501645+00:00"
     },
     {
       "id": "HYPEUSDT:LONG:1798711200000",
@@ -809,7 +713,7 @@
       },
       "created_at": "2026-12-31T11:11:50.561411+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:22.865042+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:53.698114+00:00"
     },
     {
       "id": "KMNOUSDT:LONG:1798711200000",
@@ -832,7 +736,7 @@
       },
       "created_at": "2026-12-31T11:11:50.561414+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:23.060932+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:53.886737+00:00"
     },
     {
       "id": "UNIUSDT:LONG:1798711200000",
@@ -903,7 +807,7 @@
       },
       "created_at": "2026-12-31T11:11:50.561424+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:23.277192+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:54.092122+00:00"
     },
     {
       "id": "SOMIUSDT:LONG:1798711200000",
@@ -926,7 +830,7 @@
       },
       "created_at": "2026-12-31T11:11:50.561429+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:23.481319+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:54.305772+00:00"
     },
     {
       "id": "BANUSDT:LONG:1798711200000",
@@ -973,7 +877,7 @@
       },
       "created_at": "2026-12-31T11:11:50.561439+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:23.713981+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:54.511184+00:00"
     },
     {
       "id": "BASEDUSDT:SHORT:1798711200000",
@@ -996,7 +900,7 @@
       },
       "created_at": "2026-12-31T11:11:50.561442+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:24.001015+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:54.711200+00:00"
     },
     {
       "id": "ORDERUSDT:SHORT:1798711200000",
@@ -1019,7 +923,7 @@
       },
       "created_at": "2026-12-31T11:11:50.561444+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:24.196025+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:54.921817+00:00"
     },
     {
       "id": "ACHUSDT:SHORT:1798711200000",
@@ -1042,7 +946,7 @@
       },
       "created_at": "2026-12-31T11:11:50.561447+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:24.387442+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:55.128686+00:00"
     },
     {
       "id": "SHELLUSDT:SHORT:1798711200000",
@@ -1233,7 +1137,7 @@
       },
       "created_at": "2026-12-31T11:17:23.050197+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:24.594099+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:55.393211+00:00"
     },
     {
       "id": "XANUSDT:SHORT:1798711200000",
@@ -1328,7 +1232,7 @@
       },
       "created_at": "2026-12-31T11:22:37.886007+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:24.799473+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:55.645747+00:00"
     },
     {
       "id": "PUMPUSDT:LONG:1798711200000",
@@ -1831,7 +1735,7 @@
       },
       "created_at": "2026-12-31T12:10:53.990290+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:25.486920+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:56.336890+00:00"
     },
     {
       "id": "WCTUSDT:LONG:1798714800000",
@@ -2094,7 +1998,7 @@
       },
       "created_at": "2026-12-31T12:10:53.990323+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:25.687467+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:56.539130+00:00"
     },
     {
       "id": "LISTAUSDT:SHORT:1798714800000",
@@ -2117,7 +2021,7 @@
       },
       "created_at": "2026-12-31T12:10:53.990325+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:25.890530+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:56.746576+00:00"
     },
     {
       "id": "API3USDT:LONG:1798714800000",
@@ -2188,7 +2092,7 @@
       },
       "created_at": "2026-12-31T12:15:58.422735+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:26.087224+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:56.957444+00:00"
     },
     {
       "id": "ALCHUSDT:LONG:1798714800000",
@@ -2259,7 +2163,7 @@
       },
       "created_at": "2026-12-31T12:15:58.422744+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:26.316575+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:57.159177+00:00"
     },
     {
       "id": "ORDIUSDT:LONG:1798714800000",
@@ -2378,7 +2282,7 @@
       },
       "created_at": "2026-12-31T12:21:17.637263+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:26.517059+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:57.349238+00:00"
     },
     {
       "id": "LAYERUSDT:LONG:1798714800000",
@@ -2569,7 +2473,7 @@
       },
       "created_at": "2026-12-31T12:32:08.717169+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:26.726482+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:57.561609+00:00"
     },
     {
       "id": "OPENUSDT:LONG:1798714800000",
@@ -2736,7 +2640,7 @@
       },
       "created_at": "2026-12-31T12:43:01.123743+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:26.940318+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:57.752113+00:00"
     },
     {
       "id": "STRKUSDT:LONG:1798714800000",
@@ -2807,7 +2711,7 @@
       },
       "created_at": "2026-12-31T12:43:01.123755+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:27.173989+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:57.953906+00:00"
     },
     {
       "id": "HYPEUSDT:LONG:1798714800000",
@@ -2926,7 +2830,7 @@
       },
       "created_at": "2026-12-31T12:48:25.176596+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:27.383010+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:58.145740+00:00"
     },
     {
       "id": "CTKUSDT:LONG:1798714800000",
@@ -2949,7 +2853,7 @@
       },
       "created_at": "2026-12-31T12:48:25.176598+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:27.631553+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:58.376957+00:00"
     },
     {
       "id": "ATOMUSDT:LONG:1798714800000",
@@ -3068,7 +2972,7 @@
       },
       "created_at": "2026-12-31T12:48:25.176613+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:27.831039+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:58.582797+00:00"
     },
     {
       "id": "PHAUSDT:LONG:1798714800000",
@@ -3283,7 +3187,7 @@
       },
       "created_at": "2026-12-31T12:59:07.133896+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:28.030088+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:58.789450+00:00"
     },
     {
       "id": "TRBUSDT:LONG:1798714800000",
@@ -3354,7 +3258,7 @@
       },
       "created_at": "2026-12-31T13:04:05.008816+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:28.217916+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:58.990510+00:00"
     },
     {
       "id": "TIAUSDT:LONG:1798718400000",
@@ -3689,7 +3593,7 @@
       },
       "created_at": "2026-12-31T13:09:40.864176+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:28.407064+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:59.178928+00:00"
     },
     {
       "id": "PROMUSDT:LONG:1798718400000",
@@ -3736,7 +3640,7 @@
       },
       "created_at": "2026-12-31T13:09:40.864182+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:28.668459+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:59.378441+00:00"
     },
     {
       "id": "NILUSDT:LONG:1798718400000",
@@ -3759,7 +3663,7 @@
       },
       "created_at": "2026-12-31T13:09:40.864184+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:28.961986+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:59.566344+00:00"
     },
     {
       "id": "SYRUPUSDT:LONG:1798718400000",
@@ -3854,7 +3758,7 @@
       },
       "created_at": "2026-12-31T13:09:40.864193+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:29.223140+00:00"
+      "last_evaluated_at": "2026-12-31T17:39:59.948360+00:00"
     },
     {
       "id": "MAGICUSDT:LONG:1798718400000",
@@ -3901,7 +3805,7 @@
       },
       "created_at": "2026-12-31T13:09:40.864198+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:29.431518+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:00.201182+00:00"
     },
     {
       "id": "SAFEUSDT:LONG:1798718400000",
@@ -3924,7 +3828,7 @@
       },
       "created_at": "2026-12-31T13:09:40.864201+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:29.633195+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:00.442304+00:00"
     },
     {
       "id": "ZESTUSDT:SHORT:1798718400000",
@@ -3947,7 +3851,7 @@
       },
       "created_at": "2026-12-31T13:09:40.864203+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:29.854390+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:00.727942+00:00"
     },
     {
       "id": "QNTUSDT:SHORT:1798718400000",
@@ -4690,7 +4594,7 @@
       },
       "created_at": "2026-12-31T13:36:42.148636+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:30.050085+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:00.932994+00:00"
     },
     {
       "id": "CYBERUSDT:LONG:1798718400000",
@@ -4905,7 +4809,7 @@
       },
       "created_at": "2026-12-31T14:03:25.691480+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:30.275091+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:01.171850+00:00"
     },
     {
       "id": "SKLUSDT:LONG:1798722000000",
@@ -5192,7 +5096,7 @@
       },
       "created_at": "2026-12-31T14:09:05.238950+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:30.481046+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:01.415825+00:00"
     },
     {
       "id": "RESOLVUSDT:SHORT:1798722000000",
@@ -5215,7 +5119,7 @@
       },
       "created_at": "2026-12-31T14:09:05.238953+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:30.807152+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:01.615698+00:00"
     },
     {
       "id": "RVNUSDT:SHORT:1798722000000",
@@ -5262,7 +5166,7 @@
       },
       "created_at": "2026-12-31T14:09:05.238960+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:31.028653+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:01.854139+00:00"
     },
     {
       "id": "SQDUSDT:SHORT:1798722000000",
@@ -5309,7 +5213,7 @@
       },
       "created_at": "2026-12-31T14:09:05.238966+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:31.231271+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:02.051621+00:00"
     },
     {
       "id": "ACEUSDT:SHORT:1798722000000",
@@ -5332,7 +5236,7 @@
       },
       "created_at": "2026-12-31T14:09:05.238969+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:31.653425+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:02.278052+00:00"
     },
     {
       "id": "BTRUSDT:SHORT:1798722000000",
@@ -5355,7 +5259,7 @@
       },
       "created_at": "2026-12-31T14:09:05.238972+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:32.433014+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:02.980783+00:00"
     },
     {
       "id": "FLOWUSDT:LONG:1798722000000",
@@ -5474,7 +5378,7 @@
       },
       "created_at": "2026-12-31T14:20:00.299057+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:32.662411+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:03.237316+00:00"
     },
     {
       "id": "ZECUSDT:LONG:1798722000000",
@@ -5545,7 +5449,7 @@
       },
       "created_at": "2026-12-31T14:20:00.299087+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:32.853196+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:03.427833+00:00"
     },
     {
       "id": "TRIAUSDT:LONG:1798722000000",
@@ -5592,7 +5496,7 @@
       },
       "created_at": "2026-12-31T14:20:00.299095+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:33.046733+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:03.639812+00:00"
     },
     {
       "id": "STRKUSDT:LONG:1798722000000",
@@ -5663,7 +5567,7 @@
       },
       "created_at": "2026-12-31T14:20:00.299104+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:33.233915+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:03.848234+00:00"
     },
     {
       "id": "ZAMAUSDT:LONG:1798722000000",
@@ -5686,7 +5590,7 @@
       },
       "created_at": "2026-12-31T14:20:00.299106+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:33.432570+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:04.043755+00:00"
     },
     {
       "id": "TURBOUSDT:LONG:1798722000000",
@@ -5709,7 +5613,7 @@
       },
       "created_at": "2026-12-31T14:20:00.299111+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:33.625805+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:04.239545+00:00"
     },
     {
       "id": "ENJUSDT:LONG:1798722000000",
@@ -5732,7 +5636,7 @@
       },
       "created_at": "2026-12-31T14:20:00.299114+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:33.831590+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:04.445273+00:00"
     },
     {
       "id": "YBUSDT:LONG:1798722000000",
@@ -5755,7 +5659,7 @@
       },
       "created_at": "2026-12-31T14:20:00.299116+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:34.031062+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:04.645961+00:00"
     },
     {
       "id": "PROVEUSDT:LONG:1798722000000",
@@ -5778,7 +5682,7 @@
       },
       "created_at": "2026-12-31T14:20:00.299124+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:34.212532+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:04.852520+00:00"
     },
     {
       "id": "YGGUSDT:LONG:1798722000000",
@@ -5921,7 +5825,7 @@
       },
       "created_at": "2026-12-31T14:25:53.505391+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:34.402677+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:05.064970+00:00"
     },
     {
       "id": "METUSDT:LONG:1798722000000",
@@ -5992,7 +5896,7 @@
       },
       "created_at": "2026-12-31T14:31:13.213123+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:34.624981+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:05.259401+00:00"
     },
     {
       "id": "TACUSDT:LONG:1798722000000",
@@ -6087,7 +5991,7 @@
       },
       "created_at": "2026-12-31T14:31:13.213158+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:34.821799+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:05.667986+00:00"
     },
     {
       "id": "GRVTUSDT:LONG:1798722000000",
@@ -6110,7 +6014,7 @@
       },
       "created_at": "2026-12-31T14:31:13.213162+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:35.007247+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:05.889991+00:00"
     },
     {
       "id": "MUBARAKUSDT:LONG:1798722000000",
@@ -6181,7 +6085,7 @@
       },
       "created_at": "2026-12-31T14:31:13.213171+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:35.213810+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:06.132606+00:00"
     },
     {
       "id": "SIGNUSDT:LONG:1798722000000",
@@ -6204,7 +6108,7 @@
       },
       "created_at": "2026-12-31T14:37:16.572217+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:35.424764+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:06.354235+00:00"
     },
     {
       "id": "SOLUSDT:LONG:1798722000000",
@@ -6299,7 +6203,7 @@
       },
       "created_at": "2026-12-31T14:37:16.572263+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:35.693002+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:06.551082+00:00"
     },
     {
       "id": "WALUSDT:LONG:1798722000000",
@@ -6586,7 +6490,7 @@
       },
       "created_at": "2026-12-31T15:09:36.425282+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:35.899219+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:06.766806+00:00"
     },
     {
       "id": "MEGAUSDT:LONG:1798725600000",
@@ -6633,7 +6537,7 @@
       },
       "created_at": "2026-12-31T15:09:36.425291+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:36.519768+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:06.968009+00:00"
     },
     {
       "id": "XLMUSDT:SHORT:1798725600000",
@@ -6656,7 +6560,7 @@
       },
       "created_at": "2026-12-31T15:09:36.425296+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:36.715320+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:07.155942+00:00"
     },
     {
       "id": "牛来USDT:SHORT:1798725600000",
@@ -6679,7 +6583,7 @@
       },
       "created_at": "2026-12-31T15:09:36.425299+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:36.923476+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:07.384544+00:00"
     },
     {
       "id": "AVAXUSDT:SHORT:1798725600000",
@@ -6702,7 +6606,7 @@
       },
       "created_at": "2026-12-31T15:09:36.425302+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:37.131639+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:07.582189+00:00"
     },
     {
       "id": "HANAUSDT:SHORT:1798725600000",
@@ -6725,7 +6629,7 @@
       },
       "created_at": "2026-12-31T15:09:36.425305+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:37.834188+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:08.343050+00:00"
     },
     {
       "id": "FOLKSUSDT:SHORT:1798725600000",
@@ -6748,7 +6652,7 @@
       },
       "created_at": "2026-12-31T15:09:36.425309+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:38.077838+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:08.552824+00:00"
     },
     {
       "id": "BICOUSDT:SHORT:1798725600000",
@@ -6771,7 +6675,7 @@
       },
       "created_at": "2026-12-31T15:09:36.425354+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:38.285059+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:08.736118+00:00"
     },
     {
       "id": "GRIFFAINUSDT:SHORT:1798725600000",
@@ -6794,7 +6698,7 @@
       },
       "created_at": "2026-12-31T15:09:36.425357+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:38.477748+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:08.926662+00:00"
     },
     {
       "id": "TAIKOUSDT:SHORT:1798725600000",
@@ -6817,7 +6721,7 @@
       },
       "created_at": "2026-12-31T15:09:36.425360+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:38.674957+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:09.130566+00:00"
     },
     {
       "id": "HEMIUSDT:SHORT:1798725600000",
@@ -6840,7 +6744,7 @@
       },
       "created_at": "2026-12-31T15:09:36.425362+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:39.370733+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:09.821190+00:00"
     },
     {
       "id": "VIRTUALUSDT:SHORT:1798725600000",
@@ -6863,7 +6767,7 @@
       },
       "created_at": "2026-12-31T15:09:36.425365+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:39.560955+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:10.030973+00:00"
     },
     {
       "id": "COOKIEUSDT:SHORT:1798725600000",
@@ -6886,7 +6790,7 @@
       },
       "created_at": "2026-12-31T15:09:36.425369+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:39.775281+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:10.287044+00:00"
     },
     {
       "id": "KERNELUSDT:SHORT:1798725600000",
@@ -6909,7 +6813,7 @@
       },
       "created_at": "2026-12-31T15:09:36.425371+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:39.981080+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:10.517241+00:00"
     },
     {
       "id": "USUSDT:SHORT:1798725600000",
@@ -6932,7 +6836,7 @@
       },
       "created_at": "2026-12-31T15:09:36.425375+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:40.443210+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:10.748773+00:00"
     },
     {
       "id": "VANAUSDT:SHORT:1798725600000",
@@ -7051,7 +6955,7 @@
       },
       "created_at": "2026-12-31T15:14:43.559913+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:40.650729+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:10.942880+00:00"
     },
     {
       "id": "GIGGLEUSDT:SHORT:1798725600000",
@@ -7074,7 +6978,7 @@
       },
       "created_at": "2026-12-31T15:14:43.559919+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:40.844609+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:11.138749+00:00"
     },
     {
       "id": "RESOLVUSDT:SHORT:1798725600000",
@@ -7097,7 +7001,7 @@
       },
       "created_at": "2026-12-31T15:14:43.559922+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:41.040170+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:11.350987+00:00"
     },
     {
       "id": "XRPUSDT:SHORT:1798725600000",
@@ -7120,7 +7024,7 @@
       },
       "created_at": "2026-12-31T15:14:43.559926+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:41.264741+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:11.548391+00:00"
     },
     {
       "id": "MARSCOINUSDT:SHORT:1798725600000",
@@ -7143,7 +7047,7 @@
       },
       "created_at": "2026-12-31T15:14:43.559928+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:41.483240+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:11.773310+00:00"
     },
     {
       "id": "HBARUSDT:SHORT:1798725600000",
@@ -7166,7 +7070,7 @@
       },
       "created_at": "2026-12-31T15:14:43.559932+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:41.681752+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:11.969675+00:00"
     },
     {
       "id": "IOUSDT:SHORT:1798725600000",
@@ -7189,7 +7093,7 @@
       },
       "created_at": "2026-12-31T15:14:43.559934+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:41.881349+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:12.195639+00:00"
     },
     {
       "id": "MANTRAUSDT:SHORT:1798725600000",
@@ -7212,7 +7116,7 @@
       },
       "created_at": "2026-12-31T15:14:43.559937+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:42.081573+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:12.426253+00:00"
     },
     {
       "id": "INUSDT:SHORT:1798725600000",
@@ -7235,7 +7139,7 @@
       },
       "created_at": "2026-12-31T15:14:43.559940+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:42.336446+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:12.640098+00:00"
     },
     {
       "id": "SWARMSUSDT:SHORT:1798725600000",
@@ -7258,7 +7162,7 @@
       },
       "created_at": "2026-12-31T15:14:43.559942+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:43.080788+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:13.342772+00:00"
     },
     {
       "id": "SUPERUSDT:LONG:1798725600000",
@@ -7281,7 +7185,7 @@
       },
       "created_at": "2026-12-31T15:20:26.477087+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:43.295370+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:13.560139+00:00"
     },
     {
       "id": "SPACEUSDT:SHORT:1798725600000",
@@ -7304,7 +7208,7 @@
       },
       "created_at": "2026-12-31T15:20:26.477110+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:43.498255+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:13.790867+00:00"
     },
     {
       "id": "FETUSDT:SHORT:1798725600000",
@@ -7327,7 +7231,7 @@
       },
       "created_at": "2026-12-31T15:20:26.477114+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:43.707749+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:13.993831+00:00"
     },
     {
       "id": "LPTUSDT:SHORT:1798725600000",
@@ -7350,7 +7254,7 @@
       },
       "created_at": "2026-12-31T15:20:26.477116+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:43.953936+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:14.372038+00:00"
     },
     {
       "id": "1000BONKUSDT:SHORT:1798725600000",
@@ -7373,7 +7277,7 @@
       },
       "created_at": "2026-12-31T15:20:26.477122+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:44.182449+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:14.583002+00:00"
     },
     {
       "id": "AEVOUSDT:SHORT:1798725600000",
@@ -7396,7 +7300,7 @@
       },
       "created_at": "2026-12-31T15:20:26.477125+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:44.387344+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:14.790171+00:00"
     },
     {
       "id": "COTIUSDT:SHORT:1798725600000",
@@ -7443,7 +7347,7 @@
       },
       "created_at": "2026-12-31T15:20:26.477132+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:44.769804+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:14.978773+00:00"
     },
     {
       "id": "CELRUSDT:SHORT:1798725600000",
@@ -7466,7 +7370,7 @@
       },
       "created_at": "2026-12-31T15:25:38.327579+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:44.991007+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:15.203311+00:00"
     },
     {
       "id": "BRETTUSDT:SHORT:1798725600000",
@@ -7489,7 +7393,7 @@
       },
       "created_at": "2026-12-31T15:25:38.327607+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:45.199462+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:15.402466+00:00"
     },
     {
       "id": "NEOUSDT:SHORT:1798725600000",
@@ -7512,7 +7416,7 @@
       },
       "created_at": "2026-12-31T15:25:38.327611+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:45.396024+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:15.609674+00:00"
     },
     {
       "id": "THEUSDT:SHORT:1798725600000",
@@ -7535,7 +7439,7 @@
       },
       "created_at": "2026-12-31T15:25:38.327614+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:45.663272+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:15.804433+00:00"
     },
     {
       "id": "SKYUSDT:SHORT:1798725600000",
@@ -7558,7 +7462,7 @@
       },
       "created_at": "2026-12-31T15:25:38.327617+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:45.854196+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:16.009568+00:00"
     },
     {
       "id": "ROSEUSDT:SHORT:1798725600000",
@@ -7581,7 +7485,7 @@
       },
       "created_at": "2026-12-31T15:25:38.327619+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:46.054700+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:16.249818+00:00"
     },
     {
       "id": "1MBABYDOGEUSDT:SHORT:1798725600000",
@@ -7604,7 +7508,7 @@
       },
       "created_at": "2026-12-31T15:25:38.327625+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:46.282768+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:16.444210+00:00"
     },
     {
       "id": "RVNUSDT:SHORT:1798725600000",
@@ -7627,7 +7531,7 @@
       },
       "created_at": "2026-12-31T15:25:38.327626+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:46.545473+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:16.711577+00:00"
     },
     {
       "id": "CVXUSDT:SHORT:1798725600000",
@@ -7650,7 +7554,7 @@
       },
       "created_at": "2026-12-31T15:25:38.327630+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:46.741905+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:16.897622+00:00"
     },
     {
       "id": "FORMUSDT:SHORT:1798725600000",
@@ -7673,7 +7577,7 @@
       },
       "created_at": "2026-12-31T15:25:38.327633+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:46.950091+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:17.114173+00:00"
     },
     {
       "id": "TRXUSDT:LONG:1798725600000",
@@ -7696,7 +7600,7 @@
       },
       "created_at": "2026-12-31T15:30:51.211652+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:47.154353+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:17.305011+00:00"
     },
     {
       "id": "龙虾USDT:SHORT:1798725600000",
@@ -7719,7 +7623,7 @@
       },
       "created_at": "2026-12-31T15:30:51.211677+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:47.367206+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:17.515129+00:00"
     },
     {
       "id": "SKLUSDT:SHORT:1798725600000",
@@ -7742,7 +7646,7 @@
       },
       "created_at": "2026-12-31T15:30:51.211689+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:47.608476+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:17.742829+00:00"
     },
     {
       "id": "LSKUSDT:SHORT:1798725600000",
@@ -7765,7 +7669,7 @@
       },
       "created_at": "2026-12-31T15:30:51.211695+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:47.823644+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:17.954180+00:00"
     },
     {
       "id": "EULUSDT:SHORT:1798725600000",
@@ -7788,7 +7692,7 @@
       },
       "created_at": "2026-12-31T15:30:51.211698+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:48.035997+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:18.219795+00:00"
     },
     {
       "id": "SOLVUSDT:SHORT:1798725600000",
@@ -7811,7 +7715,7 @@
       },
       "created_at": "2026-12-31T15:30:51.211702+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:48.805249+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:18.937326+00:00"
     },
     {
       "id": "CFXUSDT:SHORT:1798725600000",
@@ -7834,7 +7738,7 @@
       },
       "created_at": "2026-12-31T15:30:51.211707+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:48.994972+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:19.132984+00:00"
     },
     {
       "id": "BANDUSDT:SHORT:1798725600000",
@@ -7857,7 +7761,7 @@
       },
       "created_at": "2026-12-31T15:30:51.211710+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:49.196594+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:19.327974+00:00"
     },
     {
       "id": "ZKCUSDT:SHORT:1798725600000",
@@ -7880,7 +7784,7 @@
       },
       "created_at": "2026-12-31T15:36:20.962436+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:49.427588+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:19.552804+00:00"
     },
     {
       "id": "ETHFIUSDT:SHORT:1798725600000",
@@ -7903,7 +7807,7 @@
       },
       "created_at": "2026-12-31T15:36:20.962464+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:49.666919+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:19.742713+00:00"
     },
     {
       "id": "MIRAUSDT:SHORT:1798725600000",
@@ -7926,7 +7830,7 @@
       },
       "created_at": "2026-12-31T15:36:20.962468+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:49.870958+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:19.955788+00:00"
     },
     {
       "id": "CFGUSDT:LONG:1798725600000",
@@ -7973,7 +7877,7 @@
       },
       "created_at": "2026-12-31T15:42:00.443248+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:50.092550+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:20.173088+00:00"
     },
     {
       "id": "KATUSDT:SHORT:1798725600000",
@@ -7996,7 +7900,7 @@
       },
       "created_at": "2026-12-31T15:42:00.443253+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:50.280932+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:20.376595+00:00"
     },
     {
       "id": "SUNUSDT:LONG:1798725600000",
@@ -8043,7 +7947,7 @@
       },
       "created_at": "2026-12-31T15:47:18.869539+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:50.492955+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:20.599216+00:00"
     },
     {
       "id": "COAIUSDT:SHORT:1798725600000",
@@ -8066,7 +7970,7 @@
       },
       "created_at": "2026-12-31T15:47:18.869543+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:50.679994+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:20.799363+00:00"
     },
     {
       "id": "ZBTUSDT:SHORT:1798725600000",
@@ -8089,7 +7993,7 @@
       },
       "created_at": "2026-12-31T15:47:18.869547+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:50.889788+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:21.025121+00:00"
     },
     {
       "id": "ZEREBROUSDT:SHORT:1798725600000",
@@ -8136,7 +8040,7 @@
       },
       "created_at": "2026-12-31T15:47:18.869553+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:51.105747+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:21.257591+00:00"
     },
     {
       "id": "SPELLUSDT:SHORT:1798725600000",
@@ -8183,7 +8087,7 @@
       },
       "created_at": "2026-12-31T15:58:11.407119+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:51.344720+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:21.447274+00:00"
     },
     {
       "id": "KMNOUSDT:LONG:1798725600000",
@@ -8230,7 +8134,7 @@
       },
       "created_at": "2026-12-31T15:58:11.407151+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:51.622564+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:21.669620+00:00"
     },
     {
       "id": "ZAMAUSDT:LONG:1798725600000",
@@ -8253,7 +8157,7 @@
       },
       "created_at": "2026-12-31T15:58:11.407155+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:51.824055+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:21.859234+00:00"
     },
     {
       "id": "SOMIUSDT:LONG:1798729200000",
@@ -8276,7 +8180,7 @@
       },
       "created_at": "2026-12-31T16:03:19.650155+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:52.038321+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:22.045207+00:00"
     },
     {
       "id": "OGUSDT:LONG:1798729200000",
@@ -8323,7 +8227,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994812+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:52.247331+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:22.233324+00:00"
     },
     {
       "id": "BASEDUSDT:SHORT:1798729200000",
@@ -8346,7 +8250,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994819+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:52.454815+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:22.476630+00:00"
     },
     {
       "id": "GENIUSUSDT:SHORT:1798729200000",
@@ -8369,7 +8273,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994826+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:52.660951+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:22.706253+00:00"
     },
     {
       "id": "INXUSDT:SHORT:1798729200000",
@@ -8392,7 +8296,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994829+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:52.849413+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:22.929570+00:00"
     },
     {
       "id": "SKYAIUSDT:SHORT:1798729200000",
@@ -8415,7 +8319,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994832+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:53.046271+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:23.146089+00:00"
     },
     {
       "id": "SHELLUSDT:SHORT:1798729200000",
@@ -8438,7 +8342,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994835+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:53.277457+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:23.350180+00:00"
     },
     {
       "id": "APRUSDT:SHORT:1798729200000",
@@ -8461,7 +8365,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994838+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:53.472328+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:23.543409+00:00"
     },
     {
       "id": "ZESTUSDT:SHORT:1798729200000",
@@ -8484,7 +8388,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994841+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:53.662952+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:23.755788+00:00"
     },
     {
       "id": "MAVUSDT:SHORT:1798729200000",
@@ -8507,7 +8411,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994844+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:53.853607+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:23.988105+00:00"
     },
     {
       "id": "DOSUSDT:SHORT:1798729200000",
@@ -8530,7 +8434,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994849+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:54.095733+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:24.190118+00:00"
     },
     {
       "id": "VETUSDT:SHORT:1798729200000",
@@ -8553,7 +8457,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994852+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:54.289433+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:24.429117+00:00"
     },
     {
       "id": "ONEUSDT:SHORT:1798729200000",
@@ -8576,7 +8480,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994855+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:54.488145+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:24.626049+00:00"
     },
     {
       "id": "CATIUSDT:SHORT:1798729200000",
@@ -8599,7 +8503,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994863+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:54.730434+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:24.843931+00:00"
     },
     {
       "id": "ORDERUSDT:SHORT:1798729200000",
@@ -8622,7 +8526,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994866+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:54.931185+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:25.045273+00:00"
     },
     {
       "id": "JSTUSDT:SHORT:1798729200000",
@@ -8645,7 +8549,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994868+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:55.155394+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:25.258599+00:00"
     },
     {
       "id": "WLFIUSDT:SHORT:1798729200000",
@@ -8668,7 +8572,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994873+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:55.346113+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:25.447566+00:00"
     },
     {
       "id": "ATUSDT:SHORT:1798729200000",
@@ -8691,7 +8595,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994876+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:55.534689+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:25.677914+00:00"
     },
     {
       "id": "VIRTUALUSDT:SHORT:1798729200000",
@@ -8714,7 +8618,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994879+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:55.732452+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:25.862761+00:00"
     },
     {
       "id": "THETAUSDT:SHORT:1798729200000",
@@ -8737,7 +8641,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994882+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:55.963639+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:26.067340+00:00"
     },
     {
       "id": "SCRUSDT:SHORT:1798729200000",
@@ -8760,7 +8664,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994885+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:56.682241+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:26.773286+00:00"
     },
     {
       "id": "ACHUSDT:SHORT:1798729200000",
@@ -8783,7 +8687,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994888+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:56.907320+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:26.979244+00:00"
     },
     {
       "id": "XANUSDT:SHORT:1798729200000",
@@ -8806,7 +8710,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994891+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:57.200090+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:27.198660+00:00"
     },
     {
       "id": "CRVUSDT:SHORT:1798729200000",
@@ -8829,7 +8733,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994896+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:57.454839+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:27.439039+00:00"
     },
     {
       "id": "0GUSDT:SHORT:1798729200000",
@@ -8852,7 +8756,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994899+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:57.663080+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:27.624738+00:00"
     },
     {
       "id": "RAVEUSDT:SHORT:1798729200000",
@@ -8875,7 +8779,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994902+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:57.857478+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:27.923399+00:00"
     },
     {
       "id": "OPGUSDT:SHORT:1798729200000",
@@ -8898,7 +8802,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994906+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:58.108856+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:28.178537+00:00"
     },
     {
       "id": "SAPIENUSDT:SHORT:1798729200000",
@@ -8921,7 +8825,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994910+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:58.316855+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:28.384639+00:00"
     },
     {
       "id": "PONSUSDT:SHORT:1798729200000",
@@ -8944,7 +8848,7 @@
       },
       "created_at": "2026-12-31T16:08:47.994912+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:58.501895+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:28.582574+00:00"
     },
     {
       "id": "BLESSUSDT:LONG:1798729200000",
@@ -8967,7 +8871,7 @@
       },
       "created_at": "2026-12-31T16:13:58.711602+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:58.716159+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:28.783203+00:00"
     },
     {
       "id": "MMTUSDT:SHORT:1798729200000",
@@ -8990,7 +8894,7 @@
       },
       "created_at": "2026-12-31T16:13:58.711623+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:58.915476+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:28.981312+00:00"
     },
     {
       "id": "SPKUSDT:SHORT:1798729200000",
@@ -9013,7 +8917,7 @@
       },
       "created_at": "2026-12-31T16:13:58.711628+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:59.104060+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:29.202994+00:00"
     },
     {
       "id": "METISUSDT:SHORT:1798729200000",
@@ -9036,7 +8940,7 @@
       },
       "created_at": "2026-12-31T16:13:58.711630+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:59.306727+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:29.430872+00:00"
     },
     {
       "id": "HUSDT:SHORT:1798729200000",
@@ -9059,7 +8963,7 @@
       },
       "created_at": "2026-12-31T16:13:58.711633+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:34:59.499287+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:29.624183+00:00"
     },
     {
       "id": "BLUAIUSDT:SHORT:1798729200000",
@@ -9082,7 +8986,7 @@
       },
       "created_at": "2026-12-31T16:13:58.711637+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:00.200731+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:30.320341+00:00"
     },
     {
       "id": "RUNEUSDT:SHORT:1798729200000",
@@ -9105,7 +9009,7 @@
       },
       "created_at": "2026-12-31T16:13:58.711640+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:00.438716+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:30.534415+00:00"
     },
     {
       "id": "CYSUSDT:SHORT:1798729200000",
@@ -9128,7 +9032,7 @@
       },
       "created_at": "2026-12-31T16:13:58.711643+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:00.735493+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:30.741661+00:00"
     },
     {
       "id": "LITUSDT:SHORT:1798729200000",
@@ -9151,7 +9055,7 @@
       },
       "created_at": "2026-12-31T16:19:56.027952+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:00.928305+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:30.933358+00:00"
     },
     {
       "id": "4USDT:SHORT:1798729200000",
@@ -9174,7 +9078,7 @@
       },
       "created_at": "2026-12-31T16:19:56.027975+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:01.615485+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:31.627457+00:00"
     },
     {
       "id": "EGLDUSDT:SHORT:1798729200000",
@@ -9197,7 +9101,7 @@
       },
       "created_at": "2026-12-31T16:19:56.027984+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:01.817373+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:31.846781+00:00"
     },
     {
       "id": "JCTUSDT:SHORT:1798729200000",
@@ -9220,7 +9124,7 @@
       },
       "created_at": "2026-12-31T16:19:56.027996+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:02.019691+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:32.027276+00:00"
     },
     {
       "id": "FOLKSUSDT:SHORT:1798729200000",
@@ -9243,7 +9147,7 @@
       },
       "created_at": "2026-12-31T16:19:56.028006+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:02.262682+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:32.253752+00:00"
     },
     {
       "id": "UAIUSDT:SHORT:1798729200000",
@@ -9266,7 +9170,7 @@
       },
       "created_at": "2026-12-31T16:19:56.028010+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:02.473374+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:32.456057+00:00"
     },
     {
       "id": "ARUSDT:SHORT:1798729200000",
@@ -9289,7 +9193,7 @@
       },
       "created_at": "2026-12-31T16:19:56.028017+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:02.699311+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:32.648990+00:00"
     },
     {
       "id": "AEVOUSDT:SHORT:1798729200000",
@@ -9312,7 +9216,7 @@
       },
       "created_at": "2026-12-31T16:19:56.028022+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:02.908950+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:32.845218+00:00"
     },
     {
       "id": "DUSKUSDT:SHORT:1798729200000",
@@ -9335,7 +9239,7 @@
       },
       "created_at": "2026-12-31T16:19:56.028026+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:03.607835+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:33.567175+00:00"
     },
     {
       "id": "AIOTUSDT:LONG:1798729200000",
@@ -9358,7 +9262,7 @@
       },
       "created_at": "2026-12-31T16:25:00.584602+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:04.348414+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:34.298391+00:00"
     },
     {
       "id": "TACUSDT:LONG:1798729200000",
@@ -9381,7 +9285,7 @@
       },
       "created_at": "2026-12-31T16:25:00.584625+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:05.079358+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:35.001121+00:00"
     },
     {
       "id": "XPLUSDT:SHORT:1798729200000",
@@ -9404,7 +9308,7 @@
       },
       "created_at": "2026-12-31T16:25:00.584632+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:05.275636+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:35.190268+00:00"
     },
     {
       "id": "OPUSDT:SHORT:1798729200000",
@@ -9427,7 +9331,7 @@
       },
       "created_at": "2026-12-31T16:25:00.584634+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:05.478811+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:35.377952+00:00"
     },
     {
       "id": "RESOLVUSDT:SHORT:1798729200000",
@@ -9450,7 +9354,7 @@
       },
       "created_at": "2026-12-31T16:25:00.584638+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:05.672056+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:35.589097+00:00"
     },
     {
       "id": "BABYUSDT:SHORT:1798729200000",
@@ -9473,7 +9377,7 @@
       },
       "created_at": "2026-12-31T16:25:00.584641+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:05.869204+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:35.779734+00:00"
     },
     {
       "id": "SENTUSDT:SHORT:1798729200000",
@@ -9496,7 +9400,7 @@
       },
       "created_at": "2026-12-31T16:25:00.584644+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:06.055641+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:35.967384+00:00"
     },
     {
       "id": "LABUSDT:SHORT:1798729200000",
@@ -9519,7 +9423,7 @@
       },
       "created_at": "2026-12-31T16:25:00.584646+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:06.264459+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:36.166389+00:00"
     },
     {
       "id": "MORPHOUSDT:SHORT:1798729200000",
@@ -9542,7 +9446,7 @@
       },
       "created_at": "2026-12-31T16:29:55.495017+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:06.460825+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:36.360138+00:00"
     },
     {
       "id": "USELESSUSDT:SHORT:1798729200000",
@@ -9565,7 +9469,7 @@
       },
       "created_at": "2026-12-31T16:29:55.495041+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:06.661217+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:36.558597+00:00"
     },
     {
       "id": "HYPERUSDT:SHORT:1798729200000",
@@ -9588,7 +9492,7 @@
       },
       "created_at": "2026-12-31T16:29:55.495049+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:06.892670+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:36.757233+00:00"
     },
     {
       "id": "KAITOUSDT:SHORT:1798729200000",
@@ -9611,7 +9515,7 @@
       },
       "created_at": "2026-12-31T16:29:55.495053+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:07.090650+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:36.954402+00:00"
     },
     {
       "id": "BANDUSDT:SHORT:1798729200000",
@@ -9634,7 +9538,7 @@
       },
       "created_at": "2026-12-31T16:29:55.495057+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:07.290713+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:37.203116+00:00"
     },
     {
       "id": "ALLOUSDT:SHORT:1798729200000",
@@ -9657,7 +9561,7 @@
       },
       "created_at": "2026-12-31T16:35:10.960912+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:07.513912+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:37.397129+00:00"
     },
     {
       "id": "LTCUSDT:SHORT:1798729200000",
@@ -9680,7 +9584,7 @@
       },
       "created_at": "2026-12-31T16:35:10.960932+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:07.708334+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:37.603909+00:00"
     },
     {
       "id": "GWEIUSDT:SHORT:1798729200000",
@@ -9703,7 +9607,7 @@
       },
       "created_at": "2026-12-31T16:35:10.960938+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:07.962898+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:37.806633+00:00"
     },
     {
       "id": "ENAUSDT:SHORT:1798729200000",
@@ -9726,7 +9630,7 @@
       },
       "created_at": "2026-12-31T16:35:10.960942+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:08.183139+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:38.009376+00:00"
     },
     {
       "id": "HANAUSDT:SHORT:1798729200000",
@@ -9749,7 +9653,7 @@
       },
       "created_at": "2026-12-31T16:35:10.960946+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:08.876905+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:38.691407+00:00"
     },
     {
       "id": "TREEUSDT:SHORT:1798729200000",
@@ -9772,7 +9676,7 @@
       },
       "created_at": "2026-12-31T16:35:10.960951+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:09.099156+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:38.904991+00:00"
     },
     {
       "id": "ADAUSDT:SHORT:1798729200000",
@@ -9795,7 +9699,7 @@
       },
       "created_at": "2026-12-31T16:40:29.960917+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:09.290414+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:39.103038+00:00"
     },
     {
       "id": "SOLUSDT:SHORT:1798729200000",
@@ -9818,7 +9722,7 @@
       },
       "created_at": "2026-12-31T16:40:29.960957+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:09.493510+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:39.287341+00:00"
     },
     {
       "id": "ROSEUSDT:SHORT:1798729200000",
@@ -9841,7 +9745,7 @@
       },
       "created_at": "2026-12-31T16:40:29.960963+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:09.686755+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:39.533987+00:00"
     },
     {
       "id": "NEOUSDT:SHORT:1798729200000",
@@ -9864,7 +9768,7 @@
       },
       "created_at": "2026-12-31T16:40:29.960966+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:09.884310+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:39.856728+00:00"
     },
     {
       "id": "WOOUSDT:SHORT:1798729200000",
@@ -9887,7 +9791,7 @@
       },
       "created_at": "2026-12-31T16:40:29.960969+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:10.074883+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:40.069885+00:00"
     },
     {
       "id": "SUIUSDT:SHORT:1798729200000",
@@ -9910,7 +9814,7 @@
       },
       "created_at": "2026-12-31T16:40:29.960973+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:10.271119+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:40.255332+00:00"
     },
     {
       "id": "ETCUSDT:SHORT:1798729200000",
@@ -9933,7 +9837,7 @@
       },
       "created_at": "2026-12-31T16:45:48.133678+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:10.463694+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:40.437077+00:00"
     },
     {
       "id": "CLANKERUSDT:SHORT:1798729200000",
@@ -9956,7 +9860,7 @@
       },
       "created_at": "2026-12-31T16:45:48.133703+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:10.756091+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:40.648177+00:00"
     },
     {
       "id": "SYRUPUSDT:SHORT:1798729200000",
@@ -9979,7 +9883,7 @@
       },
       "created_at": "2026-12-31T16:45:48.133709+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:10.950373+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:40.863945+00:00"
     },
     {
       "id": "ZKCUSDT:SHORT:1798729200000",
@@ -10002,7 +9906,7 @@
       },
       "created_at": "2026-12-31T16:45:48.133716+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:11.226961+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:41.072993+00:00"
     },
     {
       "id": "ASTRUSDT:SHORT:1798729200000",
@@ -10025,7 +9929,7 @@
       },
       "created_at": "2026-12-31T16:45:48.133725+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:11.443934+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:41.272899+00:00"
     },
     {
       "id": "NAORISUSDT:LONG:1798729200000",
@@ -10048,7 +9952,7 @@
       },
       "created_at": "2026-12-31T16:51:29.393966+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:11.648976+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:41.622547+00:00"
     },
     {
       "id": "SIRENUSDT:SHORT:1798729200000",
@@ -10071,7 +9975,7 @@
       },
       "created_at": "2026-12-31T16:51:29.393989+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:11.846704+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:41.820959+00:00"
     },
     {
       "id": "TAOUSDT:SHORT:1798729200000",
@@ -10094,7 +9998,7 @@
       },
       "created_at": "2026-12-31T16:51:29.393996+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:12.037874+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:42.000279+00:00"
     },
     {
       "id": "COAIUSDT:SHORT:1798729200000",
@@ -10117,7 +10021,7 @@
       },
       "created_at": "2026-12-31T16:51:29.394004+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:12.238319+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:42.203119+00:00"
     },
     {
       "id": "哈基米USDT:SHORT:1798729200000",
@@ -10140,7 +10044,7 @@
       },
       "created_at": "2026-12-31T16:51:29.394011+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:12.479660+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:42.414422+00:00"
     },
     {
       "id": "PYTHUSDT:SHORT:1798729200000",
@@ -10163,7 +10067,7 @@
       },
       "created_at": "2026-12-31T16:51:29.394014+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:12.765251+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:42.602790+00:00"
     },
     {
       "id": "ARIAUSDT:SHORT:1798729200000",
@@ -10210,7 +10114,7 @@
       },
       "created_at": "2026-12-31T16:57:02.598255+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:12.969556+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:42.804865+00:00"
     },
     {
       "id": "ARPAUSDT:SHORT:1798729200000",
@@ -10233,7 +10137,7 @@
       },
       "created_at": "2026-12-31T16:57:02.598269+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2026-12-31T17:35:13.188881+00:00"
+      "last_evaluated_at": "2026-12-31T17:40:43.018000+00:00"
     },
     {
       "id": "CROSSUSDT:LONG:1798732800000",
@@ -11469,18 +11373,94 @@
       },
       "created_at": "2026-12-31T17:34:20.552249+00:00",
       "evaluation_source_note": "Same alternative venue"
+    },
+    {
+      "id": "COWUSDT:LONG:1798732800000",
+      "symbol": "COWUSDT",
+      "direction": "LONG",
+      "signal_time": 1798736400000,
+      "signal_candle_open_time": 1798732800000,
+      "entry": 0.1393,
+      "stop_loss": 0.1309535714,
+      "take_profit_1": 0.1518196429,
+      "take_profit_2": 0.1601660714,
+      "signal_data_source": "Bitget USDT-FUTURES 1h",
+      "evaluation_source": "Bitget USDT-FUTURES 1h",
+      "outcome": {
+        "status": "OPEN",
+        "result": "OPEN"
+      },
+      "created_at": "2026-12-31T17:39:51.803968+00:00",
+      "evaluation_source_note": "Same alternative venue"
+    },
+    {
+      "id": "GLMUSDT:LONG:1798732800000",
+      "symbol": "GLMUSDT",
+      "direction": "LONG",
+      "signal_time": 1798736400000,
+      "signal_candle_open_time": 1798732800000,
+      "entry": 0.07753,
+      "stop_loss": 0.0746107857,
+      "take_profit_1": 0.0819088214,
+      "take_profit_2": 0.0848280357,
+      "signal_data_source": "OKX USDT-SWAP 1h",
+      "evaluation_source": "OKX USDT-SWAP 1h",
+      "outcome": {
+        "status": "OPEN",
+        "result": "OPEN"
+      },
+      "created_at": "2026-12-31T17:39:51.803991+00:00",
+      "evaluation_source_note": "Same alternative venue"
+    },
+    {
+      "id": "BANANAS31USDT:LONG:1798732800000",
+      "symbol": "BANANAS31USDT",
+      "direction": "LONG",
+      "signal_time": 1798736400000,
+      "signal_candle_open_time": 1798732800000,
+      "entry": 0.005881,
+      "stop_loss": 0.0056654286,
+      "take_profit_1": 0.0062043571,
+      "take_profit_2": 0.0064199286,
+      "signal_data_source": "Bitget USDT-FUTURES 1h",
+      "evaluation_source": "Bitget USDT-FUTURES 1h",
+      "outcome": {
+        "status": "OPEN",
+        "result": "OPEN"
+      },
+      "created_at": "2026-12-31T17:39:51.803995+00:00",
+      "evaluation_source_note": "Same alternative venue"
+    },
+    {
+      "id": "ZENUSDT:LONG:1798732800000",
+      "symbol": "ZENUSDT",
+      "direction": "LONG",
+      "signal_time": 1798736400000,
+      "signal_candle_open_time": 1798732800000,
+      "entry": 3.886,
+      "stop_loss": 3.8014142857,
+      "take_profit_1": 4.0128785714,
+      "take_profit_2": 4.0974642857,
+      "signal_data_source": "OKX USDT-SWAP 1h",
+      "evaluation_source": "OKX USDT-SWAP 1h",
+      "outcome": {
+        "status": "OPEN",
+        "result": "OPEN"
+      },
+      "created_at": "2026-12-31T17:39:51.803998+00:00",
+      "evaluation_source_note": "Same alternative venue"
     }
   ],
   "summary": {
     "same_venue": {
       "candidates": 500,
-      "resolved": 228,
-      "open": 272,
-      "wins": 16,
-      "losses": 212,
-      "win_rate_pct": 7.0,
-      "average_r": -0.812,
-      "total_r": -185.25
+      "resolved": 224,
+      "open": 276,
+      "wins": 15,
+      "losses": 209,
+      "win_rate_pct": 6.7,
+      "average_r": -0.815,
+      "total_r": -182.5
     },
     "proxy": {
       "candidates": 0,
@@ -11495,13 +11475,13 @@
     "by_direction": {
       "LONG": {
         "candidates": 282,
-        "resolved": 211,
-        "open": 71,
-        "wins": 7,
-        "losses": 204,
-        "win_rate_pct": 3.3,
-        "average_r": -0.925,
-        "total_r": -195.25
+        "resolved": 207,
+        "open": 75,
+        "wins": 6,
+        "losses": 201,
+        "win_rate_pct": 2.9,
+        "average_r": -0.93,
+        "total_r": -192.5
       },
       "SHORT": {
         "candidates": 218,
@@ -11539,5 +11519,5 @@
     "performance_note": "Same-venue and external proxy outcomes are separate; LONG and SHORT are separate.",
     "outcome_model": "50% at TP1=1.5R, 50% at TP2=2.5R; SL=-1R; TP1 then SL=+0.25R; stop-first; 72h timeout."
   },
-  "updated_at": "2026-12-31T17:35:28.293166+00:00"
+  "updated_at": "2026-12-31T17:40:58.747343+00:00"
 }
