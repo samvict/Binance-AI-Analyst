@@ -656,9 +656,9 @@
       "score": 72
     },
     "USD-M Futures:FIGHTUSDT:LONG": {
-      "candle_close_time": 1798712999999,
-      "sent_at": 1798713039,
-      "score": 86
+      "candle_close_time": 1798751159999,
+      "sent_at": 1798751224,
+      "score": 98
     },
     "USD-M Futures:龙虾USDT:SHORT": {
       "candle_close_time": 1798749719999,
@@ -1211,9 +1211,9 @@
       "score": 96
     },
     "USD-M Futures:ZENUSDT:SHORT": {
-      "candle_close_time": 1798739759999,
-      "sent_at": 1798739818,
-      "score": 93
+      "candle_close_time": 1798751159999,
+      "sent_at": 1798751224,
+      "score": 96
     },
     "USD-M Futures:SOXSUSDT:LONG": {
       "candle_close_time": 1798603259999,
