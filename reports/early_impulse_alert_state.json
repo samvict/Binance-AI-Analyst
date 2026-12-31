@@ -1206,9 +1206,9 @@
       "score": 98
     },
     "USD-M Futures:TRIAUSDT:SHORT": {
-      "candle_close_time": 1798742399999,
-      "sent_at": 1798742476,
-      "score": 96
+      "candle_close_time": 1798759379999,
+      "sent_at": 1798759461,
+      "score": 98
     },
     "USD-M Futures:ZENUSDT:SHORT": {
       "candle_close_time": 1798751159999,
@@ -4179,6 +4179,11 @@
       "candle_close_time": 1798759019999,
       "sent_at": 1798759069,
       "score": 85
+    },
+    "USD-M Futures:SPXUSDT:SHORT": {
+      "candle_close_time": 1798759379999,
+      "sent_at": 1798759461,
+      "score": 98
     }
   }
 }
