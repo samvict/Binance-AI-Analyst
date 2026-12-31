@@ -1481,8 +1481,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-31T03:42:52.282728+00:00",
-      "last_observed_price": 0.2365,
-      "last_observed_at": "2026-12-31T19:56:55.741987+00:00"
+      "last_observed_price": 0.2358,
+      "last_observed_at": "2026-12-31T20:24:47.977712+00:00"
     },
     {
       "id": "LABUSDT:LONG:1798686900000",
@@ -1725,7 +1725,7 @@
       "last_observed_at": "2026-12-31T09:26:31.877096+00:00"
     }
   ],
-  "updated_at": "2026-12-31T20:18:49.635390+00:00",
+  "updated_at": "2026-12-31T20:24:47.977847+00:00",
   "summary": {
     "1h": {
       "evaluated": 26,
