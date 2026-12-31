@@ -165,7 +165,7 @@ def simulate_symbol(symbol,rows,btc_returns=None):
         trades.append({"symbol":symbol,"direction":direction,"signal_time":int(rows[i][6])+1,
             "entry_time":int(entry_row[0]),"exit_time":int(rows[exit_idx][6]),"entry":entry,
             "stop":stop,"exit":exit_price,"exit_reason":reason,"rsi14":round(rsi[i],2),
-            "daily_atr_pct":round(daily_atr/entry*100,4) if daily_atr else None,"stop_research":stop_research,
+            "daily_atr_pct":round(daily_atr/entry*100,4) if daily_atr else None,"baseline_risk_pct":round(risk/entry*100,4),"stop_research":stop_research,
             "ema_stack_aligned":bool(ema_stack),"btc_follow":btc_follow,"btc_corr_72":btc_follow.get("correlation_0h"),"btc_lagged_follower":bool(btc_follow.get("lagged_follower",False)),"rsi_persistence_2":bool(rsi_rising_2),
             "rsi_persistence_3":bool(rsi_rising_3),"rsi_midline_confirmed":bool(rsi_midline),
             "gross_r":round(gross,4),"cost_r":round(cost,4),"net_r":round(net,4)})
@@ -233,14 +233,17 @@ def run():
         }
     stop_variant_results={}
     for variant in ("daily_atr_0_25","daily_atr_0_35","daily_atr_0_50"):
-        selected=[{"net_r":x["stop_research"][variant]["net_r"],"direction":x["direction"],"signal_time":x["signal_time"]}
+        selected=[{"net_r":x["stop_research"][variant]["net_r"],"direction":x["direction"],"signal_time":x["signal_time"],
+                    "risk_pct":x["stop_research"][variant]["risk_pct"],"baseline_risk_pct":x.get("baseline_risk_pct")}
                   for x in trades if variant in x.get("stop_research",{})]
         selected_oos=[x for x in selected if cutoff is not None and x["signal_time"]>=cutoff]
         stop_variant_results[variant]={
             "all_period":metrics(selected),"out_of_sample_20pct":metrics(selected_oos),
             "by_direction":{d:metrics([x for x in selected if x["direction"]==d]) for d in ("LONG","SHORT")},
             "out_of_sample_by_direction":{d:metrics([x for x in selected_oos if x["direction"]==d]) for d in ("LONG","SHORT")},
-            "retained_trade_pct":round(len(selected)/len(trades)*100,2) if trades else 0.0}
+            "retained_trade_pct":round(len(selected)/len(trades)*100,2) if trades else 0.0,
+            "avg_stop_risk_pct":round(sum(x["risk_pct"] for x in selected)/len(selected),4) if selected else None,
+            "avg_baseline_risk_pct":round(sum(x["baseline_risk_pct"] for x in selected)/len(selected),4) if selected else None}
     report={"generated_at":datetime.now(timezone.utc).isoformat(),"strategy":"EMA ALIGNMENT + RSI RISING",
         "classification":"isolated experimental WATCH research; not a trading instruction",
         "market":"Binance USD-M Futures active USDT contracts","lookback_days":LOOKBACK_DAYS,
