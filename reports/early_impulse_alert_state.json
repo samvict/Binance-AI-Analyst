@@ -4139,6 +4139,11 @@
       "candle_close_time": 1798740779999,
       "sent_at": 1798740823,
       "score": 86
+    },
+    "USD-M Futures:METUSDT:SHORT": {
+      "candle_close_time": 1798742099999,
+      "sent_at": 1798742171,
+      "score": 96
     }
   }
 }
