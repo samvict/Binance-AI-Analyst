@@ -661,9 +661,9 @@
       "score": 86
     },
     "USD-M Futures:龙虾USDT:SHORT": {
-      "candle_close_time": 1798637399999,
-      "sent_at": 1798637479,
-      "score": 92
+      "candle_close_time": 1798749719999,
+      "sent_at": 1798749764,
+      "score": 98
     },
     "USD-M Futures:CLUSDT:SHORT": {
       "candle_close_time": 1798564679999,
@@ -2581,8 +2581,8 @@
       "score": 93
     },
     "USD-M Futures:PIPPINUSDT:SHORT": {
-      "candle_close_time": 1798690859999,
-      "sent_at": 1798690907,
+      "candle_close_time": 1798749719999,
+      "sent_at": 1798749764,
       "score": 90
     },
     "USD-M Futures:BEATUSDT:LONG": {
