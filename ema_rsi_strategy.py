@@ -68,7 +68,7 @@ def analyze_ema_rsi(rows, now_ms=None):
         "rsi_falling_3":bool(rsi[-1]<rsi[-2]<rsi[-3]<rsi[-4]) if all(x is not None for x in rsi[-4:]) else False,
         "ema_stack_aligned":bool(e20[-1]>e50[-1]>e200[-1] if long_align else e20[-1]<e50[-1]<e200[-1] if short_align else False)
     }
-    common={"strategy":"EMA ALIGNMENT + RSI RISING","timeframe":"1h","close":round(close,10),
+    common={"strategy":"EMA ALIGNMENT + RSI RISING","timeframe":"1h","candles":len(candles),"close":round(close,10),
         "ema20":round(e20[-1],10),"ema50":round(e50[-1],10),"ema200":round(e200[-1],10),
         "rsi14":round(rsi[-1],2),"diagnostics":diag,
         "signal_candle_open_time":candles[-1]["open_time"],
