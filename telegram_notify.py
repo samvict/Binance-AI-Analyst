@@ -424,6 +424,37 @@ message = (
     )
     + "\nМетодика: sweep/reclaim 20h, обсяг ≥1.15x, мінімум 2 незалежні підтвердження; OI/Funding/дельта враховуються лише за наявності. "
     + "\nЛише WATCH — не впливає на основні сигнали. "
+    + "\n\n🧪 <b>EMA ALIGNMENT + RSI RISING — окремий експеримент (WATCH)</b>\n"
+    + (
+        "\n".join(
+            f"• <b>{safe(x['symbol'])} — {safe(x['direction'])}</b> | вхід {fmt_price(x['entry'])} | "
+            f"SL {fmt_price(x['stop_loss'])} | TP1 {fmt_price(x['take_profit_1'])} | "
+            f"TP2 {fmt_price(x['take_profit_2'])} | RSI {x.get('rsi14', '—')} "
+            f"| EMA stack {safe(x.get('diagnostics', {}).get('ema_stack_aligned', False))}"
+            for x in futures.get("ema_rsi_setups", [])[:5]
+        )
+        if futures.get("ema_rsi_setups")
+        else "Немає свіжих кандидатів за умовою EMA20/50/200 + RSI(14)."
+    )
+    + "\nLONG: ціна вище всіх EMA, RSI зростає; SHORT: ціна нижче всіх EMA, RSI падає."
+    + "\nEMA-порядок та 2/3-свічкове підтвердження RSI поки лише діагностика, не фільтри."
+    + (
+        "\nСтатистика LONG: "
+        f"{futures.get('ema_rsi_performance', {}).get('by_direction', {}).get('LONG', {}).get('resolved', 0)} завершено / "
+        f"{futures.get('ema_rsi_performance', {}).get('by_direction', {}).get('LONG', {}).get('open', 0)} відкрито; "
+        f"Win Rate {futures.get('ema_rsi_performance', {}).get('by_direction', {}).get('LONG', {}).get('win_rate_pct') if futures.get('ema_rsi_performance', {}).get('by_direction', {}).get('LONG', {}).get('win_rate_pct') is not None else '—'}%; "
+        f"{futures.get('ema_rsi_performance', {}).get('by_direction', {}).get('LONG', {}).get('total_r', 0)}R."
+        "\nСтатистика SHORT: "
+        f"{futures.get('ema_rsi_performance', {}).get('by_direction', {}).get('SHORT', {}).get('resolved', 0)} завершено / "
+        f"{futures.get('ema_rsi_performance', {}).get('by_direction', {}).get('SHORT', {}).get('open', 0)} відкрито; "
+        f"Win Rate {futures.get('ema_rsi_performance', {}).get('by_direction', {}).get('SHORT', {}).get('win_rate_pct') if futures.get('ema_rsi_performance', {}).get('by_direction', {}).get('SHORT', {}).get('win_rate_pct') is not None else '—'}%; "
+        f"{futures.get('ema_rsi_performance', {}).get('by_direction', {}).get('SHORT', {}).get('total_r', 0)}R."
+        "\nProxy окремо: "
+        f"{futures.get('ema_rsi_performance', {}).get('proxy', {}).get('resolved', 0)} завершено / "
+        f"{futures.get('ema_rsi_performance', {}).get('proxy', {}).get('open', 0)} відкрито; "
+        f"{futures.get('ema_rsi_performance', {}).get('proxy', {}).get('total_r', 0)}R."
+    )
+    + "\nWATCH only — не впливає на основні сигнали й не є командою відкривати угоду."
     + "\n\n🧪 <b>Експериментальна стратегія MACD + EMA (окремо, WATCH)</b>\n"
     + (
         "\n".join(

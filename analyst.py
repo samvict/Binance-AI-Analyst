@@ -21,6 +21,7 @@ from long_short_ratio import add_long_short_ratios
 from macd_ema_strategy import analyze_macd_ema
 from macd_ema_v2 import analyze_macd_ema_v2
 from lsve_strategy import analyze_lsve
+from ema_rsi_strategy import analyze_ema_rsi
 from report_retention import cleanup_expired_reports
 from alternative_futures_klines import fetch_okx_futures_mtf_klines
 
@@ -672,6 +673,10 @@ def add_indicators(market, market_type, scan_state):
                         "volume_profile": analyze_volume_profile(candles),
                         "smart_money": analyze_smart_money(candles),
                     })
+                    if market_type == "USD-M Futures" else {"status": "not_applicable"}
+                ),
+                "ema_rsi_setup": (
+                    analyze_ema_rsi(candles)
                     if market_type == "USD-M Futures" else {"status": "not_applicable"}
                 ),
             }
@@ -1861,6 +1866,36 @@ def main():
     futures["lsve_setups_note"] = (
         "Liquidity Sweep + Volatility Expansion: експериментальний WATCH; sweep/reclaim + обсяг + незалежні підтвердження."
     )
+    ema_rsi_rows = []
+    ema_rsi_status_counts = {}
+    for item in futures.get("technical_indicators", []):
+        if float(item.get("indicator_age_minutes", 999) or 999) > 65:
+            continue
+        setup = item.get("ema_rsi_setup", {})
+        status = setup.get("status", "missing")
+        ema_rsi_status_counts[status] = ema_rsi_status_counts.get(status, 0) + 1
+        if status == "WATCH":
+            ema_rsi_rows.append({
+                "symbol": item["symbol"],
+                "candle_open_time": item.get("candle_open_time"),
+                "data_source": item.get("kline_data_source", "unknown"),
+                **setup,
+            })
+    futures["ema_rsi_setups"] = sorted(
+        ema_rsi_rows,
+        key=lambda x: (x.get("direction") == "LONG", x.get("rsi14", 0)),
+        reverse=True,
+    )[:30]
+    futures["ema_rsi_audit"] = {
+        "evaluated": sum(ema_rsi_status_counts.values()),
+        "status_counts": ema_rsi_status_counts,
+        "mode": "isolated_watch_only",
+        "timeframe": "1h",
+        "universe_note": "Uses every fresh symbol in the persistent Futures indicator cache; the rotating deep-scan queue eventually covers the full active USDT Futures universe.",
+    }
+    futures["ema_rsi_setups_note"] = (
+        "EMA ALIGNMENT + RSI RISING: separate LONG/SHORT WATCH experiment; closed 1H close above/below all EMA20/50/200 and RSI(14) rising/falling. EMA stack order, 2/3-bar RSI persistence and volume are diagnostics only, not filters."
+    )
     # Persist rotation cursors and the two-hour indicator cache for the next run.
     scan_state_path.write_text(
         json.dumps(scan_state, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
@@ -2046,6 +2081,30 @@ def main():
                 lines.append(
                     f"- No qualifying v2 candidates. Filter statuses: {v2_audit.get('status_counts', {})}."
                 )
+        if market["market"] == "USD-M Futures":
+            ema_rows = market.get("ema_rsi_setups", [])
+            ema_audit = market.get("ema_rsi_audit", {})
+            lines += [
+                "",
+                "### EMA ALIGNMENT + RSI RISING (LONG/SHORT WATCH; isolated experiment)",
+                f"- Fresh candidates: **{len(ema_rows)}**; evaluated fresh symbols: **{ema_audit.get('evaluated', 0)}**.",
+                "- LONG: closed 1H close above EMA20/50/200 and RSI(14) rising. SHORT: close below all three EMAs and RSI(14) falling.",
+                "- EMA stack order, 2/3-bar RSI persistence and volume are diagnostics only; they do not block the initial candidate.",
+                "- Stop model: 10-candle swing +/- 0.1 ATR; fallback 1.5 ATR. Targets: 1.5R / 2.5R. WATCH only.",
+            ]
+            if ema_rows:
+                for item in ema_rows:
+                    diag = item.get("diagnostics", {})
+                    lines.append(
+                        f"- **{item['symbol']} — {item['direction']}**: entry {item['entry']}; "
+                        f"SL {item['stop_loss']}; TP1 {item['take_profit_1']}; "
+                        f"TP2 {item['take_profit_2']}; RSI {item.get('rsi14', '—')} "
+                        f"(previous {item.get('rsi_previous', '—')}); "
+                        f"EMA stack aligned: {diag.get('ema_stack_aligned', False)}."
+                    )
+            else:
+                lines.append(f"- No fresh qualifying candidates. Filter statuses: {ema_audit.get('status_counts', {})}.")
+            lines.append("- Separate LONG/SHORT outcome journal; no influence on main signals, MACD+EMA v1/v2 or LSVE.")
         lines += [""]
     lines += ["---", report["note"], ""]
     Path("reports/latest.md").write_text("\n".join(lines), encoding="utf-8")
