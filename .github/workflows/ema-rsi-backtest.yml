@@ -33,6 +33,14 @@ jobs:
           EMA_RSI_LOOKBACK_DAYS: "30"
           EMA_RSI_BACKTEST_WORKERS: "20"
         run: python ema_rsi_backtest.py
+      - name: Upload historical research report
+        if: always() && hashFiles('reports/ema_rsi_backtest_latest.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ema-rsi-backtest-report
+          path: reports/ema_rsi_backtest_latest.json
+          if-no-files-found: warn
+          retention-days: 14
       - name: Save historical research report
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
