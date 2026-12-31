@@ -1026,9 +1026,9 @@
       "score": 85
     },
     "USD-M Futures:KITEUSDT:SHORT": {
-      "candle_close_time": 1798589699999,
-      "sent_at": 1798589745,
-      "score": 74
+      "candle_close_time": 1798693079999,
+      "sent_at": 1798693122,
+      "score": 86
     },
     "Spot:FRAXUSDT:SHORT": {
       "candle_close_time": 1798590659999,
@@ -3216,9 +3216,9 @@
       "score": 93
     },
     "USD-M Futures:LDOUSDT:LONG": {
-      "candle_close_time": 1798605779999,
-      "sent_at": 1798605838,
-      "score": 64
+      "candle_close_time": 1798693079999,
+      "sent_at": 1798693122,
+      "score": 88
     },
     "Spot:RADUSDT:LONG": {
       "candle_close_time": 1798606379999,
