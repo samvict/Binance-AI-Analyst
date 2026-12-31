@@ -1081,9 +1081,9 @@
       "score": 86
     },
     "USD-M Futures:STRKUSDT:LONG": {
-      "candle_close_time": 1798685759999,
-      "sent_at": 1798685825,
-      "score": 85
+      "candle_close_time": 1798694279999,
+      "sent_at": 1798694366,
+      "score": 95
     },
     "USD-M Futures:ANTHROPICUSDT:LONG": {
       "candle_close_time": 1798588799999,
@@ -1556,8 +1556,8 @@
       "score": 70
     },
     "Spot:STRKUSDT:LONG": {
-      "candle_close_time": 1798683539999,
-      "sent_at": 1798683623,
+      "candle_close_time": 1798694279999,
+      "sent_at": 1798694366,
       "score": 85
     },
     "USD-M Futures:ARMUSDT:LONG": {
@@ -2326,9 +2326,9 @@
       "score": 86
     },
     "USD-M Futures:ETHFIUSDT:SHORT": {
-      "candle_close_time": 1798680719999,
-      "sent_at": 1798680776,
-      "score": 98
+      "candle_close_time": 1798694339999,
+      "sent_at": 1798694366,
+      "score": 88
     },
     "USD-M Futures:BARDUSDT:LONG": {
       "candle_close_time": 1798693379999,
@@ -3869,6 +3869,11 @@
       "candle_close_time": 1798692779999,
       "sent_at": 1798692807,
       "score": 93
+    },
+    "Spot:HEMIUSDT:SHORT": {
+      "candle_close_time": 1798694279999,
+      "sent_at": 1798694366,
+      "score": 90
     }
   }
 }
