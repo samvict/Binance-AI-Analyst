@@ -22,7 +22,7 @@
       },
       "created_at": "2026-12-30T18:09:57.341122+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-31T00:34:39.253940+00:00"
+      "last_evaluated_at": "2026-12-31T00:39:58.049118+00:00"
     },
     {
       "id": "SOLUSDT:SHORT:1798650000000",
@@ -93,7 +93,7 @@
       },
       "created_at": "2026-12-30T18:31:09.839529+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-31T00:34:39.467167+00:00"
+      "last_evaluated_at": "2026-12-31T00:39:58.275118+00:00"
     },
     {
       "id": "BLESSUSDT:LONG:1798650000000",
@@ -212,7 +212,7 @@
       },
       "created_at": "2026-12-30T19:08:12.433417+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-31T00:34:40.248557+00:00"
+      "last_evaluated_at": "2026-12-31T00:39:59.061501+00:00"
     },
     {
       "id": "CELRUSDT:SHORT:1798653600000",
@@ -379,7 +379,7 @@
       },
       "created_at": "2026-12-30T22:12:25.667812+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-31T00:34:40.472177+00:00"
+      "last_evaluated_at": "2026-12-31T00:39:59.269911+00:00"
     }
   ],
   "summary": {
@@ -402,5 +402,5 @@
     "performance_note": "Primary statistics include only same-venue outcomes. External venue proxy outcomes are reported separately and must not be combined.",
     "outcome_model": "50% at TP1=1.5R, 50% at TP2=2.5R; SL before TP1=-1R; TP1 then SL=+0.25R; stop-first for same-candle ambiguity; 72h timeout mark-to-market."
   },
-  "updated_at": "2026-12-31T00:34:40.472238+00:00"
+  "updated_at": "2026-12-31T00:39:59.269978+00:00"
 }
