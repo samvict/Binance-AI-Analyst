@@ -679,8 +679,8 @@
       },
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-30T19:08:51.913202+00:00",
-      "last_observed_price": 0.02372,
-      "last_observed_at": "2026-12-31T17:30:35.552529+00:00"
+      "last_observed_price": 0.02369,
+      "last_observed_at": "2026-12-31T17:36:00.967737+00:00"
     },
     {
       "id": "SOLUSDT:LONG:1798639200000",
@@ -1347,8 +1347,8 @@
       },
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-31T03:33:47.657294+00:00",
-      "last_observed_price": 0.10186,
-      "last_observed_at": "2026-12-31T17:30:35.552550+00:00"
+      "last_observed_price": 0.102,
+      "last_observed_at": "2026-12-31T17:36:00.967762+00:00"
     },
     {
       "id": "4USDT:LONG:1798664400000",
@@ -1481,8 +1481,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-31T03:42:52.282728+00:00",
-      "last_observed_price": 0.2333,
-      "last_observed_at": "2026-12-31T17:30:35.552554+00:00"
+      "last_observed_price": 0.2336,
+      "last_observed_at": "2026-12-31T17:36:00.967766+00:00"
     },
     {
       "id": "LABUSDT:LONG:1798686900000",
@@ -1725,7 +1725,7 @@
       "last_observed_at": "2026-12-31T09:26:31.877096+00:00"
     }
   ],
-  "updated_at": "2026-12-31T17:30:35.552661+00:00",
+  "updated_at": "2026-12-31T17:36:00.967869+00:00",
   "summary": {
     "1h": {
       "evaluated": 26,
