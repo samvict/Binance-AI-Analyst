@@ -1336,9 +1336,9 @@
       "score": 72
     },
     "USD-M Futures:SUIUSDT:LONG": {
-      "candle_close_time": 1798554299999,
-      "sent_at": 1798554320,
-      "score": 59
+      "candle_close_time": 1798720319999,
+      "sent_at": 1798720389,
+      "score": 98
     },
     "USD-M Futures:SANDUSDT:LONG": {
       "candle_close_time": 1798554299999,
@@ -1726,8 +1726,8 @@
       "score": 56
     },
     "USD-M Futures:PARTIUSDT:LONG": {
-      "candle_close_time": 1798655759999,
-      "sent_at": 1798655842,
+      "candle_close_time": 1798720319999,
+      "sent_at": 1798720389,
       "score": 94
     },
     "Spot:ENSOUSDT:LONG": {
@@ -3931,8 +3931,8 @@
       "score": 98
     },
     "USD-M Futures:METISUSDT:LONG": {
-      "candle_close_time": 1798699379999,
-      "sent_at": 1798699435,
+      "candle_close_time": 1798720319999,
+      "sent_at": 1798720389,
       "score": 88
     },
     "USD-M Futures:MEGAUSDT:SHORT": {
