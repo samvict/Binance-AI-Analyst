@@ -46,7 +46,16 @@ def btc_follow_metrics(rows, btc_rows, window=72, max_lag=3):
     if not rows or not btc_rows:
         return {"status": "unavailable", "reason": "BTC or asset candles missing"}
     def returns(source):
-        clean = _closed_candles(source, int(time.time()*1000))
+        # analyze_ema_rsi passes its already-normalized candle dictionaries,
+        # while the standalone helper/tests and backfill callers pass Binance rows.
+        if source and isinstance(source[0], dict):
+            now_ms = int(time.time() * 1000)
+            clean = sorted(
+                (c for c in source if int(c.get("close_time", 0)) < now_ms),
+                key=lambda c: int(c["open_time"]),
+            )
+        else:
+            clean = _closed_candles(source, int(time.time()*1000))
         values = {}
         for previous, current in zip(clean, clean[1:]):
             if previous["close"] > 0 and current["close"] > 0:
