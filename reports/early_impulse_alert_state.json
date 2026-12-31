@@ -2586,9 +2586,9 @@
       "score": 90
     },
     "USD-M Futures:BEATUSDT:LONG": {
-      "candle_close_time": 1798742759999,
-      "sent_at": 1798742790,
-      "score": 98
+      "candle_close_time": 1798759019999,
+      "sent_at": 1798759069,
+      "score": 89
     },
     "Spot:CYPHBUSDT:SHORT": {
       "candle_close_time": 1798580819999,
@@ -4174,6 +4174,11 @@
       "candle_close_time": 1798757879999,
       "sent_at": 1798757939,
       "score": 96
+    },
+    "Spot:MONUSDT:LONG": {
+      "candle_close_time": 1798759019999,
+      "sent_at": 1798759069,
+      "score": 85
     }
   }
 }
