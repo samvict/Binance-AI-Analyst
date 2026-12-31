@@ -22,7 +22,7 @@
       },
       "created_at": "2026-12-30T18:09:57.341122+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-31T10:18:59.070600+00:00"
+      "last_evaluated_at": "2026-12-31T10:24:24.450433+00:00"
     },
     {
       "id": "SOLUSDT:SHORT:1798650000000",
@@ -213,7 +213,7 @@
       },
       "created_at": "2026-12-30T19:08:12.433417+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-31T10:18:59.853059+00:00"
+      "last_evaluated_at": "2026-12-31T10:24:25.229932+00:00"
     },
     {
       "id": "CELRUSDT:SHORT:1798653600000",
@@ -452,7 +452,7 @@
       },
       "created_at": "2026-12-31T01:16:52.632655+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-31T10:19:00.558505+00:00"
+      "last_evaluated_at": "2026-12-31T10:24:25.982443+00:00"
     },
     {
       "id": "BTRUSDT:SHORT:1798693200000",
@@ -475,7 +475,7 @@
       },
       "created_at": "2026-12-31T06:11:39.172678+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-31T10:19:01.279218+00:00"
+      "last_evaluated_at": "2026-12-31T10:24:26.727595+00:00"
     },
     {
       "id": "XPINUSDT:SHORT:1798704000000",
@@ -498,7 +498,7 @@
       },
       "created_at": "2026-12-31T09:15:39.359653+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2026-12-31T10:19:01.486115+00:00"
+      "last_evaluated_at": "2026-12-31T10:24:26.913927+00:00"
     },
     {
       "id": "BEAMXUSDT:SHORT:1798707600000",
@@ -540,5 +540,5 @@
     "performance_note": "Primary statistics include only same-venue outcomes. External venue proxy outcomes are reported separately and must not be combined.",
     "outcome_model": "50% at TP1=1.5R, 50% at TP2=2.5R; SL before TP1=-1R; TP1 then SL=+0.25R; stop-first for same-candle ambiguity; 72h timeout mark-to-market."
   },
-  "updated_at": "2026-12-31T10:19:02.208505+00:00"
+  "updated_at": "2026-12-31T10:24:27.659828+00:00"
 }
