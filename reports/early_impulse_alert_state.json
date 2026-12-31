@@ -1791,9 +1791,9 @@
       "score": 51
     },
     "USD-M Futures:ZAMAUSDT:LONG": {
-      "candle_close_time": 1798697459999,
-      "sent_at": 1798697549,
-      "score": 85
+      "candle_close_time": 1798704059999,
+      "sent_at": 1798704139,
+      "score": 98
     },
     "Spot:BICOUSDT:LONG": {
       "candle_close_time": 1798562819999,
@@ -3964,6 +3964,11 @@
       "candle_close_time": 1798703819999,
       "sent_at": 1798703858,
       "score": 88
+    },
+    "USD-M Futures:BSBUSDT:SHORT": {
+      "candle_close_time": 1798704059999,
+      "sent_at": 1798704139,
+      "score": 98
     }
   }
 }
