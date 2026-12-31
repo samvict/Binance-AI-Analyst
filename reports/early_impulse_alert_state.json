@@ -3859,6 +3859,11 @@
       "candle_close_time": 1798690199999,
       "sent_at": 1798690235,
       "score": 86
+    },
+    "USD-M Futures:ANIMEUSDT:LONG": {
+      "candle_close_time": 1798692119999,
+      "sent_at": 1798692169,
+      "score": 86
     }
   }
 }
