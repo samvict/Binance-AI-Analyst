@@ -2491,9 +2491,9 @@
       "score": 50
     },
     "USD-M Futures:AVNTUSDT:LONG": {
-      "candle_close_time": 1798577339999,
-      "sent_at": 1798577392,
-      "score": 98
+      "candle_close_time": 1798689899999,
+      "sent_at": 1798689931,
+      "score": 96
     },
     "USD-M Futures:BWETUSDT:SHORT": {
       "candle_close_time": 1798577339999,
@@ -3381,8 +3381,8 @@
       "score": 90
     },
     "USD-M Futures:REDUSDT:LONG": {
-      "candle_close_time": 1798687979999,
-      "sent_at": 1798688038,
+      "candle_close_time": 1798689839999,
+      "sent_at": 1798689931,
       "score": 86
     },
     "Spot:NEXOUSDT:LONG": {
