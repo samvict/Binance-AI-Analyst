@@ -133,7 +133,7 @@ def run():
     report={"generated_at":datetime.now(timezone.utc).isoformat(),"strategy":"EMA ALIGNMENT + RSI RISING",
         "classification":"isolated experimental WATCH research; not a trading instruction",
         "market":"Binance USD-M Futures active USDT contracts","lookback_days":LOOKBACK_DAYS,
-        "universe":{"active_usdt_contracts":len(symbols),"symbols_with_at_least_272_hourly_bars":usable,
+        "universe":{"active_usdt_contracts":len(symbols),"symbols_with_at_least_274_hourly_bars":usable,
             "symbols_with_any_bars":sum(bool(history.get(s)) for s in symbols),"total_closed_hourly_bars":total_bars,
             "archive_errors_by_symbol":{k:v for k,v in archive_errors.items() if v}},
         "execution_model":{"signal":"closed 1h close above/below EMA20/50/200 and RSI14 rising/falling vs previous closed bar",
