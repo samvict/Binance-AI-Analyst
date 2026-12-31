@@ -613,8 +613,8 @@
       },
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-30T19:08:51.913202+00:00",
-      "last_observed_price": 0.02348,
-      "last_observed_at": "2026-12-31T08:13:05.991574+00:00"
+      "last_observed_price": 0.02349,
+      "last_observed_at": "2026-12-31T08:17:55.687750+00:00"
     },
     {
       "id": "SOLUSDT:LONG:1798639200000",
@@ -1234,8 +1234,8 @@
       },
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-31T03:33:47.657294+00:00",
-      "last_observed_price": 0.09971,
-      "last_observed_at": "2026-12-31T08:13:05.991598+00:00"
+      "last_observed_price": 0.09955,
+      "last_observed_at": "2026-12-31T08:17:55.687776+00:00"
     },
     {
       "id": "4USDT:LONG:1798664400000",
@@ -1362,8 +1362,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-31T03:42:52.282728+00:00",
-      "last_observed_price": 0.2351,
-      "last_observed_at": "2026-12-31T08:13:05.991602+00:00"
+      "last_observed_price": 0.235,
+      "last_observed_at": "2026-12-31T08:17:55.687779+00:00"
     },
     {
       "id": "LABUSDT:LONG:1798686900000",
@@ -1602,11 +1602,11 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-31T04:00:00.764868+00:00",
-      "last_observed_price": 0.0005688,
-      "last_observed_at": "2026-12-31T08:13:05.991610+00:00"
+      "last_observed_price": 0.0005614,
+      "last_observed_at": "2026-12-31T08:17:55.687783+00:00"
     }
   ],
-  "updated_at": "2026-12-31T08:13:08.673849+00:00",
+  "updated_at": "2026-12-31T08:17:57.962024+00:00",
   "summary": {
     "1h": {
       "evaluated": 18,
@@ -1641,14 +1641,5 @@
       "win_rate_pct": 0.0
     }
   },
-  "lifecycle_changes": [
-    {
-      "id": "CTUSDT:LONG:1798686900000",
-      "symbol": "CTUSDT",
-      "direction": "LONG",
-      "from": "ACTIVE",
-      "to": "SL_PRICE_TOUCHED",
-      "price": 0.15344
-    }
-  ]
+  "lifecycle_changes": []
 }
