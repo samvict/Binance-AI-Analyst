@@ -131,8 +131,8 @@
       "score": 61
     },
     "USD-M Futures:GRVTUSDT:LONG": {
-      "candle_close_time": 1798730459999,
-      "sent_at": 1798730503,
+      "candle_close_time": 1798760819999,
+      "sent_at": 1798760859,
       "score": 98
     },
     "Spot:BEAMXUSDT:LONG": {
@@ -1856,9 +1856,9 @@
       "score": 86
     },
     "USD-M Futures:GRAMUSDT:SHORT": {
-      "candle_close_time": 1798700939999,
-      "sent_at": 1798701015,
-      "score": 98
+      "candle_close_time": 1798760819999,
+      "sent_at": 1798760859,
+      "score": 94
     },
     "USD-M Futures:AGPUUSDT:SHORT": {
       "candle_close_time": 1798563779999,
