@@ -111,8 +111,8 @@
       "score": 80
     },
     "USD-M Futures:PIEVERSEUSDT:LONG": {
-      "candle_close_time": 1798727519999,
-      "sent_at": 1798727558,
+      "candle_close_time": 1798748939999,
+      "sent_at": 1798749012,
       "score": 98
     },
     "Spot:BARUSDT:SHORT": {
@@ -1081,9 +1081,9 @@
       "score": 86
     },
     "USD-M Futures:STRKUSDT:LONG": {
-      "candle_close_time": 1798714859999,
-      "sent_at": 1798714942,
-      "score": 98
+      "candle_close_time": 1798748939999,
+      "sent_at": 1798749012,
+      "score": 88
     },
     "USD-M Futures:ANTHROPICUSDT:LONG": {
       "candle_close_time": 1798588799999,
@@ -1871,9 +1871,9 @@
       "score": 63
     },
     "USD-M Futures:POPCATUSDT:SHORT": {
-      "candle_close_time": 1798703159999,
-      "sent_at": 1798703229,
-      "score": 93
+      "candle_close_time": 1798748939999,
+      "sent_at": 1798749012,
+      "score": 98
     },
     "USD-M Futures:ZORAUSDT:LONG": {
       "candle_close_time": 1798677599999,
@@ -4154,6 +4154,11 @@
       "candle_close_time": 1798744019999,
       "sent_at": 1798744091,
       "score": 85
+    },
+    "USD-M Futures:IOTAUSDT:LONG": {
+      "candle_close_time": 1798748939999,
+      "sent_at": 1798749012,
+      "score": 86
     }
   }
 }
