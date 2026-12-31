@@ -549,8 +549,8 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-30T19:08:51.913202+00:00",
-      "last_observed_price": 0.02379,
-      "last_observed_at": "2026-12-31T02:46:52.994812+00:00"
+      "last_observed_price": 0.02382,
+      "last_observed_at": "2026-12-31T02:51:26.238876+00:00"
     },
     {
       "id": "SOLUSDT:LONG:1798639200000",
@@ -669,8 +669,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T14:22:25.027505+00:00",
-      "last_observed_price": 0.04245,
-      "last_observed_at": "2026-12-31T02:46:52.994833+00:00"
+      "last_observed_price": 0.04251,
+      "last_observed_at": "2026-12-31T02:51:26.238902+00:00"
     },
     {
       "id": "GOATUSDT:LONG:1798639200000",
@@ -949,8 +949,8 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-31T01:12:03.752963+00:00",
-      "last_observed_price": 0.0003924,
-      "last_observed_at": "2026-12-31T02:46:52.994840+00:00"
+      "last_observed_price": 0.0003923,
+      "last_observed_at": "2026-12-31T02:51:26.238908+00:00"
     },
     {
       "id": "GRVTUSDT:SHORT:1798664400000",
@@ -1069,8 +1069,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-30T21:29:16.650189+00:00",
-      "last_observed_price": 0.09984,
-      "last_observed_at": "2026-12-31T02:46:52.994844+00:00"
+      "last_observed_price": 0.10006,
+      "last_observed_at": "2026-12-31T02:51:26.238911+00:00"
     },
     {
       "id": "4USDT:LONG:1798664400000",
@@ -1109,8 +1109,8 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2026-12-30T22:17:39.267467+00:00",
-      "last_observed_price": 0.009005,
-      "last_observed_at": "2026-12-31T02:46:52.994846+00:00"
+      "last_observed_price": 0.009026,
+      "last_observed_at": "2026-12-31T02:51:26.238914+00:00"
     },
     {
       "id": "SYNUSDT:SHORT:1798664400000",
@@ -1153,7 +1153,7 @@
       "last_observed_at": "2026-12-31T00:09:04.618515+00:00"
     }
   ],
-  "updated_at": "2026-12-31T02:46:59.624355+00:00",
+  "updated_at": "2026-12-31T02:51:31.224963+00:00",
   "summary": {
     "1h": {
       "evaluated": 7,
