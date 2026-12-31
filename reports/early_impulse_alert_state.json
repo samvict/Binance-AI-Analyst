@@ -816,9 +816,9 @@
       "score": 70
     },
     "USD-M Futures:ZKUSDT:SHORT": {
-      "candle_close_time": 1798625039999,
-      "sent_at": 1798625088,
-      "score": 95
+      "candle_close_time": 1798693979999,
+      "sent_at": 1798694053,
+      "score": 92
     },
     "Spot:CELRUSDT:SHORT": {
       "candle_close_time": 1798602599999,
@@ -1801,8 +1801,8 @@
       "score": 85
     },
     "USD-M Futures:CETUSUSDT:SHORT": {
-      "candle_close_time": 1798691459999,
-      "sent_at": 1798691543,
+      "candle_close_time": 1798693979999,
+      "sent_at": 1798694053,
       "score": 98
     },
     "USD-M Futures:CYPHUSDT:LONG": {
