@@ -836,9 +836,9 @@
       "score": 70
     },
     "USD-M Futures:ZRXUSDT:SHORT": {
-      "candle_close_time": 1798601999999,
-      "sent_at": 1798602065,
-      "score": 70
+      "candle_close_time": 1798727219999,
+      "sent_at": 1798727257,
+      "score": 86
     },
     "USD-M Futures:MAGMAUSDT:SHORT": {
       "candle_close_time": 1798713959999,
@@ -1991,9 +1991,9 @@
       "score": 67
     },
     "USD-M Futures:AVAXUSDT:SHORT": {
-      "candle_close_time": 1798567199999,
-      "sent_at": 1798567269,
-      "score": 82
+      "candle_close_time": 1798727219999,
+      "sent_at": 1798727257,
+      "score": 86
     },
     "USD-M Futures:CRCLUSDT:SHORT": {
       "candle_close_time": 1798572899999,
