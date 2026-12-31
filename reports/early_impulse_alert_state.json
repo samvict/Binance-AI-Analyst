@@ -3501,8 +3501,8 @@
       "score": 88
     },
     "USD-M Futures:ARXUSDT:LONG": {
-      "candle_close_time": 1798677599999,
-      "sent_at": 1798677638,
+      "candle_close_time": 1798721339999,
+      "sent_at": 1798721380,
       "score": 98
     },
     "USD-M Futures:ONTUSDT:LONG": {
@@ -4014,6 +4014,11 @@
       "candle_close_time": 1798718459999,
       "sent_at": 1798718484,
       "score": 96
+    },
+    "Spot:SOXLBUSDT:SHORT": {
+      "candle_close_time": 1798721339999,
+      "sent_at": 1798721380,
+      "score": 90
     }
   }
 }
