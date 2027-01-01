@@ -406,8 +406,8 @@
       "score": 92
     },
     "USD-M Futures:ALGOUSDT:SHORT": {
-      "candle_close_time": 1798734659999,
-      "sent_at": 1798734693,
+      "candle_close_time": 1798805039999,
+      "sent_at": 1798805074,
       "score": 98
     },
     "Spot:TOWNSUSDT:LONG": {
@@ -3601,9 +3601,9 @@
       "score": 85
     },
     "USD-M Futures:ENJUSDT:LONG": {
-      "candle_close_time": 1798724219999,
-      "sent_at": 1798724282,
-      "score": 96
+      "candle_close_time": 1798805039999,
+      "sent_at": 1798805074,
+      "score": 98
     },
     "USD-M Futures:ACUUSDT:SHORT": {
       "candle_close_time": 1798797419999,
