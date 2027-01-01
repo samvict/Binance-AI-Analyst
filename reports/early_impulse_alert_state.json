@@ -341,9 +341,9 @@
       "score": 68
     },
     "USD-M Futures:SKYAIUSDT:SHORT": {
-      "candle_close_time": 1798794179999,
-      "sent_at": 1798794264,
-      "score": 92
+      "candle_close_time": 1798812119999,
+      "sent_at": 1798812196,
+      "score": 98
     },
     "USD-M Futures:SKUUUSDT:LONG": {
       "candle_close_time": 1798546319999,
@@ -1116,9 +1116,9 @@
       "score": 85
     },
     "USD-M Futures:牛来USDT:LONG": {
-      "candle_close_time": 1798706339999,
-      "sent_at": 1798706374,
-      "score": 88
+      "candle_close_time": 1798812119999,
+      "sent_at": 1798812196,
+      "score": 92
     },
     "USD-M Futures:BILLUSDT:SHORT": {
       "candle_close_time": 1798653539999,
@@ -2241,8 +2241,8 @@
       "score": 60
     },
     "USD-M Futures:MAGICUSDT:LONG": {
-      "candle_close_time": 1798779359999,
-      "sent_at": 1798779405,
+      "candle_close_time": 1798812119999,
+      "sent_at": 1798812196,
       "score": 98
     },
     "USD-M Futures:GIGGLEUSDT:LONG": {
@@ -2406,9 +2406,9 @@
       "score": 70
     },
     "USD-M Futures:POWERUSDT:SHORT": {
-      "candle_close_time": 1798805399999,
-      "sent_at": 1798805447,
-      "score": 88
+      "candle_close_time": 1798812119999,
+      "sent_at": 1798812196,
+      "score": 93
     },
     "USD-M Futures:COHRUSDT:LONG": {
       "candle_close_time": 1798575119999,
@@ -2506,9 +2506,9 @@
       "score": 62
     },
     "USD-M Futures:STRKUSDT:SHORT": {
-      "candle_close_time": 1798810199999,
-      "sent_at": 1798810243,
-      "score": 96
+      "candle_close_time": 1798812119999,
+      "sent_at": 1798812196,
+      "score": 98
     },
     "USD-M Futures:RESOLVUSDT:SHORT": {
       "candle_close_time": 1798763399999,
@@ -4314,6 +4314,11 @@
       "candle_close_time": 1798806719999,
       "sent_at": 1798806791,
       "score": 98
+    },
+    "Spot:牛来USDT:LONG": {
+      "candle_close_time": 1798812119999,
+      "sent_at": 1798812196,
+      "score": 90
     }
   }
 }
