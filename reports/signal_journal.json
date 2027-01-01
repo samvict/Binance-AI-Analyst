@@ -1739,8 +1739,8 @@
       },
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-31T03:42:52.282728+00:00",
-      "last_observed_price": 0.2382,
-      "last_observed_at": "2027-01-01T15:03:36.590743+00:00"
+      "last_observed_price": 0.2381,
+      "last_observed_at": "2027-01-01T15:07:18.912235+00:00"
     },
     {
       "id": "LABUSDT:LONG:1798686900000",
@@ -2481,8 +2481,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T07:12:52.083286+00:00",
-      "last_observed_price": 0.0003883,
-      "last_observed_at": "2027-01-01T15:03:36.590764+00:00"
+      "last_observed_price": 0.000388,
+      "last_observed_at": "2027-01-01T15:07:18.912242+00:00"
     },
     {
       "id": "XPLUSDT:LONG:1798785900000",
@@ -2641,8 +2641,8 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T14:03:11.214398+00:00",
-      "last_observed_price": 4.855,
-      "last_observed_at": "2027-01-01T15:03:36.590767+00:00"
+      "last_observed_price": 4.87,
+      "last_observed_at": "2027-01-01T15:07:18.912245+00:00"
     },
     {
       "id": "XMRUSDT:LONG:1798804800000",
@@ -2681,8 +2681,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T12:26:39.126393+00:00",
-      "last_observed_price": 404.11,
-      "last_observed_at": "2027-01-01T15:03:36.590769+00:00"
+      "last_observed_price": 404.04,
+      "last_observed_at": "2027-01-01T15:07:18.912247+00:00"
     },
     {
       "id": "CARVUSDT:LONG:1798804800000",
@@ -2722,7 +2722,7 @@
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T12:26:39.126396+00:00",
       "last_observed_price": 0.02125,
-      "last_observed_at": "2027-01-01T15:03:36.590771+00:00"
+      "last_observed_at": "2027-01-01T15:07:18.912249+00:00"
     },
     {
       "id": "PHAUSDT:LONG:1798804800000",
@@ -2841,8 +2841,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T12:26:39.126403+00:00",
-      "last_observed_price": 0.002512,
-      "last_observed_at": "2027-01-01T15:03:36.590773+00:00"
+      "last_observed_price": 0.002507,
+      "last_observed_at": "2027-01-01T15:07:18.912251+00:00"
     },
     {
       "id": "AAVEUSDT:LONG:1798804800000",
@@ -2881,8 +2881,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T12:26:39.126405+00:00",
-      "last_observed_price": 95.37,
-      "last_observed_at": "2027-01-01T15:03:36.590774+00:00"
+      "last_observed_price": 95.61,
+      "last_observed_at": "2027-01-01T15:07:18.912253+00:00"
     },
     {
       "id": "DYDXUSDT:LONG:1798804800000",
@@ -2921,8 +2921,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T12:26:39.126407+00:00",
-      "last_observed_price": 0.05533,
-      "last_observed_at": "2027-01-01T15:03:36.590775+00:00"
+      "last_observed_price": 0.05519,
+      "last_observed_at": "2027-01-01T15:07:18.912255+00:00"
     },
     {
       "id": "HUMAUSDT:LONG:1798804800000",
@@ -3001,11 +3001,331 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T12:26:39.126411+00:00",
-      "last_observed_price": 0.009699,
-      "last_observed_at": "2027-01-01T15:03:36.590777+00:00"
+      "last_observed_price": 0.009668,
+      "last_observed_at": "2027-01-01T15:07:18.912257+00:00"
+    },
+    {
+      "id": "XMRUSDT:LONG:1798814700000",
+      "symbol": "XMRUSDT",
+      "direction": "LONG",
+      "signal": "LONG",
+      "signal_time": 1798815600000,
+      "candle_15m_open_time": 1798814700000,
+      "entry_reference": 404.04,
+      "stop_loss": 397.80640931,
+      "take_profit_1": 410.27359069,
+      "take_profit_2": 416.50718138,
+      "confidence_score": 83,
+      "base_technical_score": 79,
+      "adaptive_score_adjustments": {
+        "4h_confluence": 7,
+        "btc_regime": 0,
+        "market_breadth": 0,
+        "open_interest": 0,
+        "funding_positioning": 0,
+        "learned_factor_feedback": 0,
+        "historical_edge": -3
+      },
+      "historical_performance": {
+        "sample": 11,
+        "source": "market_direction",
+        "win_rate_pct": 27.3
+      },
+      "rsi_1h": 66.59,
+      "volume_vs_20h_avg": 2.11,
+      "reasons": [
+        "1h price/EMA structure bullish",
+        "1h MACD positive; RSI is not overheated",
+        "15m candle currently moving upward"
+      ],
+      "evaluations": {},
+      "lifecycle": "ACTIVE",
+      "lifecycle_updated_at": "2027-01-01T15:07:18.912118+00:00",
+      "last_observed_price": 404.04,
+      "last_observed_at": "2027-01-01T15:07:18.912259+00:00"
+    },
+    {
+      "id": "METISUSDT:LONG:1798814700000",
+      "symbol": "METISUSDT",
+      "direction": "LONG",
+      "signal": "LONG",
+      "signal_time": 1798815600000,
+      "candle_15m_open_time": 1798814700000,
+      "entry_reference": 1.763,
+      "stop_loss": 1.745425,
+      "take_profit_1": 1.780575,
+      "take_profit_2": 1.79815,
+      "confidence_score": 89,
+      "base_technical_score": 92,
+      "adaptive_score_adjustments": {
+        "4h_confluence": 0,
+        "btc_regime": 0,
+        "market_breadth": 0,
+        "open_interest": 0,
+        "funding_positioning": 0,
+        "learned_factor_feedback": 0,
+        "historical_edge": -3
+      },
+      "historical_performance": {
+        "sample": 11,
+        "source": "market_direction",
+        "win_rate_pct": 27.3
+      },
+      "rsi_1h": 57.88,
+      "volume_vs_20h_avg": 19.18,
+      "reasons": [
+        "1h price/EMA structure bullish",
+        "1h MACD positive; RSI is not overheated",
+        "15m candle currently moving upward"
+      ],
+      "evaluations": {},
+      "lifecycle": "ACTIVE",
+      "lifecycle_updated_at": "2027-01-01T15:07:18.912161+00:00",
+      "last_observed_price": 1.763,
+      "last_observed_at": "2027-01-01T15:07:18.912261+00:00"
+    },
+    {
+      "id": "JCTUSDT:SHORT:1798814700000",
+      "symbol": "JCTUSDT",
+      "direction": "SHORT",
+      "signal": "SHORT",
+      "signal_time": 1798815600000,
+      "candle_15m_open_time": 1798814700000,
+      "entry_reference": 0.0007156,
+      "stop_loss": 0.00072264,
+      "take_profit_1": 0.00070856,
+      "take_profit_2": 0.00070152,
+      "confidence_score": 69,
+      "base_technical_score": 72,
+      "adaptive_score_adjustments": {
+        "4h_confluence": 0,
+        "btc_regime": 0,
+        "market_breadth": 0,
+        "open_interest": 0,
+        "funding_positioning": 0,
+        "learned_factor_feedback": 0,
+        "historical_edge": -3
+      },
+      "historical_performance": {
+        "sample": 10,
+        "source": "market_direction",
+        "win_rate_pct": 30.0
+      },
+      "rsi_1h": 47.23,
+      "volume_vs_20h_avg": 0.64,
+      "reasons": [
+        "1h price/EMA structure bearish",
+        "1h MACD negative; RSI is not deeply oversold",
+        "15m candle currently moving downward"
+      ],
+      "evaluations": {},
+      "lifecycle": "ACTIVE",
+      "lifecycle_updated_at": "2027-01-01T15:07:18.912167+00:00",
+      "last_observed_price": 0.0007156,
+      "last_observed_at": "2027-01-01T15:07:18.912263+00:00"
+    },
+    {
+      "id": "SUSHIUSDT:LONG:1798814700000",
+      "symbol": "SUSHIUSDT",
+      "direction": "LONG",
+      "signal": "LONG",
+      "signal_time": 1798815600000,
+      "candle_15m_open_time": 1798814700000,
+      "entry_reference": 0.1327,
+      "stop_loss": 0.13171274,
+      "take_profit_1": 0.13368726,
+      "take_profit_2": 0.13467452,
+      "confidence_score": 97,
+      "base_technical_score": 93,
+      "adaptive_score_adjustments": {
+        "4h_confluence": 7,
+        "btc_regime": 0,
+        "market_breadth": 0,
+        "open_interest": 0,
+        "funding_positioning": 0,
+        "learned_factor_feedback": 0,
+        "historical_edge": -3
+      },
+      "historical_performance": {
+        "sample": 11,
+        "source": "market_direction",
+        "win_rate_pct": 27.3
+      },
+      "rsi_1h": 58.32,
+      "volume_vs_20h_avg": 3.35,
+      "reasons": [
+        "1h price/EMA structure bullish",
+        "1h MACD positive; RSI is not overheated",
+        "15m candle currently moving upward"
+      ],
+      "evaluations": {},
+      "lifecycle": "ACTIVE",
+      "lifecycle_updated_at": "2027-01-01T15:07:18.912173+00:00",
+      "last_observed_price": 0.1327,
+      "last_observed_at": "2027-01-01T15:07:18.912265+00:00"
+    },
+    {
+      "id": "ATUSDT:SHORT:1798814700000",
+      "symbol": "ATUSDT",
+      "direction": "SHORT",
+      "signal": "SHORT",
+      "signal_time": 1798815600000,
+      "candle_15m_open_time": 1798814700000,
+      "entry_reference": 0.04505,
+      "stop_loss": 0.04547689,
+      "take_profit_1": 0.04462311,
+      "take_profit_2": 0.04419622,
+      "confidence_score": 81,
+      "base_technical_score": 77,
+      "adaptive_score_adjustments": {
+        "4h_confluence": 7,
+        "btc_regime": 0,
+        "market_breadth": 0,
+        "open_interest": 0,
+        "funding_positioning": 0,
+        "learned_factor_feedback": 0,
+        "historical_edge": -3
+      },
+      "historical_performance": {
+        "sample": 10,
+        "source": "market_direction",
+        "win_rate_pct": 30.0
+      },
+      "rsi_1h": 47.69,
+      "volume_vs_20h_avg": 0.89,
+      "reasons": [
+        "1h price/EMA structure bearish",
+        "1h MACD negative; RSI is not deeply oversold",
+        "15m candle currently moving downward"
+      ],
+      "evaluations": {},
+      "lifecycle": "ACTIVE",
+      "lifecycle_updated_at": "2027-01-01T15:07:18.912176+00:00",
+      "last_observed_price": 0.04505,
+      "last_observed_at": "2027-01-01T15:07:18.912267+00:00"
+    },
+    {
+      "id": "WUSDT:LONG:1798814700000",
+      "symbol": "WUSDT",
+      "direction": "LONG",
+      "signal": "LONG",
+      "signal_time": 1798815600000,
+      "candle_15m_open_time": 1798814700000,
+      "entry_reference": 0.006327,
+      "stop_loss": 0.00621653,
+      "take_profit_1": 0.00643747,
+      "take_profit_2": 0.00654794,
+      "confidence_score": 79,
+      "base_technical_score": 82,
+      "adaptive_score_adjustments": {
+        "4h_confluence": 0,
+        "btc_regime": 0,
+        "market_breadth": 0,
+        "open_interest": 0,
+        "funding_positioning": 0,
+        "learned_factor_feedback": 0,
+        "historical_edge": -3
+      },
+      "historical_performance": {
+        "sample": 11,
+        "source": "market_direction",
+        "win_rate_pct": 27.3
+      },
+      "rsi_1h": 56.52,
+      "volume_vs_20h_avg": 1.24,
+      "reasons": [
+        "1h price/EMA structure bullish",
+        "1h MACD positive; RSI is not overheated",
+        "15m candle currently moving upward"
+      ],
+      "evaluations": {},
+      "lifecycle": "ACTIVE",
+      "lifecycle_updated_at": "2027-01-01T15:07:18.912179+00:00",
+      "last_observed_price": 0.006327,
+      "last_observed_at": "2027-01-01T15:07:18.912269+00:00"
+    },
+    {
+      "id": "ZBTUSDT:SHORT:1798814700000",
+      "symbol": "ZBTUSDT",
+      "direction": "SHORT",
+      "signal": "SHORT",
+      "signal_time": 1798815600000,
+      "candle_15m_open_time": 1798814700000,
+      "entry_reference": 0.05385,
+      "stop_loss": 0.05440335,
+      "take_profit_1": 0.05329665,
+      "take_profit_2": 0.0527433,
+      "confidence_score": 91,
+      "base_technical_score": 87,
+      "adaptive_score_adjustments": {
+        "4h_confluence": 7,
+        "btc_regime": 0,
+        "market_breadth": 0,
+        "open_interest": 0,
+        "funding_positioning": 0,
+        "learned_factor_feedback": 0,
+        "historical_edge": -3
+      },
+      "historical_performance": {
+        "sample": 10,
+        "source": "market_direction",
+        "win_rate_pct": 30.0
+      },
+      "rsi_1h": 47.59,
+      "volume_vs_20h_avg": 1.51,
+      "reasons": [
+        "1h price/EMA structure bearish",
+        "1h MACD negative; RSI is not deeply oversold",
+        "15m candle currently moving downward"
+      ],
+      "evaluations": {},
+      "lifecycle": "ACTIVE",
+      "lifecycle_updated_at": "2027-01-01T15:07:18.912184+00:00",
+      "last_observed_price": 0.05385,
+      "last_observed_at": "2027-01-01T15:07:18.912271+00:00"
+    },
+    {
+      "id": "TRXUSDT:LONG:1798814700000",
+      "symbol": "TRXUSDT",
+      "direction": "LONG",
+      "signal": "LONG",
+      "signal_time": 1798815600000,
+      "candle_15m_open_time": 1798814700000,
+      "entry_reference": 0.28736,
+      "stop_loss": 0.28638299,
+      "take_profit_1": 0.28833701,
+      "take_profit_2": 0.28931402,
+      "confidence_score": 85,
+      "base_technical_score": 81,
+      "adaptive_score_adjustments": {
+        "4h_confluence": 7,
+        "btc_regime": 0,
+        "market_breadth": 0,
+        "open_interest": 0,
+        "funding_positioning": 0,
+        "learned_factor_feedback": 0,
+        "historical_edge": -3
+      },
+      "historical_performance": {
+        "sample": 11,
+        "source": "market_direction",
+        "win_rate_pct": 27.3
+      },
+      "rsi_1h": 58.58,
+      "volume_vs_20h_avg": 0.69,
+      "reasons": [
+        "1h price/EMA structure bullish",
+        "1h MACD positive; RSI is not overheated",
+        "15m candle currently moving upward"
+      ],
+      "evaluations": {},
+      "lifecycle": "ACTIVE",
+      "lifecycle_updated_at": "2027-01-01T15:07:18.912187+00:00",
+      "last_observed_price": 0.28736,
+      "last_observed_at": "2027-01-01T15:07:18.912273+00:00"
     }
   ],
-  "updated_at": "2027-01-01T15:03:36.590893+00:00",
+  "updated_at": "2027-01-01T15:07:18.912437+00:00",
   "summary": {
     "1h": {
       "evaluated": 37,
