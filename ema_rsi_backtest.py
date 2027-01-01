@@ -114,8 +114,8 @@ def _post_stop_followthrough(direction, entry, risk, rows, exit_idx, windows=(24
             result[f"reached_1_5r_{hours}h"]=None
             result[f"reached_2_5r_{hours}h"]=None
             continue
-        favorable=max((float(row[2]) if sign==1 else -float(row[3])) for row in future)
-        mfe=sign*(favorable-entry)/risk
+        favorable=max((float(row[2])-entry if sign==1 else entry-float(row[3])) for row in future)
+        mfe=favorable/risk
         result[f"mfe_{hours}h_r"]=round(mfe,4)
         result[f"reached_1_5r_{hours}h"]=mfe>=1.5
         result[f"reached_2_5r_{hours}h"]=mfe>=2.5
