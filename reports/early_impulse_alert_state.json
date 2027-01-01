@@ -501,9 +501,9 @@
       "score": 96
     },
     "USD-M Futures:ALLOUSDT:LONG": {
-      "candle_close_time": 1798834739999,
-      "sent_at": 1798834782,
-      "score": 85
+      "candle_close_time": 1798845659999,
+      "sent_at": 1798845697,
+      "score": 98
     },
     "USD-M Futures:XPTUSDT:SHORT": {
       "candle_close_time": 1798556459999,
@@ -1071,9 +1071,9 @@
       "score": 63
     },
     "USD-M Futures:TAOUSDT:LONG": {
-      "candle_close_time": 1798694639999,
-      "sent_at": 1798694715,
-      "score": 89
+      "candle_close_time": 1798845659999,
+      "sent_at": 1798845697,
+      "score": 92
     },
     "USD-M Futures:ARXUSDT:SHORT": {
       "candle_close_time": 1798790579999,
@@ -1081,9 +1081,9 @@
       "score": 98
     },
     "USD-M Futures:STRKUSDT:LONG": {
-      "candle_close_time": 1798803959999,
-      "sent_at": 1798803982,
-      "score": 98
+      "candle_close_time": 1798845659999,
+      "sent_at": 1798845697,
+      "score": 89
     },
     "USD-M Futures:ANTHROPICUSDT:LONG": {
       "candle_close_time": 1798588799999,
@@ -2176,9 +2176,9 @@
       "score": 74
     },
     "USD-M Futures:NEARUSDT:LONG": {
-      "candle_close_time": 1798780859999,
-      "sent_at": 1798780922,
-      "score": 88
+      "candle_close_time": 1798845659999,
+      "sent_at": 1798845697,
+      "score": 85
     },
     "Spot:BROCCOLI714USDT:LONG": {
       "candle_close_time": 1798595039999,
@@ -2546,9 +2546,9 @@
       "score": 98
     },
     "USD-M Futures:0GUSDT:LONG": {
-      "candle_close_time": 1798710779999,
-      "sent_at": 1798710803,
-      "score": 85
+      "candle_close_time": 1798845659999,
+      "sent_at": 1798845697,
+      "score": 89
     },
     "USD-M Futures:WIFUSDT:LONG": {
       "candle_close_time": 1798804679999,
@@ -4419,6 +4419,11 @@
       "candle_close_time": 1798843439999,
       "sent_at": 1798843479,
       "score": 93
+    },
+    "Spot:CETUSUSDT:LONG": {
+      "candle_close_time": 1798845659999,
+      "sent_at": 1798845697,
+      "score": 90
     }
   }
 }
