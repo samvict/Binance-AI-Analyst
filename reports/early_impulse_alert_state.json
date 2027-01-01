@@ -1791,9 +1791,9 @@
       "score": 51
     },
     "USD-M Futures:ZAMAUSDT:LONG": {
-      "candle_close_time": 1798765259999,
-      "sent_at": 1798765302,
-      "score": 98
+      "candle_close_time": 1798793219999,
+      "sent_at": 1798793261,
+      "score": 86
     },
     "Spot:BICOUSDT:LONG": {
       "candle_close_time": 1798562819999,
@@ -3456,9 +3456,9 @@
       "score": 98
     },
     "USD-M Futures:INJUSDT:SHORT": {
-      "candle_close_time": 1798700939999,
-      "sent_at": 1798701015,
-      "score": 89
+      "candle_close_time": 1798793219999,
+      "sent_at": 1798793261,
+      "score": 86
     },
     "USD-M Futures:VIRTUALUSDT:LONG": {
       "candle_close_time": 1798631399999,
