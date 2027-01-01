@@ -1739,8 +1739,8 @@
       },
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-31T03:42:52.282728+00:00",
-      "last_observed_price": 0.2384,
-      "last_observed_at": "2027-01-01T10:23:14.414713+00:00"
+      "last_observed_price": 0.2388,
+      "last_observed_at": "2027-01-01T10:29:06.224461+00:00"
     },
     {
       "id": "LABUSDT:LONG:1798686900000",
@@ -2139,8 +2139,8 @@
       },
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-31T22:10:13.235410+00:00",
-      "last_observed_price": 7.519,
-      "last_observed_at": "2027-01-01T10:23:14.414733+00:00"
+      "last_observed_price": 7.526,
+      "last_observed_at": "2027-01-01T10:29:06.224485+00:00"
     },
     {
       "id": "ICPUSDT:SHORT:1798753500000",
@@ -2401,8 +2401,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T07:12:52.083274+00:00",
-      "last_observed_price": 0.01845,
-      "last_observed_at": "2027-01-01T10:23:14.414738+00:00"
+      "last_observed_price": 0.01849,
+      "last_observed_at": "2027-01-01T10:29:06.224489+00:00"
     },
     {
       "id": "FLUXUSDT:SHORT:1798785900000",
@@ -2441,8 +2441,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T07:12:52.083279+00:00",
-      "last_observed_price": 0.0363,
-      "last_observed_at": "2027-01-01T10:23:14.414740+00:00"
+      "last_observed_price": 0.03635,
+      "last_observed_at": "2027-01-01T10:29:06.224492+00:00"
     },
     {
       "id": "VTHOUSDT:LONG:1798785900000",
@@ -2481,8 +2481,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T07:12:52.083286+00:00",
-      "last_observed_price": 0.0003885,
-      "last_observed_at": "2027-01-01T10:23:14.414742+00:00"
+      "last_observed_price": 0.0003896,
+      "last_observed_at": "2027-01-01T10:29:06.224494+00:00"
     },
     {
       "id": "XPLUSDT:LONG:1798785900000",
@@ -2525,7 +2525,7 @@
       "last_observed_at": "2027-01-01T09:21:32.110584+00:00"
     }
   ],
-  "updated_at": "2027-01-01T10:23:14.414836+00:00",
+  "updated_at": "2027-01-01T10:29:06.224590+00:00",
   "summary": {
     "1h": {
       "evaluated": 37,
