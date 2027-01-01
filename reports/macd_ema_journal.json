@@ -207,14 +207,14 @@
       "evaluation_source": "Gate USDT perpetual 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN",
-        "tp1_touched": false,
-        "last_close": 0.04333,
-        "last_candle_close_time": 1798840799999
+        "result": "TP1_TOUCHED",
+        "tp1_touched": true,
+        "last_close": 0.04282,
+        "last_candle_close_time": 1798844399999
       },
       "created_at": "2026-12-30T19:08:12.433417+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T22:58:34.844171+00:00"
+      "last_evaluated_at": "2027-01-01T23:03:58.033448+00:00"
     },
     {
       "id": "CELRUSDT:SHORT:1798653600000",
@@ -472,12 +472,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.04333,
-        "last_candle_close_time": 1798840799999
+        "last_close": 0.04282,
+        "last_candle_close_time": 1798844399999
       },
       "created_at": "2026-12-31T06:11:39.172678+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T22:58:35.378492+00:00"
+      "last_evaluated_at": "2027-01-01T23:03:58.756021+00:00"
     },
     {
       "id": "XPINUSDT:SHORT:1798704000000",
@@ -567,12 +567,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.635,
-        "last_candle_close_time": 1798840799999
+        "last_close": 0.626,
+        "last_candle_close_time": 1798844399999
       },
       "created_at": "2026-12-31T12:32:03.754768+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T22:58:35.908277+00:00"
+      "last_evaluated_at": "2027-01-01T23:03:59.489072+00:00"
     },
     {
       "id": "INUSDT:SHORT:1798718400000",
@@ -614,12 +614,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.01459,
-        "last_candle_close_time": 1798840799999
+        "last_close": 0.01431,
+        "last_candle_close_time": 1798844399999
       },
       "created_at": "2026-12-31T14:58:19.840415+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T22:58:36.035802+00:00"
+      "last_evaluated_at": "2027-01-01T23:03:59.670449+00:00"
     },
     {
       "id": "IOUSDT:SHORT:1798725600000",
@@ -634,15 +634,16 @@
       "signal_data_source": "Bitget USDT-FUTURES 1h",
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
-        "status": "OPEN",
-        "result": "TP1_TOUCHED",
-        "tp1_touched": true,
-        "last_close": 0.0651,
-        "last_candle_close_time": 1798840799999
+        "status": "RESOLVED",
+        "result": "TP2",
+        "realized_r": 2.0,
+        "exit_time": 1798844399999,
+        "exit_price": 0.0640142857,
+        "evaluation_note": "50% exited at TP1 (1.5R), 50% at TP2 (2.5R)."
       },
       "created_at": "2026-12-31T15:14:39.558032+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T22:58:36.172157+00:00"
+      "last_evaluated_at": "2027-01-01T23:03:59.860118+00:00"
     },
     {
       "id": "MARSCOINUSDT:SHORT:1798725600000",
@@ -849,15 +850,16 @@
       "signal_data_source": "Gate USDT perpetual 1h",
       "evaluation_source": "Gate USDT perpetual 1h",
       "outcome": {
-        "status": "OPEN",
-        "result": "TP1_TOUCHED",
-        "tp1_touched": true,
-        "last_close": 0.021438,
-        "last_candle_close_time": 1798840799999
+        "status": "RESOLVED",
+        "result": "TP2",
+        "realized_r": 2.0,
+        "exit_time": 1798844399999,
+        "exit_price": 0.0211972857,
+        "evaluation_note": "50% exited at TP1 (1.5R), 50% at TP2 (2.5R)."
       },
       "created_at": "2026-12-31T16:56:53.799395+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T22:58:36.704091+00:00"
+      "last_evaluated_at": "2027-01-01T23:04:00.605868+00:00"
     },
     {
       "id": "ARPAUSDT:SHORT:1798729200000",
@@ -873,14 +875,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN",
-        "tp1_touched": false,
-        "last_close": 0.00667,
-        "last_candle_close_time": 1798840799999
+        "result": "TP1_TOUCHED",
+        "tp1_touched": true,
+        "last_close": 0.00661,
+        "last_candle_close_time": 1798844399999
       },
       "created_at": "2026-12-31T16:56:53.799420+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T22:58:36.840059+00:00"
+      "last_evaluated_at": "2027-01-01T23:04:00.827942+00:00"
     },
     {
       "id": "TNSRUSDT:SHORT:1798732800000",
@@ -968,14 +970,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN",
-        "tp1_touched": false,
-        "last_close": 0.02106,
-        "last_candle_close_time": 1798840799999
+        "result": "TP1_TOUCHED",
+        "tp1_touched": true,
+        "last_close": 0.02096,
+        "last_candle_close_time": 1798844399999
       },
       "created_at": "2026-12-31T17:17:56.811580+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T22:58:36.978023+00:00"
+      "last_evaluated_at": "2027-01-01T23:04:01.268658+00:00"
     },
     {
       "id": "OGNUSDT:SHORT:1798732800000",
@@ -1281,12 +1283,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 3.37077,
-        "last_candle_close_time": 1798840799999
+        "last_close": 3.31102,
+        "last_candle_close_time": 1798844399999
       },
       "created_at": "2027-01-01T15:05:34.929423+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T22:58:37.118544+00:00"
+      "last_evaluated_at": "2027-01-01T23:04:01.466977+00:00"
     },
     {
       "id": "POLYXUSDT:SHORT:1798815600000",
@@ -1301,15 +1303,16 @@
       "signal_data_source": "Bitget USDT-FUTURES 1h",
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
-        "status": "OPEN",
-        "result": "TP1_TOUCHED",
-        "tp1_touched": true,
-        "last_close": 0.02142,
-        "last_candle_close_time": 1798840799999
+        "status": "RESOLVED",
+        "result": "TP2",
+        "realized_r": 2.0,
+        "exit_time": 1798844399999,
+        "exit_price": 0.0214119643,
+        "evaluation_note": "50% exited at TP1 (1.5R), 50% at TP2 (2.5R)."
       },
       "created_at": "2027-01-01T16:28:37.724059+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T22:58:37.245678+00:00"
+      "last_evaluated_at": "2027-01-01T23:04:01.659018+00:00"
     },
     {
       "id": "CELRUSDT:SHORT:1798822800000",
@@ -1324,15 +1327,16 @@
       "signal_data_source": "Bitget USDT-FUTURES 1h",
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
-        "status": "OPEN",
-        "result": "TP1_TOUCHED",
-        "tp1_touched": true,
-        "last_close": 0.001471,
-        "last_candle_close_time": 1798840799999
+        "status": "RESOLVED",
+        "result": "TP2",
+        "realized_r": 2.0,
+        "exit_time": 1798844399999,
+        "exit_price": 0.0014582857,
+        "evaluation_note": "50% exited at TP1 (1.5R), 50% at TP2 (2.5R)."
       },
       "created_at": "2027-01-01T18:05:36.635265+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T22:58:37.413317+00:00"
+      "last_evaluated_at": "2027-01-01T23:04:01.882940+00:00"
     },
     {
       "id": "CYBERUSDT:SHORT:1798833600000",
@@ -1347,15 +1351,16 @@
       "signal_data_source": "Bitget USDT-FUTURES 1h",
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
-        "status": "OPEN",
-        "result": "TP1_TOUCHED",
-        "tp1_touched": true,
-        "last_close": 0.1511,
-        "last_candle_close_time": 1798840799999
+        "status": "RESOLVED",
+        "result": "TP2",
+        "realized_r": 2.0,
+        "exit_time": 1798844399999,
+        "exit_price": 0.1495375,
+        "evaluation_note": "50% exited at TP1 (1.5R), 50% at TP2 (2.5R)."
       },
       "created_at": "2027-01-01T21:20:17.403631+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T22:58:37.545079+00:00"
+      "last_evaluated_at": "2027-01-01T23:04:02.102037+00:00"
     },
     {
       "id": "IOUSDT:SHORT:1798837200000",
@@ -1370,11 +1375,16 @@
       "signal_data_source": "Bitget USDT-FUTURES 1h",
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
-        "status": "OPEN",
-        "result": "OPEN"
+        "status": "RESOLVED",
+        "result": "TP2",
+        "realized_r": 2.0,
+        "exit_time": 1798844399999,
+        "exit_price": 0.0627696429,
+        "evaluation_note": "50% exited at TP1 (1.5R), 50% at TP2 (2.5R)."
       },
       "created_at": "2027-01-01T22:42:35.577718+00:00",
-      "evaluation_source_note": "Same alternative venue as signal candles"
+      "evaluation_source_note": "Same alternative venue as signal candles",
+      "last_evaluated_at": "2027-01-01T23:04:02.302855+00:00"
     },
     {
       "id": "IDUSDT:SHORT:1798837200000",
@@ -1390,10 +1400,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "TP1_TOUCHED",
+        "tp1_touched": true,
+        "last_close": 0.01682,
+        "last_candle_close_time": 1798844399999
       },
       "created_at": "2027-01-01T22:42:35.577761+00:00",
-      "evaluation_source_note": "Same alternative venue as signal candles"
+      "evaluation_source_note": "Same alternative venue as signal candles",
+      "last_evaluated_at": "2027-01-01T23:04:02.521749+00:00"
     },
     {
       "id": "ILVUSDT:SHORT:1798837200000",
@@ -1409,21 +1423,44 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 1.866,
+        "last_candle_close_time": 1798844399999
       },
       "created_at": "2027-01-01T22:58:34.306259+00:00",
+      "evaluation_source_note": "Same alternative venue as signal candles",
+      "last_evaluated_at": "2027-01-01T23:04:02.730442+00:00"
+    },
+    {
+      "id": "BELUSDT:SHORT:1798840800000",
+      "symbol": "BELUSDT",
+      "direction": "SHORT",
+      "signal_time": 1798844400000,
+      "entry": 0.07191,
+      "stop_loss": 0.0726932143,
+      "take_profit_1": 0.0707351786,
+      "take_profit_2": 0.0699519643,
+      "signal_candle_open_time": 1798840800000,
+      "signal_data_source": "Gate USDT perpetual 1h",
+      "evaluation_source": "Gate USDT perpetual 1h",
+      "outcome": {
+        "status": "OPEN",
+        "result": "OPEN"
+      },
+      "created_at": "2027-01-01T23:03:57.273913+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles"
     }
   ],
   "summary": {
-    "total_candidates": 60,
-    "resolved": 45,
-    "open": 15,
-    "wins": 11,
+    "total_candidates": 61,
+    "resolved": 51,
+    "open": 10,
+    "wins": 17,
     "losses": 34,
-    "win_rate_pct": 24.4,
-    "average_r": -0.422,
-    "total_r": -19.0,
+    "win_rate_pct": 33.3,
+    "average_r": -0.137,
+    "total_r": -7.0,
     "proxy_total_candidates": 0,
     "proxy_resolved": 0,
     "proxy_open": 0,
@@ -1435,5 +1472,5 @@
     "performance_note": "Primary statistics include only same-venue outcomes. External venue proxy outcomes are reported separately and must not be combined.",
     "outcome_model": "50% at TP1=1.5R, 50% at TP2=2.5R; SL before TP1=-1R; TP1 then SL=+0.25R; stop-first for same-candle ambiguity; 72h timeout mark-to-market."
   },
-  "updated_at": "2027-01-01T22:58:37.957396+00:00"
+  "updated_at": "2027-01-01T23:04:03.481471+00:00"
 }
