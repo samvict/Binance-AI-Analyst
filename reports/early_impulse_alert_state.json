@@ -546,9 +546,9 @@
       "score": 92
     },
     "USD-M Futures:MUBARAKUSDT:SHORT": {
-      "candle_close_time": 1798708859999,
-      "sent_at": 1798708889,
-      "score": 96
+      "candle_close_time": 1798834379999,
+      "sent_at": 1798834450,
+      "score": 92
     },
     "USD-M Futures:COAIUSDT:SHORT": {
       "candle_close_time": 1798681319999,
@@ -3746,9 +3746,9 @@
       "score": 85
     },
     "USD-M Futures:POPCATUSDT:LONG": {
-      "candle_close_time": 1798831499999,
-      "sent_at": 1798831541,
-      "score": 85
+      "candle_close_time": 1798834379999,
+      "sent_at": 1798834450,
+      "score": 96
     },
     "USD-M Futures:MUBARAKUSDT:LONG": {
       "candle_close_time": 1798822019999,
