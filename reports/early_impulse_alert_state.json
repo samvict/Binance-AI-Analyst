@@ -1526,9 +1526,9 @@
       "score": 70
     },
     "USD-M Futures:CAPUSDT:LONG": {
-      "candle_close_time": 1798812479999,
-      "sent_at": 1798812560,
-      "score": 98
+      "candle_close_time": 1798821299999,
+      "sent_at": 1798821358,
+      "score": 93
     },
     "Spot:STXBUSDT:SHORT": {
       "candle_close_time": 1798557119999,
@@ -4349,6 +4349,11 @@
       "candle_close_time": 1798820999999,
       "sent_at": 1798821035,
       "score": 86
+    },
+    "Spot:TURBOUSDT:LONG": {
+      "candle_close_time": 1798821299999,
+      "sent_at": 1798821358,
+      "score": 85
     }
   }
 }
