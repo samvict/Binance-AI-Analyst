@@ -2139,8 +2139,8 @@
       },
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-31T22:10:13.235410+00:00",
-      "last_observed_price": 7.467,
-      "last_observed_at": "2027-01-01T09:15:13.929722+00:00"
+      "last_observed_price": 7.465,
+      "last_observed_at": "2027-01-01T09:21:32.110553+00:00"
     },
     {
       "id": "ICPUSDT:SHORT:1798753500000",
@@ -2361,8 +2361,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T07:12:52.083267+00:00",
-      "last_observed_price": 0.6542,
-      "last_observed_at": "2027-01-01T09:15:13.929736+00:00"
+      "last_observed_price": 0.6504,
+      "last_observed_at": "2027-01-01T09:21:32.110575+00:00"
     },
     {
       "id": "NAORISUSDT:LONG:1798785900000",
@@ -2401,8 +2401,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T07:12:52.083274+00:00",
-      "last_observed_price": 0.01842,
-      "last_observed_at": "2027-01-01T09:15:13.929739+00:00"
+      "last_observed_price": 0.01859,
+      "last_observed_at": "2027-01-01T09:21:32.110578+00:00"
     },
     {
       "id": "FLUXUSDT:SHORT:1798785900000",
@@ -2441,8 +2441,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T07:12:52.083279+00:00",
-      "last_observed_price": 0.03614,
-      "last_observed_at": "2027-01-01T09:15:13.929741+00:00"
+      "last_observed_price": 0.03613,
+      "last_observed_at": "2027-01-01T09:21:32.110581+00:00"
     },
     {
       "id": "VTHOUSDT:LONG:1798785900000",
@@ -2481,8 +2481,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T07:12:52.083286+00:00",
-      "last_observed_price": 0.0003903,
-      "last_observed_at": "2027-01-01T08:59:16.477223+00:00"
+      "last_observed_price": 0.0003888,
+      "last_observed_at": "2027-01-01T09:21:32.110583+00:00"
     },
     {
       "id": "XPLUSDT:LONG:1798785900000",
@@ -2519,13 +2519,13 @@
         "15m candle currently moving upward"
       ],
       "evaluations": {},
-      "lifecycle": "ACTIVE",
-      "lifecycle_updated_at": "2027-01-01T07:12:52.083290+00:00",
-      "last_observed_price": 0.02475,
-      "last_observed_at": "2027-01-01T09:15:13.929742+00:00"
+      "lifecycle": "SL_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2027-01-01T09:21:32.110586+00:00",
+      "last_observed_price": 0.02467,
+      "last_observed_at": "2027-01-01T09:21:32.110584+00:00"
     }
   ],
-  "updated_at": "2027-01-01T09:15:13.929818+00:00",
+  "updated_at": "2027-01-01T09:21:32.110681+00:00",
   "summary": {
     "1h": {
       "evaluated": 37,
@@ -2560,5 +2560,14 @@
       "win_rate_pct": 19.2
     }
   },
-  "lifecycle_changes": []
+  "lifecycle_changes": [
+    {
+      "id": "XPLUSDT:LONG:1798785900000",
+      "symbol": "XPLUSDT",
+      "direction": "LONG",
+      "from": "ACTIVE",
+      "to": "SL_PRICE_TOUCHED",
+      "price": 0.02467
+    }
+  ]
 }
