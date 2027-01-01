@@ -1871,8 +1871,8 @@
       "score": 63
     },
     "USD-M Futures:POPCATUSDT:SHORT": {
-      "candle_close_time": 1798764119999,
-      "sent_at": 1798764190,
+      "candle_close_time": 1798830359999,
+      "sent_at": 1798830415,
       "score": 98
     },
     "USD-M Futures:ZORAUSDT:LONG": {
@@ -2726,9 +2726,9 @@
       "score": 96
     },
     "USD-M Futures:PONSUSDT:SHORT": {
-      "candle_close_time": 1798738499999,
-      "sent_at": 1798738564,
-      "score": 86
+      "candle_close_time": 1798830359999,
+      "sent_at": 1798830415,
+      "score": 98
     },
     "USD-M Futures:KORUUSDT:LONG": {
       "candle_close_time": 1798585259999,
@@ -3741,9 +3741,9 @@
       "score": 86
     },
     "USD-M Futures:SKYUSDT:SHORT": {
-      "candle_close_time": 1798670939999,
-      "sent_at": 1798670982,
-      "score": 94
+      "candle_close_time": 1798830359999,
+      "sent_at": 1798830415,
+      "score": 85
     },
     "USD-M Futures:POPCATUSDT:LONG": {
       "candle_close_time": 1798788299999,
@@ -3761,9 +3761,9 @@
       "score": 98
     },
     "USD-M Futures:PROVEUSDT:LONG": {
-      "candle_close_time": 1798767179999,
-      "sent_at": 1798767229,
-      "score": 85
+      "candle_close_time": 1798830359999,
+      "sent_at": 1798830415,
+      "score": 98
     },
     "USD-M Futures:FUSDT:LONG": {
       "candle_close_time": 1798721639999,
