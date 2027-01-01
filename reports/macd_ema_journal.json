@@ -214,7 +214,7 @@
       },
       "created_at": "2026-12-30T19:08:12.433417+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T01:11:37.872282+00:00"
+      "last_evaluated_at": "2027-01-01T01:17:36.059836+00:00"
     },
     {
       "id": "CELRUSDT:SHORT:1798653600000",
@@ -477,7 +477,7 @@
       },
       "created_at": "2026-12-31T06:11:39.172678+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T01:11:38.373339+00:00"
+      "last_evaluated_at": "2027-01-01T01:17:36.705036+00:00"
     },
     {
       "id": "XPINUSDT:SHORT:1798704000000",
@@ -572,7 +572,7 @@
       },
       "created_at": "2026-12-31T12:32:03.754768+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T01:11:38.874454+00:00"
+      "last_evaluated_at": "2027-01-01T01:17:37.341578+00:00"
     },
     {
       "id": "INUSDT:SHORT:1798718400000",
@@ -619,7 +619,7 @@
       },
       "created_at": "2026-12-31T14:58:19.840415+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T01:11:39.009445+00:00"
+      "last_evaluated_at": "2027-01-01T01:17:37.662266+00:00"
     },
     {
       "id": "IOUSDT:SHORT:1798725600000",
@@ -642,7 +642,7 @@
       },
       "created_at": "2026-12-31T15:14:39.558032+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T01:11:39.162230+00:00"
+      "last_evaluated_at": "2027-01-01T01:17:37.902668+00:00"
     },
     {
       "id": "MARSCOINUSDT:SHORT:1798725600000",
@@ -665,7 +665,7 @@
       },
       "created_at": "2026-12-31T15:14:39.558056+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T01:11:39.396903+00:00"
+      "last_evaluated_at": "2027-01-01T01:17:38.171618+00:00"
     },
     {
       "id": "AVAAIUSDT:SHORT:1798725600000",
@@ -760,7 +760,7 @@
       },
       "created_at": "2026-12-31T15:47:13.808517+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T01:11:39.524743+00:00"
+      "last_evaluated_at": "2027-01-01T01:17:38.409770+00:00"
     },
     {
       "id": "TREEUSDT:SHORT:1798729200000",
@@ -783,7 +783,7 @@
       },
       "created_at": "2026-12-31T16:35:05.907011+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T01:11:39.667903+00:00"
+      "last_evaluated_at": "2027-01-01T01:17:38.659840+00:00"
     },
     {
       "id": "TUTUSDT:SHORT:1798729200000",
@@ -830,7 +830,7 @@
       },
       "created_at": "2026-12-31T16:51:21.251853+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T01:11:40.169575+00:00"
+      "last_evaluated_at": "2027-01-01T01:17:39.292205+00:00"
     },
     {
       "id": "ZEREBROUSDT:SHORT:1798729200000",
@@ -853,7 +853,7 @@
       },
       "created_at": "2026-12-31T16:56:53.799395+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T01:11:40.669028+00:00"
+      "last_evaluated_at": "2027-01-01T01:17:39.933063+00:00"
     },
     {
       "id": "ARPAUSDT:SHORT:1798729200000",
@@ -876,7 +876,7 @@
       },
       "created_at": "2026-12-31T16:56:53.799420+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T01:11:40.801647+00:00"
+      "last_evaluated_at": "2027-01-01T01:17:40.156345+00:00"
     },
     {
       "id": "TNSRUSDT:SHORT:1798732800000",
@@ -899,7 +899,7 @@
       },
       "created_at": "2026-12-31T17:07:33.468896+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T01:11:40.947735+00:00"
+      "last_evaluated_at": "2027-01-01T01:17:40.381672+00:00"
     },
     {
       "id": "LSKUSDT:SHORT:1798732800000",
@@ -922,7 +922,7 @@
       },
       "created_at": "2026-12-31T17:17:56.811553+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T01:11:41.102899+00:00"
+      "last_evaluated_at": "2027-01-01T01:17:40.598179+00:00"
     },
     {
       "id": "1MBABYDOGEUSDT:SHORT:1798732800000",
@@ -969,7 +969,7 @@
       },
       "created_at": "2026-12-31T17:17:56.811580+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T01:11:41.233821+00:00"
+      "last_evaluated_at": "2027-01-01T01:17:40.835246+00:00"
     },
     {
       "id": "OGNUSDT:SHORT:1798732800000",
@@ -992,7 +992,7 @@
       },
       "created_at": "2026-12-31T17:23:07.838400+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T01:11:41.368918+00:00"
+      "last_evaluated_at": "2027-01-01T01:17:41.063151+00:00"
     },
     {
       "id": "JASMYUSDT:SHORT:1798732800000",
@@ -1015,7 +1015,7 @@
       },
       "created_at": "2026-12-31T17:23:07.838422+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T01:11:41.516883+00:00"
+      "last_evaluated_at": "2027-01-01T01:17:41.329533+00:00"
     },
     {
       "id": "BNTUSDT:SHORT:1798732800000",
@@ -1182,7 +1182,7 @@
       },
       "created_at": "2026-12-31T22:38:22.919001+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-01T01:11:41.650715+00:00"
+      "last_evaluated_at": "2027-01-01T01:17:41.573643+00:00"
     }
   ],
   "summary": {
@@ -1205,5 +1205,5 @@
     "performance_note": "Primary statistics include only same-venue outcomes. External venue proxy outcomes are reported separately and must not be combined.",
     "outcome_model": "50% at TP1=1.5R, 50% at TP2=2.5R; SL before TP1=-1R; TP1 then SL=+0.25R; stop-first for same-candle ambiguity; 72h timeout mark-to-market."
   },
-  "updated_at": "2027-01-01T01:11:41.650807+00:00"
+  "updated_at": "2027-01-01T01:17:41.573753+00:00"
 }
