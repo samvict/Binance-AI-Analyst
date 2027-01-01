@@ -1826,9 +1826,9 @@
       "score": 93
     },
     "Spot:ZECUSDT:SHORT": {
-      "candle_close_time": 1798833299999,
-      "sent_at": 1798833390,
-      "score": 90
+      "candle_close_time": 1798841459999,
+      "sent_at": 1798841525,
+      "score": 85
     },
     "USD-M Futures:SAPIENUSDT:SHORT": {
       "candle_close_time": 1798704419999,
@@ -2831,9 +2831,9 @@
       "score": 96
     },
     "USD-M Futures:UBUSDT:LONG": {
-      "candle_close_time": 1798588979999,
-      "sent_at": 1798589035,
-      "score": 80
+      "candle_close_time": 1798841459999,
+      "sent_at": 1798841525,
+      "score": 93
     },
     "USD-M Futures:METUSDT:LONG": {
       "candle_close_time": 1798765259999,
