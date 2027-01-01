@@ -535,7 +535,7 @@ def add_indicators(market, market_type, scan_state):
         if x.get("symbol")
     } if market_type == "USD-M Futures" else {}
     if market_type == "USD-M Futures" and selected:
-        symbols = [coin["symbol"] for coin in selected]
+        symbols = list(dict.fromkeys([coin["symbol"] for coin in selected] + ["BTCUSDT"]))
         retry_after_raw = scan_state.get("koinju_retry_after")
         retry_after = None
         if retry_after_raw:
@@ -676,7 +676,14 @@ def add_indicators(market, market_type, scan_state):
                     if market_type == "USD-M Futures" else {"status": "not_applicable"}
                 ),
                 "ema_rsi_setup": (
-                    analyze_ema_rsi(candles)
+                    analyze_ema_rsi(
+                        candles,
+                        btc_rows=(
+                            futures_candles.get("BTCUSDT", [])
+                            if futures_source_by_symbol.get(symbol) == futures_source_by_symbol.get("BTCUSDT")
+                            else []
+                        ),
+                    )
                     if market_type == "USD-M Futures" else {"status": "not_applicable"}
                 ),
             }
@@ -1894,7 +1901,7 @@ def main():
         "universe_note": "Uses every fresh symbol in the persistent Futures indicator cache; the rotating deep-scan queue eventually covers the full active USDT Futures universe.",
     }
     futures["ema_rsi_setups_note"] = (
-        "EMA ALIGNMENT + RSI RISING: separate LONG/SHORT WATCH experiment; closed 1H close above/below all EMA20/50/200 and RSI(14) rising/falling. EMA stack order, 2/3-bar RSI persistence and volume are diagnostics only, not filters."
+        "EMA ALIGNMENT + RSI RISING: separate LONG/SHORT WATCH experiment; closed 1H close above/below all EMA20/50/200 and RSI(14) rising/falling. BTC-follow metrics (72h correlation, beta and 0-3h lag) are diagnostic only; EMA stack order, 2/3-bar RSI persistence and volume are also diagnostics, not filters."
     )
     # Persist rotation cursors and the two-hour indicator cache for the next run.
     scan_state_path.write_text(
