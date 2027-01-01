@@ -1761,8 +1761,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-31T22:10:13.235410+00:00",
-      "last_observed_price": 7.432,
-      "last_observed_at": "2027-01-01T07:02:04.836238+00:00"
+      "last_observed_price": 7.438,
+      "last_observed_at": "2027-01-01T07:08:25.422512+00:00"
     },
     {
       "id": "ICPUSDT:SHORT:1798753500000",
@@ -1799,10 +1799,10 @@
         "15m candle currently moving downward"
       ],
       "evaluations": {},
-      "lifecycle": "ACTIVE",
-      "lifecycle_updated_at": "2026-12-31T22:10:13.235436+00:00",
-      "last_observed_price": 1.416,
-      "last_observed_at": "2027-01-01T07:02:04.836242+00:00"
+      "lifecycle": "THESIS_WEAKENED",
+      "lifecycle_updated_at": "2027-01-01T07:08:25.422534+00:00",
+      "last_observed_price": 1.423,
+      "last_observed_at": "2027-01-01T07:08:25.422531+00:00"
     },
     {
       "id": "IOTAUSDT:SHORT:1798753500000",
@@ -1885,7 +1885,7 @@
       "last_observed_at": "2026-12-31T22:23:43.148969+00:00"
     }
   ],
-  "updated_at": "2027-01-01T07:02:13.947793+00:00",
+  "updated_at": "2027-01-01T07:08:36.778781+00:00",
   "summary": {
     "1h": {
       "evaluated": 26,
@@ -1920,5 +1920,14 @@
       "win_rate_pct": 0.0
     }
   },
-  "lifecycle_changes": []
+  "lifecycle_changes": [
+    {
+      "id": "ICPUSDT:SHORT:1798753500000",
+      "symbol": "ICPUSDT",
+      "direction": "SHORT",
+      "from": "ACTIVE",
+      "to": "THESIS_WEAKENED",
+      "price": 1.423
+    }
+  ]
 }
