@@ -1706,8 +1706,8 @@
       "score": 72
     },
     "USD-M Futures:牛来USDT:SHORT": {
-      "candle_close_time": 1798804679999,
-      "sent_at": 1798804724,
+      "candle_close_time": 1798818599999,
+      "sent_at": 1798818637,
       "score": 92
     },
     "USD-M Futures:BOMEUSDT:SHORT": {
@@ -4156,9 +4156,9 @@
       "score": 85
     },
     "USD-M Futures:IOTAUSDT:LONG": {
-      "candle_close_time": 1798796339999,
-      "sent_at": 1798796396,
-      "score": 90
+      "candle_close_time": 1798818599999,
+      "sent_at": 1798818637,
+      "score": 85
     },
     "Spot:1MBABYDOGEUSDT:LONG": {
       "candle_close_time": 1798754939999,
