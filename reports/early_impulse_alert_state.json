@@ -4269,6 +4269,11 @@
       "candle_close_time": 1798774379999,
       "sent_at": 1798774418,
       "score": 89
+    },
+    "Spot:TURTLEUSDT:SHORT": {
+      "candle_close_time": 1798776479999,
+      "sent_at": 1798776533,
+      "score": 90
     }
   }
 }
