@@ -3606,8 +3606,8 @@
       "score": 96
     },
     "USD-M Futures:ACUUSDT:SHORT": {
-      "candle_close_time": 1798733039999,
-      "sent_at": 1798733114,
+      "candle_close_time": 1798797419999,
+      "sent_at": 1798797491,
       "score": 98
     },
     "USD-M Futures:SUSHIUSDT:LONG": {
@@ -4294,6 +4294,11 @@
       "candle_close_time": 1798789379999,
       "sent_at": 1798789478,
       "score": 90
+    },
+    "USD-M Futures:SPELLUSDT:LONG": {
+      "candle_close_time": 1798797419999,
+      "sent_at": 1798797491,
+      "score": 92
     }
   }
 }
