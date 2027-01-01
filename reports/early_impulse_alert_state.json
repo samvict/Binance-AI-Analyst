@@ -371,9 +371,9 @@
       "score": 92
     },
     "USD-M Futures:MAGICUSDT:SHORT": {
-      "candle_close_time": 1798707899999,
-      "sent_at": 1798707926,
-      "score": 96
+      "candle_close_time": 1798775099999,
+      "sent_at": 1798775159,
+      "score": 94
     },
     "Spot:UVXYBUSDT:LONG": {
       "candle_close_time": 1798539059999,
@@ -3896,9 +3896,9 @@
       "score": 85
     },
     "USD-M Futures:MINAUSDT:LONG": {
-      "candle_close_time": 1798748279999,
-      "sent_at": 1798748333,
-      "score": 85
+      "candle_close_time": 1798775099999,
+      "sent_at": 1798775159,
+      "score": 91
     },
     "USD-M Futures:ESPUSDT:SHORT": {
       "candle_close_time": 1798698479999,
