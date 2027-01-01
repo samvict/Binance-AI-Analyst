@@ -2401,8 +2401,8 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T16:22:56.160321+00:00",
-      "last_observed_price": 0.01896,
-      "last_observed_at": "2027-01-01T20:02:37.173374+00:00"
+      "last_observed_price": 0.01908,
+      "last_observed_at": "2027-01-01T20:36:39.403888+00:00"
     },
     {
       "id": "FLUXUSDT:SHORT:1798785900000",
@@ -2481,8 +2481,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T07:12:52.083286+00:00",
-      "last_observed_price": 0.0003902,
-      "last_observed_at": "2027-01-01T20:30:45.627320+00:00"
+      "last_observed_price": 0.00039,
+      "last_observed_at": "2027-01-01T20:36:39.403910+00:00"
     },
     {
       "id": "XPLUSDT:LONG:1798785900000",
@@ -2681,8 +2681,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T12:26:39.126393+00:00",
-      "last_observed_price": 398.82,
-      "last_observed_at": "2027-01-01T20:30:45.627335+00:00"
+      "last_observed_price": 398.61,
+      "last_observed_at": "2027-01-01T20:36:39.403913+00:00"
     },
     {
       "id": "CARVUSDT:LONG:1798804800000",
@@ -2721,8 +2721,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T12:26:39.126396+00:00",
-      "last_observed_price": 0.02124,
-      "last_observed_at": "2027-01-01T20:30:45.627338+00:00"
+      "last_observed_price": 0.02119,
+      "last_observed_at": "2027-01-01T20:36:39.403915+00:00"
     },
     {
       "id": "PHAUSDT:LONG:1798804800000",
@@ -2961,8 +2961,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T12:26:39.126409+00:00",
-      "last_observed_price": 0.005528,
-      "last_observed_at": "2027-01-01T20:30:45.627341+00:00"
+      "last_observed_price": 0.005527,
+      "last_observed_at": "2027-01-01T20:36:39.403918+00:00"
     },
     {
       "id": "USUALUSDT:SHORT:1798804800000",
@@ -3041,8 +3041,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T15:07:18.912118+00:00",
-      "last_observed_price": 398.82,
-      "last_observed_at": "2027-01-01T20:30:45.627342+00:00"
+      "last_observed_price": 398.61,
+      "last_observed_at": "2027-01-01T20:36:39.403920+00:00"
     },
     {
       "id": "METISUSDT:LONG:1798814700000",
@@ -3121,8 +3121,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T15:07:18.912167+00:00",
-      "last_observed_price": 0.00071,
-      "last_observed_at": "2027-01-01T20:30:45.627344+00:00"
+      "last_observed_price": 0.000709,
+      "last_observed_at": "2027-01-01T20:36:39.403922+00:00"
     },
     {
       "id": "SUSHIUSDT:LONG:1798814700000",
@@ -3202,7 +3202,7 @@
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T17:50:32.748120+00:00",
       "last_observed_price": 0.04441,
-      "last_observed_at": "2027-01-01T20:30:45.627346+00:00"
+      "last_observed_at": "2027-01-01T20:36:39.403924+00:00"
     },
     {
       "id": "WUSDT:LONG:1798814700000",
@@ -3281,8 +3281,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T15:07:18.912184+00:00",
-      "last_observed_price": 0.054,
-      "last_observed_at": "2027-01-01T20:30:45.627348+00:00"
+      "last_observed_price": 0.05403,
+      "last_observed_at": "2027-01-01T20:36:39.403925+00:00"
     },
     {
       "id": "TRXUSDT:LONG:1798814700000",
@@ -3641,8 +3641,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T16:22:56.160213+00:00",
-      "last_observed_price": 0.02665,
-      "last_observed_at": "2027-01-01T20:30:45.627350+00:00"
+      "last_observed_price": 0.02662,
+      "last_observed_at": "2027-01-01T20:36:39.403928+00:00"
     },
     {
       "id": "ORDIUSDT:LONG:1798819200000",
@@ -3679,10 +3679,10 @@
         "15m candle currently moving upward"
       ],
       "evaluations": {},
-      "lifecycle": "ACTIVE",
-      "lifecycle_updated_at": "2027-01-01T16:22:56.160216+00:00",
-      "last_observed_price": 2.22,
-      "last_observed_at": "2027-01-01T20:30:45.627352+00:00"
+      "lifecycle": "SL_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2027-01-01T20:36:39.403931+00:00",
+      "last_observed_price": 2.215,
+      "last_observed_at": "2027-01-01T20:36:39.403930+00:00"
     },
     {
       "id": "ATUSDT:SHORT:1798819200000",
@@ -3722,7 +3722,7 @@
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T16:22:56.160220+00:00",
       "last_observed_price": 0.04441,
-      "last_observed_at": "2027-01-01T20:30:45.627353+00:00"
+      "last_observed_at": "2027-01-01T20:36:39.403934+00:00"
     },
     {
       "id": "MELANIAUSDT:LONG:1798819200000",
@@ -3761,8 +3761,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T16:22:56.160224+00:00",
-      "last_observed_price": 0.04326,
-      "last_observed_at": "2027-01-01T20:30:45.627355+00:00"
+      "last_observed_price": 0.04324,
+      "last_observed_at": "2027-01-01T20:36:39.403936+00:00"
     },
     {
       "id": "VTHOUSDT:LONG:1798819200000",
@@ -3841,8 +3841,8 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T17:17:33.916827+00:00",
-      "last_observed_price": 0.9978,
-      "last_observed_at": "2027-01-01T20:30:45.627356+00:00"
+      "last_observed_price": 0.998,
+      "last_observed_at": "2027-01-01T20:36:39.403938+00:00"
     },
     {
       "id": "ZESTUSDT:SHORT:1798819200000",
@@ -3881,8 +3881,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T16:22:56.160236+00:00",
-      "last_observed_price": 0.10347,
-      "last_observed_at": "2027-01-01T20:30:45.627358+00:00"
+      "last_observed_price": 0.10314,
+      "last_observed_at": "2027-01-01T20:36:39.403939+00:00"
     },
     {
       "id": "HEMIUSDT:LONG:1798819200000",
@@ -3921,8 +3921,8 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T18:37:22.417200+00:00",
-      "last_observed_price": 0.002262,
-      "last_observed_at": "2027-01-01T20:30:45.627359+00:00"
+      "last_observed_price": 0.002258,
+      "last_observed_at": "2027-01-01T20:36:39.403941+00:00"
     },
     {
       "id": "IMXUSDT:LONG:1798819200000",
@@ -3965,7 +3965,7 @@
       "last_observed_at": "2027-01-01T18:31:25.750727+00:00"
     }
   ],
-  "updated_at": "2027-01-01T20:30:45.627558+00:00",
+  "updated_at": "2027-01-01T20:36:39.404120+00:00",
   "summary": {
     "1h": {
       "evaluated": 37,
@@ -4000,5 +4000,14 @@
       "win_rate_pct": 19.2
     }
   },
-  "lifecycle_changes": []
+  "lifecycle_changes": [
+    {
+      "id": "ORDIUSDT:LONG:1798819200000",
+      "symbol": "ORDIUSDT",
+      "direction": "LONG",
+      "from": "ACTIVE",
+      "to": "SL_PRICE_TOUCHED",
+      "price": 2.215
+    }
+  ]
 }
