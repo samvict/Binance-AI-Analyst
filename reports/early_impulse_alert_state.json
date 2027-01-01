@@ -1261,9 +1261,9 @@
       "score": 90
     },
     "USD-M Futures:ARUSDT:SHORT": {
-      "candle_close_time": 1798730099999,
-      "sent_at": 1798730158,
-      "score": 96
+      "candle_close_time": 1798773179999,
+      "sent_at": 1798773254,
+      "score": 86
     },
     "USD-M Futures:BLURUSDT:SHORT": {
       "candle_close_time": 1798762259999,
@@ -4259,6 +4259,11 @@
       "candle_close_time": 1798772459999,
       "sent_at": 1798772538,
       "score": 92
+    },
+    "Spot:CHRUSDT:SHORT": {
+      "candle_close_time": 1798773179999,
+      "sent_at": 1798773254,
+      "score": 85
     }
   }
 }
