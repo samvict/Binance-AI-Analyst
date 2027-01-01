@@ -646,9 +646,9 @@
       "score": 98
     },
     "USD-M Futures:ZROUSDT:LONG": {
-      "candle_close_time": 1798720679999,
-      "sent_at": 1798720749,
-      "score": 98
+      "candle_close_time": 1798762979999,
+      "sent_at": 1798763050,
+      "score": 96
     },
     "USD-M Futures:GPSUSDT:LONG": {
       "candle_close_time": 1798560299999,
@@ -986,8 +986,8 @@
       "score": 72
     },
     "USD-M Futures:FOGOUSDT:LONG": {
-      "candle_close_time": 1798740779999,
-      "sent_at": 1798740823,
+      "candle_close_time": 1798762979999,
+      "sent_at": 1798763050,
       "score": 98
     },
     "Spot:USUALUSDT:LONG": {
