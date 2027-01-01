@@ -16,9 +16,9 @@
       "score": 65
     },
     "Spot:BANANAUSDT:LONG": {
-      "candle_close_time": 1798605779999,
-      "sent_at": 1798605838,
-      "score": 55
+      "candle_close_time": 1798825379999,
+      "sent_at": 1798825468,
+      "score": 85
     },
     "Spot:SAHARAUSDT:LONG": {
       "candle_close_time": 1798538099999,
@@ -4156,9 +4156,9 @@
       "score": 85
     },
     "USD-M Futures:IOTAUSDT:LONG": {
-      "candle_close_time": 1798819979999,
-      "sent_at": 1798820025,
-      "score": 92
+      "candle_close_time": 1798825439999,
+      "sent_at": 1798825468,
+      "score": 98
     },
     "Spot:1MBABYDOGEUSDT:LONG": {
       "candle_close_time": 1798754939999,
