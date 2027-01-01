@@ -171,9 +171,9 @@
       "score": 86
     },
     "USD-M Futures:ENAUSDT:SHORT": {
-      "candle_close_time": 1798778999999,
-      "sent_at": 1798779072,
-      "score": 90
+      "candle_close_time": 1798845299999,
+      "sent_at": 1798845372,
+      "score": 88
     },
     "USD-M Futures:AZTECUSDT:SHORT": {
       "candle_close_time": 1798537199999,
@@ -456,9 +456,9 @@
       "score": 85
     },
     "USD-M Futures:LTCUSDT:SHORT": {
-      "candle_close_time": 1798726859999,
-      "sent_at": 1798726907,
-      "score": 98
+      "candle_close_time": 1798845299999,
+      "sent_at": 1798845372,
+      "score": 90
     },
     "USD-M Futures:KITEUSDT:LONG": {
       "candle_close_time": 1798608899999,
@@ -846,8 +846,8 @@
       "score": 96
     },
     "USD-M Futures:NOTUSDT:SHORT": {
-      "candle_close_time": 1798691759999,
-      "sent_at": 1798691834,
+      "candle_close_time": 1798845299999,
+      "sent_at": 1798845372,
       "score": 90
     },
     "Spot:PUMPUSDT:SHORT": {
@@ -3681,9 +3681,9 @@
       "score": 90
     },
     "USD-M Futures:龙虾USDT:LONG": {
-      "candle_close_time": 1798826159999,
-      "sent_at": 1798826190,
-      "score": 96
+      "candle_close_time": 1798845299999,
+      "sent_at": 1798845372,
+      "score": 98
     },
     "Spot:SLPUSDT:LONG": {
       "candle_close_time": 1798666079999,
@@ -3941,8 +3941,8 @@
       "score": 86
     },
     "USD-M Futures:LINKUSDT:SHORT": {
-      "candle_close_time": 1798700939999,
-      "sent_at": 1798701015,
+      "candle_close_time": 1798845299999,
+      "sent_at": 1798845372,
       "score": 90
     },
     "Spot:KSMUSDT:LONG": {
