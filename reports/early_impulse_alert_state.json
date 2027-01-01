@@ -836,9 +836,9 @@
       "score": 70
     },
     "USD-M Futures:ZRXUSDT:SHORT": {
-      "candle_close_time": 1798727219999,
-      "sent_at": 1798727257,
-      "score": 86
+      "candle_close_time": 1798806359999,
+      "sent_at": 1798806402,
+      "score": 88
     },
     "USD-M Futures:MAGMAUSDT:SHORT": {
       "candle_close_time": 1798802459999,
@@ -1946,9 +1946,9 @@
       "score": 62
     },
     "USD-M Futures:KGENUSDT:SHORT": {
-      "candle_close_time": 1798799639999,
-      "sent_at": 1798799686,
-      "score": 86
+      "candle_close_time": 1798806359999,
+      "sent_at": 1798806402,
+      "score": 95
     },
     "Spot:ROSEUSDT:LONG": {
       "candle_close_time": 1798565939999,
