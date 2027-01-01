@@ -996,9 +996,9 @@
       "score": 90
     },
     "USD-M Futures:BANANAUSDT:SHORT": {
-      "candle_close_time": 1798800359999,
-      "sent_at": 1798800426,
-      "score": 98
+      "candle_close_time": 1798803899999,
+      "sent_at": 1798803982,
+      "score": 90
     },
     "USD-M Futures:TRIAUSDT:LONG": {
       "candle_close_time": 1798791359999,
@@ -1081,9 +1081,9 @@
       "score": 98
     },
     "USD-M Futures:STRKUSDT:LONG": {
-      "candle_close_time": 1798777199999,
-      "sent_at": 1798777238,
-      "score": 88
+      "candle_close_time": 1798803959999,
+      "sent_at": 1798803982,
+      "score": 98
     },
     "USD-M Futures:ANTHROPICUSDT:LONG": {
       "candle_close_time": 1798588799999,
@@ -1151,8 +1151,8 @@
       "score": 86
     },
     "USD-M Futures:RIVERUSDT:LONG": {
-      "candle_close_time": 1798717439999,
-      "sent_at": 1798717477,
+      "candle_close_time": 1798803899999,
+      "sent_at": 1798803982,
       "score": 98
     },
     "USD-M Futures:ROBOUSDT:LONG": {
