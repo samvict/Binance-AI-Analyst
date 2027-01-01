@@ -3606,8 +3606,8 @@
       "score": 98
     },
     "USD-M Futures:ACUUSDT:SHORT": {
-      "candle_close_time": 1798797419999,
-      "sent_at": 1798797491,
+      "candle_close_time": 1798816739999,
+      "sent_at": 1798816811,
       "score": 98
     },
     "USD-M Futures:SUSHIUSDT:LONG": {
@@ -3701,9 +3701,9 @@
       "score": 90
     },
     "USD-M Futures:UBUSDT:SHORT": {
-      "candle_close_time": 1798690199999,
-      "sent_at": 1798690235,
-      "score": 90
+      "candle_close_time": 1798816739999,
+      "sent_at": 1798816811,
+      "score": 96
     },
     "USD-M Futures:ZESTUSDT:SHORT": {
       "candle_close_time": 1798667519999,
@@ -4236,9 +4236,9 @@
       "score": 98
     },
     "USD-M Futures:ENSOUSDT:LONG": {
-      "candle_close_time": 1798770899999,
-      "sent_at": 1798770977,
-      "score": 98
+      "candle_close_time": 1798816739999,
+      "sent_at": 1798816811,
+      "score": 88
     },
     "USD-M Futures:MUSDT:LONG": {
       "candle_close_time": 1798810499999,
@@ -4301,9 +4301,9 @@
       "score": 92
     },
     "USD-M Futures:USUSDT:LONG": {
-      "candle_close_time": 1798801439999,
-      "sent_at": 1798801518,
-      "score": 86
+      "candle_close_time": 1798816739999,
+      "sent_at": 1798816811,
+      "score": 98
     },
     "USD-M Futures:NIGHTUSDT:SHORT": {
       "candle_close_time": 1798804319999,
