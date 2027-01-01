@@ -951,9 +951,9 @@
       "score": 77
     },
     "Spot:WLDUSDT:LONG": {
-      "candle_close_time": 1798547579999,
-      "sent_at": 1798547665,
-      "score": 67
+      "candle_close_time": 1798781639999,
+      "sent_at": 1798781717,
+      "score": 85
     },
     "Spot:WENBUSDT:LONG": {
       "candle_close_time": 1798547579999,
@@ -3756,9 +3756,9 @@
       "score": 89
     },
     "USD-M Futures:BIGTIMEUSDT:LONG": {
-      "candle_close_time": 1798673459999,
-      "sent_at": 1798673518,
-      "score": 90
+      "candle_close_time": 1798781639999,
+      "sent_at": 1798781717,
+      "score": 98
     },
     "USD-M Futures:PROVEUSDT:LONG": {
       "candle_close_time": 1798767179999,
