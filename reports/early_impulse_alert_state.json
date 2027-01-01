@@ -4359,6 +4359,11 @@
       "candle_close_time": 1798821599999,
       "sent_at": 1798821683,
       "score": 90
+    },
+    "USD-M Futures:GLMUSDT:LONG": {
+      "candle_close_time": 1798822379999,
+      "sent_at": 1798822422,
+      "score": 86
     }
   }
 }
