@@ -111,8 +111,8 @@
       "score": 80
     },
     "USD-M Futures:PIEVERSEUSDT:LONG": {
-      "candle_close_time": 1798748939999,
-      "sent_at": 1798749012,
+      "candle_close_time": 1798818179999,
+      "sent_at": 1798818246,
       "score": 98
     },
     "Spot:BARUSDT:SHORT": {
@@ -1011,9 +1011,9 @@
       "score": 94
     },
     "USD-M Futures:SKYAIUSDT:LONG": {
-      "candle_close_time": 1798801439999,
-      "sent_at": 1798801518,
-      "score": 85
+      "candle_close_time": 1798818179999,
+      "sent_at": 1798818246,
+      "score": 98
     },
     "USD-M Futures:MPUSDT:SHORT": {
       "candle_close_time": 1798548899999,
