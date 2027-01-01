@@ -1871,8 +1871,8 @@
       "score": 63
     },
     "USD-M Futures:POPCATUSDT:SHORT": {
-      "candle_close_time": 1798748939999,
-      "sent_at": 1798749012,
+      "candle_close_time": 1798764119999,
+      "sent_at": 1798764190,
       "score": 98
     },
     "USD-M Futures:ZORAUSDT:LONG": {
@@ -3976,9 +3976,9 @@
       "score": 98
     },
     "USD-M Futures:MUSDT:SHORT": {
-      "candle_close_time": 1798762619999,
-      "sent_at": 1798762695,
-      "score": 90
+      "candle_close_time": 1798764119999,
+      "sent_at": 1798764190,
+      "score": 88
     },
     "USD-M Futures:MINAUSDT:SHORT": {
       "candle_close_time": 1798743659999,
