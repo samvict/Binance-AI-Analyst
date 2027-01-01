@@ -2576,9 +2576,9 @@
       "score": 60
     },
     "USD-M Futures:HUMAUSDT:SHORT": {
-      "candle_close_time": 1798730459999,
-      "sent_at": 1798730503,
-      "score": 93
+      "candle_close_time": 1798783559999,
+      "sent_at": 1798783633,
+      "score": 85
     },
     "USD-M Futures:PIPPINUSDT:SHORT": {
       "candle_close_time": 1798749719999,
@@ -3451,8 +3451,8 @@
       "score": 92
     },
     "USD-M Futures:MONUSDT:LONG": {
-      "candle_close_time": 1798744979999,
-      "sent_at": 1798745042,
+      "candle_close_time": 1798783559999,
+      "sent_at": 1798783633,
       "score": 98
     },
     "USD-M Futures:INJUSDT:SHORT": {
