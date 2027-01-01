@@ -30,6 +30,16 @@ class EmaRsiBacktestTests(unittest.TestCase):
         self.assertTrue(result["reached_2_5r_24h"])
         self.assertGreaterEqual(result["mfe_24h_r"],2.5)
 
+    def test_post_stop_followthrough_short_uses_downside_move(self):
+        rows=[]
+        prices=[100,101,102,101,99,97,95,94]+[94-i*0.1 for i in range(24)]
+        for i,p in enumerate(prices):
+            rows.append([str(i*3600000),str(p),str(p+0.5),str(p-0.5),str(p),"1000",str(i*3600000+3599999)])
+        result=_post_stop_followthrough("SHORT",100,2,rows,2)
+        self.assertTrue(result["reached_1_5r_24h"])
+        self.assertTrue(result["reached_2_5r_24h"])
+        self.assertLess(result["mfe_24h_r"],10.0)
+
     def test_post_stop_incomplete_horizon_is_not_a_failure(self):
         rows=[]
         for i,p in enumerate([100,99,98,99,100,101,102,103]):
