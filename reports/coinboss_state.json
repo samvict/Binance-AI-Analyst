@@ -2,7 +2,7 @@
   "provider": "CoinBoss",
   "attribution": "Source: CoinBoss public API; cross-exchange aggregates.",
   "status": "available",
-  "fetched_at_ms": 1798787984000,
+  "fetched_at_ms": 1798788368000,
   "server_time_ages_seconds": {
     "oi": 0,
     "funding": 0,
@@ -15,858 +15,858 @@
   },
   "oi": {
     "coins_count": 499,
-    "total_usd_top500": 87009298877.37,
+    "total_usd_top500": 87039949830.28,
     "top": [
       {
         "coin": "BTC",
-        "oi_usd": 34595057126.27,
+        "oi_usd": 34613243886.63,
         "exchange_count": 22
       },
       {
         "coin": "ETH",
-        "oi_usd": 18452579468.48,
+        "oi_usd": 18441157603.8,
         "exchange_count": 22
       },
       {
         "coin": "SOL",
-        "oi_usd": 3264103491.56,
+        "oi_usd": 3266244736.36,
         "exchange_count": 21
       },
       {
         "coin": "HYPE",
-        "oi_usd": 2661945685.94,
+        "oi_usd": 2663109674.25,
         "exchange_count": 20
       },
       {
         "coin": "ZEC",
-        "oi_usd": 2310161374.18,
+        "oi_usd": 2311988600.37,
         "exchange_count": 20
       },
       {
         "coin": "XAU",
-        "oi_usd": 1211372851.2,
+        "oi_usd": 1211312419.02,
         "exchange_count": 13
       },
       {
         "coin": "XRP",
-        "oi_usd": 1155364386.35,
+        "oi_usd": 1159345898.59,
         "exchange_count": 21
       },
       {
         "coin": "ANT",
-        "oi_usd": 1026975503.09,
+        "oi_usd": 1027171322.93,
         "exchange_count": 11
       },
       {
         "coin": "BNB",
-        "oi_usd": 756183277.93,
+        "oi_usd": 755595419.3,
         "exchange_count": 20
       },
       {
         "coin": "XAUT",
-        "oi_usd": 724579878.88,
+        "oi_usd": 724624729.91,
         "exchange_count": 12
       },
       {
         "coin": "NVDA",
-        "oi_usd": 628445743.41,
+        "oi_usd": 628480547.13,
         "exchange_count": 14
       },
       {
         "coin": "NEAR",
-        "oi_usd": 576622766.58,
+        "oi_usd": 574204148.18,
         "exchange_count": 21
       },
       {
         "coin": "DOGE",
-        "oi_usd": 569106993.2,
+        "oi_usd": 569113885.43,
         "exchange_count": 21
       },
       {
         "coin": "SOXL",
-        "oi_usd": 555575340.91,
+        "oi_usd": 556936255.41,
         "exchange_count": 15
       },
       {
         "coin": "SP500",
-        "oi_usd": 529207832.81,
+        "oi_usd": 529219562.81,
         "exchange_count": 2
       },
       {
         "coin": "XYZ100",
-        "oi_usd": 518433531.66,
+        "oi_usd": 518544316.34,
         "exchange_count": 1
       },
       {
         "coin": "SPCX",
-        "oi_usd": 385444817.89,
+        "oi_usd": 385503936.51,
         "exchange_count": 14
       },
       {
         "coin": "SUI",
-        "oi_usd": 347449204.96,
+        "oi_usd": 346841094.13,
         "exchange_count": 20
       },
       {
         "coin": "TAO",
-        "oi_usd": 337067437.59,
+        "oi_usd": 339569355.57,
         "exchange_count": 20
       },
       {
         "coin": "GOOGL",
-        "oi_usd": 320282032.95,
+        "oi_usd": 320278720.98,
         "exchange_count": 14
       }
     ],
     "rows": [
       {
         "coin": "BTC",
-        "oi_usd": 34595057126.27,
+        "oi_usd": 34613243886.63,
         "exchange_count": 22
       },
       {
         "coin": "ETH",
-        "oi_usd": 18452579468.48,
+        "oi_usd": 18441157603.8,
         "exchange_count": 22
       },
       {
         "coin": "SOL",
-        "oi_usd": 3264103491.56,
+        "oi_usd": 3266244736.36,
         "exchange_count": 21
       },
       {
         "coin": "HYPE",
-        "oi_usd": 2661945685.94,
+        "oi_usd": 2663109674.25,
         "exchange_count": 20
       },
       {
         "coin": "ZEC",
-        "oi_usd": 2310161374.18,
+        "oi_usd": 2311988600.37,
         "exchange_count": 20
       },
       {
         "coin": "XAU",
-        "oi_usd": 1211372851.2,
+        "oi_usd": 1211312419.02,
         "exchange_count": 13
       },
       {
         "coin": "XRP",
-        "oi_usd": 1155364386.35,
+        "oi_usd": 1159345898.59,
         "exchange_count": 21
       },
       {
         "coin": "ANT",
-        "oi_usd": 1026975503.09,
+        "oi_usd": 1027171322.93,
         "exchange_count": 11
       },
       {
         "coin": "BNB",
-        "oi_usd": 756183277.93,
+        "oi_usd": 755595419.3,
         "exchange_count": 20
       },
       {
         "coin": "XAUT",
-        "oi_usd": 724579878.88,
+        "oi_usd": 724624729.91,
         "exchange_count": 12
       },
       {
         "coin": "NVDA",
-        "oi_usd": 628445743.41,
+        "oi_usd": 628480547.13,
         "exchange_count": 14
       },
       {
         "coin": "NEAR",
-        "oi_usd": 576622766.58,
+        "oi_usd": 574204148.18,
         "exchange_count": 21
       },
       {
         "coin": "DOGE",
-        "oi_usd": 569106993.2,
+        "oi_usd": 569113885.43,
         "exchange_count": 21
       },
       {
         "coin": "SOXL",
-        "oi_usd": 555575340.91,
+        "oi_usd": 556936255.41,
         "exchange_count": 15
       },
       {
         "coin": "SP500",
-        "oi_usd": 529207832.81,
+        "oi_usd": 529219562.81,
         "exchange_count": 2
       },
       {
         "coin": "XYZ100",
-        "oi_usd": 518433531.66,
+        "oi_usd": 518544316.34,
         "exchange_count": 1
       },
       {
         "coin": "SPCX",
-        "oi_usd": 385444817.89,
+        "oi_usd": 385503936.51,
         "exchange_count": 14
       },
       {
         "coin": "SUI",
-        "oi_usd": 347449204.96,
+        "oi_usd": 346841094.13,
         "exchange_count": 20
       },
       {
         "coin": "TAO",
-        "oi_usd": 337067437.59,
+        "oi_usd": 339569355.57,
         "exchange_count": 20
       },
       {
         "coin": "GOOGL",
-        "oi_usd": 320282032.95,
+        "oi_usd": 320278720.98,
         "exchange_count": 14
       },
       {
         "coin": "LINK",
-        "oi_usd": 306451720.45,
+        "oi_usd": 309965777.6,
         "exchange_count": 21
       },
       {
         "coin": "UNI",
-        "oi_usd": 303951436.14,
+        "oi_usd": 303854497.5,
         "exchange_count": 21
       },
       {
         "coin": "ENA",
-        "oi_usd": 301977761.29,
+        "oi_usd": 302770040.77,
         "exchange_count": 20
       },
       {
         "coin": "LTC",
-        "oi_usd": 291313919.3,
+        "oi_usd": 291342185.81,
         "exchange_count": 21
       },
       {
         "coin": "GOLD",
-        "oi_usd": 277212924.96,
+        "oi_usd": 277182629.89,
         "exchange_count": 2
       },
       {
         "coin": "SNDK",
-        "oi_usd": 270420026.87,
+        "oi_usd": 270685153.03,
         "exchange_count": 14
       },
       {
         "coin": "MU",
-        "oi_usd": 270244478.74,
+        "oi_usd": 270418003.58,
         "exchange_count": 15
       },
       {
         "coin": "ADA",
-        "oi_usd": 262324631.4,
+        "oi_usd": 262586659.42,
         "exchange_count": 21
       },
       {
         "coin": "WLD",
-        "oi_usd": 257544964.04,
+        "oi_usd": 260555062.36,
         "exchange_count": 18
       },
       {
         "coin": "PEPE",
-        "oi_usd": 252625902.74,
+        "oi_usd": 252723521.53,
         "exchange_count": 13
       },
       {
         "coin": "SILVER",
-        "oi_usd": 241849989.81,
+        "oi_usd": 241849167.14,
         "exchange_count": 3
       },
       {
         "coin": "XAG",
-        "oi_usd": 235422655.0,
+        "oi_usd": 234820923.31,
         "exchange_count": 14
       },
       {
         "coin": "ANTHROPIC",
-        "oi_usd": 227906836.85,
+        "oi_usd": 227465937.88,
         "exchange_count": 3
       },
       {
         "coin": "AAVE",
-        "oi_usd": 227345788.44,
+        "oi_usd": 227136415.92,
         "exchange_count": 21
       },
       {
         "coin": "CL",
-        "oi_usd": 223425434.19,
+        "oi_usd": 223424309.55,
         "exchange_count": 11
       },
       {
         "coin": "TRX",
-        "oi_usd": 217938134.88,
+        "oi_usd": 217834274.02,
         "exchange_count": 19
       },
       {
         "coin": "ASTER",
-        "oi_usd": 211600381.43,
+        "oi_usd": 211611423.3,
         "exchange_count": 17
       },
       {
         "coin": "STRK",
-        "oi_usd": 192719225.03,
+        "oi_usd": 193395692.44,
         "exchange_count": 18
       },
       {
         "coin": "BCH",
-        "oi_usd": 189351168.9,
+        "oi_usd": 189194766.1,
         "exchange_count": 17
       },
       {
         "coin": "VVV",
-        "oi_usd": 188266718.24,
+        "oi_usd": 188659379.78,
         "exchange_count": 16
       },
       {
         "coin": "PUMP",
-        "oi_usd": 186927144.73,
+        "oi_usd": 187091428.53,
         "exchange_count": 17
       },
       {
         "coin": "PAXG",
-        "oi_usd": 185878328.11,
+        "oi_usd": 185877758.31,
         "exchange_count": 18
       },
       {
         "coin": "AVAX",
-        "oi_usd": 184524734.78,
+        "oi_usd": 184703418.3,
         "exchange_count": 21
       },
       {
-        "coin": "QQQ",
-        "oi_usd": 176801734.46,
-        "exchange_count": 12
-      },
-      {
         "coin": "SKHX",
-        "oi_usd": 176747798.79,
+        "oi_usd": 176797980.39,
         "exchange_count": 1
       },
       {
+        "coin": "QQQ",
+        "oi_usd": 176764193.05,
+        "exchange_count": 12
+      },
+      {
         "coin": "LIT",
-        "oi_usd": 175828781.67,
+        "oi_usd": 175945319.8,
         "exchange_count": 17
       },
       {
         "coin": "CRCL",
-        "oi_usd": 162634381.19,
+        "oi_usd": 163100115.5,
         "exchange_count": 13
       },
       {
         "coin": "SKHYNIX",
-        "oi_usd": 161462884.69,
+        "oi_usd": 161551060.22,
         "exchange_count": 9
       },
       {
         "coin": "PIEVERSE",
-        "oi_usd": 149968004.63,
+        "oi_usd": 149793915.19,
         "exchange_count": 11
       },
       {
         "coin": "1000PEPE",
-        "oi_usd": 131934514.7,
+        "oi_usd": 131936952.5,
         "exchange_count": 7
       },
       {
         "coin": "XMR",
-        "oi_usd": 131273446.79,
+        "oi_usd": 131223931.19,
         "exchange_count": 16
       },
       {
         "coin": "MAGMA",
-        "oi_usd": 128741659.57,
+        "oi_usd": 124285052.05,
         "exchange_count": 9
       },
       {
         "coin": "ONDO",
-        "oi_usd": 120820173.07,
+        "oi_usd": 120736385.58,
         "exchange_count": 19
       },
       {
         "coin": "DRAM",
-        "oi_usd": 119310974.75,
+        "oi_usd": 119356212.06,
         "exchange_count": 14
       },
       {
         "coin": "SKHY",
-        "oi_usd": 116131252.62,
+        "oi_usd": 116174358.56,
         "exchange_count": 13
       },
       {
         "coin": "AAPL",
-        "oi_usd": 112633321.23,
+        "oi_usd": 112625567.08,
         "exchange_count": 14
       },
       {
         "coin": "MSTR",
-        "oi_usd": 112301317.17,
+        "oi_usd": 112331458.44,
         "exchange_count": 13
       },
       {
         "coin": "TSLA",
-        "oi_usd": 111024298.07,
+        "oi_usd": 111144461.81,
         "exchange_count": 13
       },
       {
         "coin": "BRENTOIL",
-        "oi_usd": 110887006.41,
+        "oi_usd": 110788448.46,
         "exchange_count": 5
       },
       {
         "coin": "NVIDIA",
-        "oi_usd": 108153189.46,
+        "oi_usd": 108174945.98,
         "exchange_count": 1
       },
       {
-        "coin": "INTC",
-        "oi_usd": 107174008.99,
-        "exchange_count": 14
-      },
-      {
         "coin": "ARB",
-        "oi_usd": 104370620.67,
+        "oi_usd": 107997406.14,
         "exchange_count": 19
       },
       {
+        "coin": "INTC",
+        "oi_usd": 107219049.73,
+        "exchange_count": 14
+      },
+      {
         "coin": "SPY",
-        "oi_usd": 101686988.6,
+        "oi_usd": 101677315.15,
         "exchange_count": 13
       },
       {
         "coin": "DOT",
-        "oi_usd": 100217959.31,
+        "oi_usd": 100237590.03,
         "exchange_count": 19
       },
       {
         "coin": "XLM",
-        "oi_usd": 97869845.64,
+        "oi_usd": 97852318.43,
         "exchange_count": 19
       },
       {
         "coin": "TRUMP",
-        "oi_usd": 97091494.11,
+        "oi_usd": 97553470.51,
         "exchange_count": 18
       },
       {
         "coin": "FIL",
-        "oi_usd": 94834466.17,
+        "oi_usd": 95010275.55,
         "exchange_count": 17
       },
       {
         "coin": "SOXS",
-        "oi_usd": 94125236.55,
+        "oi_usd": 94020442.48,
         "exchange_count": 14
       },
       {
         "coin": "NBIS",
-        "oi_usd": 89803003.22,
+        "oi_usd": 89814039.83,
         "exchange_count": 14
       },
       {
         "coin": "ALGO",
-        "oi_usd": 79596081.15,
+        "oi_usd": 79503325.81,
         "exchange_count": 17
       },
       {
         "coin": "UKOIL",
-        "oi_usd": 78797789.6,
+        "oi_usd": 78936022.62,
         "exchange_count": 2
-      },
-      {
-        "coin": "USOIL",
-        "oi_usd": 75882828.56,
-        "exchange_count": 2
-      },
-      {
-        "coin": "INJ",
-        "oi_usd": 75633869.65,
-        "exchange_count": 16
       },
       {
         "coin": "HOME",
-        "oi_usd": 75262423.96,
+        "oi_usd": 75999001.37,
         "exchange_count": 11
       },
       {
+        "coin": "INJ",
+        "oi_usd": 75871309.34,
+        "exchange_count": 16
+      },
+      {
+        "coin": "USOIL",
+        "oi_usd": 75809775.16,
+        "exchange_count": 2
+      },
+      {
         "coin": "HBAR",
-        "oi_usd": 74923496.64,
+        "oi_usd": 74813434.34,
         "exchange_count": 19
       },
       {
         "coin": "BZ",
-        "oi_usd": 70757993.38,
+        "oi_usd": 70772930.06,
         "exchange_count": 10
       },
       {
         "coin": "ZRO",
-        "oi_usd": 64785473.57,
+        "oi_usd": 65016990.49,
         "exchange_count": 18
       },
       {
         "coin": "ETHFI",
-        "oi_usd": 64546082.76,
+        "oi_usd": 64466143.74,
         "exchange_count": 17
       },
       {
         "coin": "KORU",
-        "oi_usd": 63280163.47,
+        "oi_usd": 63297796.69,
         "exchange_count": 13
       },
       {
         "coin": "PENGU",
-        "oi_usd": 60410950.32,
+        "oi_usd": 60382409.29,
         "exchange_count": 17
       },
       {
         "coin": "ICP",
-        "oi_usd": 59784477.7,
+        "oi_usd": 59716878.69,
         "exchange_count": 18
       },
       {
         "coin": "ETC",
-        "oi_usd": 59693272.88,
+        "oi_usd": 59615368.67,
         "exchange_count": 16
       },
       {
         "coin": "APT",
-        "oi_usd": 57575093.47,
+        "oi_usd": 57779727.74,
         "exchange_count": 18
       },
       {
         "coin": "WLFI",
-        "oi_usd": 57070734.78,
+        "oi_usd": 57116122.15,
         "exchange_count": 16
       },
       {
         "coin": "EWY",
-        "oi_usd": 57068070.53,
+        "oi_usd": 57073793.71,
         "exchange_count": 16
       },
       {
         "coin": "TIA",
-        "oi_usd": 55047020.58,
+        "oi_usd": 55173193.54,
         "exchange_count": 17
       },
       {
         "coin": "CC",
-        "oi_usd": 53402232.58,
+        "oi_usd": 53536230.98,
         "exchange_count": 15
       },
       {
         "coin": "FARTCOIN",
-        "oi_usd": 50965154.04,
+        "oi_usd": 51721676.93,
         "exchange_count": 17
       },
       {
         "coin": "MON",
-        "oi_usd": 50945726.17,
+        "oi_usd": 51477503.87,
         "exchange_count": 15
       },
       {
         "coin": "META",
-        "oi_usd": 50704493.12,
+        "oi_usd": 50703958.45,
         "exchange_count": 14
       },
       {
         "coin": "XPL",
-        "oi_usd": 50345175.38,
+        "oi_usd": 50370519.28,
         "exchange_count": 18
       },
       {
         "coin": "JPY",
-        "oi_usd": 49143256.87,
+        "oi_usd": 49113270.46,
         "exchange_count": 2
       },
       {
         "coin": "AMZN",
-        "oi_usd": 48614353.35,
+        "oi_usd": 48620591.85,
         "exchange_count": 13
       },
       {
         "coin": "GRAM",
-        "oi_usd": 48020450.09,
+        "oi_usd": 48038332.26,
         "exchange_count": 16
       },
       {
         "coin": "CAP",
-        "oi_usd": 47098995.87,
-        "exchange_count": 11
-      },
-      {
-        "coin": "BTW",
-        "oi_usd": 46479606.83,
+        "oi_usd": 46993264.92,
         "exchange_count": 11
       },
       {
         "coin": "FIGHT",
-        "oi_usd": 45566423.34,
+        "oi_usd": 45721820.4,
         "exchange_count": 7
       },
       {
         "coin": "FET",
-        "oi_usd": 45217908.26,
+        "oi_usd": 45213405.84,
         "exchange_count": 15
       },
       {
         "coin": "JUP",
-        "oi_usd": 44446299.72,
+        "oi_usd": 44428616.73,
         "exchange_count": 18
       },
       {
-        "coin": "ATOM",
-        "oi_usd": 44056595.38,
-        "exchange_count": 16
+        "coin": "BTW",
+        "oi_usd": 44399262.38,
+        "exchange_count": 11
       },
       {
         "coin": "TQQQ",
-        "oi_usd": 43893478.11,
+        "oi_usd": 43893512.46,
         "exchange_count": 12
       },
       {
+        "coin": "ATOM",
+        "oi_usd": 43687106.02,
+        "exchange_count": 16
+      },
+      {
         "coin": "WIF",
-        "oi_usd": 43571672.2,
+        "oi_usd": 43614891.42,
         "exchange_count": 17
       },
       {
         "coin": "LDO",
-        "oi_usd": 43146068.42,
+        "oi_usd": 43202089.79,
         "exchange_count": 17
       },
       {
         "coin": "SPX500",
-        "oi_usd": 42847954.61,
+        "oi_usd": 42862486.4,
         "exchange_count": 3
       },
       {
         "coin": "OP",
-        "oi_usd": 42436389.35,
+        "oi_usd": 42684918.29,
         "exchange_count": 18
       },
       {
+        "coin": "PONS",
+        "oi_usd": 41698930.14,
+        "exchange_count": 16
+      },
+      {
         "coin": "CRV",
-        "oi_usd": 41627157.07,
+        "oi_usd": 41635003.72,
         "exchange_count": 18
       },
       {
         "coin": "AERO",
-        "oi_usd": 41538992.26,
+        "oi_usd": 41596682.61,
         "exchange_count": 15
       },
       {
-        "coin": "PONS",
-        "oi_usd": 41392116.26,
-        "exchange_count": 16
-      },
-      {
         "coin": "币安人生",
-        "oi_usd": 41279309.43,
+        "oi_usd": 41259909.24,
         "exchange_count": 3
       },
       {
         "coin": "QNT",
-        "oi_usd": 40809167.93,
+        "oi_usd": 40975372.84,
         "exchange_count": 17
       },
       {
         "coin": "PENDLE",
-        "oi_usd": 40779254.92,
+        "oi_usd": 40827650.17,
         "exchange_count": 18
       },
       {
         "coin": "SNXX",
-        "oi_usd": 40570112.25,
+        "oi_usd": 40623745.61,
         "exchange_count": 11
       },
       {
         "coin": "ARIA",
-        "oi_usd": 39543912.64,
+        "oi_usd": 39545707.94,
         "exchange_count": 8
       },
       {
         "coin": "UNITREE",
-        "oi_usd": 39462080.67,
+        "oi_usd": 39461423.14,
         "exchange_count": 10
       },
       {
         "coin": "BLESS",
-        "oi_usd": 38902563.24,
+        "oi_usd": 38892406.8,
         "exchange_count": 8
       },
       {
         "coin": "GRASS",
-        "oi_usd": 37972936.15,
+        "oi_usd": 38026804.29,
         "exchange_count": 15
       },
       {
         "coin": "AMD",
-        "oi_usd": 37965827.18,
+        "oi_usd": 37971742.6,
         "exchange_count": 13
       },
       {
         "coin": "DASH",
-        "oi_usd": 37895224.02,
+        "oi_usd": 37899328.39,
         "exchange_count": 14
       },
       {
         "coin": "RENDER",
-        "oi_usd": 37540057.39,
+        "oi_usd": 37564680.74,
         "exchange_count": 14
       },
       {
         "coin": "PLTR",
-        "oi_usd": 37177081.15,
+        "oi_usd": 37170437.75,
         "exchange_count": 14
       },
       {
         "coin": "MSFT",
-        "oi_usd": 36747588.0,
+        "oi_usd": 36745381.78,
         "exchange_count": 14
       },
       {
         "coin": "SMSN",
-        "oi_usd": 35750979.24,
+        "oi_usd": 35744502.61,
         "exchange_count": 1
       },
       {
         "coin": "SAMSUNG",
-        "oi_usd": 35703318.99,
+        "oi_usd": 35715301.63,
         "exchange_count": 11
       },
       {
         "coin": "KAS",
-        "oi_usd": 35610018.3,
+        "oi_usd": 35679667.0,
         "exchange_count": 11
       },
       {
         "coin": "IDOL",
-        "oi_usd": 34673191.16,
+        "oi_usd": 34617912.39,
+        "exchange_count": 8
+      },
+      {
+        "coin": "POWER",
+        "oi_usd": 34297865.0,
         "exchange_count": 8
       },
       {
         "coin": "TSM",
-        "oi_usd": 33518249.92,
+        "oi_usd": 33518763.9,
         "exchange_count": 13
       },
       {
-        "coin": "POWER",
-        "oi_usd": 33324542.89,
-        "exchange_count": 8
-      },
-      {
         "coin": "RIVER",
-        "oi_usd": 32924995.95,
+        "oi_usd": 33050264.99,
         "exchange_count": 12
       },
       {
         "coin": "SEI",
-        "oi_usd": 32864029.47,
+        "oi_usd": 32874433.77,
         "exchange_count": 17
       },
       {
-        "coin": "GBP",
-        "oi_usd": 32543584.55,
-        "exchange_count": 6
-      },
-      {
         "coin": "POL",
-        "oi_usd": 32540803.03,
+        "oi_usd": 32557297.91,
         "exchange_count": 16
       },
       {
+        "coin": "GBP",
+        "oi_usd": 32541129.54,
+        "exchange_count": 6
+      },
+      {
         "coin": "EUR",
-        "oi_usd": 32159473.17,
+        "oi_usd": 32159795.11,
         "exchange_count": 6
       },
       {
         "coin": "SKY",
-        "oi_usd": 31661747.04,
+        "oi_usd": 31674250.79,
         "exchange_count": 12
       },
       {
         "coin": "MUSTOCK",
-        "oi_usd": 31613651.33,
-        "exchange_count": 1
-      },
-      {
-        "coin": "NCSINASDAQ1002",
-        "oi_usd": 30965362.11,
+        "oi_usd": 31556736.63,
         "exchange_count": 1
       },
       {
         "coin": "CBRS",
-        "oi_usd": 30963695.58,
+        "oi_usd": 30976848.79,
         "exchange_count": 13
       },
       {
         "coin": "INIT",
-        "oi_usd": 30873913.26,
+        "oi_usd": 30878088.91,
         "exchange_count": 10
       },
       {
+        "coin": "NCSINASDAQ1002",
+        "oi_usd": 30828591.13,
+        "exchange_count": 1
+      },
+      {
         "coin": "MORPHO",
-        "oi_usd": 30560305.56,
+        "oi_usd": 30582486.17,
         "exchange_count": 15
       },
       {
         "coin": "EVAA",
-        "oi_usd": 29377821.35,
+        "oi_usd": 29391392.18,
         "exchange_count": 10
       },
       {
         "coin": "PUMPFUN",
-        "oi_usd": 29286065.58,
+        "oi_usd": 29329908.08,
         "exchange_count": 2
       },
       {
-        "coin": "USELESS",
-        "oi_usd": 28771442.88,
-        "exchange_count": 13
-      },
-      {
         "coin": "ORDI",
-        "oi_usd": 28680158.91,
+        "oi_usd": 29028523.03,
         "exchange_count": 14
       },
       {
+        "coin": "USELESS",
+        "oi_usd": 28863550.95,
+        "exchange_count": 13
+      },
+      {
         "coin": "XPT",
-        "oi_usd": 28228430.53,
+        "oi_usd": 28232588.19,
         "exchange_count": 13
       },
       {
         "coin": "BAN",
-        "oi_usd": 27370601.71,
+        "oi_usd": 27793332.07,
         "exchange_count": 7
       },
       {
         "coin": "1000BONK",
-        "oi_usd": 27311710.01,
+        "oi_usd": 27564570.81,
         "exchange_count": 9
       },
       {
         "coin": "EIGEN",
-        "oi_usd": 27286385.56,
+        "oi_usd": 27273191.71,
         "exchange_count": 15
       },
       {
         "coin": "NAS100",
-        "oi_usd": 27023098.7,
+        "oi_usd": 27012799.43,
         "exchange_count": 2
       },
       {
         "coin": "IREN",
-        "oi_usd": 25657895.4,
+        "oi_usd": 25660033.98,
         "exchange_count": 12
       },
       {
         "coin": "STX",
-        "oi_usd": 25405047.45,
+        "oi_usd": 25240431.38,
         "exchange_count": 14
       },
       {
         "coin": "COIN",
-        "oi_usd": 24967234.85,
+        "oi_usd": 24972341.33,
         "exchange_count": 11
       },
       {
@@ -876,387 +876,387 @@
       },
       {
         "coin": "FF",
-        "oi_usd": 24245623.13,
+        "oi_usd": 24138586.48,
         "exchange_count": 10
       },
       {
-        "coin": "SOON",
-        "oi_usd": 23990229.86,
-        "exchange_count": 9
-      },
-      {
         "coin": "MMT",
-        "oi_usd": 23979810.71,
+        "oi_usd": 23945631.32,
         "exchange_count": 10
       },
       {
         "coin": "MEGA",
-        "oi_usd": 23815781.47,
+        "oi_usd": 23826816.84,
         "exchange_count": 15
       },
       {
-        "coin": "STRC",
-        "oi_usd": 23814173.18,
+        "coin": "SOON",
+        "oi_usd": 23824657.61,
         "exchange_count": 9
       },
       {
-        "coin": "MRVL",
-        "oi_usd": 23777749.09,
-        "exchange_count": 14
+        "coin": "STRC",
+        "oi_usd": 23814471.7,
+        "exchange_count": 9
       },
       {
         "coin": "OKB",
-        "oi_usd": 23746287.36,
+        "oi_usd": 23795926.26,
         "exchange_count": 6
       },
       {
+        "coin": "MRVL",
+        "oi_usd": 23779546.84,
+        "exchange_count": 14
+      },
+      {
         "coin": "PURRDAT",
-        "oi_usd": 23476191.51,
+        "oi_usd": 23490810.9,
         "exchange_count": 2
       },
       {
         "coin": "CT",
-        "oi_usd": 23291518.71,
+        "oi_usd": 23318260.49,
         "exchange_count": 10
       },
       {
-        "coin": "JTO",
-        "oi_usd": 23081701.33,
-        "exchange_count": 17
-      },
-      {
         "coin": "GALA",
-        "oi_usd": 23023476.08,
+        "oi_usd": 23146929.39,
         "exchange_count": 14
       },
       {
+        "coin": "JTO",
+        "oi_usd": 23063191.74,
+        "exchange_count": 17
+      },
+      {
         "coin": "VIRTUAL",
-        "oi_usd": 22687942.08,
+        "oi_usd": 22683716.54,
         "exchange_count": 17
       },
       {
         "coin": "JST",
-        "oi_usd": 22601461.23,
+        "oi_usd": 22593314.88,
         "exchange_count": 8
       },
       {
         "coin": "AKT",
-        "oi_usd": 22599504.6,
+        "oi_usd": 22532556.35,
         "exchange_count": 7
       },
       {
         "coin": "CAKE",
-        "oi_usd": 22130926.86,
+        "oi_usd": 22120448.81,
         "exchange_count": 11
-      },
-      {
-        "coin": "LISTA",
-        "oi_usd": 22112536.84,
-        "exchange_count": 7
-      },
-      {
-        "coin": "CHF",
-        "oi_usd": 22095982.89,
-        "exchange_count": 2
-      },
-      {
-        "coin": "TRB",
-        "oi_usd": 21798232.8,
-        "exchange_count": 13
       },
       {
         "coin": "BANANA",
-        "oi_usd": 21768829.1,
+        "oi_usd": 22115542.59,
         "exchange_count": 11
       },
       {
+        "coin": "CHF",
+        "oi_usd": 22101778.77,
+        "exchange_count": 2
+      },
+      {
+        "coin": "LISTA",
+        "oi_usd": 22096335.95,
+        "exchange_count": 7
+      },
+      {
+        "coin": "TRB",
+        "oi_usd": 21846082.49,
+        "exchange_count": 13
+      },
+      {
         "coin": "BMNR",
-        "oi_usd": 21617682.75,
+        "oi_usd": 21597693.79,
         "exchange_count": 12
       },
       {
         "coin": "MAGIC",
-        "oi_usd": 21257585.82,
+        "oi_usd": 21221298.71,
         "exchange_count": 11
       },
       {
         "coin": "MUU",
-        "oi_usd": 21187098.0,
+        "oi_usd": 21202869.56,
         "exchange_count": 9
       },
       {
         "coin": "AKE",
-        "oi_usd": 21084953.89,
+        "oi_usd": 21087622.92,
         "exchange_count": 10
       },
       {
         "coin": "RUNE",
-        "oi_usd": 20881144.47,
+        "oi_usd": 20877883.76,
         "exchange_count": 11
       },
       {
-        "coin": "NCCOXAG2",
-        "oi_usd": 20879582.68,
-        "exchange_count": 1
-      },
-      {
-        "coin": "NATGAS",
-        "oi_usd": 20719997.86,
-        "exchange_count": 12
-      },
-      {
         "coin": "NIGHT",
-        "oi_usd": 20717913.66,
+        "oi_usd": 20770561.58,
         "exchange_count": 13
       },
       {
         "coin": "KITE",
-        "oi_usd": 20692090.76,
+        "oi_usd": 20735006.54,
         "exchange_count": 11
       },
       {
+        "coin": "NATGAS",
+        "oi_usd": 20711782.4,
+        "exchange_count": 12
+      },
+      {
+        "coin": "NCCOXAG2",
+        "oi_usd": 20476297.14,
+        "exchange_count": 1
+      },
+      {
         "coin": "WBT",
-        "oi_usd": 20422955.66,
+        "oi_usd": 20412804.68,
         "exchange_count": 1
       },
       {
         "coin": "JELLYJELLY",
-        "oi_usd": 20263255.71,
+        "oi_usd": 20303176.26,
         "exchange_count": 7
       },
       {
-        "coin": "CHIP",
-        "oi_usd": 20107055.72,
-        "exchange_count": 14
-      },
-      {
         "coin": "SHIB",
-        "oi_usd": 20057788.24,
+        "oi_usd": 20074537.1,
         "exchange_count": 13
       },
       {
+        "coin": "CHIP",
+        "oi_usd": 20068456.07,
+        "exchange_count": 14
+      },
+      {
         "coin": "LITESTOCK",
-        "oi_usd": 20049767.81,
+        "oi_usd": 20052412.59,
         "exchange_count": 1
       },
       {
         "coin": "WDCSTOCK",
-        "oi_usd": 19881510.21,
+        "oi_usd": 19884930.59,
         "exchange_count": 1
       },
       {
         "coin": "APE",
-        "oi_usd": 19806009.09,
+        "oi_usd": 19815694.56,
         "exchange_count": 15
       },
       {
         "coin": "MRNASTOCK",
-        "oi_usd": 19451832.08,
+        "oi_usd": 19452593.31,
         "exchange_count": 1
       },
       {
         "coin": "MUBARAK",
-        "oi_usd": 19399572.17,
+        "oi_usd": 19398944.13,
         "exchange_count": 10
       },
       {
         "coin": "SPX",
-        "oi_usd": 19341783.11,
+        "oi_usd": 19336511.12,
         "exchange_count": 13
       },
       {
-        "coin": "PROM",
-        "oi_usd": 19112559.69,
-        "exchange_count": 7
-      },
-      {
         "coin": "PYTH",
-        "oi_usd": 19109529.02,
+        "oi_usd": 19182141.72,
         "exchange_count": 16
       },
       {
         "coin": "SKHYNIXSTOCK",
-        "oi_usd": 19093724.33,
+        "oi_usd": 19107389.6,
         "exchange_count": 1
+      },
+      {
+        "coin": "PROM",
+        "oi_usd": 19102409.06,
+        "exchange_count": 7
       },
       {
         "coin": "VELVET",
-        "oi_usd": 18951420.74,
+        "oi_usd": 18952354.68,
         "exchange_count": 10
       },
       {
-        "coin": "ALLO",
-        "oi_usd": 18877491.68,
-        "exchange_count": 12
-      },
-      {
         "coin": "ZKSYNC",
-        "oi_usd": 18854736.5,
+        "oi_usd": 18913842.26,
         "exchange_count": 1
       },
       {
+        "coin": "ALLO",
+        "oi_usd": 18886549.64,
+        "exchange_count": 12
+      },
+      {
         "coin": "QQQSTOCK",
-        "oi_usd": 18819280.37,
+        "oi_usd": 18820696.61,
+        "exchange_count": 1
+      },
+      {
+        "coin": "LLYSTOCK",
+        "oi_usd": 18752917.68,
         "exchange_count": 1
       },
       {
         "coin": "BEAT",
-        "oi_usd": 18775715.34,
+        "oi_usd": 18744019.51,
         "exchange_count": 10
       },
       {
-        "coin": "LLYSTOCK",
-        "oi_usd": 18752776.43,
-        "exchange_count": 1
-      },
-      {
         "coin": "LITE",
-        "oi_usd": 18461570.99,
+        "oi_usd": 18463032.52,
         "exchange_count": 13
       },
       {
         "coin": "BRKBSTOCK",
-        "oi_usd": 18448598.9,
+        "oi_usd": 18447030.68,
         "exchange_count": 1
-      },
-      {
-        "coin": "COSTSTOCK",
-        "oi_usd": 18389657.84,
-        "exchange_count": 1
-      },
-      {
-        "coin": "SQQQ",
-        "oi_usd": 18240861.9,
-        "exchange_count": 11
       },
       {
         "coin": "ZAMA",
-        "oi_usd": 18208914.87,
+        "oi_usd": 18402798.88,
         "exchange_count": 11
       },
       {
+        "coin": "COSTSTOCK",
+        "oi_usd": 18388784.21,
+        "exchange_count": 1
+      },
+      {
         "coin": "NOT",
-        "oi_usd": 18031063.24,
+        "oi_usd": 18275423.36,
         "exchange_count": 13
       },
       {
+        "coin": "SQQQ",
+        "oi_usd": 18250596.92,
+        "exchange_count": 11
+      },
+      {
         "coin": "SPCXSTOCK",
-        "oi_usd": 17978041.26,
+        "oi_usd": 17978084.55,
         "exchange_count": 1
       },
       {
         "coin": "BOME",
-        "oi_usd": 17951867.73,
+        "oi_usd": 17965137.67,
         "exchange_count": 14
       },
       {
         "coin": "USDC",
-        "oi_usd": 17949156.86,
+        "oi_usd": 17948135.7,
         "exchange_count": 5
       },
       {
-        "coin": "SYRUP",
-        "oi_usd": 17843408.48,
-        "exchange_count": 13
-      },
-      {
         "coin": "SUN",
-        "oi_usd": 17791792.81,
+        "oi_usd": 17792902.91,
         "exchange_count": 9
       },
       {
+        "coin": "SYRUP",
+        "oi_usd": 17775331.38,
+        "exchange_count": 13
+      },
+      {
         "coin": "DYDX",
-        "oi_usd": 17641117.76,
+        "oi_usd": 17651343.13,
         "exchange_count": 15
       },
       {
         "coin": "CRCLSTOCK",
-        "oi_usd": 17551510.48,
+        "oi_usd": 17567383.43,
         "exchange_count": 1
       },
       {
         "coin": "OPENAI",
-        "oi_usd": 17549338.74,
+        "oi_usd": 17562727.08,
         "exchange_count": 11
       },
       {
         "coin": "SKYAI",
-        "oi_usd": 17499147.78,
-        "exchange_count": 8
-      },
-      {
-        "coin": "LSK",
-        "oi_usd": 17434372.32,
-        "exchange_count": 8
-      },
-      {
-        "coin": "MNT",
-        "oi_usd": 17326315.49,
+        "oi_usd": 17510148.11,
         "exchange_count": 8
       },
       {
         "coin": "CKB",
-        "oi_usd": 17324186.24,
+        "oi_usd": 17437708.61,
         "exchange_count": 9
       },
       {
+        "coin": "LSK",
+        "oi_usd": 17431487.24,
+        "exchange_count": 8
+      },
+      {
+        "coin": "MNT",
+        "oi_usd": 17311201.52,
+        "exchange_count": 8
+      },
+      {
         "coin": "AVGO",
-        "oi_usd": 17034988.66,
+        "oi_usd": 17037554.48,
         "exchange_count": 13
       },
       {
         "coin": "1000SHIB",
-        "oi_usd": 16923535.65,
+        "oi_usd": 16927658.88,
         "exchange_count": 5
       },
       {
         "coin": "CFX",
-        "oi_usd": 16874492.86,
+        "oi_usd": 16877837.07,
         "exchange_count": 14
       },
       {
         "coin": "CASHCAT",
-        "oi_usd": 16762803.82,
+        "oi_usd": 16735793.15,
         "exchange_count": 12
       },
       {
         "coin": "COMP",
-        "oi_usd": 16735762.93,
+        "oi_usd": 16729253.26,
         "exchange_count": 14
       },
       {
         "coin": "ORCL",
-        "oi_usd": 16588974.55,
+        "oi_usd": 16591014.46,
         "exchange_count": 13
       },
       {
         "coin": "INTCSTOCK",
-        "oi_usd": 16538547.82,
+        "oi_usd": 16544491.59,
         "exchange_count": 1
       },
       {
         "coin": "MASTOCK",
-        "oi_usd": 16400949.13,
+        "oi_usd": 16407616.18,
         "exchange_count": 1
       },
       {
         "coin": "NCCO1OILWTI2",
-        "oi_usd": 16393192.49,
+        "oi_usd": 16305258.16,
         "exchange_count": 1
       },
       {
         "coin": "BASED",
-        "oi_usd": 16138993.26,
+        "oi_usd": 16186110.43,
         "exchange_count": 11
       },
       {
         "coin": "CRWV",
-        "oi_usd": 15998658.77,
+        "oi_usd": 16004454.76,
         "exchange_count": 13
       },
       {
         "coin": "BTR",
-        "oi_usd": 15859921.84,
+        "oi_usd": 15850232.62,
         "exchange_count": 7
       },
       {
@@ -1266,247 +1266,247 @@
       },
       {
         "coin": "HOOD",
-        "oi_usd": 15755630.24,
+        "oi_usd": 15752348.9,
         "exchange_count": 12
       },
       {
         "coin": "KIOXIASTOCK",
-        "oi_usd": 15728642.63,
+        "oi_usd": 15694168.9,
         "exchange_count": 1
       },
       {
         "coin": "ARX",
-        "oi_usd": 15474626.47,
+        "oi_usd": 15492707.41,
         "exchange_count": 9
       },
       {
         "coin": "B2",
-        "oi_usd": 15464396.44,
+        "oi_usd": 15467168.42,
         "exchange_count": 8
       },
       {
-        "coin": "JASMY",
-        "oi_usd": 15287475.9,
-        "exchange_count": 12
-      },
-      {
         "coin": "ENS",
-        "oi_usd": 15266194.42,
+        "oi_usd": 15268531.62,
         "exchange_count": 13
       },
       {
+        "coin": "JASMY",
+        "oi_usd": 15262064.4,
+        "exchange_count": 12
+      },
+      {
         "coin": "COLLECT",
-        "oi_usd": 15031484.65,
+        "oi_usd": 15015435.39,
         "exchange_count": 6
       },
       {
         "coin": "TRADOOR",
-        "oi_usd": 14990939.46,
+        "oi_usd": 15010845.58,
         "exchange_count": 6
       },
       {
         "coin": "AGT",
-        "oi_usd": 14781203.25,
+        "oi_usd": 14738730.75,
         "exchange_count": 6
       },
       {
         "coin": "SENT",
-        "oi_usd": 14551012.53,
+        "oi_usd": 14543830.28,
         "exchange_count": 11
       },
       {
-        "coin": "BEAMX",
-        "oi_usd": 14173945.21,
-        "exchange_count": 3
-      },
-      {
         "coin": "BARD",
-        "oi_usd": 14160052.93,
+        "oi_usd": 14180022.26,
         "exchange_count": 10
       },
       {
-        "coin": "O",
-        "oi_usd": 14064481.6,
-        "exchange_count": 9
+        "coin": "BEAMX",
+        "oi_usd": 14176263.66,
+        "exchange_count": 3
       },
       {
         "coin": "EDEN",
-        "oi_usd": 14057540.08,
+        "oi_usd": 14086924.45,
         "exchange_count": 8
       },
       {
         "coin": "LAB",
-        "oi_usd": 14022843.76,
+        "oi_usd": 14064600.1,
         "exchange_count": 10
       },
       {
+        "coin": "O",
+        "oi_usd": 14004833.68,
+        "exchange_count": 9
+      },
+      {
         "coin": "XPD",
-        "oi_usd": 13923227.71,
+        "oi_usd": 13945674.87,
         "exchange_count": 12
       },
       {
         "coin": "Q",
-        "oi_usd": 13756768.4,
+        "oi_usd": 13770596.8,
         "exchange_count": 9
       },
       {
         "coin": "EDGE",
-        "oi_usd": 13722812.18,
+        "oi_usd": 13739830.68,
         "exchange_count": 10
       },
       {
         "coin": "PURR",
-        "oi_usd": 13667209.34,
+        "oi_usd": 13677509.12,
         "exchange_count": 7
       },
       {
-        "coin": "TRIA",
-        "oi_usd": 13568758.52,
-        "exchange_count": 10
-      },
-      {
         "coin": "ACE",
-        "oi_usd": 13500591.34,
+        "oi_usd": 13510715.93,
         "exchange_count": 9
       },
       {
+        "coin": "TRIA",
+        "oi_usd": 13499787.42,
+        "exchange_count": 10
+      },
+      {
         "coin": "ELSA",
-        "oi_usd": 13397032.32,
+        "oi_usd": 13404125.01,
         "exchange_count": 8
       },
       {
+        "coin": "ATH",
+        "oi_usd": 13297313.76,
+        "exchange_count": 10
+      },
+      {
         "coin": "CXMT",
-        "oi_usd": 13178530.77,
+        "oi_usd": 13179487.14,
         "exchange_count": 10
       },
       {
         "coin": "MINA",
-        "oi_usd": 13046928.56,
+        "oi_usd": 13065037.83,
         "exchange_count": 11
       },
       {
-        "coin": "ATH",
-        "oi_usd": 12986547.17,
-        "exchange_count": 10
-      },
-      {
-        "coin": "TAG",
-        "oi_usd": 12875843.18,
-        "exchange_count": 7
-      },
-      {
         "coin": "ZK",
-        "oi_usd": 12873057.31,
+        "oi_usd": 12900828.94,
         "exchange_count": 13
       },
       {
+        "coin": "TAG",
+        "oi_usd": 12895097.58,
+        "exchange_count": 7
+      },
+      {
         "coin": "IMX",
-        "oi_usd": 12818553.43,
+        "oi_usd": 12821482.65,
         "exchange_count": 12
       },
       {
         "coin": "UVXY",
-        "oi_usd": 12779414.85,
+        "oi_usd": 12779237.56,
         "exchange_count": 10
       },
       {
         "coin": "AR",
-        "oi_usd": 12742614.47,
+        "oi_usd": 12740099.23,
         "exchange_count": 12
       },
       {
         "coin": "FOLKS",
-        "oi_usd": 12621407.66,
+        "oi_usd": 12622194.99,
         "exchange_count": 9
       },
       {
         "coin": "VET",
-        "oi_usd": 12534968.83,
+        "oi_usd": 12540381.68,
         "exchange_count": 9
       },
       {
         "coin": "PEOPLE",
-        "oi_usd": 12404337.09,
+        "oi_usd": 12405360.73,
         "exchange_count": 12
       },
       {
         "coin": "SNDKSTOCK",
-        "oi_usd": 12319686.18,
+        "oi_usd": 12329319.61,
         "exchange_count": 1
-      },
-      {
-        "coin": "LONGXIA",
-        "oi_usd": 12224904.76,
-        "exchange_count": 4
       },
       {
         "coin": "ICNT",
-        "oi_usd": 12215743.11,
+        "oi_usd": 12219048.56,
         "exchange_count": 8
       },
       {
+        "coin": "LONGXIA",
+        "oi_usd": 12217058.74,
+        "exchange_count": 4
+      },
+      {
         "coin": "SNOWSTOCK",
-        "oi_usd": 12206267.16,
+        "oi_usd": 12207046.99,
         "exchange_count": 1
       },
       {
+        "coin": "ZEN",
+        "oi_usd": 12200142.18,
+        "exchange_count": 11
+      },
+      {
         "coin": "TA",
-        "oi_usd": 12188727.86,
+        "oi_usd": 12179953.22,
         "exchange_count": 7
       },
       {
-        "coin": "ZEN",
-        "oi_usd": 12160830.31,
+        "coin": "BLUR",
+        "oi_usd": 12063254.53,
         "exchange_count": 11
       },
       {
         "coin": "IBMSTOCK",
-        "oi_usd": 12055801.68,
+        "oi_usd": 12052780.93,
         "exchange_count": 1
       },
       {
         "coin": "MSTRSTOCK",
-        "oi_usd": 12000207.71,
+        "oi_usd": 11990165.34,
         "exchange_count": 1
       },
       {
         "coin": "EGLD",
-        "oi_usd": 11989323.02,
+        "oi_usd": 11977448.87,
         "exchange_count": 12
       },
       {
-        "coin": "BLUR",
-        "oi_usd": 11899764.15,
-        "exchange_count": 11
-      },
-      {
         "coin": "MEME",
-        "oi_usd": 11894384.25,
+        "oi_usd": 11901976.68,
         "exchange_count": 10
       },
       {
         "coin": "AMDSTOCK",
-        "oi_usd": 11892917.55,
+        "oi_usd": 11894156.49,
         "exchange_count": 2
       },
       {
-        "coin": "SAND",
-        "oi_usd": 11630057.15,
-        "exchange_count": 14
-      },
-      {
-        "coin": "ENJ",
-        "oi_usd": 11624194.9,
-        "exchange_count": 11
-      },
-      {
         "coin": "AUCTION",
-        "oi_usd": 11561231.54,
+        "oi_usd": 11811016.7,
         "exchange_count": 10
       },
       {
+        "coin": "ENJ",
+        "oi_usd": 11627653.62,
+        "exchange_count": 11
+      },
+      {
+        "coin": "SAND",
+        "oi_usd": 11620954.51,
+        "exchange_count": 14
+      },
+      {
         "coin": "OPG",
-        "oi_usd": 11486592.12,
+        "oi_usd": 11493524.36,
         "exchange_count": 11
       },
       {
@@ -1516,437 +1516,437 @@
       },
       {
         "coin": "SIGN",
-        "oi_usd": 11343924.48,
-        "exchange_count": 10
-      },
-      {
-        "coin": "JCT",
-        "oi_usd": 11305054.46,
+        "oi_usd": 11341397.24,
         "exchange_count": 10
       },
       {
         "coin": "TRUST",
-        "oi_usd": 11293395.47,
+        "oi_usd": 11320171.41,
+        "exchange_count": 10
+      },
+      {
+        "coin": "JCT",
+        "oi_usd": 11302697.46,
         "exchange_count": 10
       },
       {
         "coin": "BAT",
-        "oi_usd": 11158055.59,
+        "oi_usd": 11159657.19,
         "exchange_count": 12
       },
       {
-        "coin": "NFLX",
-        "oi_usd": 11002336.97,
-        "exchange_count": 11
-      },
-      {
         "coin": "S",
-        "oi_usd": 10999329.82,
+        "oi_usd": 11015511.47,
         "exchange_count": 14
       },
       {
+        "coin": "NFLX",
+        "oi_usd": 11000605.28,
+        "exchange_count": 11
+      },
+      {
         "coin": "PHAROS",
-        "oi_usd": 10985375.79,
+        "oi_usd": 10985393.12,
         "exchange_count": 5
       },
       {
         "coin": "MINIMAX",
-        "oi_usd": 10928369.82,
+        "oi_usd": 10930489.17,
         "exchange_count": 11
       },
       {
         "coin": "AAOI",
-        "oi_usd": 10883330.75,
+        "oi_usd": 10887926.22,
         "exchange_count": 13
       },
       {
-        "coin": "FTNTSTOCK",
-        "oi_usd": 10835927.04,
-        "exchange_count": 1
-      },
-      {
         "coin": "W",
-        "oi_usd": 10794844.49,
+        "oi_usd": 10805773.08,
         "exchange_count": 15
       },
       {
+        "coin": "FTNTSTOCK",
+        "oi_usd": 10804871.24,
+        "exchange_count": 1
+      },
+      {
         "coin": "TWT",
-        "oi_usd": 10753665.03,
+        "oi_usd": 10753413.19,
         "exchange_count": 6
       },
       {
         "coin": "NET",
-        "oi_usd": 10727810.71,
+        "oi_usd": 10728617.05,
         "exchange_count": 12
-      },
-      {
-        "coin": "1INCH",
-        "oi_usd": 10605979.43,
-        "exchange_count": 10
       },
       {
         "coin": "ZHONGJI",
-        "oi_usd": 10588430.29,
+        "oi_usd": 10616145.95,
         "exchange_count": 9
       },
       {
-        "coin": "TURBO",
-        "oi_usd": 10549775.59,
-        "exchange_count": 12
+        "coin": "1INCH",
+        "oi_usd": 10604714.55,
+        "exchange_count": 10
       },
       {
         "coin": "BB",
-        "oi_usd": 10513555.82,
+        "oi_usd": 10509675.48,
         "exchange_count": 13
       },
       {
-        "coin": "ZEST",
-        "oi_usd": 10419527.7,
-        "exchange_count": 8
+        "coin": "TURBO",
+        "oi_usd": 10471089.58,
+        "exchange_count": 12
       },
       {
         "coin": "COPPER",
-        "oi_usd": 10404353.58,
+        "oi_usd": 10405202.36,
         "exchange_count": 6
       },
       {
+        "coin": "ZEST",
+        "oi_usd": 10397889.54,
+        "exchange_count": 8
+      },
+      {
         "coin": "PLUME",
-        "oi_usd": 10281132.63,
+        "oi_usd": 10342870.92,
         "exchange_count": 11
       },
       {
         "coin": "FLOKI",
-        "oi_usd": 10278390.34,
+        "oi_usd": 10273561.48,
         "exchange_count": 10
       },
       {
-        "coin": "GRVT",
-        "oi_usd": 10235951.86,
-        "exchange_count": 12
-      },
-      {
         "coin": "DUSK",
-        "oi_usd": 10228934.56,
+        "oi_usd": 10247640.05,
         "exchange_count": 7
       },
       {
+        "coin": "GRVT",
+        "oi_usd": 10221161.76,
+        "exchange_count": 12
+      },
+      {
         "coin": "BGB",
-        "oi_usd": 10164658.15,
+        "oi_usd": 10155152.88,
         "exchange_count": 1
       },
       {
         "coin": "RKLB",
-        "oi_usd": 10153852.69,
+        "oi_usd": 10153645.04,
         "exchange_count": 12
       },
       {
         "coin": "DASHSTOCK",
-        "oi_usd": 10110700.17,
+        "oi_usd": 10110117.18,
         "exchange_count": 2
       },
       {
         "coin": "DYM",
-        "oi_usd": 10071243.94,
+        "oi_usd": 10085384.94,
         "exchange_count": 10
       },
       {
         "coin": "ZETA",
-        "oi_usd": 10018286.06,
+        "oi_usd": 10043237.41,
         "exchange_count": 11
       },
       {
         "coin": "SKHYSTOCK",
-        "oi_usd": 9998855.26,
+        "oi_usd": 10004011.97,
         "exchange_count": 1
       },
       {
         "coin": "TLT",
-        "oi_usd": 9963460.53,
+        "oi_usd": 9963795.11,
         "exchange_count": 7
       },
       {
         "coin": "LIGHT",
-        "oi_usd": 9947154.33,
+        "oi_usd": 9947140.0,
         "exchange_count": 7
       },
       {
+        "coin": "BANK",
+        "oi_usd": 9938048.8,
+        "exchange_count": 9
+      },
+      {
         "coin": "PANW",
-        "oi_usd": 9835286.71,
+        "oi_usd": 9836052.86,
         "exchange_count": 9
       },
       {
         "coin": "AIN",
-        "oi_usd": 9805877.6,
+        "oi_usd": 9814712.65,
         "exchange_count": 6
       },
       {
-        "coin": "BANK",
-        "oi_usd": 9797525.98,
-        "exchange_count": 9
-      },
-      {
         "coin": "ZHIPU",
-        "oi_usd": 9773089.27,
+        "oi_usd": 9776911.37,
         "exchange_count": 11
       },
       {
         "coin": "STAR",
-        "oi_usd": 9753011.76,
+        "oi_usd": 9730979.71,
         "exchange_count": 5
       },
       {
         "coin": "KIOXIA",
-        "oi_usd": 9630478.8,
+        "oi_usd": 9631912.48,
         "exchange_count": 8
       },
       {
         "coin": "NCSISP5002",
-        "oi_usd": 9598784.1,
+        "oi_usd": 9599281.2,
         "exchange_count": 1
       },
       {
         "coin": "PI",
-        "oi_usd": 9576446.73,
+        "oi_usd": 9579056.13,
         "exchange_count": 5
       },
       {
-        "coin": "KAITO",
-        "oi_usd": 9567867.11,
-        "exchange_count": 17
-      },
-      {
         "coin": "APR",
-        "oi_usd": 9559844.54,
+        "oi_usd": 9574704.98,
         "exchange_count": 10
       },
       {
+        "coin": "KAITO",
+        "oi_usd": 9568465.98,
+        "exchange_count": 17
+      },
+      {
         "coin": "BABA",
-        "oi_usd": 9534685.33,
+        "oi_usd": 9535886.69,
         "exchange_count": 10
       },
       {
         "coin": "ALUMINUM",
-        "oi_usd": 9515648.58,
+        "oi_usd": 9516875.75,
         "exchange_count": 1
       },
       {
         "coin": "BIO",
-        "oi_usd": 9453754.25,
+        "oi_usd": 9493862.54,
         "exchange_count": 13
       },
       {
-        "coin": "UAI",
-        "oi_usd": 9363839.32,
-        "exchange_count": 9
-      },
-      {
-        "coin": "CLO",
-        "oi_usd": 9363479.74,
-        "exchange_count": 7
-      },
-      {
-        "coin": "AMCSTOCK",
-        "oi_usd": 9330444.65,
-        "exchange_count": 1
-      },
-      {
         "coin": "MONAD",
-        "oi_usd": 9293054.42,
+        "oi_usd": 9367790.55,
         "exchange_count": 2
       },
       {
+        "coin": "UAI",
+        "oi_usd": 9357713.87,
+        "exchange_count": 9
+      },
+      {
+        "coin": "AMCSTOCK",
+        "oi_usd": 9329927.11,
+        "exchange_count": 1
+      },
+      {
+        "coin": "CLO",
+        "oi_usd": 9327665.98,
+        "exchange_count": 7
+      },
+      {
         "coin": "B",
-        "oi_usd": 9238201.92,
+        "oi_usd": 9232015.92,
         "exchange_count": 9
       },
       {
         "coin": "NGAS",
-        "oi_usd": 9201490.15,
+        "oi_usd": 9198050.34,
         "exchange_count": 1
       },
       {
-        "coin": "MRNA",
-        "oi_usd": 9098121.62,
-        "exchange_count": 11
-      },
-      {
         "coin": "POPCAT",
-        "oi_usd": 9072469.97,
+        "oi_usd": 9123276.28,
         "exchange_count": 13
       },
       {
+        "coin": "MRNA",
+        "oi_usd": 9098104.8,
+        "exchange_count": 11
+      },
+      {
         "coin": "GIGGLE",
-        "oi_usd": 9008855.36,
+        "oi_usd": 9031461.78,
         "exchange_count": 10
       },
       {
         "coin": "XPIN",
-        "oi_usd": 8981084.8,
+        "oi_usd": 8985607.42,
         "exchange_count": 8
       },
       {
         "coin": "NBISSTOCK",
-        "oi_usd": 8974954.56,
+        "oi_usd": 8973916.27,
         "exchange_count": 1
       },
       {
         "coin": "ZEREBRO",
-        "oi_usd": 8938123.63,
+        "oi_usd": 8921270.81,
         "exchange_count": 7
       },
       {
         "coin": "PREDICT",
-        "oi_usd": 8917272.54,
+        "oi_usd": 8915834.71,
         "exchange_count": 8
       },
       {
-        "coin": "ANUU",
-        "oi_usd": 8834086.53,
+        "coin": "MARSCOIN",
+        "oi_usd": 8823071.04,
+        "exchange_count": 9
+      },
+      {
+        "coin": "RED",
+        "oi_usd": 8814286.91,
         "exchange_count": 8
       },
       {
         "coin": "PIPPIN",
-        "oi_usd": 8812048.14,
+        "oi_usd": 8804021.52,
         "exchange_count": 9
       },
       {
+        "coin": "ANUU",
+        "oi_usd": 8799020.06,
+        "exchange_count": 8
+      },
+      {
         "coin": "AMATSTOCK",
-        "oi_usd": 8778441.05,
+        "oi_usd": 8777525.39,
         "exchange_count": 1
       },
       {
-        "coin": "ACU",
-        "oi_usd": 8771458.2,
-        "exchange_count": 8
-      },
-      {
-        "coin": "RED",
-        "oi_usd": 8766397.91,
-        "exchange_count": 8
-      },
-      {
-        "coin": "龙虾",
-        "oi_usd": 8744460.28,
-        "exchange_count": 5
-      },
-      {
         "coin": "LLY",
-        "oi_usd": 8739581.69,
+        "oi_usd": 8740390.49,
         "exchange_count": 11
       },
       {
+        "coin": "龙虾",
+        "oi_usd": 8734229.32,
+        "exchange_count": 5
+      },
+      {
         "coin": "CHZ",
-        "oi_usd": 8721348.56,
+        "oi_usd": 8722231.72,
         "exchange_count": 13
       },
       {
         "coin": "HANA",
-        "oi_usd": 8713166.57,
+        "oi_usd": 8715085.06,
         "exchange_count": 7
       },
       {
-        "coin": "MARSCOIN",
-        "oi_usd": 8655654.67,
-        "exchange_count": 9
-      },
-      {
         "coin": "XTEN",
-        "oi_usd": 8624442.99,
+        "oi_usd": 8637713.65,
         "exchange_count": 5
       },
       {
+        "coin": "ACU",
+        "oi_usd": 8566528.92,
+        "exchange_count": 8
+      },
+      {
         "coin": "TAKE",
-        "oi_usd": 8509511.27,
+        "oi_usd": 8495522.34,
         "exchange_count": 6
       },
       {
         "coin": "INTW",
-        "oi_usd": 8318488.42,
+        "oi_usd": 8320235.11,
         "exchange_count": 8
       },
       {
         "coin": "GWEI",
-        "oi_usd": 8314029.6,
+        "oi_usd": 8274033.16,
         "exchange_count": 9
       },
       {
         "coin": "IRYS",
-        "oi_usd": 8256074.34,
+        "oi_usd": 8259964.46,
         "exchange_count": 9
       },
       {
         "coin": "H",
-        "oi_usd": 8249451.89,
+        "oi_usd": 8253216.53,
         "exchange_count": 9
       },
       {
         "coin": "BIGTIME",
-        "oi_usd": 8221917.58,
+        "oi_usd": 8221835.03,
         "exchange_count": 11
       },
       {
         "coin": "BR",
-        "oi_usd": 8205556.95,
+        "oi_usd": 8199566.66,
         "exchange_count": 8
       },
       {
         "coin": "MEW",
-        "oi_usd": 8172498.15,
+        "oi_usd": 8172046.97,
         "exchange_count": 10
       },
       {
         "coin": "牛来",
-        "oi_usd": 8169432.62,
+        "oi_usd": 8162045.4,
         "exchange_count": 6
       },
       {
+        "coin": "PLAY",
+        "oi_usd": 8161674.61,
+        "exchange_count": 4
+      },
+      {
         "coin": "AXS",
-        "oi_usd": 8156075.33,
+        "oi_usd": 8160258.04,
         "exchange_count": 15
       },
       {
         "coin": "CRO",
-        "oi_usd": 8150126.22,
+        "oi_usd": 8146299.44,
         "exchange_count": 10
       },
       {
-        "coin": "PLAY",
-        "oi_usd": 8125963.01,
-        "exchange_count": 4
-      },
-      {
         "coin": "BE",
-        "oi_usd": 8112431.64,
+        "oi_usd": 8113946.27,
         "exchange_count": 12
       },
       {
         "coin": "AT",
-        "oi_usd": 8076921.22,
+        "oi_usd": 8087290.64,
         "exchange_count": 9
       },
       {
         "coin": "WDC",
-        "oi_usd": 8058014.75,
+        "oi_usd": 8059777.08,
         "exchange_count": 12
       },
       {
         "coin": "SHELL",
-        "oi_usd": 7999179.29,
+        "oi_usd": 8001023.05,
         "exchange_count": 10
       },
       {
-        "coin": "USAR",
-        "oi_usd": 7960344.69,
+        "coin": "COST",
+        "oi_usd": 7939594.43,
         "exchange_count": 10
       },
       {
         "coin": "PROVE",
-        "oi_usd": 7940566.26,
+        "oi_usd": 7928725.8,
         "exchange_count": 12
       },
       {
-        "coin": "COST",
-        "oi_usd": 7940436.72,
+        "coin": "USAR",
+        "oi_usd": 7928466.75,
         "exchange_count": 10
       },
       {
@@ -1955,619 +1955,619 @@
         "exchange_count": 1
       },
       {
-        "coin": "ZBT",
-        "oi_usd": 7878380.44,
-        "exchange_count": 10
-      },
-      {
-        "coin": "EWZ",
-        "oi_usd": 7873135.32,
-        "exchange_count": 12
-      },
-      {
         "coin": "SAGA",
-        "oi_usd": 7872135.97,
+        "oi_usd": 7878692.34,
         "exchange_count": 11
       },
       {
+        "coin": "EWZ",
+        "oi_usd": 7873211.25,
+        "exchange_count": 12
+      },
+      {
         "coin": "METASTOCK",
-        "oi_usd": 7863213.05,
+        "oi_usd": 7862990.12,
         "exchange_count": 1
       },
       {
+        "coin": "ZBT",
+        "oi_usd": 7849532.39,
+        "exchange_count": 10
+      },
+      {
         "coin": "HDSTOCK",
-        "oi_usd": 7816946.76,
+        "oi_usd": 7820124.48,
         "exchange_count": 1
       },
       {
         "coin": "BERA",
-        "oi_usd": 7744056.39,
+        "oi_usd": 7753441.65,
         "exchange_count": 15
       },
       {
         "coin": "XTZ",
-        "oi_usd": 7717891.46,
+        "oi_usd": 7736746.79,
         "exchange_count": 12
       },
       {
         "coin": "BIRB",
-        "oi_usd": 7667821.76,
+        "oi_usd": 7679444.07,
         "exchange_count": 9
       },
       {
         "coin": "ARC",
-        "oi_usd": 7665631.26,
+        "oi_usd": 7661091.8,
         "exchange_count": 10
       },
       {
-        "coin": "LNGSTOCK",
-        "oi_usd": 7623251.12,
+        "coin": "NCSKANTHROPIC2",
+        "oi_usd": 7615448.71,
         "exchange_count": 1
       },
       {
-        "coin": "NCSKANTHROPIC2",
-        "oi_usd": 7566082.42,
+        "coin": "LNGSTOCK",
+        "oi_usd": 7614964.18,
         "exchange_count": 1
       },
       {
         "coin": "GRT",
-        "oi_usd": 7511389.8,
+        "oi_usd": 7509750.0,
         "exchange_count": 11
       },
       {
         "coin": "DELL",
-        "oi_usd": 7505886.38,
+        "oi_usd": 7506040.86,
         "exchange_count": 13
       },
       {
         "coin": "CATI",
-        "oi_usd": 7489263.93,
-        "exchange_count": 9
-      },
-      {
-        "coin": "CFG",
-        "oi_usd": 7449245.77,
-        "exchange_count": 11
-      },
-      {
-        "coin": "NMR",
-        "oi_usd": 7423886.97,
-        "exchange_count": 10
-      },
-      {
-        "coin": "SIREN",
-        "oi_usd": 7420607.06,
-        "exchange_count": 8
-      },
-      {
-        "coin": "GPS",
-        "oi_usd": 7404080.06,
-        "exchange_count": 10
-      },
-      {
-        "coin": "NIL",
-        "oi_usd": 7310557.26,
-        "exchange_count": 10
-      },
-      {
-        "coin": "QCOM",
-        "oi_usd": 7298406.44,
-        "exchange_count": 12
-      },
-      {
-        "coin": "MET",
-        "oi_usd": 7155921.96,
-        "exchange_count": 14
-      },
-      {
-        "coin": "ARM",
-        "oi_usd": 7112278.57,
-        "exchange_count": 13
-      },
-      {
-        "coin": "M",
-        "oi_usd": 7103210.9,
-        "exchange_count": 9
-      },
-      {
-        "coin": "PARTI",
-        "oi_usd": 7083523.12,
-        "exchange_count": 10
-      },
-      {
-        "coin": "RAVE",
-        "oi_usd": 7073909.56,
-        "exchange_count": 9
-      },
-      {
-        "coin": "BICO",
-        "oi_usd": 6872188.17,
-        "exchange_count": 11
-      },
-      {
-        "coin": "AVNT",
-        "oi_usd": 6861249.8,
-        "exchange_count": 15
-      },
-      {
-        "coin": "ONG",
-        "oi_usd": 6821156.95,
-        "exchange_count": 7
-      },
-      {
-        "coin": "10000SATS",
-        "oi_usd": 6779416.92,
-        "exchange_count": 3
-      },
-      {
-        "coin": "ZIL",
-        "oi_usd": 6724821.15,
-        "exchange_count": 9
-      },
-      {
-        "coin": "KGEN",
-        "oi_usd": 6709895.67,
-        "exchange_count": 9
-      },
-      {
-        "coin": "ON",
-        "oi_usd": 6690340.22,
-        "exchange_count": 10
-      },
-      {
-        "coin": "XLU",
-        "oi_usd": 6689835.8,
-        "exchange_count": 5
-      },
-      {
-        "coin": "COAI",
-        "oi_usd": 6658818.08,
-        "exchange_count": 10
-      },
-      {
-        "coin": "KOMA",
-        "oi_usd": 6635068.46,
-        "exchange_count": 5
-      },
-      {
-        "coin": "PORTAL",
-        "oi_usd": 6622111.69,
-        "exchange_count": 8
-      },
-      {
-        "coin": "BEAM",
-        "oi_usd": 6531217.6,
-        "exchange_count": 4
-      },
-      {
-        "coin": "MOVE",
-        "oi_usd": 6530273.24,
-        "exchange_count": 11
-      },
-      {
-        "coin": "0G",
-        "oi_usd": 6461577.76,
-        "exchange_count": 12
-      },
-      {
-        "coin": "BSB",
-        "oi_usd": 6459532.42,
-        "exchange_count": 9
-      },
-      {
-        "coin": "NAORIS",
-        "oi_usd": 6454748.7,
-        "exchange_count": 8
-      },
-      {
-        "coin": "RAY",
-        "oi_usd": 6454336.77,
+        "oi_usd": 7504496.25,
         "exchange_count": 9
       },
       {
         "coin": "TESLA",
-        "oi_usd": 6447547.8,
+        "oi_usd": 7487126.43,
         "exchange_count": 1
       },
       {
-        "coin": "OPEN",
-        "oi_usd": 6421779.68,
+        "coin": "SIREN",
+        "oi_usd": 7454312.49,
         "exchange_count": 8
       },
       {
+        "coin": "CFG",
+        "oi_usd": 7448911.38,
+        "exchange_count": 11
+      },
+      {
+        "coin": "GPS",
+        "oi_usd": 7444117.89,
+        "exchange_count": 10
+      },
+      {
+        "coin": "NMR",
+        "oi_usd": 7427392.32,
+        "exchange_count": 10
+      },
+      {
+        "coin": "NIL",
+        "oi_usd": 7313230.28,
+        "exchange_count": 10
+      },
+      {
+        "coin": "QCOM",
+        "oi_usd": 7300299.47,
+        "exchange_count": 12
+      },
+      {
+        "coin": "MET",
+        "oi_usd": 7171596.38,
+        "exchange_count": 14
+      },
+      {
+        "coin": "ARM",
+        "oi_usd": 7111165.76,
+        "exchange_count": 13
+      },
+      {
+        "coin": "PARTI",
+        "oi_usd": 7088977.0,
+        "exchange_count": 10
+      },
+      {
+        "coin": "RAVE",
+        "oi_usd": 7078537.7,
+        "exchange_count": 9
+      },
+      {
+        "coin": "BICO",
+        "oi_usd": 7017432.47,
+        "exchange_count": 11
+      },
+      {
+        "coin": "M",
+        "oi_usd": 6984268.83,
+        "exchange_count": 9
+      },
+      {
+        "coin": "AVNT",
+        "oi_usd": 6836810.28,
+        "exchange_count": 15
+      },
+      {
+        "coin": "ONG",
+        "oi_usd": 6829499.66,
+        "exchange_count": 7
+      },
+      {
+        "coin": "10000SATS",
+        "oi_usd": 6779421.72,
+        "exchange_count": 3
+      },
+      {
+        "coin": "ZIL",
+        "oi_usd": 6729187.77,
+        "exchange_count": 9
+      },
+      {
+        "coin": "XLU",
+        "oi_usd": 6696525.56,
+        "exchange_count": 5
+      },
+      {
+        "coin": "KGEN",
+        "oi_usd": 6666402.83,
+        "exchange_count": 9
+      },
+      {
+        "coin": "COAI",
+        "oi_usd": 6651314.85,
+        "exchange_count": 10
+      },
+      {
+        "coin": "ON",
+        "oi_usd": 6642841.69,
+        "exchange_count": 10
+      },
+      {
+        "coin": "PORTAL",
+        "oi_usd": 6626607.87,
+        "exchange_count": 8
+      },
+      {
+        "coin": "KOMA",
+        "oi_usd": 6588338.84,
+        "exchange_count": 5
+      },
+      {
+        "coin": "BEAM",
+        "oi_usd": 6536247.78,
+        "exchange_count": 4
+      },
+      {
+        "coin": "MOVE",
+        "oi_usd": 6502974.29,
+        "exchange_count": 11
+      },
+      {
+        "coin": "0G",
+        "oi_usd": 6473744.01,
+        "exchange_count": 12
+      },
+      {
+        "coin": "RAY",
+        "oi_usd": 6463767.24,
+        "exchange_count": 9
+      },
+      {
+        "coin": "BSB",
+        "oi_usd": 6462309.57,
+        "exchange_count": 9
+      },
+      {
+        "coin": "NAORIS",
+        "oi_usd": 6439255.79,
+        "exchange_count": 8
+      },
+      {
+        "coin": "OPEN",
+        "oi_usd": 6418322.75,
+        "exchange_count": 8
+      },
+      {
+        "coin": "BLUAI",
+        "oi_usd": 6413823.54,
+        "exchange_count": 7
+      },
+      {
         "coin": "SOXX",
-        "oi_usd": 6415527.28,
+        "oi_usd": 6413623.83,
         "exchange_count": 7
       },
       {
         "coin": "RE",
-        "oi_usd": 6405198.07,
+        "oi_usd": 6395375.11,
         "exchange_count": 12
       },
       {
-        "coin": "BLUAI",
-        "oi_usd": 6403102.47,
-        "exchange_count": 7
-      },
-      {
         "coin": "C98",
-        "oi_usd": 6379057.39,
+        "oi_usd": 6381538.17,
         "exchange_count": 8
       },
       {
         "coin": "FHE",
-        "oi_usd": 6336889.15,
+        "oi_usd": 6359378.52,
         "exchange_count": 7
       },
       {
-        "coin": "MERL",
-        "oi_usd": 6328597.15,
-        "exchange_count": 12
-      },
-      {
         "coin": "ESP",
-        "oi_usd": 6328324.57,
+        "oi_usd": 6331758.11,
         "exchange_count": 12
       },
       {
         "coin": "NEO",
-        "oi_usd": 6326010.21,
+        "oi_usd": 6329127.32,
         "exchange_count": 11
       },
       {
-        "coin": "NCSKTSLA2",
-        "oi_usd": 6288279.02,
-        "exchange_count": 1
+        "coin": "MERL",
+        "oi_usd": 6327492.65,
+        "exchange_count": 12
       },
       {
         "coin": "HLTSTOCK",
-        "oi_usd": 6271525.12,
+        "oi_usd": 6273670.82,
+        "exchange_count": 1
+      },
+      {
+        "coin": "NCSKTSLA2",
+        "oi_usd": 6265731.11,
         "exchange_count": 1
       },
       {
         "coin": "UNHSTOCK",
-        "oi_usd": 6259368.49,
+        "oi_usd": 6252565.03,
         "exchange_count": 1
       },
       {
         "coin": "ACNSTOCK",
-        "oi_usd": 6218721.4,
+        "oi_usd": 6218417.84,
         "exchange_count": 3
       },
       {
         "coin": "NG",
-        "oi_usd": 6165712.08,
+        "oi_usd": 6159066.79,
         "exchange_count": 3
       },
       {
         "coin": "ONE",
-        "oi_usd": 6141399.38,
+        "oi_usd": 6138950.61,
         "exchange_count": 9
       },
       {
         "coin": "STONK",
-        "oi_usd": 6139150.78,
+        "oi_usd": 6136090.12,
         "exchange_count": 7
       },
       {
         "coin": "CTR",
-        "oi_usd": 6098912.06,
+        "oi_usd": 6102439.51,
         "exchange_count": 8
       },
       {
         "coin": "A",
-        "oi_usd": 6098585.37,
+        "oi_usd": 6098804.89,
         "exchange_count": 10
       },
       {
-        "coin": "SUSHI",
-        "oi_usd": 5978154.76,
-        "exchange_count": 15
-      },
-      {
         "coin": "TRUTH",
-        "oi_usd": 5972438.62,
+        "oi_usd": 5981078.18,
         "exchange_count": 8
       },
       {
+        "coin": "SUSHI",
+        "oi_usd": 5968373.46,
+        "exchange_count": 15
+      },
+      {
         "coin": "LINEA",
-        "oi_usd": 5945091.1,
+        "oi_usd": 5943412.99,
         "exchange_count": 13
       },
       {
         "coin": "KOSPI",
-        "oi_usd": 5938132.68,
+        "oi_usd": 5938387.13,
         "exchange_count": 1
       },
       {
-        "coin": "KMNO",
-        "oi_usd": 5931806.8,
-        "exchange_count": 9
-      },
-      {
         "coin": "FRAX",
-        "oi_usd": 5895150.13,
+        "oi_usd": 5897855.41,
         "exchange_count": 8
       },
       {
+        "coin": "KMNO",
+        "oi_usd": 5892929.38,
+        "exchange_count": 9
+      },
+      {
         "coin": "MVLL",
-        "oi_usd": 5871098.55,
+        "oi_usd": 5877938.56,
         "exchange_count": 9
       },
       {
         "coin": "MSTU",
-        "oi_usd": 5862178.5,
+        "oi_usd": 5862639.39,
         "exchange_count": 8
       },
       {
         "coin": "XCU",
-        "oi_usd": 5806240.62,
+        "oi_usd": 5806134.73,
         "exchange_count": 9
       },
       {
         "coin": "MANTA",
-        "oi_usd": 5712554.71,
+        "oi_usd": 5713233.67,
         "exchange_count": 10
       },
       {
+        "coin": "BANANAS31",
+        "oi_usd": 5704591.85,
+        "exchange_count": 8
+      },
+      {
         "coin": "IBM",
-        "oi_usd": 5701188.82,
+        "oi_usd": 5700405.22,
         "exchange_count": 11
       },
       {
         "coin": "ALABSTOCK",
-        "oi_usd": 5694337.13,
+        "oi_usd": 5691087.78,
         "exchange_count": 1
       },
       {
         "coin": "MYX",
-        "oi_usd": 5685706.42,
+        "oi_usd": 5686379.35,
         "exchange_count": 8
       },
       {
         "coin": "ESPORTS",
-        "oi_usd": 5684479.69,
+        "oi_usd": 5683255.58,
         "exchange_count": 7
       },
       {
-        "coin": "BANANAS31",
-        "oi_usd": 5678160.84,
-        "exchange_count": 8
-      },
-      {
         "coin": "SAHARA",
-        "oi_usd": 5606064.89,
+        "oi_usd": 5620791.11,
         "exchange_count": 10
       },
       {
         "coin": "YB",
-        "oi_usd": 5589129.93,
+        "oi_usd": 5588198.47,
         "exchange_count": 9
       },
       {
         "coin": "KAVA",
-        "oi_usd": 5574469.88,
+        "oi_usd": 5572222.94,
         "exchange_count": 9
       },
       {
         "coin": "BXSTOCK",
-        "oi_usd": 5563606.53,
+        "oi_usd": 5559608.61,
         "exchange_count": 1
       },
       {
         "coin": "DIA",
-        "oi_usd": 5502689.43,
+        "oi_usd": 5504963.1,
         "exchange_count": 6
       },
       {
         "coin": "PRL",
-        "oi_usd": 5498320.09,
+        "oi_usd": 5492288.03,
         "exchange_count": 11
       },
       {
         "coin": "AIOT",
-        "oi_usd": 5473485.68,
+        "oi_usd": 5487968.44,
         "exchange_count": 6
       },
       {
         "coin": "BABY",
-        "oi_usd": 5439177.76,
+        "oi_usd": 5447106.4,
         "exchange_count": 11
       },
       {
         "coin": "MANA",
-        "oi_usd": 5426692.1,
+        "oi_usd": 5422458.66,
         "exchange_count": 12
       },
       {
         "coin": "CYS",
-        "oi_usd": 5424877.44,
+        "oi_usd": 5421464.03,
         "exchange_count": 8
       },
       {
         "coin": "HUMA",
-        "oi_usd": 5398610.0,
+        "oi_usd": 5400500.19,
         "exchange_count": 10
       },
       {
         "coin": "GIGADEV",
-        "oi_usd": 5393952.79,
+        "oi_usd": 5394213.37,
         "exchange_count": 6
       },
       {
         "coin": "4",
-        "oi_usd": 5379582.57,
+        "oi_usd": 5377725.66,
         "exchange_count": 7
       },
       {
         "coin": "TSEMSTOCK",
-        "oi_usd": 5376103.62,
+        "oi_usd": 5363267.72,
         "exchange_count": 1
       },
       {
         "coin": "BREV",
-        "oi_usd": 5346493.83,
+        "oi_usd": 5354838.99,
         "exchange_count": 11
       },
       {
         "coin": "KSTR",
-        "oi_usd": 5338033.01,
+        "oi_usd": 5338447.08,
         "exchange_count": 9
       },
       {
         "coin": "AXIS",
-        "oi_usd": 5321850.75,
+        "oi_usd": 5308766.12,
         "exchange_count": 8
       },
       {
         "coin": "SUPER",
-        "oi_usd": 5290509.8,
+        "oi_usd": 5291899.36,
+        "exchange_count": 10
+      },
+      {
+        "coin": "EUL",
+        "oi_usd": 5225749.28,
         "exchange_count": 10
       },
       {
         "coin": "COW",
-        "oi_usd": 5229224.8,
+        "oi_usd": 5217132.26,
         "exchange_count": 8
       },
       {
-        "coin": "EUL",
-        "oi_usd": 5219112.74,
-        "exchange_count": 10
-      },
-      {
-        "coin": "XAI",
-        "oi_usd": 5217232.99,
+        "coin": "SOMI",
+        "oi_usd": 5191771.68,
         "exchange_count": 9
       },
       {
-        "coin": "SOMI",
-        "oi_usd": 5177562.86,
+        "coin": "XAI",
+        "oi_usd": 5190730.79,
         "exchange_count": 9
       },
       {
         "coin": "THETA",
-        "oi_usd": 5172538.51,
+        "oi_usd": 5174222.43,
         "exchange_count": 11
       },
       {
         "coin": "SNX",
-        "oi_usd": 5148253.7,
+        "oi_usd": 5158122.88,
         "exchange_count": 13
       },
       {
+        "coin": "YGG",
+        "oi_usd": 5130211.87,
+        "exchange_count": 11
+      },
+      {
         "coin": "FLUID",
-        "oi_usd": 5133687.44,
+        "oi_usd": 5123146.49,
         "exchange_count": 8
       },
       {
         "coin": "ASML",
-        "oi_usd": 5119950.67,
-        "exchange_count": 11
-      },
-      {
-        "coin": "YGG",
-        "oi_usd": 5117006.06,
+        "oi_usd": 5118673.39,
         "exchange_count": 11
       },
       {
         "coin": "ORCA",
-        "oi_usd": 5099010.01,
+        "oi_usd": 5092259.7,
         "exchange_count": 10
       },
       {
         "coin": "SONIC",
-        "oi_usd": 5092108.96,
+        "oi_usd": 5091853.3,
         "exchange_count": 7
       },
       {
         "coin": "SKDD",
-        "oi_usd": 5079056.12,
+        "oi_usd": 5077886.81,
         "exchange_count": 9
       },
       {
         "coin": "US30",
-        "oi_usd": 5048588.71,
+        "oi_usd": 5048580.76,
         "exchange_count": 2
       },
       {
         "coin": "ALCH",
-        "oi_usd": 5044454.15,
+        "oi_usd": 5041843.57,
         "exchange_count": 8
       },
       {
         "coin": "USUAL",
-        "oi_usd": 5009241.73,
+        "oi_usd": 5006394.89,
         "exchange_count": 9
       },
       {
+        "coin": "AXTI",
+        "oi_usd": 4981385.53,
+        "exchange_count": 10
+      },
+      {
         "coin": "FORM",
-        "oi_usd": 4974125.18,
+        "oi_usd": 4979655.7,
         "exchange_count": 8
       },
       {
-        "coin": "AXTI",
-        "oi_usd": 4972251.67,
-        "exchange_count": 10
-      },
-      {
         "coin": "HMSTR",
-        "oi_usd": 4962081.15,
-        "exchange_count": 10
-      },
-      {
-        "coin": "UB",
-        "oi_usd": 4938359.48,
+        "oi_usd": 4960377.76,
         "exchange_count": 10
       },
       {
         "coin": "GTC",
-        "oi_usd": 4930903.08,
+        "oi_usd": 4931598.14,
         "exchange_count": 5
       },
       {
+        "coin": "UB",
+        "oi_usd": 4929666.32,
+        "exchange_count": 10
+      },
+      {
         "coin": "DEEP",
-        "oi_usd": 4922646.38,
+        "oi_usd": 4923537.23,
         "exchange_count": 8
       },
       {
         "coin": "HAEDAL",
-        "oi_usd": 4898805.07,
+        "oi_usd": 4889941.06,
         "exchange_count": 8
       },
       {
-        "coin": "LPT",
-        "oi_usd": 4880485.34,
-        "exchange_count": 12
-      },
-      {
         "coin": "GMX",
-        "oi_usd": 4879681.82,
+        "oi_usd": 4879604.19,
         "exchange_count": 11
       },
       {
+        "coin": "LPT",
+        "oi_usd": 4879423.04,
+        "exchange_count": 12
+      },
+      {
+        "coin": "1000RATS",
+        "oi_usd": 4879236.15,
+        "exchange_count": 7
+      },
+      {
         "coin": "MOODENG",
-        "oi_usd": 4873363.37,
+        "oi_usd": 4871540.97,
         "exchange_count": 13
       },
       {
-        "coin": "ANTX",
-        "oi_usd": 4863847.18,
-        "exchange_count": 1
-      },
-      {
         "coin": "ENSO",
-        "oi_usd": 4859237.83,
+        "oi_usd": 4857299.82,
         "exchange_count": 10
       },
       {
         "coin": "SMH",
-        "oi_usd": 4857576.79,
+        "oi_usd": 4856489.13,
         "exchange_count": 9
       },
       {
-        "coin": "1000RATS",
-        "oi_usd": 4833052.65,
-        "exchange_count": 7
+        "coin": "ANTX",
+        "oi_usd": 4853623.65,
+        "exchange_count": 1
       },
       {
         "coin": "MSFTSTOCK",
@@ -2576,32 +2576,32 @@
       },
       {
         "coin": "CRWD",
-        "oi_usd": 4802811.48,
+        "oi_usd": 4803065.38,
         "exchange_count": 9
       },
       {
         "coin": "ZORA",
-        "oi_usd": 4752816.28,
+        "oi_usd": 4775527.29,
         "exchange_count": 14
       },
       {
         "coin": "LUNC",
-        "oi_usd": 4713153.84,
+        "oi_usd": 4758627.44,
         "exchange_count": 7
       },
       {
         "coin": "PLTRSTOCK",
-        "oi_usd": 4690910.3,
+        "oi_usd": 4690463.06,
         "exchange_count": 1
       },
       {
         "coin": "QTUM",
-        "oi_usd": 4680158.02,
+        "oi_usd": 4678361.71,
         "exchange_count": 11
       },
       {
         "coin": "CDNSSTOCK",
-        "oi_usd": 4637100.83,
+        "oi_usd": 4631755.56,
         "exchange_count": 1
       },
       {
@@ -2611,7 +2611,7 @@
       },
       {
         "coin": "OGN",
-        "oi_usd": 4622522.51,
+        "oi_usd": 4623024.32,
         "exchange_count": 9
       }
     ]
@@ -2621,571 +2621,571 @@
     "rows": [
       {
         "coin": "BTC",
-        "rate_avg_raw": 2.0924138e-05,
+        "rate_avg_raw": 2.1267241e-05,
         "exchange_count": 29,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ETH",
-        "rate_avg_raw": 6.4420714e-05,
+        "rate_avg_raw": 6.3601786e-05,
         "exchange_count": 28,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "DOGE",
-        "rate_avg_raw": 5.6634444e-05,
+        "rate_avg_raw": 5.649037e-05,
         "exchange_count": 27,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "XRP",
-        "rate_avg_raw": 8.732593e-06,
+        "rate_avg_raw": 8.45037e-06,
         "exchange_count": 27,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ADA",
-        "rate_avg_raw": 4.8091923e-05,
+        "rate_avg_raw": 4.8100385e-05,
         "exchange_count": 26,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "LINK",
-        "rate_avg_raw": 3.3597692e-05,
+        "rate_avg_raw": 3.2872308e-05,
         "exchange_count": 26,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "LTC",
-        "rate_avg_raw": 4.8645769e-05,
+        "rate_avg_raw": 4.8564231e-05,
         "exchange_count": 26,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SOL",
-        "rate_avg_raw": 1.8245769e-05,
+        "rate_avg_raw": 1.907e-05,
         "exchange_count": 26,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "UNI",
-        "rate_avg_raw": 4.0185e-05,
+        "rate_avg_raw": 3.6860385e-05,
         "exchange_count": 26,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "AAVE",
-        "rate_avg_raw": 8.706e-06,
+        "rate_avg_raw": 1.01184e-05,
         "exchange_count": 25,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "AVAX",
-        "rate_avg_raw": 4.07536e-05,
+        "rate_avg_raw": 4.10356e-05,
         "exchange_count": 25,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "NEAR",
-        "rate_avg_raw": 6.94864e-05,
+        "rate_avg_raw": 6.93188e-05,
         "exchange_count": 25,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SUI",
-        "rate_avg_raw": 3.66288e-05,
+        "rate_avg_raw": 3.84992e-05,
         "exchange_count": 25,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "DOT",
-        "rate_avg_raw": 2.5775417e-05,
+        "rate_avg_raw": 2.3587917e-05,
         "exchange_count": 24,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "HYPE",
-        "rate_avg_raw": 5.055417e-06,
+        "rate_avg_raw": 4.988333e-06,
         "exchange_count": 24,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BNB",
-        "rate_avg_raw": 6.0526087e-05,
+        "rate_avg_raw": 6.2788696e-05,
         "exchange_count": 23,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "TRX",
-        "rate_avg_raw": -2.5505217e-05,
+        "rate_avg_raw": -2.7004783e-05,
         "exchange_count": 23,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "XLM",
-        "rate_avg_raw": 1.0846957e-05,
+        "rate_avg_raw": 8.895217e-06,
         "exchange_count": 23,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BCH",
-        "rate_avg_raw": 4.4335455e-05,
+        "rate_avg_raw": 4.1892727e-05,
         "exchange_count": 22,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ENA",
-        "rate_avg_raw": 1.3626364e-05,
+        "rate_avg_raw": 1.4387727e-05,
         "exchange_count": 22,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "TAO",
-        "rate_avg_raw": -0.000186543636,
+        "rate_avg_raw": -0.000194189091,
         "exchange_count": 22,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ZEC",
-        "rate_avg_raw": 0.000204590455,
+        "rate_avg_raw": 0.000205597273,
         "exchange_count": 22,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ARB",
-        "rate_avg_raw": 1.3675714e-05,
+        "rate_avg_raw": 1.5259524e-05,
         "exchange_count": 21,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "FIL",
-        "rate_avg_raw": 6.266381e-05,
+        "rate_avg_raw": 6.3649524e-05,
         "exchange_count": 21,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "HBAR",
-        "rate_avg_raw": 1.1888571e-05,
+        "rate_avg_raw": 1.3395238e-05,
         "exchange_count": 21,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ONDO",
-        "rate_avg_raw": -4.1404762e-05,
+        "rate_avg_raw": -3.9887143e-05,
         "exchange_count": 21,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "APT",
-        "rate_avg_raw": 4.88515e-05,
+        "rate_avg_raw": 5.0996e-05,
         "exchange_count": 20,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "CRV",
-        "rate_avg_raw": 5.4135e-05,
+        "rate_avg_raw": 5.44135e-05,
         "exchange_count": 20,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ETC",
-        "rate_avg_raw": 1.8521e-05,
+        "rate_avg_raw": 1.7216e-05,
         "exchange_count": 20,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ICP",
-        "rate_avg_raw": 5.90765e-05,
+        "rate_avg_raw": 5.90305e-05,
         "exchange_count": 20,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "JUP",
-        "rate_avg_raw": 2.80495e-05,
+        "rate_avg_raw": 2.79865e-05,
         "exchange_count": 20,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "OP",
-        "rate_avg_raw": 4.85515e-05,
+        "rate_avg_raw": 5.0122e-05,
         "exchange_count": 20,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "PAXG",
-        "rate_avg_raw": 4.0779e-05,
+        "rate_avg_raw": 4.0799e-05,
         "exchange_count": 20,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "PENDLE",
-        "rate_avg_raw": 6.2423e-05,
+        "rate_avg_raw": 6.22195e-05,
         "exchange_count": 20,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "STRK",
-        "rate_avg_raw": 1.0155e-06,
+        "rate_avg_raw": 2.691e-06,
         "exchange_count": 20,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "WLD",
-        "rate_avg_raw": -0.000377193,
+        "rate_avg_raw": -0.0003619745,
         "exchange_count": 20,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "XPL",
-        "rate_avg_raw": -1.38935e-05,
+        "rate_avg_raw": -1.5522e-05,
         "exchange_count": 20,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ZRO",
-        "rate_avg_raw": 4.17055e-05,
+        "rate_avg_raw": 4.05785e-05,
         "exchange_count": 20,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ALGO",
-        "rate_avg_raw": 4.8160526e-05,
+        "rate_avg_raw": 4.8979474e-05,
         "exchange_count": 19,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ASTER",
-        "rate_avg_raw": 4.0752632e-05,
+        "rate_avg_raw": 4.1127368e-05,
         "exchange_count": 19,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ETHFI",
-        "rate_avg_raw": 2.9429474e-05,
+        "rate_avg_raw": 2.9812105e-05,
         "exchange_count": 19,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "EWY",
-        "rate_avg_raw": 3.8288421e-05,
+        "rate_avg_raw": 6.3075789e-05,
         "exchange_count": 19,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "FARTCOIN",
-        "rate_avg_raw": 1.9907368e-05,
+        "rate_avg_raw": 2.2923684e-05,
         "exchange_count": 19,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "JTO",
-        "rate_avg_raw": 1.82105e-07,
+        "rate_avg_raw": 2.77368e-07,
         "exchange_count": 19,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "KAITO",
-        "rate_avg_raw": -0.000118191579,
+        "rate_avg_raw": -0.000115303158,
         "exchange_count": 19,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "LDO",
-        "rate_avg_raw": 1.1838947e-05,
+        "rate_avg_raw": 9.611053e-06,
         "exchange_count": 19,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "PENGU",
-        "rate_avg_raw": 3.1646316e-05,
+        "rate_avg_raw": 3.1647895e-05,
         "exchange_count": 19,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "QNT",
-        "rate_avg_raw": 4.3022105e-05,
+        "rate_avg_raw": 4.2885263e-05,
         "exchange_count": 19,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SEI",
-        "rate_avg_raw": -6.5621053e-05,
+        "rate_avg_raw": -6.0945789e-05,
         "exchange_count": 19,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "TIA",
-        "rate_avg_raw": 1.2056316e-05,
+        "rate_avg_raw": 1.3115789e-05,
         "exchange_count": 19,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "VIRTUAL",
-        "rate_avg_raw": -7.18947e-07,
+        "rate_avg_raw": 2.198421e-06,
         "exchange_count": 19,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "WIF",
-        "rate_avg_raw": 3.46e-05,
+        "rate_avg_raw": 3.4594211e-05,
         "exchange_count": 19,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ATOM",
-        "rate_avg_raw": 5.8876667e-05,
+        "rate_avg_raw": 5.9444444e-05,
         "exchange_count": 18,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "DRAM",
-        "rate_avg_raw": 4.6676667e-05,
+        "rate_avg_raw": 5.4773333e-05,
         "exchange_count": 18,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "GRAM",
-        "rate_avg_raw": -1.4868333e-05,
+        "rate_avg_raw": -1.4343333e-05,
         "exchange_count": 18,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "INJ",
-        "rate_avg_raw": 2.3877778e-05,
+        "rate_avg_raw": 2.3828889e-05,
         "exchange_count": 18,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "LIT",
-        "rate_avg_raw": 4.708889e-06,
+        "rate_avg_raw": 8.371111e-06,
         "exchange_count": 18,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "MRVL",
-        "rate_avg_raw": 6.329444e-06,
+        "rate_avg_raw": 6.554444e-06,
         "exchange_count": 18,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "POL",
-        "rate_avg_raw": 1.22e-05,
+        "rate_avg_raw": 1.3145556e-05,
         "exchange_count": 18,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "PONS",
-        "rate_avg_raw": 5.973e-05,
+        "rate_avg_raw": 6.0831111e-05,
         "exchange_count": 18,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "PUMP",
-        "rate_avg_raw": -9.206111e-06,
+        "rate_avg_raw": -9.141111e-06,
         "exchange_count": 18,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "PYTH",
-        "rate_avg_raw": 5.2148333e-05,
+        "rate_avg_raw": 5.2692222e-05,
         "exchange_count": 18,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SOXL",
-        "rate_avg_raw": 6.0868889e-05,
+        "rate_avg_raw": 6.2316667e-05,
         "exchange_count": 18,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "TRUMP",
-        "rate_avg_raw": 3.2755e-05,
+        "rate_avg_raw": 3.4198889e-05,
         "exchange_count": 18,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "VVV",
-        "rate_avg_raw": 6.6590556e-05,
+        "rate_avg_raw": 6.6878889e-05,
         "exchange_count": 18,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "WLFI",
-        "rate_avg_raw": 4.6971111e-05,
+        "rate_avg_raw": 5.0318889e-05,
         "exchange_count": 18,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "AAPL",
-        "rate_avg_raw": -1.429412e-06,
+        "rate_avg_raw": -1.4107059e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "AERO",
-        "rate_avg_raw": -2.0937059e-05,
+        "rate_avg_raw": -1.8189412e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "AMD",
-        "rate_avg_raw": -2.176471e-06,
+        "rate_avg_raw": -1.0598235e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "APE",
-        "rate_avg_raw": 9.564118e-06,
+        "rate_avg_raw": 1.0096471e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "AVNT",
-        "rate_avg_raw": -6.8042353e-05,
+        "rate_avg_raw": -6.6713529e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "AXS",
-        "rate_avg_raw": 3.9796471e-05,
+        "rate_avg_raw": 4.0558824e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BERA",
-        "rate_avg_raw": -1.3601765e-05,
+        "rate_avg_raw": -1.2077647e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "DELL",
-        "rate_avg_raw": 1.6532353e-05,
+        "rate_avg_raw": 3.912e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "DYDX",
-        "rate_avg_raw": 4.7600588e-05,
+        "rate_avg_raw": 5.1323529e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "EIGEN",
-        "rate_avg_raw": 2.9974706e-05,
+        "rate_avg_raw": 3.0437647e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "FET",
-        "rate_avg_raw": 6.891765e-06,
+        "rate_avg_raw": 1.0329412e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "GOOGL",
-        "rate_avg_raw": 5.4114706e-05,
+        "rate_avg_raw": 5.214e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "GRASS",
-        "rate_avg_raw": 2.6968824e-05,
+        "rate_avg_raw": 2.6954706e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "INTC",
-        "rate_avg_raw": 9.406471e-06,
+        "rate_avg_raw": 2.7396471e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "MEGA",
-        "rate_avg_raw": 5.7337059e-05,
+        "rate_avg_raw": 5.6133529e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "MON",
-        "rate_avg_raw": -7.8233529e-05,
+        "rate_avg_raw": -7.4846471e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "MORPHO",
-        "rate_avg_raw": 3.2887059e-05,
+        "rate_avg_raw": 3.4791765e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "MSFT",
-        "rate_avg_raw": 1.6329412e-05,
+        "rate_avg_raw": 1.6023529e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "MU",
-        "rate_avg_raw": 1.6229412e-05,
+        "rate_avg_raw": 4.998235e-06,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "NBIS",
-        "rate_avg_raw": 1.104e-05,
+        "rate_avg_raw": 1.1105882e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "NVDA",
-        "rate_avg_raw": 4.8255294e-05,
+        "rate_avg_raw": 5.8841765e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "PLTR",
-        "rate_avg_raw": -2.3334118e-05,
+        "rate_avg_raw": -1.2854118e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SNDK",
-        "rate_avg_raw": 4.4425882e-05,
+        "rate_avg_raw": 4.8589412e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SOXS",
-        "rate_avg_raw": -3.085882e-06,
+        "rate_avg_raw": 9.102353e-06,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SPCX",
-        "rate_avg_raw": -1.244118e-06,
+        "rate_avg_raw": 1.156e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SUSHI",
-        "rate_avg_raw": 6.7651765e-05,
+        "rate_avg_raw": 6.7650588e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "W",
-        "rate_avg_raw": 1.4814706e-05,
+        "rate_avg_raw": 1.4841765e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "XMR",
-        "rate_avg_raw": 2.4181176e-05,
+        "rate_avg_raw": 2.5854706e-05,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "XPT",
-        "rate_avg_raw": -4.058824e-06,
+        "rate_avg_raw": -4.222353e-06,
         "exchange_count": 17,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -3197,193 +3197,193 @@
       },
       {
         "coin": "AAOI",
-        "rate_avg_raw": -1.890625e-06,
+        "rate_avg_raw": 1.5279375e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "AMZN",
-        "rate_avg_raw": -2.211625e-05,
+        "rate_avg_raw": 1.23e-06,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ARM",
-        "rate_avg_raw": -3.2179375e-05,
+        "rate_avg_raw": 2.49125e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "AVGO",
-        "rate_avg_raw": -3.462125e-05,
+        "rate_avg_raw": -3.770875e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BOME",
-        "rate_avg_raw": 1.999375e-05,
+        "rate_avg_raw": 1.9704375e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "CBRS",
-        "rate_avg_raw": 1.4026875e-05,
+        "rate_avg_raw": 5.201875e-06,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "CC",
-        "rate_avg_raw": -4.2195625e-05,
+        "rate_avg_raw": -4.694375e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "CFX",
-        "rate_avg_raw": 5.144375e-05,
+        "rate_avg_raw": 5.1885625e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "CHIP",
-        "rate_avg_raw": 3.899e-05,
+        "rate_avg_raw": 3.9e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "COMP",
-        "rate_avg_raw": 8.662875e-05,
+        "rate_avg_raw": 8.666625e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "CRCL",
-        "rate_avg_raw": 7.0395e-05,
+        "rate_avg_raw": 5.775875e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "CRWV",
-        "rate_avg_raw": 1.0573125e-05,
+        "rate_avg_raw": -7.648125e-06,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "DASH",
-        "rate_avg_raw": 0.000206124375,
+        "rate_avg_raw": 0.00020703625,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "GALA",
-        "rate_avg_raw": -0.00026792,
+        "rate_avg_raw": -0.000270384375,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "HOOD",
-        "rate_avg_raw": 1.0568125e-05,
+        "rate_avg_raw": 2.7701875e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "KORU",
-        "rate_avg_raw": 7.6789375e-05,
+        "rate_avg_raw": 3.9844375e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "LITE",
-        "rate_avg_raw": -3.32625e-06,
+        "rate_avg_raw": 1.48325e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "META",
-        "rate_avg_raw": -2.36125e-06,
+        "rate_avg_raw": -1.6059375e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "MSTR",
-        "rate_avg_raw": 9.711e-05,
+        "rate_avg_raw": 8.0989375e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ORCL",
-        "rate_avg_raw": 3.802375e-05,
+        "rate_avg_raw": -7.270625e-06,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ORDI",
-        "rate_avg_raw": 4.3764375e-05,
+        "rate_avg_raw": 4.396375e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "RENDER",
-        "rate_avg_raw": 4.252375e-05,
+        "rate_avg_raw": 4.25625e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "RKLB",
-        "rate_avg_raw": 1.7246875e-05,
+        "rate_avg_raw": 1.5675625e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "S",
-        "rate_avg_raw": -4.4210625e-05,
+        "rate_avg_raw": -4.548875e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SAND",
-        "rate_avg_raw": 4.96425e-05,
+        "rate_avg_raw": 5.089375e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SKHY",
-        "rate_avg_raw": 6.2659375e-05,
+        "rate_avg_raw": 4.1736875e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SPY",
-        "rate_avg_raw": 2.0509375e-05,
+        "rate_avg_raw": 2.6245e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "STX",
-        "rate_avg_raw": 6.1795e-05,
+        "rate_avg_raw": 6.16e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "TSLA",
-        "rate_avg_raw": 6.8476875e-05,
+        "rate_avg_raw": 5.3069375e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "XAG",
-        "rate_avg_raw": 0.00015574375,
+        "rate_avg_raw": 0.000155870625,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "XPD",
-        "rate_avg_raw": 8.384375e-06,
+        "rate_avg_raw": 8.45875e-06,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ZORA",
-        "rate_avg_raw": 1.0946875e-05,
+        "rate_avg_raw": 1.1331875e-05,
         "exchange_count": 16,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -3395,43 +3395,43 @@
       },
       {
         "coin": "BE",
-        "rate_avg_raw": -1.572667e-06,
+        "rate_avg_raw": -2.684e-06,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BMNR",
-        "rate_avg_raw": 2.0926667e-05,
+        "rate_avg_raw": 1.9014667e-05,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "CHZ",
-        "rate_avg_raw": 4.1803333e-05,
+        "rate_avg_raw": 4.2827333e-05,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "COIN",
-        "rate_avg_raw": 3.7718667e-05,
+        "rate_avg_raw": 5.2322667e-05,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ENS",
-        "rate_avg_raw": 7.8734e-05,
+        "rate_avg_raw": 8.1043333e-05,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "EWJ",
-        "rate_avg_raw": -1.6044667e-05,
+        "rate_avg_raw": 1.680667e-06,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "EWZ",
-        "rate_avg_raw": 2.7805333e-05,
+        "rate_avg_raw": 2.8671333e-05,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -3443,235 +3443,235 @@
       },
       {
         "coin": "MET",
-        "rate_avg_raw": 2.0984e-05,
+        "rate_avg_raw": 2.3382667e-05,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "MOODENG",
-        "rate_avg_raw": 1.9939333e-05,
+        "rate_avg_raw": 2.0471333e-05,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "MRNA",
-        "rate_avg_raw": 1.737e-05,
+        "rate_avg_raw": -3.512e-06,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "NET",
-        "rate_avg_raw": 2.2139333e-05,
+        "rate_avg_raw": 7.992667e-06,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "NIGHT",
-        "rate_avg_raw": -0.000117252,
+        "rate_avg_raw": -0.00011474,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "NOT",
-        "rate_avg_raw": 4.3866667e-05,
+        "rate_avg_raw": 4.5414e-05,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "POPCAT",
-        "rate_avg_raw": 5.9543333e-05,
+        "rate_avg_raw": 5.9524667e-05,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "QCOM",
-        "rate_avg_raw": -2.2146e-05,
+        "rate_avg_raw": -7.782667e-06,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "QQQ",
-        "rate_avg_raw": 1.308e-05,
+        "rate_avg_raw": 7.12667e-07,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ROBO",
-        "rate_avg_raw": 3.9813333e-05,
+        "rate_avg_raw": 3.9844e-05,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SNX",
-        "rate_avg_raw": 8.3332667e-05,
+        "rate_avg_raw": 8.3318667e-05,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SNXX",
-        "rate_avg_raw": 8.771e-05,
+        "rate_avg_raw": 5.7838e-05,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SPX",
-        "rate_avg_raw": 3.9206e-05,
+        "rate_avg_raw": 3.8270667e-05,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SYRUP",
-        "rate_avg_raw": 4.5479333e-05,
+        "rate_avg_raw": 4.5482e-05,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "TQQQ",
-        "rate_avg_raw": 5.732e-06,
+        "rate_avg_raw": 5.969333e-06,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "TRB",
-        "rate_avg_raw": 5.8448e-05,
+        "rate_avg_raw": 5.7484667e-05,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "TSM",
-        "rate_avg_raw": 3.8440667e-05,
+        "rate_avg_raw": 1.2309333e-05,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "USELESS",
-        "rate_avg_raw": 3.088e-05,
+        "rate_avg_raw": 3.1880667e-05,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "WDC",
-        "rate_avg_raw": 2.1092667e-05,
+        "rate_avg_raw": 4.7332667e-05,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "XAU",
-        "rate_avg_raw": 1.4180667e-05,
+        "rate_avg_raw": 1.4134667e-05,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "XLE",
-        "rate_avg_raw": 9.821333e-06,
+        "rate_avg_raw": -3.4404e-05,
         "exchange_count": 15,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "0G",
-        "rate_avg_raw": 4.3035714e-05,
+        "rate_avg_raw": 4.3178571e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ALLO",
-        "rate_avg_raw": -0.000242137143,
+        "rate_avg_raw": -0.000237302857,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ANIME",
-        "rate_avg_raw": 4.9933571e-05,
+        "rate_avg_raw": 5.142e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "AR",
-        "rate_avg_raw": 8.8896429e-05,
+        "rate_avg_raw": 8.8396429e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ASML",
-        "rate_avg_raw": -2.4274286e-05,
+        "rate_avg_raw": -2.3035e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BAT",
-        "rate_avg_raw": 8.045e-05,
+        "rate_avg_raw": 8.3563571e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BIO",
-        "rate_avg_raw": 4.5879286e-05,
+        "rate_avg_raw": 4.5871429e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "CASHCAT",
-        "rate_avg_raw": 4.6417143e-05,
+        "rate_avg_raw": 2.8097857e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "COHR",
-        "rate_avg_raw": 1.017e-05,
+        "rate_avg_raw": 7.688571e-06,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "EGLD",
-        "rate_avg_raw": 5.5288571e-05,
+        "rate_avg_raw": 5.7408571e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ESP",
-        "rate_avg_raw": 6.2999286e-05,
+        "rate_avg_raw": 6.479e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "FOGO",
-        "rate_avg_raw": 7.5349286e-05,
+        "rate_avg_raw": 8.4654286e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "GRVT",
-        "rate_avg_raw": 6.2697857e-05,
+        "rate_avg_raw": 6.0657143e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "IBM",
-        "rate_avg_raw": 1.6462857e-05,
+        "rate_avg_raw": 1.4962857e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "IMX",
-        "rate_avg_raw": 3.8044286e-05,
+        "rate_avg_raw": 3.8045714e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "IREN",
-        "rate_avg_raw": 1.23e-06,
+        "rate_avg_raw": 1.392143e-06,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "JASMY",
-        "rate_avg_raw": -7.15714e-07,
+        "rate_avg_raw": -7.110714e-06,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "LLY",
-        "rate_avg_raw": -4.436429e-06,
+        "rate_avg_raw": -4.385e-06,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -3683,7 +3683,7 @@
       },
       {
         "coin": "MANA",
-        "rate_avg_raw": 7.5246429e-05,
+        "rate_avg_raw": 7.2882143e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -3695,25 +3695,25 @@
       },
       {
         "coin": "MELANIA",
-        "rate_avg_raw": 5.5391429e-05,
+        "rate_avg_raw": 5.5386429e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "MERL",
-        "rate_avg_raw": 0.000112655714,
+        "rate_avg_raw": 0.000109748571,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "MINIMAX",
-        "rate_avg_raw": -2.5645e-05,
+        "rate_avg_raw": -1.9556429e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "NATGAS",
-        "rate_avg_raw": -3.598571e-06,
+        "rate_avg_raw": -4.112857e-06,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -3725,13 +3725,13 @@
       },
       {
         "coin": "OPENAI",
-        "rate_avg_raw": 3.5862143e-05,
+        "rate_avg_raw": 3.5862857e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "OPN",
-        "rate_avg_raw": 9.1264286e-05,
+        "rate_avg_raw": 0.000114062857,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -3743,25 +3743,25 @@
       },
       {
         "coin": "PEPE",
-        "rate_avg_raw": -0.000158360714,
+        "rate_avg_raw": -0.000157865,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "PROVE",
-        "rate_avg_raw": -0.003336731429,
+        "rate_avg_raw": -0.003255898571,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "RE",
-        "rate_avg_raw": 5.0662143e-05,
+        "rate_avg_raw": 4.9875714e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "RIVER",
-        "rate_avg_raw": 6.0242143e-05,
+        "rate_avg_raw": 6.2798571e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -3773,25 +3773,25 @@
       },
       {
         "coin": "SAMSUNG",
-        "rate_avg_raw": 3.722143e-06,
+        "rate_avg_raw": 8.55e-07,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SHIB",
-        "rate_avg_raw": -1.2571429e-05,
+        "rate_avg_raw": -1.9057857e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SKR",
-        "rate_avg_raw": 4.1825e-05,
+        "rate_avg_raw": 4.2428571e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SQQQ",
-        "rate_avg_raw": -1.8562143e-05,
+        "rate_avg_raw": -2.0782143e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -3803,13 +3803,13 @@
       },
       {
         "coin": "TENCENT",
-        "rate_avg_raw": -3.99286e-07,
+        "rate_avg_raw": -1.7183571e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "TURBO",
-        "rate_avg_raw": -0.000600532143,
+        "rate_avg_raw": -0.00058635,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -3821,25 +3821,25 @@
       },
       {
         "coin": "XAUT",
-        "rate_avg_raw": 3.4563571e-05,
+        "rate_avg_raw": 3.4203571e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "XTZ",
-        "rate_avg_raw": -9.6821429e-05,
+        "rate_avg_raw": -0.000101530714,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ZHIPU",
-        "rate_avg_raw": 4.702857e-06,
+        "rate_avg_raw": 2.3536429e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ZK",
-        "rate_avg_raw": 4.0367143e-05,
+        "rate_avg_raw": 4.0346429e-05,
         "exchange_count": 14,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -3851,13 +3851,13 @@
       },
       {
         "coin": "AMAT",
-        "rate_avg_raw": 1.4119231e-05,
+        "rate_avg_raw": 1.4297692e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ANT",
-        "rate_avg_raw": -3.5933846e-05,
+        "rate_avg_raw": -3.9969231e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -3869,13 +3869,13 @@
       },
       {
         "coin": "ARKM",
-        "rate_avg_raw": 8.0228462e-05,
+        "rate_avg_raw": 8.0270769e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "AXTI",
-        "rate_avg_raw": -1.43846e-07,
+        "rate_avg_raw": -1.7692e-08,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -3887,61 +3887,61 @@
       },
       {
         "coin": "BABA",
-        "rate_avg_raw": 1.1525385e-05,
+        "rate_avg_raw": 1.1565385e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BABY",
-        "rate_avg_raw": 5.65e-05,
+        "rate_avg_raw": 5.6423077e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BANANA",
-        "rate_avg_raw": -0.000908536154,
+        "rate_avg_raw": -0.000888622308,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BASED",
-        "rate_avg_raw": 0.000139671538,
+        "rate_avg_raw": 0.000137801538,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BEAT",
-        "rate_avg_raw": 0.000104936923,
+        "rate_avg_raw": 0.000102686154,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BIGTIME",
-        "rate_avg_raw": -0.001686135385,
+        "rate_avg_raw": -0.001669999231,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BILL",
-        "rate_avg_raw": 0.000224626923,
+        "rate_avg_raw": 0.000219175385,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BLUR",
-        "rate_avg_raw": 5.0676923e-05,
+        "rate_avg_raw": 4.9879231e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BRETT",
-        "rate_avg_raw": 5.5422308e-05,
+        "rate_avg_raw": 5.5416154e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BREV",
-        "rate_avg_raw": 0.000114776923,
+        "rate_avg_raw": 0.000115275385,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -3953,25 +3953,25 @@
       },
       {
         "coin": "CAKE",
-        "rate_avg_raw": 3.9730769e-05,
+        "rate_avg_raw": 3.8076923e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "CELO",
-        "rate_avg_raw": 5.1520769e-05,
+        "rate_avg_raw": 5.1482308e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "CFG",
-        "rate_avg_raw": 1.92e-05,
+        "rate_avg_raw": 2.0194615e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "CL",
-        "rate_avg_raw": 1.8253846e-05,
+        "rate_avg_raw": 1.834e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -3983,31 +3983,31 @@
       },
       {
         "coin": "CVX",
-        "rate_avg_raw": 5.309e-05,
+        "rate_avg_raw": 5.3116154e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "CXMT",
-        "rate_avg_raw": 6.988462e-06,
+        "rate_avg_raw": 7.62e-06,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "DKNG",
-        "rate_avg_raw": 1.4439231e-05,
+        "rate_avg_raw": 1.4442308e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "DOOD",
-        "rate_avg_raw": 0.000101127692,
+        "rate_avg_raw": 9.6350769e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ENJ",
-        "rate_avg_raw": -0.000795821538,
+        "rate_avg_raw": -0.000790530769,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4019,13 +4019,13 @@
       },
       {
         "coin": "GLW",
-        "rate_avg_raw": 8.216154e-06,
+        "rate_avg_raw": 8.456154e-06,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "GMT",
-        "rate_avg_raw": 7.1993846e-05,
+        "rate_avg_raw": 6.9165385e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4037,13 +4037,13 @@
       },
       {
         "coin": "GRT",
-        "rate_avg_raw": -1.112e-05,
+        "rate_avg_raw": -7.352308e-06,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "HOME",
-        "rate_avg_raw": 0.000134284615,
+        "rate_avg_raw": 0.000129963846,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4067,7 +4067,7 @@
       },
       {
         "coin": "KAS",
-        "rate_avg_raw": 6.075385e-06,
+        "rate_avg_raw": 6.844615e-06,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4079,19 +4079,19 @@
       },
       {
         "coin": "KITE",
-        "rate_avg_raw": 0.000180686154,
+        "rate_avg_raw": 0.000187583077,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "LAB",
-        "rate_avg_raw": 7.3999231e-05,
+        "rate_avg_raw": 7.0689231e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "LYTE",
-        "rate_avg_raw": 6.597692e-06,
+        "rate_avg_raw": 6.486154e-06,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4109,13 +4109,13 @@
       },
       {
         "coin": "MINA",
-        "rate_avg_raw": -0.003579819231,
+        "rate_avg_raw": -0.003497667692,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "MOVE",
-        "rate_avg_raw": 2.9599231e-05,
+        "rate_avg_raw": 2.6426154e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4133,13 +4133,13 @@
       },
       {
         "coin": "OPG",
-        "rate_avg_raw": 7.9724615e-05,
+        "rate_avg_raw": 7.8995385e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "PIEVERSE",
-        "rate_avg_raw": 4.3594615e-05,
+        "rate_avg_raw": 4.472e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4151,25 +4151,25 @@
       },
       {
         "coin": "PRL",
-        "rate_avg_raw": 0.000279430769,
+        "rate_avg_raw": 0.000281023077,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "RIVN",
-        "rate_avg_raw": -7.902308e-06,
+        "rate_avg_raw": -7.824615e-06,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "RUNE",
-        "rate_avg_raw": -7.0358462e-05,
+        "rate_avg_raw": -7.2669231e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SAGA",
-        "rate_avg_raw": 0.000119548462,
+        "rate_avg_raw": 0.000118292308,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4181,13 +4181,13 @@
       },
       {
         "coin": "SKY",
-        "rate_avg_raw": 4.4034615e-05,
+        "rate_avg_raw": 4.3755385e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SPK",
-        "rate_avg_raw": 3.9573846e-05,
+        "rate_avg_raw": 3.9576923e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4199,7 +4199,7 @@
       },
       {
         "coin": "UNITREE",
-        "rate_avg_raw": 2.2161538e-05,
+        "rate_avg_raw": 2.8144615e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4217,7 +4217,7 @@
       },
       {
         "coin": "WAL",
-        "rate_avg_raw": 2.114e-05,
+        "rate_avg_raw": 2.0008462e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4235,13 +4235,13 @@
       },
       {
         "coin": "ZAMA",
-        "rate_avg_raw": -3.9710769e-05,
+        "rate_avg_raw": -5.9985385e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ZEN",
-        "rate_avg_raw": 8.1736923e-05,
+        "rate_avg_raw": 8.1568462e-05,
         "exchange_count": 13,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4253,13 +4253,13 @@
       },
       {
         "coin": "1INCH",
-        "rate_avg_raw": 8.9195e-05,
+        "rate_avg_raw": 9.151e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "A",
-        "rate_avg_raw": -3.174e-05,
+        "rate_avg_raw": -2.9573333e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4277,19 +4277,19 @@
       },
       {
         "coin": "AKE",
-        "rate_avg_raw": 5.4e-05,
+        "rate_avg_raw": 5.5091667e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ALT",
-        "rate_avg_raw": 3.44325e-05,
+        "rate_avg_raw": 3.5914167e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "APR",
-        "rate_avg_raw": 0.000170413333,
+        "rate_avg_raw": 0.0001732625,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4319,25 +4319,25 @@
       },
       {
         "coin": "BANK",
-        "rate_avg_raw": 8.1661667e-05,
+        "rate_avg_raw": 8.369e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BARD",
-        "rate_avg_raw": -5.56825e-05,
+        "rate_avg_raw": -5.073e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BICO",
-        "rate_avg_raw": 1.2539167e-05,
+        "rate_avg_raw": -1.75e-07,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BOT",
-        "rate_avg_raw": -3.213333e-06,
+        "rate_avg_raw": -3.753333e-06,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4349,31 +4349,31 @@
       },
       {
         "coin": "BTW",
-        "rate_avg_raw": -0.000211521667,
+        "rate_avg_raw": -0.000211373333,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BZ",
-        "rate_avg_raw": -2.830833e-06,
+        "rate_avg_raw": -2.146667e-06,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "CAP",
-        "rate_avg_raw": 1.60875e-05,
+        "rate_avg_raw": 1.78375e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "CHILLGUY",
-        "rate_avg_raw": 0.000421214167,
+        "rate_avg_raw": 0.000467835833,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "COAI",
-        "rate_avg_raw": 0.000178139167,
+        "rate_avg_raw": 0.0001812975,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4385,19 +4385,19 @@
       },
       {
         "coin": "CRM",
-        "rate_avg_raw": -2.8398333e-05,
+        "rate_avg_raw": -3.93e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "CRO",
-        "rate_avg_raw": -0.000116790833,
+        "rate_avg_raw": -0.0001116575,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "CRWD",
-        "rate_avg_raw": 1.9923333e-05,
+        "rate_avg_raw": 2.0345e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4409,13 +4409,13 @@
       },
       {
         "coin": "CT",
-        "rate_avg_raw": 3.7254167e-05,
+        "rate_avg_raw": 3.8105e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "DEXE",
-        "rate_avg_raw": 0.000194441667,
+        "rate_avg_raw": 0.000197648333,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4427,31 +4427,31 @@
       },
       {
         "coin": "ENSO",
-        "rate_avg_raw": 0.0001185,
+        "rate_avg_raw": 0.000109666667,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ERA",
-        "rate_avg_raw": 0.000105139167,
+        "rate_avg_raw": 0.0001071925,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "EUL",
-        "rate_avg_raw": 3.2208333e-05,
+        "rate_avg_raw": 3.3690833e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "EVAA",
-        "rate_avg_raw": 7.2998333e-05,
+        "rate_avg_raw": 7.44625e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "FF",
-        "rate_avg_raw": 9.1775e-05,
+        "rate_avg_raw": 9.2983333e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4463,7 +4463,7 @@
       },
       {
         "coin": "FLOW",
-        "rate_avg_raw": 6.62e-05,
+        "rate_avg_raw": 6.8373333e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4481,7 +4481,7 @@
       },
       {
         "coin": "GPS",
-        "rate_avg_raw": 6.6606667e-05,
+        "rate_avg_raw": 6.7430833e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4505,37 +4505,37 @@
       },
       {
         "coin": "HUMA",
-        "rate_avg_raw": -2.57025e-05,
+        "rate_avg_raw": -2.0251667e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "HYPER",
-        "rate_avg_raw": -8.7353333e-05,
+        "rate_avg_raw": -7.2350833e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "INIT",
-        "rate_avg_raw": -2.21575e-05,
+        "rate_avg_raw": -1.22375e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "IOTX",
-        "rate_avg_raw": 7.5783333e-05,
+        "rate_avg_raw": 7.4090833e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "JCT",
-        "rate_avg_raw": 0.000424824167,
+        "rate_avg_raw": 0.000457728333,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "KSM",
-        "rate_avg_raw": 5.3515e-05,
+        "rate_avg_raw": 5.5581667e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4559,7 +4559,7 @@
       },
       {
         "coin": "LRCX",
-        "rate_avg_raw": 2.075e-06,
+        "rate_avg_raw": 2.204167e-06,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4571,13 +4571,13 @@
       },
       {
         "coin": "MEME",
-        "rate_avg_raw": -1.74325e-05,
+        "rate_avg_raw": -1.2245e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "MEW",
-        "rate_avg_raw": 5.0296667e-05,
+        "rate_avg_raw": 5.0295833e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4589,13 +4589,13 @@
       },
       {
         "coin": "MUBARAK",
-        "rate_avg_raw": 9.6239167e-05,
+        "rate_avg_raw": 9.4969167e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "MUU",
-        "rate_avg_raw": 1.7235833e-05,
+        "rate_avg_raw": 1.6339167e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4613,7 +4613,7 @@
       },
       {
         "coin": "NXPC",
-        "rate_avg_raw": 7.281e-05,
+        "rate_avg_raw": 7.3643333e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4637,13 +4637,13 @@
       },
       {
         "coin": "PANW",
-        "rate_avg_raw": -1.55833e-07,
+        "rate_avg_raw": -4.65833e-07,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "PARTI",
-        "rate_avg_raw": 6.7056667e-05,
+        "rate_avg_raw": 6.5856667e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4655,7 +4655,7 @@
       },
       {
         "coin": "POPMART",
-        "rate_avg_raw": 2.9143333e-05,
+        "rate_avg_raw": -3.0191667e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4667,19 +4667,19 @@
       },
       {
         "coin": "RDDT",
-        "rate_avg_raw": 2.19275e-05,
+        "rate_avg_raw": -4.318333e-06,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "RESOLV",
-        "rate_avg_raw": 6.4501667e-05,
+        "rate_avg_raw": 6.5033333e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "REZ",
-        "rate_avg_raw": 6.6785e-05,
+        "rate_avg_raw": 7.4658333e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4691,25 +4691,25 @@
       },
       {
         "coin": "SAHARA",
-        "rate_avg_raw": 4.8063333e-05,
+        "rate_avg_raw": 5e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SAPIEN",
-        "rate_avg_raw": 4.7561667e-05,
+        "rate_avg_raw": 4.76675e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SHAZ",
-        "rate_avg_raw": -4.9735e-05,
+        "rate_avg_raw": 1.7408333e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SHELL",
-        "rate_avg_raw": 5.5043333e-05,
+        "rate_avg_raw": 5.73775e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4721,25 +4721,25 @@
       },
       {
         "coin": "SKDD",
-        "rate_avg_raw": -5.864167e-06,
+        "rate_avg_raw": -1.3811667e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SKHYNIX",
-        "rate_avg_raw": 1.6646667e-05,
+        "rate_avg_raw": 1.0621667e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SKUU",
-        "rate_avg_raw": -3.695833e-06,
+        "rate_avg_raw": 1.0651667e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SMH",
-        "rate_avg_raw": 7.470833e-06,
+        "rate_avg_raw": 8.261667e-06,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4751,37 +4751,37 @@
       },
       {
         "coin": "SUPER",
-        "rate_avg_raw": -8.0168333e-05,
+        "rate_avg_raw": -8.5180833e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "TNSR",
-        "rate_avg_raw": 0.000121846667,
+        "rate_avg_raw": 0.000118773333,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "TRIA",
-        "rate_avg_raw": 0.000103363333,
+        "rate_avg_raw": 0.000106485833,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "TTWO",
-        "rate_avg_raw": -1.0260833e-05,
+        "rate_avg_raw": -1.0693333e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "UB",
-        "rate_avg_raw": 6.9318333e-05,
+        "rate_avg_raw": 7.2059167e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "UMA",
-        "rate_avg_raw": 4.4916667e-05,
+        "rate_avg_raw": 4.6683333e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4799,7 +4799,7 @@
       },
       {
         "coin": "VELVET",
-        "rate_avg_raw": 0.000264961667,
+        "rate_avg_raw": 0.000256455833,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4823,7 +4823,7 @@
       },
       {
         "coin": "YFI",
-        "rate_avg_raw": 8.6633333e-05,
+        "rate_avg_raw": 8.7209167e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4835,25 +4835,25 @@
       },
       {
         "coin": "ZHONGJI",
-        "rate_avg_raw": 5.7171667e-05,
+        "rate_avg_raw": 5.5475833e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ZKC",
-        "rate_avg_raw": -4.5668333e-05,
+        "rate_avg_raw": -3.58075e-05,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ZKP",
-        "rate_avg_raw": -0.000916628333,
+        "rate_avg_raw": -0.001207025833,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ZM",
-        "rate_avg_raw": -1.401667e-06,
+        "rate_avg_raw": -1.399167e-06,
         "exchange_count": 12,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4865,7 +4865,7 @@
       },
       {
         "coin": "ACE",
-        "rate_avg_raw": -5.5290909e-05,
+        "rate_avg_raw": -5.3306364e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4877,7 +4877,7 @@
       },
       {
         "coin": "ACT",
-        "rate_avg_raw": 8.189e-05,
+        "rate_avg_raw": 8.0784545e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4889,13 +4889,13 @@
       },
       {
         "coin": "ALICE",
-        "rate_avg_raw": 5.6475455e-05,
+        "rate_avg_raw": 5.6470909e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ANKR",
-        "rate_avg_raw": 3.9515455e-05,
+        "rate_avg_raw": 4.2883636e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4907,7 +4907,7 @@
       },
       {
         "coin": "APLD",
-        "rate_avg_raw": -2.19e-06,
+        "rate_avg_raw": -1.849091e-06,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4937,7 +4937,7 @@
       },
       {
         "coin": "B",
-        "rate_avg_raw": 0.000110509091,
+        "rate_avg_raw": 0.000105521818,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4949,19 +4949,19 @@
       },
       {
         "coin": "BIRB",
-        "rate_avg_raw": 0.000120720909,
+        "rate_avg_raw": 0.000120710909,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "BWET",
-        "rate_avg_raw": 5.2818182e-05,
+        "rate_avg_raw": 4.1464545e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "CATI",
-        "rate_avg_raw": 4.0180909e-05,
+        "rate_avg_raw": 3.3908182e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4973,7 +4973,7 @@
       },
       {
         "coin": "CKB",
-        "rate_avg_raw": 3.657e-05,
+        "rate_avg_raw": 3.6095455e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -4985,13 +4985,13 @@
       },
       {
         "coin": "CYPH",
-        "rate_avg_raw": 2.5624545e-05,
+        "rate_avg_raw": -6.809091e-06,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "CYS",
-        "rate_avg_raw": 0.000142763636,
+        "rate_avg_raw": 0.000133843636,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5003,7 +5003,7 @@
       },
       {
         "coin": "DOS",
-        "rate_avg_raw": 0.000220072727,
+        "rate_avg_raw": 0.000212437273,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5021,13 +5021,13 @@
       },
       {
         "coin": "FLOKI",
-        "rate_avg_raw": 5.3881818e-05,
+        "rate_avg_raw": 5.338e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "FLUX",
-        "rate_avg_raw": 2.8229091e-05,
+        "rate_avg_raw": 2.9756364e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5057,61 +5057,61 @@
       },
       {
         "coin": "GOAT",
-        "rate_avg_raw": 6.3326364e-05,
+        "rate_avg_raw": 6.3159091e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "GRIFFAIN",
-        "rate_avg_raw": 0.000188982727,
+        "rate_avg_raw": 0.000183488182,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "GS",
-        "rate_avg_raw": -3.5810909e-05,
+        "rate_avg_raw": 2.1302727e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "H",
-        "rate_avg_raw": 8.9458182e-05,
+        "rate_avg_raw": 9.55e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "HANMI",
-        "rate_avg_raw": 7.2021818e-05,
+        "rate_avg_raw": 8.2245455e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "HEMI",
-        "rate_avg_raw": 0.000493814545,
+        "rate_avg_raw": 0.000514342727,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ID",
-        "rate_avg_raw": 3.8797273e-05,
+        "rate_avg_raw": 5.6367273e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "INTW",
-        "rate_avg_raw": 1.9470909e-05,
+        "rate_avg_raw": 1.8016364e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "INX",
-        "rate_avg_raw": 0.000867494545,
+        "rate_avg_raw": 0.000834669091,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "IONQ",
-        "rate_avg_raw": 3.3548182e-05,
+        "rate_avg_raw": -4.9052727e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5123,37 +5123,37 @@
       },
       {
         "coin": "IOTA",
-        "rate_avg_raw": -0.000387585455,
+        "rate_avg_raw": -0.000368242727,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "IRYS",
-        "rate_avg_raw": 6.953e-05,
+        "rate_avg_raw": 8.51e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "JPM",
-        "rate_avg_raw": -3.1369091e-05,
+        "rate_avg_raw": 7.118182e-06,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "KAIA",
-        "rate_avg_raw": 3.2661818e-05,
+        "rate_avg_raw": 3.4415455e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "KAVA",
-        "rate_avg_raw": 2.9473636e-05,
+        "rate_avg_raw": 2.2734545e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "KGEN",
-        "rate_avg_raw": 0.00014089,
+        "rate_avg_raw": 0.000136527273,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5165,7 +5165,7 @@
       },
       {
         "coin": "KMNO",
-        "rate_avg_raw": 4.3496364e-05,
+        "rate_avg_raw": 4.3869091e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5177,37 +5177,37 @@
       },
       {
         "coin": "KUAISHOU",
-        "rate_avg_raw": 3.360909e-06,
+        "rate_avg_raw": -1.2831818e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "M",
-        "rate_avg_raw": 0.000173459091,
+        "rate_avg_raw": 0.00018654,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "MAGMA",
-        "rate_avg_raw": -2.4671818e-05,
+        "rate_avg_raw": -0.000122086364,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "MANTRA",
-        "rate_avg_raw": 4.7435455e-05,
+        "rate_avg_raw": 5.0962727e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "MARA",
-        "rate_avg_raw": -1.2658182e-05,
+        "rate_avg_raw": -4.0386364e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "MASK",
-        "rate_avg_raw": 4.7085455e-05,
+        "rate_avg_raw": 5.0561818e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5219,7 +5219,7 @@
       },
       {
         "coin": "MNT",
-        "rate_avg_raw": 8.3932727e-05,
+        "rate_avg_raw": 8.128e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5231,13 +5231,13 @@
       },
       {
         "coin": "NAVER",
-        "rate_avg_raw": 3.628182e-06,
+        "rate_avg_raw": 1.943636e-06,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "NKE",
-        "rate_avg_raw": 1.0097273e-05,
+        "rate_avg_raw": 1.0096364e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5255,43 +5255,43 @@
       },
       {
         "coin": "NVDL",
-        "rate_avg_raw": 6.006e-05,
+        "rate_avg_raw": 5.7749091e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ON",
-        "rate_avg_raw": 1.3969091e-05,
+        "rate_avg_raw": -6.50909e-07,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ONE",
-        "rate_avg_raw": 5.235455e-06,
+        "rate_avg_raw": 9.310909e-06,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ORDER",
-        "rate_avg_raw": -0.000109725455,
+        "rate_avg_raw": -9.626e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "PIPPIN",
-        "rate_avg_raw": 0.000217120909,
+        "rate_avg_raw": 0.000206836364,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "POLYX",
-        "rate_avg_raw": 3.0883636e-05,
+        "rate_avg_raw": 3.409e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "PYPL",
-        "rate_avg_raw": -1.6208182e-05,
+        "rate_avg_raw": -1.6280909e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5303,25 +5303,25 @@
       },
       {
         "coin": "RARE",
-        "rate_avg_raw": 4.9127273e-05,
+        "rate_avg_raw": 5e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "RAVE",
-        "rate_avg_raw": 0.000241951818,
+        "rate_avg_raw": 0.000232285455,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "RAY",
-        "rate_avg_raw": 5.774545e-06,
+        "rate_avg_raw": 1.454e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SHOP",
-        "rate_avg_raw": -7.702727e-06,
+        "rate_avg_raw": 2.6799091e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5339,13 +5339,13 @@
       },
       {
         "coin": "SMCI",
-        "rate_avg_raw": 1.9327273e-05,
+        "rate_avg_raw": 1.9928182e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SNOW",
-        "rate_avg_raw": 6.517273e-06,
+        "rate_avg_raw": 6.661818e-06,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5363,13 +5363,13 @@
       },
       {
         "coin": "SOON",
-        "rate_avg_raw": 6.3918182e-05,
+        "rate_avg_raw": 5.8079091e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "SOPH",
-        "rate_avg_raw": 8.4360909e-05,
+        "rate_avg_raw": 8.685e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5393,7 +5393,7 @@
       },
       {
         "coin": "TMF",
-        "rate_avg_raw": -2.2637273e-05,
+        "rate_avg_raw": 2.7397273e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5405,7 +5405,7 @@
       },
       {
         "coin": "TRUST",
-        "rate_avg_raw": 0.00022798,
+        "rate_avg_raw": 0.000223512727,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5417,25 +5417,25 @@
       },
       {
         "coin": "TWST",
-        "rate_avg_raw": -1.682727e-06,
+        "rate_avg_raw": -1.610909e-06,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "TZA",
-        "rate_avg_raw": 4.8897273e-05,
+        "rate_avg_raw": 5.299091e-06,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "UAI",
-        "rate_avg_raw": 5.7464545e-05,
+        "rate_avg_raw": 5.7148182e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "US",
-        "rate_avg_raw": 0.000474941818,
+        "rate_avg_raw": 0.000476064545,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5447,19 +5447,19 @@
       },
       {
         "coin": "VET",
-        "rate_avg_raw": 4.6726364e-05,
+        "rate_avg_raw": 4.9057273e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "VST",
-        "rate_avg_raw": -2.8421818e-05,
+        "rate_avg_raw": -5e-07,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "WET",
-        "rate_avg_raw": 8.7727273e-05,
+        "rate_avg_raw": 9.0727273e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5471,25 +5471,25 @@
       },
       {
         "coin": "XIAOMI",
-        "rate_avg_raw": -1.9648182e-05,
+        "rate_avg_raw": 1.2101818e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "YB",
-        "rate_avg_raw": 3.2685455e-05,
+        "rate_avg_raw": 3.2518182e-05,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ZIL",
-        "rate_avg_raw": 0.000328237273,
+        "rate_avg_raw": 0.000330547273,
         "exchange_count": 11,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "1000BONK",
-        "rate_avg_raw": -8.624e-06,
+        "rate_avg_raw": -2.346e-06,
         "exchange_count": 10,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5501,7 +5501,7 @@
       },
       {
         "coin": "ACU",
-        "rate_avg_raw": 6.2632e-05,
+        "rate_avg_raw": 5.9375e-05,
         "exchange_count": 10,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5513,19 +5513,19 @@
       },
       {
         "coin": "AIGENSYN",
-        "rate_avg_raw": 6.3569e-05,
+        "rate_avg_raw": 6.2289e-05,
         "exchange_count": 10,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "AIO",
-        "rate_avg_raw": 0.00015063,
+        "rate_avg_raw": 0.000142177,
         "exchange_count": 10,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ALCH",
-        "rate_avg_raw": 3.99e-05,
+        "rate_avg_raw": 4.1e-05,
         "exchange_count": 10,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5537,7 +5537,7 @@
       },
       {
         "coin": "ANDD",
-        "rate_avg_raw": 1.8543e-05,
+        "rate_avg_raw": 1.7443e-05,
         "exchange_count": 10,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5549,19 +5549,19 @@
       },
       {
         "coin": "ARC",
-        "rate_avg_raw": -0.000290274,
+        "rate_avg_raw": -0.00029068,
         "exchange_count": 10,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "ARIA",
-        "rate_avg_raw": 7.96e-05,
+        "rate_avg_raw": 7.91e-05,
         "exchange_count": 10,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
       {
         "coin": "AT",
-        "rate_avg_raw": 8.8e-05,
+        "rate_avg_raw": 8.7638e-05,
         "exchange_count": 10,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5573,7 +5573,7 @@
       },
       {
         "coin": "AXIS",
-        "rate_avg_raw": -0.002202948,
+        "rate_avg_raw": -0.002129726,
         "exchange_count": 10,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5591,7 +5591,7 @@
       },
       {
         "coin": "BANANAS31",
-        "rate_avg_raw": 0.000145095,
+        "rate_avg_raw": 0.000135755,
         "exchange_count": 10,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       },
@@ -5615,7 +5615,7 @@
       },
       {
         "coin": "BR",
-        "rate_avg_raw": 7.7083e-05,
+        "rate_avg_raw": 7.6865e-05,
         "exchange_count": 10,
         "unit_note": "raw rate per exchange funding interval; not normalized to 8h"
       }
@@ -5625,72 +5625,72 @@
   "liquidations": {
     "windows": {
       "1h": {
-        "long_usd": 411570.9699999997,
-        "short_usd": 3700633.610000001,
-        "total_usd": 4112204.5800000005,
-        "count": 1659
+        "long_usd": 383537.84999999957,
+        "short_usd": 2093879.9500000004,
+        "total_usd": 2477417.8,
+        "count": 1433
       },
       "4h": {
-        "long_usd": 2454521.2200000035,
-        "short_usd": 5945140.069999998,
-        "total_usd": 8399661.290000003,
-        "count": 5698
+        "long_usd": 2485500.2000000034,
+        "short_usd": 5953272.009999998,
+        "total_usd": 8438772.21,
+        "count": 5704
       },
       "12h": {
-        "long_usd": 19958429.390000004,
-        "short_usd": 22528776.28000001,
-        "total_usd": 42487205.67000002,
-        "count": 19741
+        "long_usd": 19987926.94,
+        "short_usd": 22221930.350000005,
+        "total_usd": 42209857.29000001,
+        "count": 19637
       },
       "24h": {
-        "long_usd": 209308822.2099999,
-        "short_usd": 58119550.799999826,
-        "total_usd": 267428373.00999972,
-        "count": 76699
+        "long_usd": 209296869.17999992,
+        "short_usd": 58125437.35999982,
+        "total_usd": 267422306.53999972,
+        "count": 76639
       }
     },
     "coins_1h": [
       {
-        "coin": "ETH",
-        "long_usd": 40693.79,
-        "short_usd": 1312669.1899999997,
-        "total_usd": 1353362.9799999997,
-        "count": 173
-      },
-      {
         "coin": "BTC",
         "long_usd": 7426.540000000001,
-        "short_usd": 999490.0600000002,
-        "total_usd": 1006916.6000000002,
-        "count": 113
+        "short_usd": 825521.3400000002,
+        "total_usd": 832947.8800000001,
+        "count": 80
       },
       {
         "coin": "ZEC",
-        "long_usd": 7231.45,
-        "short_usd": 830738.66,
-        "total_usd": 837970.1100000001,
-        "count": 148
+        "long_usd": 3345.5199999999995,
+        "short_usd": 497234.13,
+        "total_usd": 500579.65,
+        "count": 85
+      },
+      {
+        "coin": "ETH",
+        "long_usd": 27313.690000000002,
+        "short_usd": 222245.52000000002,
+        "total_usd": 249559.21,
+        "count": 79
       },
       {
         "coin": "MAGMA",
-        "long_usd": 98488.14000000003,
-        "short_usd": 132446.82,
-        "total_usd": 230934.95999999993,
-        "count": 253
+        "long_usd": 109342.63000000005,
+        "short_usd": 125489.72,
+        "total_usd": 234832.34999999995,
+        "count": 243
       },
       {
         "coin": "STRK",
-        "long_usd": 53654.619999999995,
-        "short_usd": 60286.34000000001,
-        "total_usd": 113940.95999999999,
-        "count": 68
+        "long_usd": 53613.119999999995,
+        "short_usd": 31731.629999999997,
+        "total_usd": 85344.75,
+        "count": 55
       },
       {
         "coin": "NEAR",
         "long_usd": 6038.719999999999,
-        "short_usd": 72808.05999999998,
-        "total_usd": 78846.77999999998,
-        "count": 56
+        "short_usd": 69958.15999999999,
+        "total_usd": 75996.87999999999,
+        "count": 51
       },
       {
         "coin": "ACU",
@@ -5700,67 +5700,81 @@
         "count": 52
       },
       {
-        "coin": "ON",
-        "long_usd": 25339.340000000004,
-        "short_usd": 22313.150000000005,
-        "total_usd": 47652.49000000001,
-        "count": 76
-      },
-      {
         "coin": "TRUMP",
         "long_usd": 0.0,
-        "short_usd": 43060.74,
-        "total_usd": 43060.74,
-        "count": 10
+        "short_usd": 45443.03,
+        "total_usd": 45443.03,
+        "count": 13
+      },
+      {
+        "coin": "ON",
+        "long_usd": 14802.380000000003,
+        "short_usd": 25080.620000000003,
+        "total_usd": 39883.00000000001,
+        "count": 70
+      },
+      {
+        "coin": "OP",
+        "long_usd": 0.0,
+        "short_usd": 25990.41,
+        "total_usd": 25990.41,
+        "count": 3
       },
       {
         "coin": "POWER",
-        "long_usd": 22108.76,
-        "short_usd": 5435.289999999999,
-        "total_usd": 27544.049999999996,
-        "count": 72
-      },
-      {
-        "coin": "BICO",
-        "long_usd": 10291.920000000002,
-        "short_usd": 15377.84,
-        "total_usd": 25669.76,
-        "count": 49
+        "long_usd": 19973.48,
+        "short_usd": 5442.599999999999,
+        "total_usd": 25416.079999999998,
+        "count": 67
       },
       {
         "coin": "HOME",
-        "long_usd": 18532.53,
-        "short_usd": 5553.709999999998,
-        "total_usd": 24086.239999999998,
-        "count": 53
+        "long_usd": 17529.29,
+        "short_usd": 5635.1399999999985,
+        "total_usd": 23164.43,
+        "count": 50
+      },
+      {
+        "coin": "BTW",
+        "long_usd": 19827.45,
+        "short_usd": 1661.8600000000001,
+        "total_usd": 21489.31,
+        "count": 50
+      },
+      {
+        "coin": "WLD",
+        "long_usd": 0.0,
+        "short_usd": 18098.82,
+        "total_usd": 18098.82,
+        "count": 28
+      },
+      {
+        "coin": "BICO",
+        "long_usd": 11305.350000000002,
+        "short_usd": 6473.5199999999995,
+        "total_usd": 17778.870000000003,
+        "count": 45
       },
       {
         "coin": "SOL",
         "long_usd": 982.74,
-        "short_usd": 17164.09,
-        "total_usd": 18146.829999999998,
-        "count": 15
-      },
-      {
-        "coin": "BANANA",
-        "long_usd": 15274.029999999999,
-        "short_usd": 1802.4,
-        "total_usd": 17076.430000000004,
-        "count": 44
-      },
-      {
-        "coin": "SPELL",
-        "long_usd": 10693.81,
-        "short_usd": 6035.54,
-        "total_usd": 16729.350000000002,
-        "count": 44
+        "short_usd": 16641.39,
+        "total_usd": 17624.13,
+        "count": 13
       },
       {
         "coin": "RIVER",
-        "long_usd": 14368.34,
-        "short_usd": 846.11,
-        "total_usd": 15214.45,
-        "count": 28
+        "long_usd": 14358.8,
+        "short_usd": 1671.56,
+        "total_usd": 16030.36,
+        "count": 29
+      },
+      {
+        "coin": "SPELL",
+        "long_usd": 10736.01,
+        "short_usd": 4827.53,
+        "total_usd": 15563.54,
+        "count": 38
       },
       {
         "coin": "ADA",
@@ -5772,30 +5786,9 @@
       {
         "coin": "PEPE",
         "long_usd": 0.0,
-        "short_usd": 10379.01,
-        "total_usd": 10379.01,
-        "count": 9
-      },
-      {
-        "coin": "FIGHT",
-        "long_usd": 10236.880000000001,
-        "short_usd": 0.0,
-        "total_usd": 10236.880000000001,
-        "count": 17
-      },
-      {
-        "coin": "ZK",
-        "long_usd": 9794.07,
-        "short_usd": 0.0,
-        "total_usd": 9794.07,
-        "count": 1
-      },
-      {
-        "coin": "WLD",
-        "long_usd": 0.0,
-        "short_usd": 8840.1,
-        "total_usd": 8840.1,
-        "count": 17
+        "short_usd": 10350.81,
+        "total_usd": 10350.81,
+        "count": 7
       },
       {
         "coin": "OROCHI",
@@ -5805,18 +5798,32 @@
         "count": 8
       },
       {
+        "coin": "BANANA",
+        "long_usd": 6571.949999999999,
+        "short_usd": 1802.4,
+        "total_usd": 8374.349999999999,
+        "count": 36
+      },
+      {
         "coin": "TURBO",
-        "long_usd": 5480.09,
+        "long_usd": 5464.42,
         "short_usd": 2828.62,
-        "total_usd": 8308.710000000001,
-        "count": 8
+        "total_usd": 8293.04,
+        "count": 7
       },
       {
         "coin": "TRIA",
-        "long_usd": 5714.11,
+        "long_usd": 5687.85,
         "short_usd": 2185.12,
-        "total_usd": 7899.229999999999,
-        "count": 37
+        "total_usd": 7872.969999999999,
+        "count": 36
+      },
+      {
+        "coin": "FIGHT",
+        "long_usd": 7587.43,
+        "short_usd": 0.0,
+        "total_usd": 7587.43,
+        "count": 9
       },
       {
         "coin": "SOON",
@@ -5826,25 +5833,11 @@
         "count": 8
       },
       {
-        "coin": "HYPE",
-        "long_usd": 640.14,
-        "short_usd": 5595.460000000001,
-        "total_usd": 6235.600000000001,
-        "count": 9
-      },
-      {
-        "coin": "BTW",
-        "long_usd": 4571.07,
-        "short_usd": 1500.67,
-        "total_usd": 6071.74,
-        "count": 31
-      },
-      {
-        "coin": "C98",
-        "long_usd": 4064.3199999999997,
-        "short_usd": 1652.3199999999997,
-        "total_usd": 5716.640000000001,
-        "count": 13
+        "coin": "PONS",
+        "long_usd": 0.0,
+        "short_usd": 6125.2,
+        "total_usd": 6125.2,
+        "count": 1
       },
       {
         "coin": "EDU",
@@ -5855,17 +5848,17 @@
       },
       {
         "coin": "STAR",
-        "long_usd": 741.0400000000001,
+        "long_usd": 694.4100000000001,
         "short_usd": 4885.849999999999,
-        "total_usd": 5626.889999999999,
-        "count": 14
+        "total_usd": 5580.26,
+        "count": 13
       },
       {
-        "coin": "DOGE",
-        "long_usd": 531.18,
-        "short_usd": 4592.54,
-        "total_usd": 5123.72,
-        "count": 9
+        "coin": "HYPE",
+        "long_usd": 0.0,
+        "short_usd": 5564.160000000001,
+        "total_usd": 5564.160000000001,
+        "count": 7
       },
       {
         "coin": "PENGU",
@@ -5873,6 +5866,13 @@
         "short_usd": 4887.87,
         "total_usd": 4887.87,
         "count": 2
+      },
+      {
+        "coin": "BAN",
+        "long_usd": 7.43,
+        "short_usd": 4752.459999999999,
+        "total_usd": 4759.889999999999,
+        "count": 10
       },
       {
         "coin": "SMR",
@@ -5889,18 +5889,18 @@
         "count": 2
       },
       {
+        "coin": "IDOL",
+        "long_usd": 3635.7500000000005,
+        "short_usd": 0.0,
+        "total_usd": 3635.7500000000005,
+        "count": 8
+      },
+      {
         "coin": "DOT",
         "long_usd": 0.0,
         "short_usd": 3406.1800000000003,
         "total_usd": 3406.1800000000003,
         "count": 3
-      },
-      {
-        "coin": "BAN",
-        "long_usd": 7.43,
-        "short_usd": 3299.23,
-        "total_usd": 3306.6600000000003,
-        "count": 9
       },
       {
         "coin": "ALGO",
@@ -5912,9 +5912,9 @@
       {
         "coin": "RED",
         "long_usd": 0.0,
-        "short_usd": 3167.23,
-        "total_usd": 3167.23,
-        "count": 6
+        "short_usd": 3193.32,
+        "total_usd": 3193.32,
+        "count": 7
       },
       {
         "coin": "ZKP",
@@ -5924,18 +5924,11 @@
         "count": 2
       },
       {
-        "coin": "COW",
-        "long_usd": 2355.62,
-        "short_usd": 415.24,
-        "total_usd": 2770.8599999999997,
-        "count": 4
-      },
-      {
-        "coin": "IDOL",
-        "long_usd": 2694.2500000000005,
-        "short_usd": 0.0,
-        "total_usd": 2694.2500000000005,
-        "count": 7
+        "coin": "MARSCOIN",
+        "long_usd": 7.19,
+        "short_usd": 2937.82,
+        "total_usd": 2945.01,
+        "count": 2
       },
       {
         "coin": "CNPY",
@@ -5947,8 +5940,15 @@
       {
         "coin": "XLM",
         "long_usd": 0.0,
-        "short_usd": 2619.97,
-        "total_usd": 2619.97,
+        "short_usd": 2614.8199999999997,
+        "total_usd": 2614.8199999999997,
+        "count": 2
+      },
+      {
+        "coin": "COW",
+        "long_usd": 2355.62,
+        "short_usd": 246.45,
+        "total_usd": 2602.0699999999997,
         "count": 3
       },
       {
@@ -5959,11 +5959,32 @@
         "count": 7
       },
       {
+        "coin": "MON",
+        "long_usd": 0.0,
+        "short_usd": 2392.1400000000003,
+        "total_usd": 2392.1400000000003,
+        "count": 8
+      },
+      {
+        "coin": "DOGE",
+        "long_usd": 0.0,
+        "short_usd": 2272.9300000000003,
+        "total_usd": 2272.9300000000003,
+        "count": 4
+      },
+      {
         "coin": "PUMPFUN",
         "long_usd": 2196.06,
         "short_usd": 0.0,
         "total_usd": 2196.06,
         "count": 2
+      },
+      {
+        "coin": "C98",
+        "long_usd": 255.49,
+        "short_usd": 1646.12,
+        "total_usd": 1901.6100000000001,
+        "count": 7
       },
       {
         "coin": "VVV",
@@ -5978,50 +5999,29 @@
         "short_usd": 0.0,
         "total_usd": 1781.14,
         "count": 1
-      },
-      {
-        "coin": "UB",
-        "long_usd": 104.52,
-        "short_usd": 1660.78,
-        "total_usd": 1765.3,
-        "count": 5
-      },
-      {
-        "coin": "TAO",
-        "long_usd": 1730.93,
-        "short_usd": 0.0,
-        "total_usd": 1730.93,
-        "count": 1
-      },
-      {
-        "coin": "INIT",
-        "long_usd": 0.0,
-        "short_usd": 1702.0900000000001,
-        "total_usd": 1702.0900000000001,
-        "count": 4
       }
     ],
     "coins_24h": [
       {
         "coin": "BTC",
-        "long_usd": 107607954.77000001,
-        "short_usd": 15248647.219999999,
-        "total_usd": 122856601.99000007,
-        "count": 7926
+        "long_usd": 107622894.11000001,
+        "short_usd": 15248305.349999998,
+        "total_usd": 122871199.46000008,
+        "count": 7923
       },
       {
         "coin": "ETH",
-        "long_usd": 32021924.69000001,
-        "short_usd": 12711395.67,
-        "total_usd": 44733320.36000004,
-        "count": 4833
+        "long_usd": 32029982.05000001,
+        "short_usd": 12714870.75,
+        "total_usd": 44744852.800000034,
+        "count": 4842
       },
       {
         "coin": "ZEC",
         "long_usd": 12180361.520000003,
-        "short_usd": 9269856.389999999,
-        "total_usd": 21450217.910000015,
-        "count": 4516
+        "short_usd": 9269814.32,
+        "total_usd": 21450175.840000015,
+        "count": 4515
       },
       {
         "coin": "SOL",
@@ -6032,10 +6032,10 @@
       },
       {
         "coin": "MAGMA",
-        "long_usd": 5795090.500000003,
+        "long_usd": 5807698.780000004,
         "short_usd": 4444956.7700000005,
-        "total_usd": 10240047.27,
-        "count": 10128
+        "total_usd": 10252655.55,
+        "count": 10140
       },
       {
         "coin": "XRP",
@@ -6046,24 +6046,24 @@
       },
       {
         "coin": "STRK",
-        "long_usd": 2944469.1699999995,
-        "short_usd": 1437312.6800000002,
-        "total_usd": 4381781.850000001,
-        "count": 2493
+        "long_usd": 2943498.6,
+        "short_usd": 1438364.87,
+        "total_usd": 4381863.470000001,
+        "count": 2486
       },
       {
         "coin": "HOME",
-        "long_usd": 1759023.09,
-        "short_usd": 2450635.7900000024,
-        "total_usd": 4209658.879999998,
-        "count": 4930
+        "long_usd": 1757688.29,
+        "short_usd": 2449694.2100000023,
+        "total_usd": 4207382.499999998,
+        "count": 4929
       },
       {
         "coin": "NEAR",
-        "long_usd": 1744351.1400000006,
+        "long_usd": 1745025.3200000005,
         "short_usd": 270537.55000000005,
-        "total_usd": 2014888.690000001,
-        "count": 543
+        "total_usd": 2015562.870000001,
+        "count": 544
       },
       {
         "coin": "PEPE",
@@ -6071,6 +6071,13 @@
         "short_usd": 87732.78,
         "total_usd": 1873818.6,
         "count": 544
+      },
+      {
+        "coin": "WLD",
+        "long_usd": 1666067.0100000005,
+        "short_usd": 152633.78000000003,
+        "total_usd": 1818700.7900000003,
+        "count": 676
       },
       {
         "coin": "TRIA",
@@ -6087,13 +6094,6 @@
         "count": 544
       },
       {
-        "coin": "WLD",
-        "long_usd": 1666067.0100000005,
-        "short_usd": 143375.06,
-        "total_usd": 1809442.0700000003,
-        "count": 665
-      },
-      {
         "coin": "DOGE",
         "long_usd": 1552917.53,
         "short_usd": 194629.46000000002,
@@ -6102,10 +6102,10 @@
       },
       {
         "coin": "BTW",
-        "long_usd": 1039891.1799999999,
-        "short_usd": 505524.28,
-        "total_usd": 1545415.4600000018,
-        "count": 2120
+        "long_usd": 1055147.56,
+        "short_usd": 505685.47000000003,
+        "total_usd": 1560833.030000002,
+        "count": 2139
       },
       {
         "coin": "SUI",
@@ -6124,16 +6124,16 @@
       {
         "coin": "RIVER",
         "long_usd": 1175683.6699999997,
-        "short_usd": 263126.18,
-        "total_usd": 1438809.85,
+        "short_usd": 263937.26,
+        "total_usd": 1439620.9300000002,
         "count": 1364
       },
       {
         "coin": "ENJ",
-        "long_usd": 881612.3200000003,
-        "short_usd": 442912.6300000002,
-        "total_usd": 1324524.9499999988,
-        "count": 2025
+        "long_usd": 873616.2700000003,
+        "short_usd": 432692.64000000013,
+        "total_usd": 1306308.909999999,
+        "count": 1997
       },
       {
         "coin": "ONDO",
@@ -6152,16 +6152,16 @@
       {
         "coin": "TRUMP",
         "long_usd": 976877.84,
-        "short_usd": 79612.82,
-        "total_usd": 1056490.66,
-        "count": 358
+        "short_usd": 81995.11000000002,
+        "total_usd": 1058872.9499999997,
+        "count": 361
       },
       {
         "coin": "MINA",
-        "long_usd": 498841.71,
-        "short_usd": 399880.80000000016,
-        "total_usd": 898722.5099999998,
-        "count": 1259
+        "long_usd": 498651.89,
+        "short_usd": 399709.42000000016,
+        "total_usd": 898361.3099999998,
+        "count": 1255
       },
       {
         "coin": "TURBO",
@@ -6172,10 +6172,10 @@
       },
       {
         "coin": "BANANA",
-        "long_usd": 340685.42,
-        "short_usd": 519791.3200000001,
-        "total_usd": 860476.74,
-        "count": 1262
+        "long_usd": 340685.4199999999,
+        "short_usd": 519695.4000000001,
+        "total_usd": 860380.8200000001,
+        "count": 1260
       },
       {
         "coin": "LINK",
@@ -6228,10 +6228,10 @@
       },
       {
         "coin": "BNB",
-        "long_usd": 415750.5799999999,
+        "long_usd": 415782.7699999999,
         "short_usd": 7547.98,
-        "total_usd": 423298.5599999998,
-        "count": 163
+        "total_usd": 423330.7499999998,
+        "count": 164
       },
       {
         "coin": "TAO",
@@ -6242,10 +6242,10 @@
       },
       {
         "coin": "RED",
-        "long_usd": 255158.37999999995,
-        "short_usd": 98105.00999999997,
-        "total_usd": 353263.39,
-        "count": 500
+        "long_usd": 254339.40999999995,
+        "short_usd": 93343.76,
+        "total_usd": 347683.1700000001,
+        "count": 496
       },
       {
         "coin": "FLUID",
@@ -6271,9 +6271,9 @@
       {
         "coin": "SKYAI",
         "long_usd": 262906.6499999999,
-        "short_usd": 32441.08,
-        "total_usd": 295347.72999999986,
-        "count": 468
+        "short_usd": 29944.960000000003,
+        "total_usd": 292851.60999999987,
+        "count": 460
       },
       {
         "coin": "PROVE",
@@ -6285,8 +6285,8 @@
       {
         "coin": "USELESS",
         "long_usd": 235575.25999999992,
-        "short_usd": 47216.81999999999,
-        "total_usd": 282792.08,
+        "short_usd": 47205.03999999999,
+        "total_usd": 282780.3,
         "count": 215
       },
       {
@@ -6340,17 +6340,17 @@
       },
       {
         "coin": "AAVE",
-        "long_usd": 215457.83000000002,
+        "long_usd": 215939.53000000003,
         "short_usd": 31392.72,
-        "total_usd": 246850.55000000002,
-        "count": 116
+        "total_usd": 247332.25000000003,
+        "count": 117
       },
       {
         "coin": "CNPY",
         "long_usd": 103637.70000000003,
-        "short_usd": 132007.54,
-        "total_usd": 235645.23999999996,
-        "count": 394
+        "short_usd": 131778.31,
+        "total_usd": 235416.00999999998,
+        "count": 393
       }
     ]
   },
