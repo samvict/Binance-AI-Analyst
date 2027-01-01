@@ -391,9 +391,9 @@
       "score": 63
     },
     "USD-M Futures:MAGMAUSDT:LONG": {
-      "candle_close_time": 1798840139999,
-      "sent_at": 1798840225,
-      "score": 89
+      "candle_close_time": 1798844939999,
+      "sent_at": 1798845026,
+      "score": 85
     },
     "USD-M Futures:BANUSDT:SHORT": {
       "candle_close_time": 1798839779999,
@@ -781,9 +781,9 @@
       "score": 92
     },
     "USD-M Futures:VVVUSDT:SHORT": {
-      "candle_close_time": 1798842719999,
-      "sent_at": 1798842800,
-      "score": 96
+      "candle_close_time": 1798844999999,
+      "sent_at": 1798845026,
+      "score": 98
     },
     "USD-M Futures:ZHONGJIUSDT:SHORT": {
       "candle_close_time": 1798612439999,
@@ -1196,9 +1196,9 @@
       "score": 82
     },
     "USD-M Futures:TRUSTUSDT:SHORT": {
-      "candle_close_time": 1798782779999,
-      "sent_at": 1798782852,
-      "score": 86
+      "candle_close_time": 1798844999999,
+      "sent_at": 1798845026,
+      "score": 96
     },
     "USD-M Futures:WETUSDT:LONG": {
       "candle_close_time": 1798678859999,
@@ -1571,9 +1571,9 @@
       "score": 94
     },
     "USD-M Futures:RAVEUSDT:SHORT": {
-      "candle_close_time": 1798709159999,
-      "sent_at": 1798709196,
-      "score": 94
+      "candle_close_time": 1798844999999,
+      "sent_at": 1798845026,
+      "score": 93
     },
     "USD-M Futures:SOFIUSDT:SHORT": {
       "candle_close_time": 1798557719999,
@@ -2161,9 +2161,9 @@
       "score": 90
     },
     "USD-M Futures:SUSDT:SHORT": {
-      "candle_close_time": 1798767959999,
-      "sent_at": 1798767988,
-      "score": 86
+      "candle_close_time": 1798844999999,
+      "sent_at": 1798845026,
+      "score": 85
     },
     "USD-M Futures:NBISUSDT:LONG": {
       "candle_close_time": 1798570019999,
@@ -3706,9 +3706,9 @@
       "score": 96
     },
     "USD-M Futures:ZESTUSDT:SHORT": {
-      "candle_close_time": 1798667519999,
-      "sent_at": 1798667550,
-      "score": 88
+      "candle_close_time": 1798844999999,
+      "sent_at": 1798845026,
+      "score": 98
     },
     "Spot:SOLUSDT:SHORT": {
       "candle_close_time": 1798728479999,
