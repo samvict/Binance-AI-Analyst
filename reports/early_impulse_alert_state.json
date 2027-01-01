@@ -1961,9 +1961,9 @@
       "score": 92
     },
     "USD-M Futures:UNIUSDT:SHORT": {
-      "candle_close_time": 1798739459999,
-      "sent_at": 1798739532,
-      "score": 93
+      "candle_close_time": 1798827179999,
+      "sent_at": 1798827218,
+      "score": 94
     },
     "USD-M Futures:MVLLUSDT:LONG": {
       "candle_close_time": 1798604519999,
@@ -4369,6 +4369,11 @@
       "candle_close_time": 1798826099999,
       "sent_at": 1798826190,
       "score": 85
+    },
+    "Spot:EDUUSDT:SHORT": {
+      "candle_close_time": 1798827179999,
+      "sent_at": 1798827218,
+      "score": 90
     }
   }
 }
