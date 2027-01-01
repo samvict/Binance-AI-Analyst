@@ -2401,8 +2401,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T07:12:52.083274+00:00",
-      "last_observed_price": 0.01873,
-      "last_observed_at": "2027-01-01T14:15:19.554996+00:00"
+      "last_observed_price": 0.01863,
+      "last_observed_at": "2027-01-01T14:20:48.922372+00:00"
     },
     {
       "id": "FLUXUSDT:SHORT:1798785900000",
@@ -2441,8 +2441,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T07:12:52.083279+00:00",
-      "last_observed_price": 0.03677,
-      "last_observed_at": "2027-01-01T14:15:19.555016+00:00"
+      "last_observed_price": 0.03673,
+      "last_observed_at": "2027-01-01T14:20:48.922388+00:00"
     },
     {
       "id": "VTHOUSDT:LONG:1798785900000",
@@ -2561,8 +2561,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T12:26:39.126359+00:00",
-      "last_observed_price": 1617.88,
-      "last_observed_at": "2027-01-01T14:15:19.555021+00:00"
+      "last_observed_price": 1617.96,
+      "last_observed_at": "2027-01-01T14:20:48.922391+00:00"
     },
     {
       "id": "SOLUSDT:LONG:1798804800000",
@@ -2601,8 +2601,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T12:26:39.126385+00:00",
-      "last_observed_price": 60.94,
-      "last_observed_at": "2027-01-01T14:15:19.555024+00:00"
+      "last_observed_price": 61.01,
+      "last_observed_at": "2027-01-01T14:20:48.922393+00:00"
     },
     {
       "id": "UNIUSDT:LONG:1798804800000",
@@ -2641,8 +2641,8 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T14:03:11.214398+00:00",
-      "last_observed_price": 4.887,
-      "last_observed_at": "2027-01-01T14:15:19.555026+00:00"
+      "last_observed_price": 4.883,
+      "last_observed_at": "2027-01-01T14:20:48.922395+00:00"
     },
     {
       "id": "XMRUSDT:LONG:1798804800000",
@@ -2681,8 +2681,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T12:26:39.126393+00:00",
-      "last_observed_price": 404.69,
-      "last_observed_at": "2027-01-01T14:15:19.555029+00:00"
+      "last_observed_price": 405.07,
+      "last_observed_at": "2027-01-01T14:20:48.922396+00:00"
     },
     {
       "id": "CARVUSDT:LONG:1798804800000",
@@ -2761,8 +2761,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T12:26:39.126398+00:00",
-      "last_observed_price": 0.02896,
-      "last_observed_at": "2027-01-01T14:15:19.555032+00:00"
+      "last_observed_price": 0.02898,
+      "last_observed_at": "2027-01-01T14:20:48.922398+00:00"
     },
     {
       "id": "CHIPUSDT:LONG:1798804800000",
@@ -2801,8 +2801,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T12:26:39.126401+00:00",
-      "last_observed_price": 0.02219,
-      "last_observed_at": "2027-01-01T14:15:19.555034+00:00"
+      "last_observed_price": 0.02221,
+      "last_observed_at": "2027-01-01T14:20:48.922399+00:00"
     },
     {
       "id": "PIXELUSDT:LONG:1798804800000",
@@ -2961,8 +2961,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T12:26:39.126409+00:00",
-      "last_observed_price": 0.00558,
-      "last_observed_at": "2027-01-01T14:15:19.555037+00:00"
+      "last_observed_price": 0.005589,
+      "last_observed_at": "2027-01-01T14:20:48.922401+00:00"
     },
     {
       "id": "USUALUSDT:SHORT:1798804800000",
@@ -3001,11 +3001,11 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T12:26:39.126411+00:00",
-      "last_observed_price": 0.009698,
-      "last_observed_at": "2027-01-01T14:15:19.555040+00:00"
+      "last_observed_price": 0.009702,
+      "last_observed_at": "2027-01-01T14:20:48.922402+00:00"
     }
   ],
-  "updated_at": "2027-01-01T14:15:19.555221+00:00",
+  "updated_at": "2027-01-01T14:20:48.922532+00:00",
   "summary": {
     "1h": {
       "evaluated": 37,
