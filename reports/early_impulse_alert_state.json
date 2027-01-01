@@ -3346,9 +3346,9 @@
       "score": 86
     },
     "USD-M Futures:REUSDT:SHORT": {
-      "candle_close_time": 1798618079999,
-      "sent_at": 1798618128,
-      "score": 96
+      "candle_close_time": 1798767599999,
+      "sent_at": 1798767633,
+      "score": 94
     },
     "USD-M Futures:XLMUSDT:LONG": {
       "candle_close_time": 1798740119999,
@@ -3881,9 +3881,9 @@
       "score": 98
     },
     "USD-M Futures:FARTCOINUSDT:SHORT": {
-      "candle_close_time": 1798726859999,
-      "sent_at": 1798726907,
-      "score": 93
+      "candle_close_time": 1798767599999,
+      "sent_at": 1798767633,
+      "score": 98
     },
     "USD-M Futures:SPXUSDT:LONG": {
       "candle_close_time": 1798700339999,
