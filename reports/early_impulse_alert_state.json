@@ -4309,6 +4309,11 @@
       "candle_close_time": 1798804319999,
       "sent_at": 1798804353,
       "score": 93
+    },
+    "USD-M Futures:SIGNUSDT:SHORT": {
+      "candle_close_time": 1798806719999,
+      "sent_at": 1798806791,
+      "score": 98
     }
   }
 }
