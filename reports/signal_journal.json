@@ -1481,8 +1481,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-31T03:42:52.282728+00:00",
-      "last_observed_price": 0.2349,
-      "last_observed_at": "2027-01-01T02:17:32.378260+00:00"
+      "last_observed_price": 0.2352,
+      "last_observed_at": "2027-01-01T02:23:25.170855+00:00"
     },
     {
       "id": "LABUSDT:LONG:1798686900000",
@@ -1841,8 +1841,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-31T22:10:13.235443+00:00",
-      "last_observed_price": 0.02248,
-      "last_observed_at": "2027-01-01T02:17:32.378265+00:00"
+      "last_observed_price": 0.02255,
+      "last_observed_at": "2027-01-01T02:23:25.170876+00:00"
     },
     {
       "id": "SKLUSDT:SHORT:1798753500000",
@@ -1885,7 +1885,7 @@
       "last_observed_at": "2026-12-31T22:23:43.148969+00:00"
     }
   ],
-  "updated_at": "2027-01-01T02:17:41.496068+00:00",
+  "updated_at": "2027-01-01T02:23:37.669302+00:00",
   "summary": {
     "1h": {
       "evaluated": 26,
@@ -1920,14 +1920,5 @@
       "win_rate_pct": 0.0
     }
   },
-  "lifecycle_changes": [
-    {
-      "id": "QUSDT:SHORT:1798632900000",
-      "symbol": "QUSDT",
-      "direction": "SHORT",
-      "from": "TP1_PRICE_TOUCHED",
-      "to": "SL_PRICE_TOUCHED",
-      "price": 0.02417
-    }
-  ]
+  "lifecycle_changes": []
 }
