@@ -2511,9 +2511,9 @@
       "score": 98
     },
     "USD-M Futures:RESOLVUSDT:SHORT": {
-      "candle_close_time": 1798597919999,
-      "sent_at": 1798597945,
-      "score": 56
+      "candle_close_time": 1798763399999,
+      "sent_at": 1798763439,
+      "score": 98
     },
     "USD-M Futures:ONEUSDT:LONG": {
       "candle_close_time": 1798678859999,
@@ -4199,6 +4199,11 @@
       "candle_close_time": 1798761839999,
       "sent_at": 1798761897,
       "score": 98
+    },
+    "USD-M Futures:MORPHOUSDT:SHORT": {
+      "candle_close_time": 1798763399999,
+      "sent_at": 1798763439,
+      "score": 85
     }
   }
 }
