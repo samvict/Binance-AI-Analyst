@@ -841,9 +841,9 @@
       "score": 86
     },
     "USD-M Futures:MAGMAUSDT:SHORT": {
-      "candle_close_time": 1798800359999,
-      "sent_at": 1798800426,
-      "score": 96
+      "candle_close_time": 1798802459999,
+      "sent_at": 1798802546,
+      "score": 93
     },
     "USD-M Futures:NOTUSDT:SHORT": {
       "candle_close_time": 1798691759999,
@@ -2381,9 +2381,9 @@
       "score": 88
     },
     "USD-M Futures:AEROUSDT:LONG": {
-      "candle_close_time": 1798769819999,
-      "sent_at": 1798769866,
-      "score": 86
+      "candle_close_time": 1798802459999,
+      "sent_at": 1798802546,
+      "score": 91
     },
     "USD-M Futures:ARUSDT:LONG": {
       "candle_close_time": 1798784699999,
