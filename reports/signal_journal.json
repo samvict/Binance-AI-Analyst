@@ -1739,8 +1739,8 @@
       },
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T16:59:53.218079+00:00",
-      "last_observed_price": 0.2351,
-      "last_observed_at": "2027-01-01T21:55:51.973429+00:00"
+      "last_observed_price": 0.2355,
+      "last_observed_at": "2027-01-01T22:01:08.148237+00:00"
     },
     {
       "id": "LABUSDT:LONG:1798686900000",
@@ -2401,8 +2401,8 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T16:22:56.160321+00:00",
-      "last_observed_price": 0.01841,
-      "last_observed_at": "2027-01-01T21:55:51.973453+00:00"
+      "last_observed_price": 0.01852,
+      "last_observed_at": "2027-01-01T22:01:08.148255+00:00"
     },
     {
       "id": "FLUXUSDT:SHORT:1798785900000",
@@ -3281,8 +3281,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T15:07:18.912184+00:00",
-      "last_observed_price": 0.05346,
-      "last_observed_at": "2027-01-01T21:55:51.973459+00:00"
+      "last_observed_price": 0.05376,
+      "last_observed_at": "2027-01-01T22:01:08.148263+00:00"
     },
     {
       "id": "TRXUSDT:LONG:1798814700000",
@@ -3521,8 +3521,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T16:22:56.160201+00:00",
-      "last_observed_price": 0.03037,
-      "last_observed_at": "2027-01-01T21:55:51.973462+00:00"
+      "last_observed_price": 0.03051,
+      "last_observed_at": "2027-01-01T22:01:08.148266+00:00"
     },
     {
       "id": "GWEIUSDT:SHORT:1798819200000",
@@ -3721,8 +3721,8 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T21:16:29.135500+00:00",
-      "last_observed_price": 0.04376,
-      "last_observed_at": "2027-01-01T21:55:51.973465+00:00"
+      "last_observed_price": 0.04377,
+      "last_observed_at": "2027-01-01T22:01:08.148269+00:00"
     },
     {
       "id": "MELANIAUSDT:LONG:1798819200000",
@@ -3881,8 +3881,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-01T16:22:56.160236+00:00",
-      "last_observed_price": 0.1028,
-      "last_observed_at": "2027-01-01T21:55:51.973467+00:00"
+      "last_observed_price": 0.10291,
+      "last_observed_at": "2027-01-01T22:01:08.148271+00:00"
     },
     {
       "id": "HEMIUSDT:LONG:1798819200000",
@@ -3921,8 +3921,8 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T18:37:22.417200+00:00",
-      "last_observed_price": 0.002221,
-      "last_observed_at": "2027-01-01T21:55:51.973469+00:00"
+      "last_observed_price": 0.00223,
+      "last_observed_at": "2027-01-01T22:01:08.148273+00:00"
     },
     {
       "id": "IMXUSDT:LONG:1798819200000",
@@ -3965,7 +3965,7 @@
       "last_observed_at": "2027-01-01T18:31:25.750727+00:00"
     }
   ],
-  "updated_at": "2027-01-01T21:55:51.973693+00:00",
+  "updated_at": "2027-01-01T22:01:08.148458+00:00",
   "summary": {
     "1h": {
       "evaluated": 37,

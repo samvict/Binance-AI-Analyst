@@ -711,9 +711,9 @@
       "score": 96
     },
     "USD-M Futures:CTUSDT:LONG": {
-      "candle_close_time": 1798819979999,
-      "sent_at": 1798820025,
-      "score": 94
+      "candle_close_time": 1798840799999,
+      "sent_at": 1798840872,
+      "score": 92
     },
     "USD-M Futures:ZKPUSDT:SHORT": {
       "candle_close_time": 1798798559999,
@@ -3321,9 +3321,9 @@
       "score": 98
     },
     "USD-M Futures:ATHUSDT:LONG": {
-      "candle_close_time": 1798683239999,
-      "sent_at": 1798683283,
-      "score": 96
+      "candle_close_time": 1798840799999,
+      "sent_at": 1798840872,
+      "score": 85
     },
     "USD-M Futures:ZENUSDT:LONG": {
       "candle_close_time": 1798819979999,
@@ -4394,6 +4394,11 @@
       "candle_close_time": 1798837739999,
       "sent_at": 1798837808,
       "score": 85
+    },
+    "USD-M Futures:BRETTUSDT:LONG": {
+      "candle_close_time": 1798840799999,
+      "sent_at": 1798840872,
+      "score": 96
     }
   }
 }
