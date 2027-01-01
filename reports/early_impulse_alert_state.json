@@ -196,9 +196,9 @@
       "score": 80
     },
     "USD-M Futures:TIAUSDT:SHORT": {
-      "candle_close_time": 1798810799999,
-      "sent_at": 1798810860,
-      "score": 96
+      "candle_close_time": 1798842719999,
+      "sent_at": 1798842800,
+      "score": 93
     },
     "USD-M Futures:SKHYUSDT:SHORT": {
       "candle_close_time": 1798557719999,
@@ -781,9 +781,9 @@
       "score": 92
     },
     "USD-M Futures:VVVUSDT:SHORT": {
-      "candle_close_time": 1798836719999,
-      "sent_at": 1798836786,
-      "score": 90
+      "candle_close_time": 1798842719999,
+      "sent_at": 1798842800,
+      "score": 96
     },
     "USD-M Futures:ZHONGJIUSDT:SHORT": {
       "candle_close_time": 1798612439999,
@@ -2146,8 +2146,8 @@
       "score": 88
     },
     "USD-M Futures:WLDUSDT:SHORT": {
-      "candle_close_time": 1798770539999,
-      "sent_at": 1798770617,
+      "candle_close_time": 1798842719999,
+      "sent_at": 1798842800,
       "score": 89
     },
     "USD-M Futures:RAYUSDT:SHORT": {
@@ -3366,9 +3366,9 @@
       "score": 96
     },
     "USD-M Futures:WETUSDT:SHORT": {
-      "candle_close_time": 1798823099999,
-      "sent_at": 1798823146,
-      "score": 86
+      "candle_close_time": 1798842719999,
+      "sent_at": 1798842800,
+      "score": 98
     },
     "USD-M Futures:ZAMAUSDT:SHORT": {
       "candle_close_time": 1798813919999,
@@ -4001,8 +4001,8 @@
       "score": 90
     },
     "USD-M Futures:WLFIUSDT:SHORT": {
-      "candle_close_time": 1798713599999,
-      "sent_at": 1798713665,
+      "candle_close_time": 1798842719999,
+      "sent_at": 1798842800,
       "score": 98
     },
     "USD-M Futures:KATUSDT:SHORT": {
@@ -4266,9 +4266,9 @@
       "score": 85
     },
     "USD-M Futures:TURBOUSDT:LONG": {
-      "candle_close_time": 1798821599999,
-      "sent_at": 1798821683,
-      "score": 91
+      "candle_close_time": 1798842719999,
+      "sent_at": 1798842800,
+      "score": 93
     },
     "Spot:TURTLEUSDT:SHORT": {
       "candle_close_time": 1798776479999,
@@ -4403,6 +4403,16 @@
     "Spot:SIGNUSDT:SHORT": {
       "candle_close_time": 1798841099999,
       "sent_at": 1798841179,
+      "score": 90
+    },
+    "Spot:MINAUSDT:SHORT": {
+      "candle_close_time": 1798842719999,
+      "sent_at": 1798842800,
+      "score": 90
+    },
+    "Spot:MIRAUSDT:SHORT": {
+      "candle_close_time": 1798842719999,
+      "sent_at": 1798842800,
       "score": 90
     }
   }
