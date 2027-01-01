@@ -4234,6 +4234,11 @@
       "candle_close_time": 1798765979999,
       "sent_at": 1798766012,
       "score": 98
+    },
+    "USD-M Futures:ENSOUSDT:LONG": {
+      "candle_close_time": 1798770899999,
+      "sent_at": 1798770977,
+      "score": 98
     }
   }
 }
