@@ -4289,6 +4289,11 @@
       "candle_close_time": 1798785059999,
       "sent_at": 1798785135,
       "score": 86
+    },
+    "Spot:KMNOUSDT:SHORT": {
+      "candle_close_time": 1798789379999,
+      "sent_at": 1798789478,
+      "score": 90
     }
   }
 }
