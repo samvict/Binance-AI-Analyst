@@ -991,9 +991,9 @@
       "score": 98
     },
     "Spot:USUALUSDT:LONG": {
-      "candle_close_time": 1798547939999,
-      "sent_at": 1798548010,
-      "score": 62
+      "candle_close_time": 1798776119999,
+      "sent_at": 1798776158,
+      "score": 90
     },
     "USD-M Futures:BANANAUSDT:SHORT": {
       "candle_close_time": 1798772819999,
@@ -1626,9 +1626,9 @@
       "score": 86
     },
     "USD-M Futures:KGENUSDT:LONG": {
-      "candle_close_time": 1798721999999,
-      "sent_at": 1798722023,
-      "score": 86
+      "candle_close_time": 1798776119999,
+      "sent_at": 1798776158,
+      "score": 85
     },
     "USD-M Futures:OKLOUSDT:SHORT": {
       "candle_close_time": 1798559039999,
@@ -1886,9 +1886,9 @@
       "score": 80
     },
     "USD-M Futures:RECALLUSDT:LONG": {
-      "candle_close_time": 1798665239999,
-      "sent_at": 1798665319,
-      "score": 89
+      "candle_close_time": 1798776119999,
+      "sent_at": 1798776158,
+      "score": 88
     },
     "USD-M Futures:OPUSDT:SHORT": {
       "candle_close_time": 1798682939999,
@@ -2486,9 +2486,9 @@
       "score": 93
     },
     "USD-M Futures:HBARUSDT:LONG": {
-      "candle_close_time": 1798576979999,
-      "sent_at": 1798577045,
-      "score": 50
+      "candle_close_time": 1798776119999,
+      "sent_at": 1798776158,
+      "score": 94
     },
     "USD-M Futures:AVNTUSDT:LONG": {
       "candle_close_time": 1798689899999,
@@ -4241,9 +4241,9 @@
       "score": 98
     },
     "USD-M Futures:MUSDT:LONG": {
-      "candle_close_time": 1798771319999,
-      "sent_at": 1798771380,
-      "score": 98
+      "candle_close_time": 1798776119999,
+      "sent_at": 1798776158,
+      "score": 90
     },
     "USD-M Futures:C98USDT:SHORT": {
       "candle_close_time": 1798771319999,
@@ -4256,9 +4256,9 @@
       "score": 92
     },
     "USD-M Futures:DYDXUSDT:LONG": {
-      "candle_close_time": 1798772459999,
-      "sent_at": 1798772538,
-      "score": 92
+      "candle_close_time": 1798776119999,
+      "sent_at": 1798776158,
+      "score": 86
     },
     "Spot:CHRUSDT:SHORT": {
       "candle_close_time": 1798773179999,
