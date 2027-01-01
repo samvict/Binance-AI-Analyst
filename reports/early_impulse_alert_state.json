@@ -1946,9 +1946,9 @@
       "score": 62
     },
     "USD-M Futures:KGENUSDT:SHORT": {
-      "candle_close_time": 1798729139999,
-      "sent_at": 1798729215,
-      "score": 85
+      "candle_close_time": 1798799639999,
+      "sent_at": 1798799686,
+      "score": 86
     },
     "Spot:ROSEUSDT:LONG": {
       "candle_close_time": 1798565939999,
@@ -2611,9 +2611,9 @@
       "score": 56
     },
     "USD-M Futures:JTOUSDT:LONG": {
-      "candle_close_time": 1798583279999,
-      "sent_at": 1798583313,
-      "score": 72
+      "candle_close_time": 1798799639999,
+      "sent_at": 1798799686,
+      "score": 98
     },
     "Spot:VIRTUALUSDT:LONG": {
       "candle_close_time": 1798581479999,
