@@ -1751,8 +1751,8 @@
       "score": 98
     },
     "USD-M Futures:CVXUSDT:LONG": {
-      "candle_close_time": 1798756439999,
-      "sent_at": 1798756476,
+      "candle_close_time": 1798801139999,
+      "sent_at": 1798801203,
       "score": 98
     },
     "USD-M Futures:TEAMUSDT:SHORT": {
@@ -3846,9 +3846,9 @@
       "score": 86
     },
     "Spot:CRVUSDT:LONG": {
-      "candle_close_time": 1798687079999,
-      "sent_at": 1798687127,
-      "score": 90
+      "candle_close_time": 1798801139999,
+      "sent_at": 1798801203,
+      "score": 85
     },
     "USD-M Futures:ADAUSDT:LONG": {
       "candle_close_time": 1798688279999,
