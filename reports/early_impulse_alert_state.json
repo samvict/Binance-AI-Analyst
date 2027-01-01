@@ -1101,9 +1101,9 @@
       "score": 98
     },
     "USD-M Futures:SAHARAUSDT:LONG": {
-      "candle_close_time": 1798717439999,
-      "sent_at": 1798717477,
-      "score": 86
+      "candle_close_time": 1798764479999,
+      "sent_at": 1798764546,
+      "score": 96
     },
     "USD-M Futures:PLTRUSDT:SHORT": {
       "candle_close_time": 1798549859999,
@@ -4209,6 +4209,16 @@
       "candle_close_time": 1798763759999,
       "sent_at": 1798763795,
       "score": 94
+    },
+    "Spot:AEVOUSDT:LONG": {
+      "candle_close_time": 1798764479999,
+      "sent_at": 1798764546,
+      "score": 90
+    },
+    "USD-M Futures:SKYUSDT:LONG": {
+      "candle_close_time": 1798764479999,
+      "sent_at": 1798764546,
+      "score": 89
     }
   }
 }
