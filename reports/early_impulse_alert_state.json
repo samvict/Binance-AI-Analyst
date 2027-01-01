@@ -2246,9 +2246,9 @@
       "score": 98
     },
     "USD-M Futures:GIGGLEUSDT:LONG": {
-      "candle_close_time": 1798693619999,
-      "sent_at": 1798693651,
-      "score": 98
+      "candle_close_time": 1798821659999,
+      "sent_at": 1798821683,
+      "score": 90
     },
     "Spot:AGLDUSDT:LONG": {
       "candle_close_time": 1798571579999,
@@ -3406,8 +3406,8 @@
       "score": 90
     },
     "USD-M Futures:MOODENGUSDT:LONG": {
-      "candle_close_time": 1798703159999,
-      "sent_at": 1798703229,
+      "candle_close_time": 1798821659999,
+      "sent_at": 1798821683,
       "score": 98
     },
     "Spot:BIOUSDT:LONG": {
@@ -4266,9 +4266,9 @@
       "score": 85
     },
     "USD-M Futures:TURBOUSDT:LONG": {
-      "candle_close_time": 1798815359999,
-      "sent_at": 1798815428,
-      "score": 86
+      "candle_close_time": 1798821599999,
+      "sent_at": 1798821683,
+      "score": 91
     },
     "Spot:TURTLEUSDT:SHORT": {
       "candle_close_time": 1798776479999,
@@ -4354,6 +4354,11 @@
       "candle_close_time": 1798821299999,
       "sent_at": 1798821358,
       "score": 85
+    },
+    "Spot:TUTUSDT:LONG": {
+      "candle_close_time": 1798821599999,
+      "sent_at": 1798821683,
+      "score": 90
     }
   }
 }
