@@ -841,9 +841,9 @@
       "score": 86
     },
     "USD-M Futures:MAGMAUSDT:SHORT": {
-      "candle_close_time": 1798788659999,
-      "sent_at": 1798788726,
-      "score": 85
+      "candle_close_time": 1798800359999,
+      "sent_at": 1798800426,
+      "score": 96
     },
     "USD-M Futures:NOTUSDT:SHORT": {
       "candle_close_time": 1798691759999,
@@ -996,9 +996,9 @@
       "score": 90
     },
     "USD-M Futures:BANANAUSDT:SHORT": {
-      "candle_close_time": 1798797779999,
-      "sent_at": 1798797832,
-      "score": 85
+      "candle_close_time": 1798800359999,
+      "sent_at": 1798800426,
+      "score": 98
     },
     "USD-M Futures:TRIAUSDT:LONG": {
       "candle_close_time": 1798791359999,
@@ -1341,9 +1341,9 @@
       "score": 90
     },
     "USD-M Futures:SANDUSDT:LONG": {
-      "candle_close_time": 1798554299999,
-      "sent_at": 1798554320,
-      "score": 51
+      "candle_close_time": 1798800359999,
+      "sent_at": 1798800426,
+      "score": 90
     },
     "USD-M Futures:SHAZUSDT:LONG": {
       "candle_close_time": 1798554299999,
@@ -1696,8 +1696,8 @@
       "score": 90
     },
     "Spot:BANANAUSDT:SHORT": {
-      "candle_close_time": 1798785059999,
-      "sent_at": 1798785135,
+      "candle_close_time": 1798800359999,
+      "sent_at": 1798800426,
       "score": 90
     },
     "USD-M Futures:BMNRUSDT:SHORT": {
@@ -2471,9 +2471,9 @@
       "score": 65
     },
     "USD-M Futures:PLUMEUSDT:LONG": {
-      "candle_close_time": 1798718099999,
-      "sent_at": 1798718161,
-      "score": 96
+      "candle_close_time": 1798800359999,
+      "sent_at": 1798800426,
+      "score": 98
     },
     "Spot:IOTXUSDT:SHORT": {
       "candle_close_time": 1798576979999,
@@ -3261,9 +3261,9 @@
       "score": 90
     },
     "USD-M Futures:MEWUSDT:LONG": {
-      "candle_close_time": 1798744979999,
-      "sent_at": 1798745042,
-      "score": 98
+      "candle_close_time": 1798800359999,
+      "sent_at": 1798800426,
+      "score": 92
     },
     "USD-M Futures:BEATUSDT:SHORT": {
       "candle_close_time": 1798738859999,
