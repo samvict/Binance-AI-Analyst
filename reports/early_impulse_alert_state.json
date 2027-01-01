@@ -311,8 +311,8 @@
       "score": 98
     },
     "USD-M Futures:BARDUSDT:SHORT": {
-      "candle_close_time": 1798718099999,
-      "sent_at": 1798718161,
+      "candle_close_time": 1798769819999,
+      "sent_at": 1798769866,
       "score": 98
     },
     "USD-M Futures:ACHUSDT:SHORT": {
@@ -2381,9 +2381,9 @@
       "score": 88
     },
     "USD-M Futures:AEROUSDT:LONG": {
-      "candle_close_time": 1798695299999,
-      "sent_at": 1798695365,
-      "score": 98
+      "candle_close_time": 1798769819999,
+      "sent_at": 1798769866,
+      "score": 86
     },
     "USD-M Futures:ARUSDT:LONG": {
       "candle_close_time": 1798628519999,
