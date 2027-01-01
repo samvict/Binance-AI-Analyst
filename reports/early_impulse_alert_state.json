@@ -2276,8 +2276,8 @@
       "score": 86
     },
     "USD-M Futures:SLXUSDT:SHORT": {
-      "candle_close_time": 1798728479999,
-      "sent_at": 1798728553,
+      "candle_close_time": 1798765979999,
+      "sent_at": 1798766012,
       "score": 98
     },
     "USD-M Futures:LAUSDT:SHORT": {
@@ -3721,9 +3721,9 @@
       "score": 85
     },
     "USD-M Futures:XTZUSDT:LONG": {
-      "candle_close_time": 1798668119999,
-      "sent_at": 1798668164,
-      "score": 98
+      "candle_close_time": 1798765979999,
+      "sent_at": 1798766012,
+      "score": 93
     },
     "USD-M Futures:BNBUSDT:LONG": {
       "candle_close_time": 1798713599999,
@@ -4229,6 +4229,11 @@
       "candle_close_time": 1798765559999,
       "sent_at": 1798765660,
       "score": 90
+    },
+    "USD-M Futures:VIRTUALUSDT:SHORT": {
+      "candle_close_time": 1798765979999,
+      "sent_at": 1798766012,
+      "score": 98
     }
   }
 }
