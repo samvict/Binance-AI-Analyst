@@ -626,9 +626,9 @@
       "score": 85
     },
     "USD-M Futures:HUSDT:LONG": {
-      "candle_close_time": 1798620899999,
-      "sent_at": 1798620939,
-      "score": 98
+      "candle_close_time": 1798804319999,
+      "sent_at": 1798804353,
+      "score": 92
     },
     "Spot:MASKUSDT:LONG": {
       "candle_close_time": 1798559639999,
@@ -4304,6 +4304,11 @@
       "candle_close_time": 1798801439999,
       "sent_at": 1798801518,
       "score": 86
+    },
+    "USD-M Futures:NIGHTUSDT:SHORT": {
+      "candle_close_time": 1798804319999,
+      "sent_at": 1798804353,
+      "score": 93
     }
   }
 }
