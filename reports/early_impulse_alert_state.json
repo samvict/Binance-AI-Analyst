@@ -1011,9 +1011,9 @@
       "score": 92
     },
     "USD-M Futures:SKYAIUSDT:LONG": {
-      "candle_close_time": 1798606379999,
-      "sent_at": 1798606452,
-      "score": 60
+      "candle_close_time": 1798801439999,
+      "sent_at": 1798801518,
+      "score": 85
     },
     "USD-M Futures:MPUSDT:SHORT": {
       "candle_close_time": 1798548899999,
@@ -4299,6 +4299,11 @@
       "candle_close_time": 1798797419999,
       "sent_at": 1798797491,
       "score": 92
+    },
+    "USD-M Futures:USUSDT:LONG": {
+      "candle_close_time": 1798801439999,
+      "sent_at": 1798801518,
+      "score": 86
     }
   }
 }
