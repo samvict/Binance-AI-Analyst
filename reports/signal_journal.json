@@ -1481,8 +1481,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-31T03:42:52.282728+00:00",
-      "last_observed_price": 0.2355,
-      "last_observed_at": "2027-01-01T02:55:35.686872+00:00"
+      "last_observed_price": 0.2359,
+      "last_observed_at": "2027-01-01T03:02:03.672927+00:00"
     },
     {
       "id": "LABUSDT:LONG:1798686900000",
@@ -1761,8 +1761,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-31T22:10:13.235410+00:00",
-      "last_observed_price": 7.399,
-      "last_observed_at": "2027-01-01T02:55:35.686896+00:00"
+      "last_observed_price": 7.401,
+      "last_observed_at": "2027-01-01T03:02:03.672953+00:00"
     },
     {
       "id": "ICPUSDT:SHORT:1798753500000",
@@ -1802,7 +1802,7 @@
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-31T22:10:13.235436+00:00",
       "last_observed_price": 1.393,
-      "last_observed_at": "2027-01-01T02:55:35.686900+00:00"
+      "last_observed_at": "2027-01-01T03:02:03.672956+00:00"
     },
     {
       "id": "IOTAUSDT:SHORT:1798753500000",
@@ -1841,8 +1841,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2026-12-31T22:10:13.235443+00:00",
-      "last_observed_price": 0.02264,
-      "last_observed_at": "2027-01-01T02:55:35.686902+00:00"
+      "last_observed_price": 0.02268,
+      "last_observed_at": "2027-01-01T03:02:03.672957+00:00"
     },
     {
       "id": "SKLUSDT:SHORT:1798753500000",
@@ -1885,7 +1885,7 @@
       "last_observed_at": "2026-12-31T22:23:43.148969+00:00"
     }
   ],
-  "updated_at": "2027-01-01T02:55:46.014137+00:00",
+  "updated_at": "2027-01-01T03:02:14.721732+00:00",
   "summary": {
     "1h": {
       "evaluated": 26,

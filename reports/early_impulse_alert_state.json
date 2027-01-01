@@ -3996,9 +3996,9 @@
       "score": 88
     },
     "Spot:ENJUSDT:LONG": {
-      "candle_close_time": 1798712639999,
-      "sent_at": 1798712716,
-      "score": 85
+      "candle_close_time": 1798772459999,
+      "sent_at": 1798772538,
+      "score": 90
     },
     "USD-M Futures:WLFIUSDT:SHORT": {
       "candle_close_time": 1798713599999,
@@ -4253,6 +4253,11 @@
     "USD-M Futures:KATUSDT:LONG": {
       "candle_close_time": 1798771319999,
       "sent_at": 1798771380,
+      "score": 92
+    },
+    "USD-M Futures:DYDXUSDT:LONG": {
+      "candle_close_time": 1798772459999,
+      "sent_at": 1798772538,
       "score": 92
     }
   }
