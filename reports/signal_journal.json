@@ -2401,8 +2401,8 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T16:22:56.160321+00:00",
-      "last_observed_price": 0.01807,
-      "last_observed_at": "2027-01-01T23:31:36.968131+00:00"
+      "last_observed_price": 0.01796,
+      "last_observed_at": "2027-01-01T23:36:50.126013+00:00"
     },
     {
       "id": "FLUXUSDT:SHORT:1798785900000",
@@ -3279,10 +3279,10 @@
         "15m candle currently moving downward"
       ],
       "evaluations": {},
-      "lifecycle": "ACTIVE",
-      "lifecycle_updated_at": "2027-01-01T15:07:18.912184+00:00",
-      "last_observed_price": 0.05359,
-      "last_observed_at": "2027-01-01T23:00:00.302458+00:00"
+      "lifecycle": "TP1_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2027-01-01T23:36:50.126036+00:00",
+      "last_observed_price": 0.05326,
+      "last_observed_at": "2027-01-01T23:36:50.126034+00:00"
     },
     {
       "id": "TRXUSDT:LONG:1798814700000",
@@ -3881,8 +3881,8 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T22:55:15.241656+00:00",
-      "last_observed_price": 0.10168,
-      "last_observed_at": "2027-01-01T23:31:36.968158+00:00"
+      "last_observed_price": 0.10149,
+      "last_observed_at": "2027-01-01T23:36:50.126042+00:00"
     },
     {
       "id": "HEMIUSDT:LONG:1798819200000",
@@ -3921,8 +3921,8 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T18:37:22.417200+00:00",
-      "last_observed_price": 0.002209,
-      "last_observed_at": "2027-01-01T23:31:36.968162+00:00"
+      "last_observed_price": 0.002202,
+      "last_observed_at": "2027-01-01T23:36:50.126044+00:00"
     },
     {
       "id": "IMXUSDT:LONG:1798819200000",
@@ -3965,7 +3965,7 @@
       "last_observed_at": "2027-01-01T18:31:25.750727+00:00"
     }
   ],
-  "updated_at": "2027-01-01T23:31:36.968404+00:00",
+  "updated_at": "2027-01-01T23:36:50.126229+00:00",
   "summary": {
     "1h": {
       "evaluated": 37,
@@ -4000,5 +4000,14 @@
       "win_rate_pct": 19.2
     }
   },
-  "lifecycle_changes": []
+  "lifecycle_changes": [
+    {
+      "id": "ZBTUSDT:SHORT:1798814700000",
+      "symbol": "ZBTUSDT",
+      "direction": "SHORT",
+      "from": "ACTIVE",
+      "to": "TP1_PRICE_TOUCHED",
+      "price": 0.05326
+    }
+  ]
 }
