@@ -2399,10 +2399,10 @@
         "15m candle currently moving upward"
       ],
       "evaluations": {},
-      "lifecycle": "TP1_PRICE_TOUCHED",
-      "lifecycle_updated_at": "2027-01-01T16:22:56.160321+00:00",
-      "last_observed_price": 0.01775,
-      "last_observed_at": "2027-01-02T01:15:25.631669+00:00"
+      "lifecycle": "SL_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2027-01-02T01:21:17.036033+00:00",
+      "last_observed_price": 0.01768,
+      "last_observed_at": "2027-01-02T01:21:17.036011+00:00"
     },
     {
       "id": "FLUXUSDT:SHORT:1798785900000",
@@ -3879,10 +3879,10 @@
         "15m candle currently moving downward"
       ],
       "evaluations": {},
-      "lifecycle": "TP1_PRICE_TOUCHED",
-      "lifecycle_updated_at": "2027-01-01T22:55:15.241656+00:00",
-      "last_observed_price": 0.10013,
-      "last_observed_at": "2027-01-02T01:15:25.631692+00:00"
+      "lifecycle": "TP2_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2027-01-02T01:21:17.036055+00:00",
+      "last_observed_price": 0.09934,
+      "last_observed_at": "2027-01-02T01:21:17.036052+00:00"
     },
     {
       "id": "HEMIUSDT:LONG:1798819200000",
@@ -3965,7 +3965,7 @@
       "last_observed_at": "2027-01-01T18:31:25.750727+00:00"
     }
   ],
-  "updated_at": "2027-01-02T01:15:37.436344+00:00",
+  "updated_at": "2027-01-02T01:21:31.821946+00:00",
   "summary": {
     "1h": {
       "evaluated": 37,
@@ -4000,5 +4000,22 @@
       "win_rate_pct": 19.2
     }
   },
-  "lifecycle_changes": []
+  "lifecycle_changes": [
+    {
+      "id": "NAORISUSDT:LONG:1798785900000",
+      "symbol": "NAORISUSDT",
+      "direction": "LONG",
+      "from": "TP1_PRICE_TOUCHED",
+      "to": "SL_PRICE_TOUCHED",
+      "price": 0.01768
+    },
+    {
+      "id": "ZESTUSDT:SHORT:1798819200000",
+      "symbol": "ZESTUSDT",
+      "direction": "SHORT",
+      "from": "TP1_PRICE_TOUCHED",
+      "to": "TP2_PRICE_TOUCHED",
+      "price": 0.09934
+    }
+  ]
 }
