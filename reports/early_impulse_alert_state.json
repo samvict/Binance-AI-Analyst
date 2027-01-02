@@ -1371,9 +1371,9 @@
       "score": 85
     },
     "USD-M Futures:PEOPLEUSDT:LONG": {
-      "candle_close_time": 1798744979999,
-      "sent_at": 1798745042,
-      "score": 92
+      "candle_close_time": 1798881239999,
+      "sent_at": 1798881321,
+      "score": 96
     },
     "USD-M Futures:MEMEUSDT:SHORT": {
       "candle_close_time": 1798697219999,
@@ -4559,6 +4559,11 @@
       "candle_close_time": 1798880579999,
       "sent_at": 1798880653,
       "score": 85
+    },
+    "Spot:BABYUSDT:SHORT": {
+      "candle_close_time": 1798881239999,
+      "sent_at": 1798881321,
+      "score": 90
     }
   }
 }
