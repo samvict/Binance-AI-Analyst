@@ -1735,6 +1735,13 @@
           "price_at_horizon": 0.2346,
           "move_pct": -0.0852,
           "evaluated_at": 1798791426881
+        },
+        "24h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.2376,
+          "move_pct": 1.1925,
+          "evaluated_at": 1798876071263
         }
       },
       "lifecycle": "SL_PRICE_TOUCHED",
@@ -1793,6 +1800,11 @@
           "result": "SL",
           "realized_gross_r": -1.0,
           "evaluated_at": 1798791427143
+        },
+        "24h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876071703
         }
       },
       "lifecycle": "SL_PRICE_TOUCHED",
@@ -1979,6 +1991,11 @@
           "result": "SL",
           "realized_gross_r": -1.0,
           "evaluated_at": 1798792109317
+        },
+        "24h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876072346
         }
       },
       "lifecycle": "SL_PRICE_TOUCHED",
@@ -2037,6 +2054,11 @@
           "result": "SL",
           "realized_gross_r": -1.0,
           "evaluated_at": 1798791428167
+        },
+        "24h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876073033
         }
       },
       "lifecycle": "SL_PRICE_TOUCHED",
@@ -2097,6 +2119,11 @@
           "result": "TP1_SL",
           "realized_gross_r": 0.0,
           "evaluated_at": 1798792109480
+        },
+        "24h": {
+          "result": "TP1_SL",
+          "realized_gross_r": 0.0,
+          "evaluated_at": 1798876073718
         }
       },
       "lifecycle": "SL_PRICE_TOUCHED",
@@ -2145,6 +2172,25 @@
           "price_at_horizon": 7.459,
           "move_pct": -0.188,
           "evaluated_at": 1798791429083
+        },
+        "4h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 7.365,
+          "move_pct": 1.0745,
+          "evaluated_at": 1798876074145
+        },
+        "12h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 7.506,
+          "move_pct": -0.8193,
+          "evaluated_at": 1798876074145
+        },
+        "24h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876074145
         }
       },
       "lifecycle": "SL_PRICE_TOUCHED",
@@ -2193,6 +2239,23 @@
           "price_at_horizon": 1.4,
           "move_pct": 0.0714,
           "evaluated_at": 1798791429287
+        },
+        "4h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 1.385,
+          "move_pct": 1.142,
+          "evaluated_at": 1798876074823
+        },
+        "12h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876074823
+        },
+        "24h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876074823
         }
       },
       "lifecycle": "SL_PRICE_TOUCHED",
@@ -2241,6 +2304,23 @@
           "price_at_horizon": 0.02242,
           "move_pct": -0.4931,
           "evaluated_at": 1798791429674
+        },
+        "4h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.02239,
+          "move_pct": -0.3586,
+          "evaluated_at": 1798876075506
+        },
+        "12h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876075506
+        },
+        "24h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876075506
         }
       },
       "lifecycle": "SL_PRICE_TOUCHED",
@@ -2287,6 +2367,21 @@
           "result": "SL",
           "realized_gross_r": -1.0,
           "evaluated_at": 1798791429859
+        },
+        "4h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876076152
+        },
+        "12h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876076152
+        },
+        "24h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876076152
         }
       },
       "lifecycle": "SL_PRICE_TOUCHED",
@@ -2328,7 +2423,25 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.003568,
+          "move_pct": -0.8338,
+          "evaluated_at": 1798876076348
+        },
+        "4h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876076348
+        },
+        "12h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876076348
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T08:41:07.593365+00:00",
       "last_observed_price": 0.003528,
@@ -2368,7 +2481,27 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.6506,
+          "move_pct": -0.6414,
+          "evaluated_at": 1798876076737
+        },
+        "4h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.6494,
+          "move_pct": -0.8247,
+          "evaluated_at": 1798876076737
+        },
+        "12h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876076737
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T12:04:30.436112+00:00",
       "last_observed_price": 0.6451,
@@ -2408,7 +2541,29 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.01823,
+          "move_pct": -0.5456,
+          "evaluated_at": 1798876076945
+        },
+        "4h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.01846,
+          "move_pct": 0.7092,
+          "evaluated_at": 1798876076945
+        },
+        "12h": {
+          "result": "TP1",
+          "realized_gross_r": 0.5,
+          "price_at_horizon": 0.01889,
+          "move_pct": 3.0551,
+          "evaluated_at": 1798876076945
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-02T01:21:17.036033+00:00",
       "last_observed_price": 0.01768,
@@ -2448,7 +2603,27 @@
         "1h MACD negative; RSI is not deeply oversold",
         "15m candle currently moving downward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.03622,
+          "move_pct": -0.0552,
+          "evaluated_at": 1798876077134
+        },
+        "4h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.03647,
+          "move_pct": -0.7459,
+          "evaluated_at": 1798876077134
+        },
+        "12h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876077134
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T16:19:03.179631+00:00",
       "last_observed_price": 0.03743,
@@ -2488,7 +2663,27 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.0003923,
+          "move_pct": 0.2812,
+          "evaluated_at": 1798876077328
+        },
+        "4h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.0003902,
+          "move_pct": -0.2556,
+          "evaluated_at": 1798876077328
+        },
+        "12h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876077328
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T21:44:17.143722+00:00",
       "last_observed_price": 0.0003856,
@@ -2528,7 +2723,25 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.02491,
+          "move_pct": -0.2003,
+          "evaluated_at": 1798876077524
+        },
+        "4h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876077524
+        },
+        "12h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876077524
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T09:21:32.110586+00:00",
       "last_observed_price": 0.02467,
@@ -2568,7 +2781,20 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 1618.58,
+          "move_pct": 0.3671,
+          "evaluated_at": 1798876077768
+        },
+        "4h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876077768
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T21:16:29.135468+00:00",
       "last_observed_price": 1585.78,
@@ -2608,7 +2834,20 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 60.94,
+          "move_pct": 0.3458,
+          "evaluated_at": 1798876077989
+        },
+        "4h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876077989
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T21:16:29.135472+00:00",
       "last_observed_price": 59.78,
@@ -2648,7 +2887,20 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "TP1",
+          "realized_gross_r": 0.5,
+          "price_at_horizon": 4.916,
+          "move_pct": 1.3399,
+          "evaluated_at": 1798876078414
+        },
+        "4h": {
+          "result": "TP2",
+          "realized_gross_r": 1.5,
+          "evaluated_at": 1798876078414
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T20:25:27.723174+00:00",
       "last_observed_price": 4.797,
@@ -2781,7 +3033,20 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.02914,
+          "move_pct": 0.7259,
+          "evaluated_at": 1798876078793
+        },
+        "4h": {
+          "result": "TP1_SL",
+          "realized_gross_r": 0.0,
+          "evaluated_at": 1798876078793
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T15:38:05.338959+00:00",
       "last_observed_price": 0.02865,
@@ -2874,7 +3139,20 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.002533,
+          "move_pct": -0.0789,
+          "evaluated_at": 1798876078986
+        },
+        "4h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876078986
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T18:13:33.628925+00:00",
       "last_observed_price": 0.002485,
@@ -3022,7 +3300,22 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.005622,
+          "move_pct": 0.357,
+          "evaluated_at": 1798876079480
+        },
+        "4h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.005576,
+          "move_pct": -0.4641,
+          "evaluated_at": 1798876079480
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T21:22:30.012685+00:00",
       "last_observed_price": 0.005443,
@@ -3062,7 +3355,22 @@
         "1h MACD negative; RSI is not deeply oversold",
         "15m candle currently moving downward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.009742,
+          "move_pct": -0.7446,
+          "evaluated_at": 1798876079953
+        },
+        "4h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.009707,
+          "move_pct": -0.3826,
+          "evaluated_at": 1798876079953
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T17:22:31.843290+00:00",
       "last_observed_price": 0.009822,
@@ -3142,7 +3450,20 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 1.755,
+          "move_pct": -0.4538,
+          "evaluated_at": 1798876080154
+        },
+        "4h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876080154
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T20:19:34.084448+00:00",
       "last_observed_price": 1.742,
@@ -3182,7 +3503,22 @@
         "1h MACD negative; RSI is not deeply oversold",
         "15m candle currently moving downward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.0007155,
+          "move_pct": 0.014,
+          "evaluated_at": 1798876080356
+        },
+        "4h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.0007137,
+          "move_pct": 0.2655,
+          "evaluated_at": 1798876080356
+        }
+      },
       "lifecycle": "TP2_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T21:27:49.900244+00:00",
       "last_observed_price": 0.0006995,
@@ -3222,7 +3558,20 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.1333,
+          "move_pct": 0.4521,
+          "evaluated_at": 1798876080560
+        },
+        "4h": {
+          "result": "TP2",
+          "realized_gross_r": 1.5,
+          "evaluated_at": 1798876080560
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T20:19:34.084455+00:00",
       "last_observed_price": 0.1316,
@@ -3357,7 +3706,22 @@
         "1h MACD negative; RSI is not deeply oversold",
         "15m candle currently moving downward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.05409,
+          "move_pct": -0.4457,
+          "evaluated_at": 1798876080934
+        },
+        "4h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.05381,
+          "move_pct": 0.0743,
+          "evaluated_at": 1798876080934
+        }
+      },
       "lifecycle": "TP2_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-02T00:31:49.515930+00:00",
       "last_observed_price": 0.05273,
@@ -3397,7 +3761,18 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876080934
+        },
+        "4h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876080934
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T15:20:06.846679+00:00",
       "last_observed_price": 0.2843,
@@ -3437,7 +3812,22 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 1626.41,
+          "move_pct": 0.3684,
+          "evaluated_at": 1798876080934
+        },
+        "4h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 1610.55,
+          "move_pct": -0.6103,
+          "evaluated_at": 1798876080934
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T21:16:29.135491+00:00",
       "last_observed_price": 1585.78,
@@ -3477,7 +3867,22 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 61.26,
+          "move_pct": 0.5581,
+          "evaluated_at": 1798876080934
+        },
+        "4h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 60.68,
+          "move_pct": -0.394,
+          "evaluated_at": 1798876080934
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T21:16:29.135493+00:00",
       "last_observed_price": 59.78,
@@ -3517,7 +3922,20 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 4.911,
+          "move_pct": 0.0815,
+          "evaluated_at": 1798876080934
+        },
+        "4h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876080934
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T19:56:25.703648+00:00",
       "last_observed_price": 4.814,
@@ -3557,7 +3975,20 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "TP1",
+          "realized_gross_r": 0.5,
+          "price_at_horizon": 1.777,
+          "move_pct": 0.9086,
+          "evaluated_at": 1798876080934
+        },
+        "4h": {
+          "result": "TP1_SL",
+          "realized_gross_r": 0.0,
+          "evaluated_at": 1798876080934
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T20:19:34.084467+00:00",
       "last_observed_price": 1.742,
@@ -3597,7 +4028,22 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.03087,
+          "move_pct": 1.0144,
+          "evaluated_at": 1798876081149
+        },
+        "4h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.03076,
+          "move_pct": 0.6545,
+          "evaluated_at": 1798876081149
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T22:55:15.241649+00:00",
       "last_observed_price": 0.02985,
@@ -3637,7 +4083,18 @@
         "1h MACD negative; RSI is not deeply oversold",
         "15m candle currently moving downward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "TP1_SL",
+          "realized_gross_r": 0.0,
+          "evaluated_at": 1798876081356
+        },
+        "4h": {
+          "result": "TP1_SL",
+          "realized_gross_r": 0.0,
+          "evaluated_at": 1798876081356
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T16:41:18.275618+00:00",
       "last_observed_price": 0.01484,
@@ -3730,7 +4187,22 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.02719,
+          "move_pct": 0.928,
+          "evaluated_at": 1798876081545
+        },
+        "4h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.02674,
+          "move_pct": -0.7424,
+          "evaluated_at": 1798876081545
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T21:50:22.356934+00:00",
       "last_observed_price": 0.02598,
@@ -3770,7 +4242,22 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 2.266,
+          "move_pct": 0.6217,
+          "evaluated_at": 1798876081745
+        },
+        "4h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 2.226,
+          "move_pct": -1.1545,
+          "evaluated_at": 1798876081746
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T20:36:39.403931+00:00",
       "last_observed_price": 2.215,
@@ -3865,7 +4352,22 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.04426,
+          "move_pct": 0.3401,
+          "evaluated_at": 1798876081952
+        },
+        "4h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.04345,
+          "move_pct": -1.4963,
+          "evaluated_at": 1798876081952
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T21:16:29.135502+00:00",
       "last_observed_price": 0.0429,
@@ -3905,7 +4407,20 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.0003918,
+          "move_pct": 0.0255,
+          "evaluated_at": 1798876081952
+        },
+        "4h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876081952
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T18:25:13.991050+00:00",
       "last_observed_price": 0.0003863,
@@ -3945,7 +4460,20 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "TP1",
+          "realized_gross_r": 0.5,
+          "price_at_horizon": 1.0165,
+          "move_pct": 1.65,
+          "evaluated_at": 1798876082172
+        },
+        "4h": {
+          "result": "TP2",
+          "realized_gross_r": 1.5,
+          "evaluated_at": 1798876082172
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T21:16:29.135505+00:00",
       "last_observed_price": 0.986,
@@ -3985,7 +4513,22 @@
         "1h MACD negative; RSI is not deeply oversold",
         "15m candle currently moving downward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.10467,
+          "move_pct": 0.0096,
+          "evaluated_at": 1798876082375
+        },
+        "4h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.103,
+          "move_pct": 1.6049,
+          "evaluated_at": 1798876082375
+        }
+      },
       "lifecycle": "TP2_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-02T01:21:17.036055+00:00",
       "last_observed_price": 0.09934,
@@ -4025,7 +4568,22 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "OPEN",
+          "realized_gross_r": null,
+          "price_at_horizon": 0.002223,
+          "move_pct": 0.6338,
+          "evaluated_at": 1798876082572
+        },
+        "4h": {
+          "result": "TP1",
+          "realized_gross_r": 0.5,
+          "price_at_horizon": 0.002268,
+          "move_pct": 2.6709,
+          "evaluated_at": 1798876082572
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-02T00:20:29.575518+00:00",
       "last_observed_price": 0.002144,
@@ -4065,7 +4623,18 @@
         "1h MACD positive; RSI is not overheated",
         "15m candle currently moving upward"
       ],
-      "evaluations": {},
+      "evaluations": {
+        "1h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876082756
+        },
+        "4h": {
+          "result": "SL",
+          "realized_gross_r": -1.0,
+          "evaluated_at": 1798876082756
+        }
+      },
       "lifecycle": "SL_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-01T18:31:25.750729+00:00",
       "last_observed_price": 0.07,
@@ -4108,8 +4677,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-02T04:47:46.193033+00:00",
-      "last_observed_price": 0.0558,
-      "last_observed_at": "2027-01-02T07:41:33.179194+00:00"
+      "last_observed_price": 0.05576,
+      "last_observed_at": "2027-01-02T07:47:50.769485+00:00"
     },
     {
       "id": "MONUSDT:SHORT:1798864200000",
@@ -4152,39 +4721,39 @@
       "last_observed_at": "2027-01-02T05:48:59.490762+00:00"
     }
   ],
-  "updated_at": "2027-01-02T07:41:43.838957+00:00",
+  "updated_at": "2027-01-02T07:48:02.756802+00:00",
   "summary": {
     "1h": {
-      "evaluated": 44,
-      "wins": 3,
-      "stops": 4,
-      "partial_tp1_then_stop": 0,
-      "open": 37,
-      "win_rate_pct": 42.9
+      "evaluated": 76,
+      "wins": 6,
+      "stops": 6,
+      "partial_tp1_then_stop": 1,
+      "open": 63,
+      "win_rate_pct": 46.2
     },
     "4h": {
-      "evaluated": 40,
-      "wins": 7,
-      "stops": 19,
-      "partial_tp1_then_stop": 1,
-      "open": 13,
-      "win_rate_pct": 25.9
+      "evaluated": 76,
+      "wins": 11,
+      "stops": 30,
+      "partial_tp1_then_stop": 4,
+      "open": 31,
+      "win_rate_pct": 24.4
     },
     "12h": {
-      "evaluated": 33,
-      "wins": 7,
-      "stops": 20,
+      "evaluated": 43,
+      "wins": 8,
+      "stops": 28,
       "partial_tp1_then_stop": 3,
-      "open": 3,
-      "win_rate_pct": 23.3
+      "open": 4,
+      "win_rate_pct": 20.5
     },
     "24h": {
-      "evaluated": 28,
+      "evaluated": 37,
       "wins": 5,
-      "stops": 19,
-      "partial_tp1_then_stop": 4,
-      "open": 0,
-      "win_rate_pct": 17.9
+      "stops": 26,
+      "partial_tp1_then_stop": 5,
+      "open": 1,
+      "win_rate_pct": 13.9
     }
   },
   "lifecycle_changes": []
