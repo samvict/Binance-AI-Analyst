@@ -22,6 +22,24 @@
       "created_at": "2026-12-31T07:20:27.417139+00:00",
       "evaluation_source_note": "External venue proxy; excluded from native/same-venue performance",
       "last_evaluated_at": "2026-12-31T14:03:25.327267+00:00"
+    },
+    {
+      "id": "WLFIUSDT:LONG:1798869600000",
+      "symbol": "WLFIUSDT",
+      "direction": "LONG",
+      "signal_time": 1798873200001,
+      "entry": 0.006217,
+      "stop_loss": 0.0060928964,
+      "take_profit_1": 0.0064031554,
+      "take_profit_2": 0.0065272589,
+      "signal_data_source": "Koinju ClickHouse / Binance USD-M Futures",
+      "evaluation_source": "OKX USDT-SWAP 1h",
+      "outcome": {
+        "status": "OPEN",
+        "result": "OPEN"
+      },
+      "created_at": "2027-01-02T07:58:09.267894+00:00",
+      "evaluation_source_note": "External venue proxy; excluded from native/same-venue performance"
     }
   ],
   "summary": {
@@ -35,14 +53,14 @@
     "total_r": 0
   },
   "proxy_summary": {
-    "candidates": 1,
+    "candidates": 2,
     "resolved": 1,
-    "open": 0,
+    "open": 1,
     "wins": 0,
     "losses": 1,
     "win_rate_pct": 0.0,
     "average_r": -1.0,
     "total_r": -1.0
   },
-  "updated_at": "2027-01-02T07:51:43.960601+00:00"
+  "updated_at": "2027-01-02T07:58:09.479333+00:00"
 }
