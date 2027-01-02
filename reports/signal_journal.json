@@ -4720,10 +4720,10 @@
         "15m candle currently moving downward"
       ],
       "evaluations": {},
-      "lifecycle": "ACTIVE",
-      "lifecycle_updated_at": "2027-01-02T04:47:46.193033+00:00",
-      "last_observed_price": 0.05568,
-      "last_observed_at": "2027-01-02T08:23:51.954025+00:00"
+      "lifecycle": "TP1_PRICE_TOUCHED",
+      "lifecycle_updated_at": "2027-01-02T08:30:14.739009+00:00",
+      "last_observed_price": 0.05519,
+      "last_observed_at": "2027-01-02T08:30:14.738991+00:00"
     },
     {
       "id": "MONUSDT:SHORT:1798864200000",
@@ -4766,7 +4766,7 @@
       "last_observed_at": "2027-01-02T05:48:59.490762+00:00"
     }
   ],
-  "updated_at": "2027-01-02T08:23:51.954265+00:00",
+  "updated_at": "2027-01-02T08:30:14.739264+00:00",
   "summary": {
     "1h": {
       "evaluated": 79,
@@ -4801,5 +4801,14 @@
       "win_rate_pct": 13.9
     }
   },
-  "lifecycle_changes": []
+  "lifecycle_changes": [
+    {
+      "id": "ACEUSDT:SHORT:1798864200000",
+      "symbol": "ACEUSDT",
+      "direction": "SHORT",
+      "from": "ACTIVE",
+      "to": "TP1_PRICE_TOUCHED",
+      "price": 0.05519
+    }
+  ]
 }
