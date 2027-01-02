@@ -1161,9 +1161,9 @@
       "score": 98
     },
     "USD-M Futures:HOMEUSDT:LONG": {
-      "candle_close_time": 1798870679999,
-      "sent_at": 1798870748,
-      "score": 90
+      "candle_close_time": 1798872599999,
+      "sent_at": 1798872664,
+      "score": 93
     },
     "USD-M Futures:MEMEUSDT:LONG": {
       "candle_close_time": 1798676639999,
@@ -1886,9 +1886,9 @@
       "score": 80
     },
     "USD-M Futures:RECALLUSDT:LONG": {
-      "candle_close_time": 1798776119999,
-      "sent_at": 1798776158,
-      "score": 88
+      "candle_close_time": 1798872599999,
+      "sent_at": 1798872664,
+      "score": 98
     },
     "USD-M Futures:OPUSDT:SHORT": {
       "candle_close_time": 1798682939999,
@@ -2396,9 +2396,9 @@
       "score": 96
     },
     "USD-M Futures:BTWUSDT:SHORT": {
-      "candle_close_time": 1798856159999,
-      "sent_at": 1798856200,
-      "score": 98
+      "candle_close_time": 1798872599999,
+      "sent_at": 1798872664,
+      "score": 88
     },
     "USD-M Futures:SKHYNIXUSDT:SHORT": {
       "candle_close_time": 1798593539999,
