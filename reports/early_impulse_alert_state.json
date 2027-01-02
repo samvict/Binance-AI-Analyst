@@ -521,13 +521,13 @@
       "score": 72
     },
     "USD-M Futures:ZECUSDT:LONG": {
-      "candle_close_time": 1798823099999,
-      "sent_at": 1798823146,
-      "score": 90
+      "candle_close_time": 1798880579999,
+      "sent_at": 1798880653,
+      "score": 98
     },
     "Spot:ZECUSDT:LONG": {
-      "candle_close_time": 1798823099999,
-      "sent_at": 1798823146,
+      "candle_close_time": 1798880579999,
+      "sent_at": 1798880653,
       "score": 90
     },
     "USD-M Futures:ETHUSDT:SHORT": {
@@ -2011,9 +2011,9 @@
       "score": 62
     },
     "USD-M Futures:PUMPUSDT:LONG": {
-      "candle_close_time": 1798877099999,
-      "sent_at": 1798877155,
-      "score": 98
+      "candle_close_time": 1798880579999,
+      "sent_at": 1798880653,
+      "score": 92
     },
     "USD-M Futures:EDGEUSDT:SHORT": {
       "candle_close_time": 1798843739999,
@@ -4544,6 +4544,21 @@
       "candle_close_time": 1798878179999,
       "sent_at": 1798878235,
       "score": 90
+    },
+    "Spot:EDUUSDT:LONG": {
+      "candle_close_time": 1798880579999,
+      "sent_at": 1798880653,
+      "score": 90
+    },
+    "Spot:ENAUSDT:LONG": {
+      "candle_close_time": 1798880579999,
+      "sent_at": 1798880653,
+      "score": 90
+    },
+    "Spot:EIGENUSDT:LONG": {
+      "candle_close_time": 1798880579999,
+      "sent_at": 1798880653,
+      "score": 85
     }
   }
 }

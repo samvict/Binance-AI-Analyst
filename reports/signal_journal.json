@@ -4722,8 +4722,8 @@
       "evaluations": {},
       "lifecycle": "TP1_PRICE_TOUCHED",
       "lifecycle_updated_at": "2027-01-02T08:30:14.739009+00:00",
-      "last_observed_price": 0.05487,
-      "last_observed_at": "2027-01-02T08:57:51.663070+00:00"
+      "last_observed_price": 0.0548,
+      "last_observed_at": "2027-01-02T09:04:10.346954+00:00"
     },
     {
       "id": "MONUSDT:SHORT:1798864200000",
@@ -4766,7 +4766,7 @@
       "last_observed_at": "2027-01-02T05:48:59.490762+00:00"
     }
   ],
-  "updated_at": "2027-01-02T08:57:51.663253+00:00",
+  "updated_at": "2027-01-02T09:04:10.347134+00:00",
   "summary": {
     "1h": {
       "evaluated": 79,
