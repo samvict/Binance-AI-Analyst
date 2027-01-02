@@ -1006,9 +1006,9 @@
       "score": 90
     },
     "USD-M Futures:ZKPUSDT:LONG": {
-      "candle_close_time": 1798879919999,
-      "sent_at": 1798879964,
-      "score": 85
+      "candle_close_time": 1798895099999,
+      "sent_at": 1798895133,
+      "score": 95
     },
     "USD-M Futures:SKYAIUSDT:LONG": {
       "candle_close_time": 1798853819999,
@@ -2011,9 +2011,9 @@
       "score": 62
     },
     "USD-M Futures:PUMPUSDT:LONG": {
-      "candle_close_time": 1798880579999,
-      "sent_at": 1798880653,
-      "score": 92
+      "candle_close_time": 1798895099999,
+      "sent_at": 1798895133,
+      "score": 93
     },
     "USD-M Futures:EDGEUSDT:SHORT": {
       "candle_close_time": 1798889699999,
@@ -4578,6 +4578,16 @@
     "Spot:SKUUBUSDT:LONG": {
       "candle_close_time": 1798885079999,
       "sent_at": 1798885124,
+      "score": 90
+    },
+    "Spot:AVNTUSDT:LONG": {
+      "candle_close_time": 1798895039999,
+      "sent_at": 1798895133,
+      "score": 90
+    },
+    "Spot:PENGUUSDT:LONG": {
+      "candle_close_time": 1798895039999,
+      "sent_at": 1798895133,
       "score": 90
     }
   }
