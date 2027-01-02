@@ -311,9 +311,9 @@
       "score": 96
     },
     "USD-M Futures:BARDUSDT:SHORT": {
-      "candle_close_time": 1798769819999,
-      "sent_at": 1798769866,
-      "score": 98
+      "candle_close_time": 1798896779999,
+      "sent_at": 1798896821,
+      "score": 89
     },
     "USD-M Futures:ACHUSDT:SHORT": {
       "candle_close_time": 1798637759999,
@@ -391,9 +391,9 @@
       "score": 63
     },
     "USD-M Futures:MAGMAUSDT:LONG": {
-      "candle_close_time": 1798873319999,
-      "sent_at": 1798873407,
-      "score": 88
+      "candle_close_time": 1798896779999,
+      "sent_at": 1798896821,
+      "score": 90
     },
     "USD-M Futures:BANUSDT:SHORT": {
       "candle_close_time": 1798894319999,
@@ -3121,9 +3121,9 @@
       "score": 85
     },
     "USD-M Futures:BABYUSDT:SHORT": {
-      "candle_close_time": 1798868879999,
-      "sent_at": 1798868952,
-      "score": 98
+      "candle_close_time": 1798896779999,
+      "sent_at": 1798896821,
+      "score": 90
     },
     "Spot:ERAUSDT:SHORT": {
       "candle_close_time": 1798601699999,
