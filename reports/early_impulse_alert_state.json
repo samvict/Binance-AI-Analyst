@@ -2516,9 +2516,9 @@
       "score": 93
     },
     "USD-M Futures:ONEUSDT:LONG": {
-      "candle_close_time": 1798678859999,
-      "sent_at": 1798678908,
-      "score": 98
+      "candle_close_time": 1798853459999,
+      "sent_at": 1798853545,
+      "score": 86
     },
     "Spot:FIDAUSDT:LONG": {
       "candle_close_time": 1798577939999,
