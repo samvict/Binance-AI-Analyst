@@ -1196,9 +1196,9 @@
       "score": 82
     },
     "USD-M Futures:TRUSTUSDT:SHORT": {
-      "candle_close_time": 1798844999999,
-      "sent_at": 1798845026,
-      "score": 96
+      "candle_close_time": 1798856159999,
+      "sent_at": 1798856200,
+      "score": 88
     },
     "USD-M Futures:WETUSDT:LONG": {
       "candle_close_time": 1798678859999,
@@ -2141,9 +2141,9 @@
       "score": 82
     },
     "USD-M Futures:VVVUSDT:LONG": {
-      "candle_close_time": 1798819679999,
-      "sent_at": 1798819711,
-      "score": 88
+      "candle_close_time": 1798856159999,
+      "sent_at": 1798856200,
+      "score": 93
     },
     "USD-M Futures:WLDUSDT:SHORT": {
       "candle_close_time": 1798842719999,
@@ -2396,9 +2396,9 @@
       "score": 96
     },
     "USD-M Futures:BTWUSDT:SHORT": {
-      "candle_close_time": 1798847219999,
-      "sent_at": 1798847253,
-      "score": 87
+      "candle_close_time": 1798856159999,
+      "sent_at": 1798856200,
+      "score": 98
     },
     "USD-M Futures:SKHYNIXUSDT:SHORT": {
       "candle_close_time": 1798593539999,
@@ -3881,8 +3881,8 @@
       "score": 98
     },
     "USD-M Futures:FARTCOINUSDT:SHORT": {
-      "candle_close_time": 1798829999999,
-      "sent_at": 1798830042,
+      "candle_close_time": 1798856159999,
+      "sent_at": 1798856200,
       "score": 98
     },
     "USD-M Futures:SPXUSDT:LONG": {
