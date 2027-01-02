@@ -576,9 +576,9 @@
       "score": 82
     },
     "USD-M Futures:ZECUSDT:SHORT": {
-      "candle_close_time": 1798865219999,
-      "sent_at": 1798865280,
-      "score": 86
+      "candle_close_time": 1798875239999,
+      "sent_at": 1798875317,
+      "score": 95
     },
     "USD-M Futures:ZROUSDT:SHORT": {
       "candle_close_time": 1798854779999,
@@ -1826,8 +1826,8 @@
       "score": 93
     },
     "Spot:ZECUSDT:SHORT": {
-      "candle_close_time": 1798858379999,
-      "sent_at": 1798858458,
+      "candle_close_time": 1798875239999,
+      "sent_at": 1798875317,
       "score": 90
     },
     "USD-M Futures:SAPIENUSDT:SHORT": {
@@ -1946,9 +1946,9 @@
       "score": 62
     },
     "USD-M Futures:KGENUSDT:SHORT": {
-      "candle_close_time": 1798853159999,
-      "sent_at": 1798853233,
-      "score": 89
+      "candle_close_time": 1798875239999,
+      "sent_at": 1798875317,
+      "score": 88
     },
     "Spot:ROSEUSDT:LONG": {
       "candle_close_time": 1798565939999,
@@ -3621,9 +3621,9 @@
       "score": 85
     },
     "USD-M Futures:SUIUSDT:SHORT": {
-      "candle_close_time": 1798807739999,
-      "sent_at": 1798807785,
-      "score": 88
+      "candle_close_time": 1798875239999,
+      "sent_at": 1798875317,
+      "score": 85
     },
     "USD-M Futures:THETAUSDT:SHORT": {
       "candle_close_time": 1798736579999,
