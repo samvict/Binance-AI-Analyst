@@ -2361,9 +2361,9 @@
       "score": 86
     },
     "USD-M Futures:LAYERUSDT:SHORT": {
-      "candle_close_time": 1798573559999,
-      "sent_at": 1798573594,
-      "score": 82
+      "candle_close_time": 1798857119999,
+      "sent_at": 1798857150,
+      "score": 93
     },
     "USD-M Futures:NVDLUSDT:LONG": {
       "candle_close_time": 1798573559999,
@@ -4473,6 +4473,11 @@
     "Spot:TIAUSDT:SHORT": {
       "candle_close_time": 1798856759999,
       "sent_at": 1798856858,
+      "score": 90
+    },
+    "USD-M Futures:KSMUSDT:SHORT": {
+      "candle_close_time": 1798857119999,
+      "sent_at": 1798857150,
       "score": 90
     }
   }
