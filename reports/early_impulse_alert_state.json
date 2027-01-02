@@ -291,9 +291,9 @@
       "score": 57
     },
     "USD-M Futures:ATUSDT:SHORT": {
-      "candle_close_time": 1798673819999,
-      "sent_at": 1798673862,
-      "score": 92
+      "candle_close_time": 1798849559999,
+      "sent_at": 1798849608,
+      "score": 98
     },
     "USD-M Futures:AKEUSDT:SHORT": {
       "candle_close_time": 1798673159999,
@@ -401,9 +401,9 @@
       "score": 93
     },
     "USD-M Futures:AEROUSDT:SHORT": {
-      "candle_close_time": 1798739459999,
-      "sent_at": 1798739532,
-      "score": 92
+      "candle_close_time": 1798849559999,
+      "sent_at": 1798849608,
+      "score": 98
     },
     "USD-M Futures:ALGOUSDT:SHORT": {
       "candle_close_time": 1798829999999,
@@ -2851,9 +2851,9 @@
       "score": 98
     },
     "USD-M Futures:ENJUSDT:SHORT": {
-      "candle_close_time": 1798815959999,
-      "sent_at": 1798816042,
-      "score": 86
+      "candle_close_time": 1798849559999,
+      "sent_at": 1798849608,
+      "score": 98
     },
     "Spot:SOXSBUSDT:SHORT": {
       "candle_close_time": 1798590059999,
@@ -3471,9 +3471,9 @@
       "score": 96
     },
     "USD-M Futures:XPLUSDT:SHORT": {
-      "candle_close_time": 1798825799999,
-      "sent_at": 1798825836,
-      "score": 94
+      "candle_close_time": 1798849559999,
+      "sent_at": 1798849608,
+      "score": 98
     },
     "Spot:JUPUSDT:LONG": {
       "candle_close_time": 1798668419999,
@@ -3971,8 +3971,8 @@
       "score": 93
     },
     "USD-M Futures:DASHUSDT:SHORT": {
-      "candle_close_time": 1798706339999,
-      "sent_at": 1798706374,
+      "candle_close_time": 1798849559999,
+      "sent_at": 1798849608,
       "score": 98
     },
     "USD-M Futures:MUSDT:SHORT": {
@@ -4091,9 +4091,9 @@
       "score": 98
     },
     "USD-M Futures:BIOUSDT:SHORT": {
-      "candle_close_time": 1798731779999,
-      "sent_at": 1798731819,
-      "score": 96
+      "candle_close_time": 1798849559999,
+      "sent_at": 1798849608,
+      "score": 98
     },
     "Spot:ORCAUSDT:LONG": {
       "candle_close_time": 1798732739999,
@@ -4429,6 +4429,16 @@
       "candle_close_time": 1798848179999,
       "sent_at": 1798848255,
       "score": 96
+    },
+    "USD-M Futures:VANAUSDT:SHORT": {
+      "candle_close_time": 1798849559999,
+      "sent_at": 1798849608,
+      "score": 98
+    },
+    "USD-M Futures:FETUSDT:SHORT": {
+      "candle_close_time": 1798849559999,
+      "sent_at": 1798849608,
+      "score": 98
     }
   }
 }
