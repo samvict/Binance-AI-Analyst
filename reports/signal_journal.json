@@ -4001,8 +4001,8 @@
       "evaluations": {},
       "lifecycle": "ACTIVE",
       "lifecycle_updated_at": "2027-01-02T04:47:46.193033+00:00",
-      "last_observed_price": 0.05657,
-      "last_observed_at": "2027-01-02T05:48:59.490742+00:00"
+      "last_observed_price": 0.05635,
+      "last_observed_at": "2027-01-02T05:55:15.188451+00:00"
     },
     {
       "id": "MONUSDT:SHORT:1798864200000",
@@ -4045,7 +4045,7 @@
       "last_observed_at": "2027-01-02T05:48:59.490762+00:00"
     }
   ],
-  "updated_at": "2027-01-02T05:49:09.244067+00:00",
+  "updated_at": "2027-01-02T05:55:25.840896+00:00",
   "summary": {
     "1h": {
       "evaluated": 37,
@@ -4080,14 +4080,5 @@
       "win_rate_pct": 19.2
     }
   },
-  "lifecycle_changes": [
-    {
-      "id": "MONUSDT:SHORT:1798864200000",
-      "symbol": "MONUSDT",
-      "direction": "SHORT",
-      "from": "ACTIVE",
-      "to": "SL_PRICE_TOUCHED",
-      "price": 0.008961
-    }
-  ]
+  "lifecycle_changes": []
 }
