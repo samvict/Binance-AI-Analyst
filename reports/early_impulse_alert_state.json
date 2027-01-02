@@ -1096,9 +1096,9 @@
       "score": 82
     },
     "USD-M Futures:ZKUSDT:LONG": {
-      "candle_close_time": 1798779359999,
-      "sent_at": 1798779405,
-      "score": 85
+      "candle_close_time": 1798866299999,
+      "sent_at": 1798866381,
+      "score": 95
     },
     "USD-M Futures:SAHARAUSDT:LONG": {
       "candle_close_time": 1798768739999,
@@ -1151,9 +1151,9 @@
       "score": 86
     },
     "USD-M Futures:RIVERUSDT:LONG": {
-      "candle_close_time": 1798820519999,
-      "sent_at": 1798820581,
-      "score": 98
+      "candle_close_time": 1798866299999,
+      "sent_at": 1798866381,
+      "score": 91
     },
     "USD-M Futures:ROBOUSDT:LONG": {
       "candle_close_time": 1798665239999,
@@ -3761,9 +3761,9 @@
       "score": 98
     },
     "USD-M Futures:PROVEUSDT:LONG": {
-      "candle_close_time": 1798830359999,
-      "sent_at": 1798830415,
-      "score": 98
+      "candle_close_time": 1798866299999,
+      "sent_at": 1798866381,
+      "score": 88
     },
     "USD-M Futures:FUSDT:LONG": {
       "candle_close_time": 1798721639999,
