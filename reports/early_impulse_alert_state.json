@@ -1926,9 +1926,9 @@
       "score": 88
     },
     "USD-M Futures:SPKUSDT:LONG": {
-      "candle_close_time": 1798848479999,
-      "sent_at": 1798848561,
-      "score": 98
+      "candle_close_time": 1798865639999,
+      "sent_at": 1798865680,
+      "score": 88
     },
     "USD-M Futures:AAPLUSDT:SHORT": {
       "candle_close_time": 1798608299999,
@@ -3471,9 +3471,9 @@
       "score": 96
     },
     "USD-M Futures:XPLUSDT:SHORT": {
-      "candle_close_time": 1798864619999,
-      "sent_at": 1798864656,
-      "score": 94
+      "candle_close_time": 1798865639999,
+      "sent_at": 1798865680,
+      "score": 96
     },
     "Spot:JUPUSDT:LONG": {
       "candle_close_time": 1798668419999,
