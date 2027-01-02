@@ -876,9 +876,9 @@
       "score": 64
     },
     "USD-M Futures:FIGHTUSDT:SHORT": {
-      "candle_close_time": 1798706939999,
-      "sent_at": 1798707022,
-      "score": 96
+      "candle_close_time": 1798883339999,
+      "sent_at": 1798883427,
+      "score": 98
     },
     "USD-M Futures:GPROUSDT:LONG": {
       "candle_close_time": 1798580519999,
@@ -4564,6 +4564,11 @@
       "candle_close_time": 1798881239999,
       "sent_at": 1798881321,
       "score": 90
+    },
+    "USD-M Futures:PRLUSDT:SHORT": {
+      "candle_close_time": 1798883339999,
+      "sent_at": 1798883427,
+      "score": 93
     }
   }
 }
