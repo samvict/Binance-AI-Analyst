@@ -4479,6 +4479,11 @@
       "candle_close_time": 1798857119999,
       "sent_at": 1798857150,
       "score": 90
+    },
+    "Spot:RPLUSDT:SHORT": {
+      "candle_close_time": 1798858019999,
+      "sent_at": 1798858097,
+      "score": 85
     }
   }
 }
