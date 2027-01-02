@@ -38,11 +38,11 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.006133
+        "last_close": 0.006234
       },
       "created_at": "2027-01-02T07:58:09.267894+00:00",
       "evaluation_source_note": "External venue proxy; excluded from native/same-venue performance",
-      "last_evaluated_at": "2027-01-02T10:58:30.138392+00:00"
+      "last_evaluated_at": "2027-01-02T11:04:24.212197+00:00"
     },
     {
       "id": "SPKUSDT:LONG:1798873200000",
@@ -59,11 +59,11 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.01487
+        "last_close": 0.01488
       },
       "created_at": "2027-01-02T08:09:23.431419+00:00",
       "evaluation_source_note": "External venue proxy; excluded from native/same-venue performance",
-      "last_evaluated_at": "2027-01-02T10:58:30.317064+00:00"
+      "last_evaluated_at": "2027-01-02T11:04:24.423529+00:00"
     }
   ],
   "summary": {
@@ -86,5 +86,5 @@
     "average_r": -1.0,
     "total_r": -1.0
   },
-  "updated_at": "2027-01-02T10:58:30.317098+00:00"
+  "updated_at": "2027-01-02T11:04:24.423574+00:00"
 }
