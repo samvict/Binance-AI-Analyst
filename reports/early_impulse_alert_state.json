@@ -101,9 +101,9 @@
       "score": 55
     },
     "USD-M Futures:HOMEUSDT:SHORT": {
-      "candle_close_time": 1798836359999,
-      "sent_at": 1798836439,
-      "score": 96
+      "candle_close_time": 1798858739999,
+      "sent_at": 1798858786,
+      "score": 93
     },
     "USD-M Futures:ZHIPUUSDT:LONG": {
       "candle_close_time": 1798607339999,
@@ -341,8 +341,8 @@
       "score": 98
     },
     "USD-M Futures:SKYAIUSDT:SHORT": {
-      "candle_close_time": 1798812119999,
-      "sent_at": 1798812196,
+      "candle_close_time": 1798858739999,
+      "sent_at": 1798858786,
       "score": 98
     },
     "USD-M Futures:SKUUUSDT:LONG": {
@@ -3366,8 +3366,8 @@
       "score": 96
     },
     "USD-M Futures:WETUSDT:SHORT": {
-      "candle_close_time": 1798842719999,
-      "sent_at": 1798842800,
+      "candle_close_time": 1798858739999,
+      "sent_at": 1798858786,
       "score": 98
     },
     "USD-M Futures:ZAMAUSDT:SHORT": {
