@@ -641,9 +641,9 @@
       "score": 80
     },
     "USD-M Futures:LAYERUSDT:LONG": {
-      "candle_close_time": 1798819679999,
-      "sent_at": 1798819711,
-      "score": 92
+      "candle_close_time": 1798855799999,
+      "sent_at": 1798855866,
+      "score": 90
     },
     "USD-M Futures:ZROUSDT:LONG": {
       "candle_close_time": 1798801799999,
@@ -3646,9 +3646,9 @@
       "score": 85
     },
     "USD-M Futures:LINEAUSDT:LONG": {
-      "candle_close_time": 1798816019999,
-      "sent_at": 1798816042,
-      "score": 98
+      "candle_close_time": 1798855799999,
+      "sent_at": 1798855866,
+      "score": 94
     },
     "Spot:CTSIUSDT:LONG": {
       "candle_close_time": 1798662059999,
