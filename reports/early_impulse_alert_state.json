@@ -1241,9 +1241,9 @@
       "score": 98
     },
     "USD-M Futures:GALAUSDT:SHORT": {
-      "candle_close_time": 1798734659999,
-      "sent_at": 1798734693,
-      "score": 98
+      "candle_close_time": 1798874519999,
+      "sent_at": 1798874571,
+      "score": 86
     },
     "Spot:HAEDALUSDT:SHORT": {
       "candle_close_time": 1798552679999,
@@ -3976,9 +3976,9 @@
       "score": 98
     },
     "USD-M Futures:MUSDT:SHORT": {
-      "candle_close_time": 1798869599999,
-      "sent_at": 1798869649,
-      "score": 85
+      "candle_close_time": 1798874519999,
+      "sent_at": 1798874571,
+      "score": 96
     },
     "USD-M Futures:MINAUSDT:SHORT": {
       "candle_close_time": 1798780079999,
