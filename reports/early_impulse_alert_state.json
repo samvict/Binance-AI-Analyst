@@ -2726,9 +2726,9 @@
       "score": 96
     },
     "USD-M Futures:PONSUSDT:SHORT": {
-      "candle_close_time": 1798855139999,
-      "sent_at": 1798855209,
-      "score": 88
+      "candle_close_time": 1798898879999,
+      "sent_at": 1798898923,
+      "score": 86
     },
     "USD-M Futures:KORUUSDT:LONG": {
       "candle_close_time": 1798585259999,
@@ -3451,9 +3451,9 @@
       "score": 94
     },
     "USD-M Futures:MONUSDT:LONG": {
-      "candle_close_time": 1798873739999,
-      "sent_at": 1798873797,
-      "score": 89
+      "candle_close_time": 1798898879999,
+      "sent_at": 1798898923,
+      "score": 98
     },
     "USD-M Futures:INJUSDT:SHORT": {
       "candle_close_time": 1798793219999,
