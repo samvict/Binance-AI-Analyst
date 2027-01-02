@@ -1101,9 +1101,9 @@
       "score": 86
     },
     "USD-M Futures:SAHARAUSDT:LONG": {
-      "candle_close_time": 1798768739999,
-      "sent_at": 1798768788,
-      "score": 96
+      "candle_close_time": 1798892579999,
+      "sent_at": 1798892617,
+      "score": 86
     },
     "USD-M Futures:PLTRUSDT:SHORT": {
       "candle_close_time": 1798549859999,
@@ -3246,8 +3246,8 @@
       "score": 85
     },
     "USD-M Futures:PIPPINUSDT:LONG": {
-      "candle_close_time": 1798682939999,
-      "sent_at": 1798682971,
+      "candle_close_time": 1798892579999,
+      "sent_at": 1798892617,
       "score": 86
     },
     "USD-M Futures:MUUSDT:LONG": {
@@ -3306,9 +3306,9 @@
       "score": 90
     },
     "USD-M Futures:PUMPUSDT:SHORT": {
-      "candle_close_time": 1798852859999,
-      "sent_at": 1798852896,
-      "score": 98
+      "candle_close_time": 1798892579999,
+      "sent_at": 1798892617,
+      "score": 88
     },
     "USD-M Futures:PENDLEUSDT:SHORT": {
       "candle_close_time": 1798708859999,
