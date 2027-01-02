@@ -4121,9 +4121,9 @@
       "score": 96
     },
     "USD-M Futures:API3USDT:SHORT": {
-      "candle_close_time": 1798839179999,
-      "sent_at": 1798839242,
-      "score": 96
+      "candle_close_time": 1798854479999,
+      "sent_at": 1798854522,
+      "score": 88
     },
     "USD-M Futures:SUSDT:LONG": {
       "candle_close_time": 1798740119999,
@@ -4454,6 +4454,11 @@
       "candle_close_time": 1798853159999,
       "sent_at": 1798853233,
       "score": 90
+    },
+    "USD-M Futures:AXSUSDT:SHORT": {
+      "candle_close_time": 1798854479999,
+      "sent_at": 1798854522,
+      "score": 89
     }
   }
 }
