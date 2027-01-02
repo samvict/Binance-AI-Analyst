@@ -3,78 +3,6 @@
   "strategy": "EMA ALIGNMENT + RSI RISING",
   "signals": [
     {
-      "id": "ALLOUSDT:SHORT:1798830000000",
-      "symbol": "ALLOUSDT",
-      "direction": "SHORT",
-      "signal_time": 1798833600000,
-      "signal_candle_open_time": 1798830000000,
-      "entry": 0.16553,
-      "stop_loss": 0.1690555714,
-      "take_profit_1": 0.1602416429,
-      "take_profit_2": 0.1567160714,
-      "signal_data_source": "OKX USDT-SWAP 1h",
-      "evaluation_source": "OKX USDT-SWAP 1h",
-      "outcome": {
-        "status": "RESOLVED",
-        "result": "TP2",
-        "realized_r": 2.0,
-        "exit_time": 1798851599999,
-        "exit_price": 0.1567160714,
-        "evaluation_note": "50% at 1.5R and 50% at 2.5R."
-      },
-      "created_at": "2027-01-01T20:06:39.303090+00:00",
-      "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T01:03:34.479000+00:00"
-    },
-    {
-      "id": "TREEUSDT:SHORT:1798830000000",
-      "symbol": "TREEUSDT",
-      "direction": "SHORT",
-      "signal_time": 1798833600000,
-      "signal_candle_open_time": 1798830000000,
-      "entry": 0.0214,
-      "stop_loss": 0.0216742857,
-      "take_profit_1": 0.0209885714,
-      "take_profit_2": 0.0207142857,
-      "signal_data_source": "Bitget USDT-FUTURES 1h",
-      "evaluation_source": "Bitget USDT-FUTURES 1h",
-      "outcome": {
-        "status": "RESOLVED",
-        "result": "TP2",
-        "realized_r": 2.0,
-        "exit_time": 1798844399999,
-        "exit_price": 0.0207142857,
-        "evaluation_note": "50% at 1.5R and 50% at 2.5R."
-      },
-      "created_at": "2027-01-01T20:06:39.303093+00:00",
-      "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-01T23:04:35.089230+00:00"
-    },
-    {
-      "id": "CELRUSDT:SHORT:1798830000000",
-      "symbol": "CELRUSDT",
-      "direction": "SHORT",
-      "signal_time": 1798833600000,
-      "signal_candle_open_time": 1798830000000,
-      "entry": 0.001488,
-      "stop_loss": 0.0015036429,
-      "take_profit_1": 0.0014645357,
-      "take_profit_2": 0.0014488929,
-      "signal_data_source": "Bitget USDT-FUTURES 1h",
-      "evaluation_source": "Bitget USDT-FUTURES 1h",
-      "outcome": {
-        "status": "RESOLVED",
-        "result": "TP2",
-        "realized_r": 2.0,
-        "exit_time": 1798844399999,
-        "exit_price": 0.0014488929,
-        "evaluation_note": "50% at 1.5R and 50% at 2.5R."
-      },
-      "created_at": "2027-01-01T20:06:39.303096+00:00",
-      "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-01T23:04:35.287611+00:00"
-    },
-    {
       "id": "VIRTUALUSDT:SHORT:1798830000000",
       "symbol": "VIRTUALUSDT",
       "direction": "SHORT",
@@ -354,12 +282,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.04384,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.04381,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T20:17:42.807701+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:50.951579+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:09.550507+00:00"
     },
     {
       "id": "AUSDT:SHORT:1798830000000",
@@ -665,12 +593,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.03037,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.02927,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T20:29:15.484832+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:51.139344+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:09.681148+00:00"
     },
     {
       "id": "USUSDT:LONG:1798830000000",
@@ -688,12 +616,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.00265,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.002635,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T20:29:15.484836+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:51.337015+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:09.811067+00:00"
     },
     {
       "id": "BANANAUSDT:LONG:1798830000000",
@@ -711,12 +639,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 4.962,
-        "last_candle_close_time": 1798855199999
+        "last_close": 4.826,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T20:29:15.484838+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:51.558883+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:09.942515+00:00"
     },
     {
       "id": "BICOUSDT:LONG:1798830000000",
@@ -734,12 +662,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.008485,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.008449,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T20:29:15.484841+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:51.775440+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:10.070851+00:00"
     },
     {
       "id": "DRIFTUSDT:LONG:1798830000000",
@@ -2197,12 +2125,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.002048,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.002055,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T21:14:18.122090+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:51.972823+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:10.495682+00:00"
     },
     {
       "id": "ENSOUSDT:SHORT:1798833600000",
@@ -2292,12 +2220,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 3.904,
-        "last_candle_close_time": 1798855199999
+        "last_close": 3.873,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T21:14:18.122101+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:52.174920+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:10.625103+00:00"
     },
     {
       "id": "HOLOUSDT:SHORT:1798833600000",
@@ -2435,12 +2363,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 4.735,
-        "last_candle_close_time": 1798855199999
+        "last_close": 4.679,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T21:20:23.883350+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:52.380768+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:10.754213+00:00"
     },
     {
       "id": "MANTAUSDT:SHORT:1798833600000",
@@ -3010,12 +2938,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.1335,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1329,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:10:23.292319+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:52.572225+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:10.880017+00:00"
     },
     {
       "id": "POWERUSDT:SHORT:1798837200000",
@@ -3033,12 +2961,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.09902,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.10185,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:10:23.292325+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:52.764411+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:11.025515+00:00"
     },
     {
       "id": "BTWUSDT:SHORT:1798837200000",
@@ -3056,12 +2984,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.2783,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.2813,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:10:23.292329+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:52.959891+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:11.152937+00:00"
     },
     {
       "id": "SOLVUSDT:SHORT:1798837200000",
@@ -3127,12 +3055,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.0611,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.06068,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:10:23.292345+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:53.143483+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:11.284024+00:00"
     },
     {
       "id": "HOMEUSDT:SHORT:1798837200000",
@@ -3150,12 +3078,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.00907,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.008859,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:10:23.292348+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:53.333036+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:11.408260+00:00"
     },
     {
       "id": "HOTUSDT:SHORT:1798837200000",
@@ -3365,12 +3293,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.008988,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.009091,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:10:23.292380+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:53.537904+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:11.551826+00:00"
     },
     {
       "id": "XANUSDT:SHORT:1798837200000",
@@ -3388,12 +3316,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.005836,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.00577,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:15:50.905357+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:53.738003+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:11.683933+00:00"
     },
     {
       "id": "FIGHTUSDT:SHORT:1798837200000",
@@ -3459,12 +3387,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 1.0524,
-        "last_candle_close_time": 1798855199999
+        "last_close": 1.0344,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:15:50.905391+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:53.927766+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:11.830057+00:00"
     },
     {
       "id": "SENTUSDT:SHORT:1798837200000",
@@ -3482,12 +3410,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.0237,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.02348,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:15:50.905394+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:54.127258+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:11.956328+00:00"
     },
     {
       "id": "BLURUSDT:SHORT:1798837200000",
@@ -3529,12 +3457,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.02301,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.02293,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:15:50.905408+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:54.317807+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:12.086185+00:00"
     },
     {
       "id": "TWTUSDT:SHORT:1798837200000",
@@ -3552,12 +3480,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.2208,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.2194,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:15:50.905412+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:54.967570+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:12.621023+00:00"
     },
     {
       "id": "CATIUSDT:SHORT:1798837200000",
@@ -3575,12 +3503,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.03506,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.03538,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:15:50.905415+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:55.184905+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:12.759572+00:00"
     },
     {
       "id": "EIGENUSDT:SHORT:1798837200000",
@@ -3598,12 +3526,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.0625,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.06215,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:15:50.905418+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:55.367529+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:12.897042+00:00"
     },
     {
       "id": "TAOUSDT:SHORT:1798837200000",
@@ -3621,12 +3549,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 147.21,
-        "last_candle_close_time": 1798855199999
+        "last_close": 147.92,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:15:50.905421+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:55.573083+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:13.024310+00:00"
     },
     {
       "id": "BTCUSDT:SHORT:1798837200000",
@@ -3644,12 +3572,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 47171.8,
-        "last_candle_close_time": 1798855199999
+        "last_close": 47204.5,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:15:50.905427+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:55.769851+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:13.160181+00:00"
     },
     {
       "id": "API3USDT:SHORT:1798837200000",
@@ -3665,14 +3593,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN",
-        "tp1_touched": false,
-        "last_close": 0.1365,
-        "last_candle_close_time": 1798855199999
+        "result": "TP1_TOUCHED",
+        "tp1_touched": true,
+        "last_close": 0.1333,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:15:50.905431+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:56.045855+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:13.289676+00:00"
     },
     {
       "id": "ETHUSDT:SHORT:1798837200000",
@@ -3690,12 +3618,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 1547.85,
-        "last_candle_close_time": 1798855199999
+        "last_close": 1543.95,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:21:15.814324+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:56.251955+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:13.419172+00:00"
     },
     {
       "id": "ARKMUSDT:SHORT:1798837200000",
@@ -3737,12 +3665,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.1309,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1304,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:21:15.814361+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:56.476061+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:13.552320+00:00"
     },
     {
       "id": "ARBUSDT:SHORT:1798837200000",
@@ -3760,12 +3688,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.08891,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.08793,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:21:15.814364+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:56.666798+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:13.680097+00:00"
     },
     {
       "id": "ETHFIUSDT:SHORT:1798837200000",
@@ -3807,12 +3735,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.1632,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1638,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:21:15.814376+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:56.879247+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:13.831120+00:00"
     },
     {
       "id": "XPLUSDT:SHORT:1798837200000",
@@ -3830,12 +3758,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.02272,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.02312,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:21:15.814380+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:57.061873+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:13.963587+00:00"
     },
     {
       "id": "GWEIUSDT:SHORT:1798837200000",
@@ -3901,12 +3829,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.00869,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.008641,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:26:16.674797+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:57.267346+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:14.094609+00:00"
     },
     {
       "id": "ALGOUSDT:SHORT:1798837200000",
@@ -3924,12 +3852,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.10439,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.10405,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:26:16.674802+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:57.475502+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:14.223891+00:00"
     },
     {
       "id": "PROMUSDT:SHORT:1798837200000",
@@ -3947,12 +3875,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 3.904,
-        "last_candle_close_time": 1798855199999
+        "last_close": 3.873,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:26:16.674805+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:57.678774+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:14.354555+00:00"
     },
     {
       "id": "ARCUSDT:SHORT:1798837200000",
@@ -3970,12 +3898,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.02775,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.0277,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:26:16.674809+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:57.882542+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:14.494819+00:00"
     },
     {
       "id": "ZILUSDT:SHORT:1798837200000",
@@ -4113,12 +4041,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 4.2661,
-        "last_candle_close_time": 1798855199999
+        "last_close": 4.2499,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:31:38.597108+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:58.138623+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:14.632577+00:00"
     },
     {
       "id": "LAYERUSDT:SHORT:1798837200000",
@@ -4136,12 +4064,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.03401,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.03366,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:31:38.597112+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:58.335282+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:14.758150+00:00"
     },
     {
       "id": "COOKIEUSDT:SHORT:1798837200000",
@@ -4183,12 +4111,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.5433,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.5393,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:31:38.597119+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:58.535865+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:14.891479+00:00"
     },
     {
       "id": "ALLOUSDT:SHORT:1798837200000",
@@ -4278,12 +4206,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.07517,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.07423,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:37:01.085624+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:58.735829+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:15.029263+00:00"
     },
     {
       "id": "SOLUSDT:SHORT:1798837200000",
@@ -4325,12 +4253,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 177.77,
-        "last_candle_close_time": 1798855199999
+        "last_close": 177.17,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:37:01.085638+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:58.928012+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:15.158594+00:00"
     },
     {
       "id": "B2USDT:LONG:1798837200000",
@@ -4396,12 +4324,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.05164,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.05219,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:42:42.880007+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:59.118182+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:15.291533+00:00"
     },
     {
       "id": "AAVEUSDT:SHORT:1798837200000",
@@ -4419,12 +4347,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 91.61,
-        "last_candle_close_time": 1798855199999
+        "last_close": 91.38,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:42:42.880017+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:59.311854+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:15.415436+00:00"
     },
     {
       "id": "TRBUSDT:SHORT:1798837200000",
@@ -4466,12 +4394,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.5304,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.5281,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:42:42.880029+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:59.509386+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:15.638758+00:00"
     },
     {
       "id": "OUSDT:SHORT:1798837200000",
@@ -4489,12 +4417,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.1443,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1438,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:48:21.412396+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:59.714427+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:15.772339+00:00"
     },
     {
       "id": "BILLUSDT:SHORT:1798837200000",
@@ -4536,12 +4464,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.04287,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.04255,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:48:21.412426+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:57:59.920780+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:15.906019+00:00"
     },
     {
       "id": "XRPUSDT:SHORT:1798837200000",
@@ -4631,12 +4559,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.02182,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.02167,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:53:31.774412+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:00.114094+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:16.036391+00:00"
     },
     {
       "id": "SOPHUSDT:SHORT:1798837200000",
@@ -4678,12 +4606,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.258,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.257,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:53:31.774420+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:00.304462+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:16.271861+00:00"
     },
     {
       "id": "XLMUSDT:SHORT:1798837200000",
@@ -4725,12 +4653,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 2.3095,
-        "last_candle_close_time": 1798855199999
+        "last_close": 2.2699,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:58:39.401460+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:00.500461+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:16.400609+00:00"
     },
     {
       "id": "WLFIUSDT:SHORT:1798837200000",
@@ -4748,12 +4676,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.006234,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.006232,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:58:39.401486+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:00.691300+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:16.526900+00:00"
     },
     {
       "id": "PONSUSDT:SHORT:1798837200000",
@@ -4771,12 +4699,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.10836,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.10855,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:58:39.401494+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:00.891904+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:16.657273+00:00"
     },
     {
       "id": "USELESSUSDT:SHORT:1798837200000",
@@ -4794,12 +4722,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.0944,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.09427,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T22:58:39.401497+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:01.070447+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:16.786378+00:00"
     },
     {
       "id": "AKTUSDT:SHORT:1798837200000",
@@ -4841,12 +4769,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.676,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.6729,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:04:04.690284+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:01.253906+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:16.918044+00:00"
     },
     {
       "id": "MOODENGUSDT:SHORT:1798840800000",
@@ -4864,12 +4792,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.02331,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.02321,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037080+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:01.460807+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:17.058663+00:00"
     },
     {
       "id": "CTRUSDT:SHORT:1798840800000",
@@ -4888,11 +4816,11 @@
         "result": "OPEN",
         "tp1_touched": false,
         "last_close": 0.01575,
-        "last_candle_close_time": 1798855199999
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037104+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:01.668033+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:17.213021+00:00"
     },
     {
       "id": "JASMYUSDT:SHORT:1798840800000",
@@ -4910,12 +4838,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.002521,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.002499,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037109+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:01.873059+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:17.362648+00:00"
     },
     {
       "id": "PARTIUSDT:SHORT:1798840800000",
@@ -4933,12 +4861,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.02808,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.02791,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037113+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:02.071492+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:17.492116+00:00"
     },
     {
       "id": "PENDLEUSDT:SHORT:1798840800000",
@@ -4956,12 +4884,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.9443,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.9329,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037117+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:02.261036+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:17.620755+00:00"
     },
     {
       "id": "SYRUPUSDT:SHORT:1798840800000",
@@ -4979,12 +4907,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.06363,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.06344,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037121+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:02.457020+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:17.763056+00:00"
     },
     {
       "id": "VTHOUSDT:SHORT:1798840800000",
@@ -5026,12 +4954,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.006849,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.006838,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037131+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:02.641857+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:17.892730+00:00"
     },
     {
       "id": "NXPCUSDT:SHORT:1798840800000",
@@ -5050,11 +4978,11 @@
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
         "last_close": 0.0988,
-        "last_candle_close_time": 1798855199999
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037134+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:02.852779+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:18.027492+00:00"
     },
     {
       "id": "ACHUSDT:SHORT:1798840800000",
@@ -5072,12 +5000,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.002048,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.002055,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037139+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:03.041594+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:18.162567+00:00"
     },
     {
       "id": "SWARMSUSDT:SHORT:1798840800000",
@@ -5095,12 +5023,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.00559,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.005574,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037145+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:03.744109+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:18.668340+00:00"
     },
     {
       "id": "BTRUSDT:SHORT:1798840800000",
@@ -5166,12 +5094,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.2361,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.2371,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037154+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:03.938068+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:18.796318+00:00"
     },
     {
       "id": "XTZUSDT:SHORT:1798840800000",
@@ -5189,12 +5117,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.1857,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1833,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037157+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:04.124799+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:18.922914+00:00"
     },
     {
       "id": "1000XECUSDT:SHORT:1798840800000",
@@ -5212,12 +5140,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.004496,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.004476,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037161+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:04.332787+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:19.067855+00:00"
     },
     {
       "id": "RVNUSDT:SHORT:1798840800000",
@@ -5235,12 +5163,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.000446,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.000442,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037166+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:04.540352+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:19.199366+00:00"
     },
     {
       "id": "BIGTIMEUSDT:SHORT:1798840800000",
@@ -5282,12 +5210,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.06028,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.05998,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037173+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:04.742261+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:19.333542+00:00"
     },
     {
       "id": "ZEREBROUSDT:SHORT:1798840800000",
@@ -5329,12 +5257,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.1091,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1085,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037181+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:04.944782+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:19.463849+00:00"
     },
     {
       "id": "SFPUSDT:SHORT:1798840800000",
@@ -5352,12 +5280,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.1543,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1522,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037185+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:05.146455+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:19.623679+00:00"
     },
     {
       "id": "BELUSDT:SHORT:1798840800000",
@@ -5399,12 +5327,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.146,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.145,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037191+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:05.370191+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:19.754672+00:00"
     },
     {
       "id": "AWEUSDT:SHORT:1798840800000",
@@ -5423,11 +5351,11 @@
         "result": "OPEN",
         "tp1_touched": false,
         "last_close": 0.040767,
-        "last_candle_close_time": 1798855199999
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037194+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:05.574065+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:19.898648+00:00"
     },
     {
       "id": "1000SATSUSDT:SHORT:1798840800000",
@@ -5445,12 +5373,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 5.7e-06,
-        "last_candle_close_time": 1798855199999
+        "last_close": 5.68e-06,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037197+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:05.813139+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:20.033919+00:00"
     },
     {
       "id": "SUSHIUSDT:SHORT:1798840800000",
@@ -5468,12 +5396,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.1242,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1232,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037200+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:06.017834+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:20.162500+00:00"
     },
     {
       "id": "SSVUSDT:SHORT:1798840800000",
@@ -5491,12 +5419,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 1.548,
-        "last_candle_close_time": 1798855199999
+        "last_close": 1.535,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:09:10.037203+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:06.210962+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:20.354840+00:00"
     },
     {
       "id": "HYPERUSDT:SHORT:1798840800000",
@@ -5538,12 +5466,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.28414,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.28406,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:14:38.919920+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:06.404991+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:20.490825+00:00"
     },
     {
       "id": "ZETAUSDT:SHORT:1798840800000",
@@ -5561,12 +5489,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.02182,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.0217,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:14:38.919945+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:06.588333+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:20.617079+00:00"
     },
     {
       "id": "QUSDT:SHORT:1798840800000",
@@ -5584,12 +5512,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.023677,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.023507,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:14:38.919950+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:06.798297+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:20.762900+00:00"
     },
     {
       "id": "BSVUSDT:SHORT:1798840800000",
@@ -5607,12 +5535,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 13.54,
-        "last_candle_close_time": 1798855199999
+        "last_close": 13.52,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:14:38.919952+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:07.000089+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:20.892017+00:00"
     },
     {
       "id": "TRADOORUSDT:SHORT:1798840800000",
@@ -5630,12 +5558,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.614,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.619,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:14:38.919955+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:07.663638+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:21.453725+00:00"
     },
     {
       "id": "1000CATUSDT:SHORT:1798840800000",
@@ -5653,12 +5581,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.001128,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.00112,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:14:38.919957+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:07.883642+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:21.597345+00:00"
     },
     {
       "id": "NEIROUSDT:SHORT:1798840800000",
@@ -5676,12 +5604,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 3.764e-05,
-        "last_candle_close_time": 1798855199999
+        "last_close": 3.736e-05,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:14:38.919962+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:08.084244+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:21.728762+00:00"
     },
     {
       "id": "SAPIENUSDT:SHORT:1798840800000",
@@ -5700,11 +5628,11 @@
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
         "last_close": 0.03473,
-        "last_candle_close_time": 1798855199999
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:14:38.919964+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:08.281984+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:21.857252+00:00"
     },
     {
       "id": "MIRAUSDT:SHORT:1798840800000",
@@ -5746,12 +5674,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.06566,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.06553,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:14:38.919968+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:08.469808+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:21.992536+00:00"
     },
     {
       "id": "PAXGUSDT:SHORT:1798840800000",
@@ -5793,12 +5721,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 2.544,
-        "last_candle_close_time": 1798855199999
+        "last_close": 2.5403,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:19:54.868534+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:08.711890+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:22.132688+00:00"
     },
     {
       "id": "MARSCOINUSDT:SHORT:1798840800000",
@@ -5816,12 +5744,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.03646,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.03605,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:19:54.868544+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:08.931335+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:22.267797+00:00"
     },
     {
       "id": "SIRENUSDT:SHORT:1798840800000",
@@ -5863,12 +5791,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.0004183,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.0004141,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:19:54.868567+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:09.134180+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:22.398800+00:00"
     },
     {
       "id": "STBLUSDT:SHORT:1798840800000",
@@ -5910,12 +5838,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.03308,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.03303,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:19:54.868575+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:09.493105+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:22.542144+00:00"
     },
     {
       "id": "AIXBTUSDT:SHORT:1798840800000",
@@ -5933,12 +5861,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.01008,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.01,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:19:54.868579+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:09.682929+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:22.677881+00:00"
     },
     {
       "id": "BLUAIUSDT:SHORT:1798840800000",
@@ -5956,12 +5884,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.006345,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.00634,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:19:54.868586+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:10.338433+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:23.183246+00:00"
     },
     {
       "id": "ASRUSDT:SHORT:1798840800000",
@@ -6003,12 +5931,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.01205,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.01201,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:25:19.166651+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:10.535640+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:23.320502+00:00"
     },
     {
       "id": "TUSDT:SHORT:1798840800000",
@@ -6026,12 +5954,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.003298,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.003275,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:25:19.166679+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:10.734056+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:23.671529+00:00"
     },
     {
       "id": "WAXPUSDT:SHORT:1798840800000",
@@ -6049,12 +5977,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.002939,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.002922,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:25:19.166687+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:10.929054+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:23.800847+00:00"
     },
     {
       "id": "COTIUSDT:SHORT:1798840800000",
@@ -6070,14 +5998,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN",
-        "tp1_touched": false,
-        "last_close": 0.00533,
-        "last_candle_close_time": 1798855199999
+        "result": "TP1_TOUCHED",
+        "tp1_touched": true,
+        "last_close": 0.00525,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:25:19.166690+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:11.120904+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:23.932889+00:00"
     },
     {
       "id": "CTUSDT:SHORT:1798840800000",
@@ -6239,12 +6167,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.002385,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.00237,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:30:14.983595+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:11.308553+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:24.063463+00:00"
     },
     {
       "id": "LABUSDT:SHORT:1798840800000",
@@ -6262,12 +6190,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.02018,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.02021,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:30:14.983598+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:11.510641+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:24.195007+00:00"
     },
     {
       "id": "TOWNSUSDT:SHORT:1798840800000",
@@ -6285,12 +6213,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.000565,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.000563,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:30:14.983607+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:11.711732+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:24.335835+00:00"
     },
     {
       "id": "USDCUSDT:LONG:1798840800000",
@@ -6330,14 +6258,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN",
-        "tp1_touched": false,
-        "last_close": 0.01458,
-        "last_candle_close_time": 1798855199999
+        "result": "TP1_TOUCHED",
+        "tp1_touched": true,
+        "last_close": 0.01447,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:35:35.891895+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:11.910407+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:24.568392+00:00"
     },
     {
       "id": "ZBTUSDT:SHORT:1798840800000",
@@ -6355,12 +6283,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.05292,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.05272,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:35:35.891901+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:12.120010+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:24.699903+00:00"
     },
     {
       "id": "JELLYJELLYUSDT:LONG:1798840800000",
@@ -6378,12 +6306,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.03728,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.03679,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:46:16.847934+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:12.325734+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:24.830565+00:00"
     },
     {
       "id": "POWERUSDT:SHORT:1798840800000",
@@ -6401,12 +6329,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.09902,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.10185,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:46:16.847961+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:12.577798+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:24.963022+00:00"
     },
     {
       "id": "TRUSTUSDT:SHORT:1798840800000",
@@ -6424,12 +6352,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.0611,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.06068,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:46:16.847966+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:12.768976+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:25.095380+00:00"
     },
     {
       "id": "HOMEUSDT:SHORT:1798840800000",
@@ -6447,12 +6375,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.00907,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.008859,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-01T23:46:16.847971+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:12.957930+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:25.222298+00:00"
     },
     {
       "id": "FRAXUSDT:SHORT:1798840800000",
@@ -6542,12 +6470,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.1443,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1438,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891161+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:13.143762+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:25.348635+00:00"
     },
     {
       "id": "BASEDUSDT:SHORT:1798844400000",
@@ -6565,12 +6493,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.05155,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.05102,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891165+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:13.337905+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:25.590519+00:00"
     },
     {
       "id": "AKTUSDT:SHORT:1798844400000",
@@ -6588,12 +6516,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.3321,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.3284,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891168+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:13.551184+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:25.735146+00:00"
     },
     {
       "id": "INJUSDT:SHORT:1798844400000",
@@ -6611,12 +6539,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 4.735,
-        "last_candle_close_time": 1798855199999
+        "last_close": 4.679,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891170+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:13.761900+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:25.863222+00:00"
     },
     {
       "id": "LISTAUSDT:SHORT:1798844400000",
@@ -6634,12 +6562,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.07517,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.07423,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891174+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:13.970352+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:25.989524+00:00"
     },
     {
       "id": "DIAUSDT:SHORT:1798844400000",
@@ -6679,14 +6607,14 @@
       "evaluation_source": "Gate USDT perpetual 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN",
-        "tp1_touched": false,
-        "last_close": 0.01037,
-        "last_candle_close_time": 1798855199999
+        "result": "TP1_TOUCHED",
+        "tp1_touched": true,
+        "last_close": 0.01024,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891178+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:14.705760+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:26.495939+00:00"
     },
     {
       "id": "WETUSDT:SHORT:1798844400000",
@@ -6701,15 +6629,16 @@
       "signal_data_source": "OKX USDT-SWAP 1h",
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
-        "status": "OPEN",
-        "result": "OPEN",
-        "tp1_touched": false,
-        "last_close": 0.03644,
-        "last_candle_close_time": 1798855199999
+        "status": "RESOLVED",
+        "result": "TP2",
+        "realized_r": 2.0,
+        "exit_time": 1798858799999,
+        "exit_price": 0.0346717857,
+        "evaluation_note": "50% at 1.5R and 50% at 2.5R."
       },
       "created_at": "2027-01-02T00:07:51.891181+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:14.905227+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:26.623821+00:00"
     },
     {
       "id": "JTOUSDT:SHORT:1798844400000",
@@ -6727,12 +6656,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.162,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1614,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891185+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:15.107533+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:27.785097+00:00"
     },
     {
       "id": "ZKUSDT:SHORT:1798844400000",
@@ -6750,12 +6679,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.006081,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.006035,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891187+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:15.300583+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:27.917914+00:00"
     },
     {
       "id": "IDUSDT:SHORT:1798844400000",
@@ -6797,12 +6726,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.1632,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1638,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891191+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:15.494198+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:28.161905+00:00"
     },
     {
       "id": "MORPHOUSDT:SHORT:1798844400000",
@@ -6820,12 +6749,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 1.4033,
-        "last_candle_close_time": 1798855199999
+        "last_close": 1.3668,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891193+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:15.680456+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:28.295620+00:00"
     },
     {
       "id": "THETAUSDT:SHORT:1798844400000",
@@ -6843,12 +6772,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.0898,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.0899,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891195+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:15.872370+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:28.503408+00:00"
     },
     {
       "id": "PIPPINUSDT:SHORT:1798844400000",
@@ -6866,12 +6795,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.009836,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.009778,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891196+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:16.070258+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:28.633068+00:00"
     },
     {
       "id": "CFGUSDT:SHORT:1798844400000",
@@ -6913,12 +6842,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.0114,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.01128,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891200+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:16.268446+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:28.758488+00:00"
     },
     {
       "id": "ORCAUSDT:SHORT:1798844400000",
@@ -6934,14 +6863,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN",
-        "tp1_touched": false,
-        "last_close": 0.946,
-        "last_candle_close_time": 1798855199999
+        "result": "TP1_TOUCHED",
+        "tp1_touched": true,
+        "last_close": 0.942,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891204+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:16.472588+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:28.894947+00:00"
     },
     {
       "id": "KSMUSDT:SHORT:1798844400000",
@@ -6957,14 +6886,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN",
-        "tp1_touched": false,
-        "last_close": 1.943,
-        "last_candle_close_time": 1798855199999
+        "result": "TP1_TOUCHED",
+        "tp1_touched": true,
+        "last_close": 1.925,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891206+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:16.665586+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:29.023535+00:00"
     },
     {
       "id": "METISUSDT:SHORT:1798844400000",
@@ -6982,12 +6911,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 1.622,
-        "last_candle_close_time": 1798855199999
+        "last_close": 1.615,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891208+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:16.859662+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:29.209912+00:00"
     },
     {
       "id": "TRUMPUSDT:SHORT:1798844400000",
@@ -7005,12 +6934,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.6997,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.6915,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891210+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:17.065600+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:29.350573+00:00"
     },
     {
       "id": "ONEUSDT:SHORT:1798844400000",
@@ -7028,12 +6957,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.0008121,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.0008103,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891212+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:17.298477+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:29.483983+00:00"
     },
     {
       "id": "PIXELUSDT:SHORT:1798844400000",
@@ -7051,12 +6980,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.00232,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.0023,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891214+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:17.500599+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:29.635170+00:00"
     },
     {
       "id": "LAUSDT:SHORT:1798844400000",
@@ -7074,12 +7003,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.02938,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.02923,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891216+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:17.690242+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:29.768696+00:00"
     },
     {
       "id": "COAIUSDT:SHORT:1798844400000",
@@ -7097,12 +7026,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.1382,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1377,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891218+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:17.892597+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:29.899057+00:00"
     },
     {
       "id": "WALUSDT:SHORT:1798844400000",
@@ -7118,14 +7047,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN",
-        "tp1_touched": false,
-        "last_close": 0.01743,
-        "last_candle_close_time": 1798855199999
+        "result": "TP1_TOUCHED",
+        "tp1_touched": true,
+        "last_close": 0.01727,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891220+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:18.096198+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:30.023635+00:00"
     },
     {
       "id": "ONTUSDT:SHORT:1798844400000",
@@ -7140,15 +7069,16 @@
       "signal_data_source": "OKX USDT-SWAP 1h",
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
-        "status": "OPEN",
-        "result": "TP1_TOUCHED",
-        "tp1_touched": true,
-        "last_close": 0.02821,
-        "last_candle_close_time": 1798855199999
+        "status": "RESOLVED",
+        "result": "TP2",
+        "realized_r": 2.0,
+        "exit_time": 1798858799999,
+        "exit_price": 0.0277075,
+        "evaluation_note": "50% at 1.5R and 50% at 2.5R."
       },
       "created_at": "2027-01-02T00:07:51.891224+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:18.297929+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:30.153971+00:00"
     },
     {
       "id": "IMXUSDT:SHORT:1798844400000",
@@ -7166,12 +7096,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.06433,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.06411,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891228+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:18.486034+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:30.289733+00:00"
     },
     {
       "id": "SANDUSDT:SHORT:1798844400000",
@@ -7189,12 +7119,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.02584,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.02568,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:07:51.891230+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:18.677221+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:30.420639+00:00"
     },
     {
       "id": "BIRBUSDT:SHORT:1798844400000",
@@ -7212,12 +7142,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.08257,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.08135,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:13:34.454523+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:18.869262+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:30.574812+00:00"
     },
     {
       "id": "ACTUSDT:SHORT:1798844400000",
@@ -7235,12 +7165,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.006849,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.006838,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:13:34.454552+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:19.058257+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:30.707458+00:00"
     },
     {
       "id": "LINKUSDT:SHORT:1798844400000",
@@ -7258,12 +7188,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 7.174,
-        "last_candle_close_time": 1798855199999
+        "last_close": 7.181,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:13:34.454560+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:19.258635+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:30.858664+00:00"
     },
     {
       "id": "AZTECUSDT:SHORT:1798844400000",
@@ -7281,12 +7211,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.007923,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.00789,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:13:34.454565+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:19.455879+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:31.055147+00:00"
     },
     {
       "id": "ARIAUSDT:SHORT:1798844400000",
@@ -7302,14 +7232,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN",
-        "tp1_touched": false,
-        "last_close": 0.1178,
-        "last_candle_close_time": 1798855199999
+        "result": "TP1_TOUCHED",
+        "tp1_touched": true,
+        "last_close": 0.11407,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:13:34.454568+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:19.659301+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:31.413955+00:00"
     },
     {
       "id": "1000BONKUSDT:SHORT:1798844400000",
@@ -7327,12 +7257,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.001803,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.001789,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:13:34.454571+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:19.871216+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:31.545678+00:00"
     },
     {
       "id": "POLUSDT:SHORT:1798844400000",
@@ -7350,12 +7280,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.05228,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.05234,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:13:34.454574+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:20.077747+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:31.674687+00:00"
     },
     {
       "id": "JCTUSDT:SHORT:1798844400000",
@@ -7370,15 +7300,16 @@
       "signal_data_source": "OKX USDT-SWAP 1h",
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
-        "status": "OPEN",
-        "result": "TP1_TOUCHED",
-        "tp1_touched": true,
-        "last_close": 0.0006755,
-        "last_candle_close_time": 1798855199999
+        "status": "RESOLVED",
+        "result": "TP1_THEN_SL",
+        "realized_r": 0.25,
+        "exit_time": 1798858799999,
+        "exit_price": 0.0007004964,
+        "evaluation_note": "Stop-first on same-candle ambiguity."
       },
       "created_at": "2027-01-02T00:13:34.454576+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:20.270814+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:31.803763+00:00"
     },
     {
       "id": "LPTUSDT:SHORT:1798844400000",
@@ -7396,12 +7327,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.6214,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.6179,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:13:34.454579+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:20.684823+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:31.933419+00:00"
     },
     {
       "id": "BATUSDT:SHORT:1798844400000",
@@ -7419,12 +7350,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.06099,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.06082,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:13:34.454581+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:20.881210+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:32.061503+00:00"
     },
     {
       "id": "ARUSDT:SHORT:1798844400000",
@@ -7442,12 +7373,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 1.915,
-        "last_candle_close_time": 1798855199999
+        "last_close": 1.901,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:13:34.454586+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:21.080358+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:32.194250+00:00"
     },
     {
       "id": "SIRENUSDT:SHORT:1798844400000",
@@ -7465,12 +7396,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.00906,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.00911,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:19:12.028700+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:21.322628+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:32.330948+00:00"
     },
     {
       "id": "TOWNSUSDT:SHORT:1798844400000",
@@ -7488,12 +7419,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.000565,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.000563,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:19:12.028714+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:21.525838+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:32.521434+00:00"
     },
     {
       "id": "ZROUSDT:SHORT:1798844400000",
@@ -7511,12 +7442,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.5433,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.5393,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:19:12.028718+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:21.720434+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:32.648381+00:00"
     },
     {
       "id": "METUSDT:SHORT:1798844400000",
@@ -7534,12 +7465,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.1589,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1581,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:19:12.028721+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:21.922699+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:32.777905+00:00"
     },
     {
       "id": "SOLUSDT:SHORT:1798844400000",
@@ -7557,12 +7488,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 58.14,
-        "last_candle_close_time": 1798855199999
+        "last_close": 57.89,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:19:12.028725+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:22.116141+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:32.902324+00:00"
     },
     {
       "id": "PYTHUSDT:SHORT:1798844400000",
@@ -7580,12 +7511,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.037,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.03683,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:19:12.028727+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:22.322533+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:33.035764+00:00"
     },
     {
       "id": "SOONUSDT:SHORT:1798844400000",
@@ -7603,12 +7534,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.1641,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1637,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:19:12.028731+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:22.521873+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:33.343593+00:00"
     },
     {
       "id": "IOUSDT:SHORT:1798844400000",
@@ -7623,15 +7554,16 @@
       "signal_data_source": "Bitget USDT-FUTURES 1h",
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
-        "status": "OPEN",
-        "result": "TP1_TOUCHED",
-        "tp1_touched": true,
-        "last_close": 0.0614,
-        "last_candle_close_time": 1798855199999
+        "status": "RESOLVED",
+        "result": "TP2",
+        "realized_r": 2.0,
+        "exit_time": 1798858799999,
+        "exit_price": 0.0606196429,
+        "evaluation_note": "50% at 1.5R and 50% at 2.5R."
       },
       "created_at": "2027-01-02T00:19:12.028733+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:22.725838+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:33.540943+00:00"
     },
     {
       "id": "CYBERUSDT:SHORT:1798844400000",
@@ -7649,12 +7581,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.146,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.145,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:19:12.028735+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:22.933822+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:33.682248+00:00"
     },
     {
       "id": "SFPUSDT:SHORT:1798844400000",
@@ -7672,12 +7604,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.1543,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1522,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:19:12.028740+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:23.130648+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:33.839282+00:00"
     },
     {
       "id": "DYDXUSDT:SHORT:1798844400000",
@@ -7695,12 +7627,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.05207,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.05183,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:19:12.028742+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:23.325836+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:33.975244+00:00"
     },
     {
       "id": "ARXUSDT:LONG:1798844400000",
@@ -7742,12 +7674,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 91.61,
-        "last_candle_close_time": 1798855199999
+        "last_close": 91.38,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:24:44.285140+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:23.523358+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:34.110515+00:00"
     },
     {
       "id": "INXUSDT:SHORT:1798844400000",
@@ -7789,12 +7721,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.9527,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.9508,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:24:44.285148+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:23.705499+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:34.240089+00:00"
     },
     {
       "id": "EDENUSDT:SHORT:1798844400000",
@@ -7812,12 +7744,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.04533,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.04463,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:24:44.285152+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:24.005743+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:34.366353+00:00"
     },
     {
       "id": "AEROUSDT:SHORT:1798844400000",
@@ -7835,12 +7767,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.3745,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.3741,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:24:44.285155+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:24.203135+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:34.498254+00:00"
     },
     {
       "id": "ADAUSDT:SHORT:1798844400000",
@@ -7859,11 +7791,11 @@
         "result": "OPEN",
         "tp1_touched": false,
         "last_close": 0.1208,
-        "last_candle_close_time": 1798855199999
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:24:44.285157+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:24.387852+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:34.635756+00:00"
     },
     {
       "id": "EGLDUSDT:SHORT:1798844400000",
@@ -7881,12 +7813,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 2.324,
-        "last_candle_close_time": 1798855199999
+        "last_close": 2.316,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:24:44.285162+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:24.579919+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:34.772320+00:00"
     },
     {
       "id": "ICPUSDT:SHORT:1798844400000",
@@ -7904,12 +7836,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 1.332,
-        "last_candle_close_time": 1798855199999
+        "last_close": 1.32,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:24:44.285167+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:24.780785+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:34.899967+00:00"
     },
     {
       "id": "GENIUSUSDT:SHORT:1798844400000",
@@ -7925,14 +7857,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN",
-        "tp1_touched": false,
-        "last_close": 0.2027,
-        "last_candle_close_time": 1798855199999
+        "result": "TP1_TOUCHED",
+        "tp1_touched": true,
+        "last_close": 0.1991,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:30:18.939562+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:24.976359+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:35.052470+00:00"
     },
     {
       "id": "LTCUSDT:SHORT:1798844400000",
@@ -7950,12 +7882,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 38.72,
-        "last_candle_close_time": 1798855199999
+        "last_close": 38.6,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:30:18.939585+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:25.183656+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:35.181351+00:00"
     },
     {
       "id": "SKLUSDT:SHORT:1798844400000",
@@ -7973,12 +7905,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.00221,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.002191,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:30:18.939597+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:25.405252+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:35.312822+00:00"
     },
     {
       "id": "SUIUSDT:SHORT:1798844400000",
@@ -7996,12 +7928,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.5304,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.5281,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:30:18.939603+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:25.610722+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:35.448860+00:00"
     },
     {
       "id": "XRPUSDT:SHORT:1798844400000",
@@ -8019,12 +7951,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.7213,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.7219,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:30:18.939612+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:25.790907+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:35.583969+00:00"
     },
     {
       "id": "TRADOORUSDT:SHORT:1798844400000",
@@ -8042,12 +7974,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.614,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.619,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:30:18.939617+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:26.479093+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:36.229300+00:00"
     },
     {
       "id": "WIFUSDT:SHORT:1798844400000",
@@ -8065,12 +7997,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.1091,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1085,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:30:18.939620+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:26.670785+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:36.366072+00:00"
     },
     {
       "id": "AWEUSDT:SHORT:1798844400000",
@@ -8089,11 +8021,11 @@
         "result": "OPEN",
         "tp1_touched": false,
         "last_close": 0.040767,
-        "last_candle_close_time": 1798855199999
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:30:18.939627+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:26.887120+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:36.517504+00:00"
     },
     {
       "id": "SPXUSDT:SHORT:1798844400000",
@@ -8111,12 +8043,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.258,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.257,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:35:34.948871+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:27.104970+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:36.650023+00:00"
     },
     {
       "id": "PLUMEUSDT:SHORT:1798844400000",
@@ -8134,12 +8066,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.007936,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.007866,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:35:34.948894+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:27.294802+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:37.088009+00:00"
     },
     {
       "id": "PENDLEUSDT:SHORT:1798844400000",
@@ -8157,12 +8089,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.9443,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.9329,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:35:34.948899+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:27.505581+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:37.232113+00:00"
     },
     {
       "id": "MANTRAUSDT:SHORT:1798844400000",
@@ -8180,12 +8112,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.001079,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.001082,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:35:34.948904+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:27.708374+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:37.367674+00:00"
     },
     {
       "id": "FLUXUSDT:SHORT:1798844400000",
@@ -8203,12 +8135,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.03504,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.03502,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:35:34.948908+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:27.933900+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:37.542093+00:00"
     },
     {
       "id": "ETCUSDT:SHORT:1798844400000",
@@ -8226,12 +8158,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 4.472,
-        "last_candle_close_time": 1798855199999
+        "last_close": 4.458,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:35:34.948912+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:28.118631+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:37.668525+00:00"
     },
     {
       "id": "MUBARAKUSDT:SHORT:1798844400000",
@@ -8249,12 +8181,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.024816,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.024709,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:35:34.948914+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:28.368889+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:37.808571+00:00"
     },
     {
       "id": "VETUSDT:SHORT:1798844400000",
@@ -8272,12 +8204,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.003755,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.00374,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:35:34.948917+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:28.572517+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:37.942299+00:00"
     },
     {
       "id": "ENAUSDT:SHORT:1798844400000",
@@ -8295,12 +8227,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.11908,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.11825,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:41:09.320975+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:28.762209+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:38.076872+00:00"
     },
     {
       "id": "XPINUSDT:SHORT:1798844400000",
@@ -8343,11 +8275,11 @@
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
         "last_close": 0.03473,
-        "last_candle_close_time": 1798855199999
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:41:09.321011+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:28.969119+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:38.201697+00:00"
     },
     {
       "id": "STXUSDT:SHORT:1798844400000",
@@ -8365,12 +8297,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.169,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1682,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:41:09.321018+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:29.177453+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:38.328333+00:00"
     },
     {
       "id": "ALPINEUSDT:SHORT:1798844400000",
@@ -8436,12 +8368,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.0143,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.01404,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:46:49.862947+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:29.374204+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:38.467216+00:00"
     },
     {
       "id": "AKEUSDT:SHORT:1798844400000",
@@ -8459,12 +8391,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.0003413,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.0003406,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:46:49.862953+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:29.571612+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:38.598680+00:00"
     },
     {
       "id": "BSVUSDT:SHORT:1798844400000",
@@ -8482,12 +8414,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 13.54,
-        "last_candle_close_time": 1798855199999
+        "last_close": 13.52,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:46:49.862956+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:29.777296+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:38.745055+00:00"
     },
     {
       "id": "JUPUSDT:SHORT:1798844400000",
@@ -8505,12 +8437,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.1831,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1821,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:46:49.862958+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:29.966758+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:38.878879+00:00"
     },
     {
       "id": "NEIROUSDT:SHORT:1798844400000",
@@ -8528,12 +8460,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 3.764e-05,
-        "last_candle_close_time": 1798855199999
+        "last_close": 3.736e-05,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:46:49.862963+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:30.146678+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:39.008984+00:00"
     },
     {
       "id": "BLUAIUSDT:SHORT:1798844400000",
@@ -8551,12 +8483,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.006345,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.00634,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:46:49.862966+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:30.788106+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:39.526484+00:00"
     },
     {
       "id": "MANTAUSDT:SHORT:1798844400000",
@@ -8574,12 +8506,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.02715,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.02667,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:46:49.862968+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:30.985893+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:39.654629+00:00"
     },
     {
       "id": "VELVETUSDT:SHORT:1798844400000",
@@ -8597,12 +8529,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.05164,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.05219,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:50:49.093595+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:31.196436+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:39.788609+00:00"
     },
     {
       "id": "FOLKSUSDT:SHORT:1798844400000",
@@ -8620,12 +8552,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 2.544,
-        "last_candle_close_time": 1798855199999
+        "last_close": 2.5403,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:50:49.093619+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:31.395928+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:39.935289+00:00"
     },
     {
       "id": "BABYUSDT:SHORT:1798844400000",
@@ -8641,14 +8573,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN",
-        "tp1_touched": false,
-        "last_close": 0.004708,
-        "last_candle_close_time": 1798855199999
+        "result": "TP1_TOUCHED",
+        "tp1_touched": true,
+        "last_close": 0.004666,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:50:49.093624+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:31.585565+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:40.076404+00:00"
     },
     {
       "id": "MARSCOINUSDT:SHORT:1798844400000",
@@ -8666,12 +8598,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.03646,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.03605,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:50:49.093626+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:31.804026+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:40.249384+00:00"
     },
     {
       "id": "BRETTUSDT:SHORT:1798844400000",
@@ -8689,12 +8621,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.002385,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.00237,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:50:49.093628+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:31.999961+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:40.494378+00:00"
     },
     {
       "id": "LABUSDT:SHORT:1798844400000",
@@ -8712,12 +8644,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.02018,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.02021,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:50:49.093632+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:32.198440+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:40.625383+00:00"
     },
     {
       "id": "FETUSDT:SHORT:1798844400000",
@@ -8735,12 +8667,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.06862,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.0686,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:50:49.093636+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:32.401807+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:40.756047+00:00"
     },
     {
       "id": "REDUSDT:LONG:1798844400000",
@@ -8755,15 +8687,16 @@
       "signal_data_source": "Bitget USDT-FUTURES 1h",
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
-        "status": "OPEN",
-        "result": "TP1_TOUCHED",
-        "tp1_touched": true,
-        "last_close": 0.1016,
-        "last_candle_close_time": 1798855199999
+        "status": "RESOLVED",
+        "result": "TP1_THEN_SL",
+        "realized_r": 0.25,
+        "exit_time": 1798858799999,
+        "exit_price": 0.0979378571,
+        "evaluation_note": "Stop-first on same-candle ambiguity."
       },
       "created_at": "2027-01-02T00:57:37.634754+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:32.597018+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:40.910099+00:00"
     },
     {
       "id": "GUSDT:LONG:1798844400000",
@@ -8805,12 +8738,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.0004183,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.0004141,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:57:37.634787+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:32.791050+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:41.101759+00:00"
     },
     {
       "id": "COMPUSDT:SHORT:1798844400000",
@@ -8828,12 +8761,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 9.979,
-        "last_candle_close_time": 1798855199999
+        "last_close": 9.915,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:57:37.634794+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:32.997844+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:41.229920+00:00"
     },
     {
       "id": "PONSUSDT:SHORT:1798844400000",
@@ -8851,12 +8784,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.10836,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.10855,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T00:57:37.634798+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:33.208414+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:41.366188+00:00"
     },
     {
       "id": "BEAMXUSDT:SHORT:1798848000000",
@@ -8895,15 +8828,16 @@
       "signal_data_source": "OKX USDT-SWAP 1h",
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
-        "status": "OPEN",
-        "result": "OPEN",
-        "tp1_touched": false,
-        "last_close": 0.03401,
-        "last_candle_close_time": 1798855199999
+        "status": "RESOLVED",
+        "result": "SL",
+        "realized_r": -1.0,
+        "exit_time": 1798858799999,
+        "exit_price": 0.03516,
+        "evaluation_note": "Stop-first on same-candle ambiguity."
       },
       "created_at": "2027-01-02T01:03:24.834494+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:33.389199+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:41.500635+00:00"
     },
     {
       "id": "SPACEUSDT:SHORT:1798848000000",
@@ -8921,12 +8855,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.002943,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.002938,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:03:24.834499+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:33.585730+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:41.638227+00:00"
     },
     {
       "id": "USELESSUSDT:SHORT:1798848000000",
@@ -8944,12 +8878,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.0944,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.09427,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:03:24.834506+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:33.788586+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:41.770112+00:00"
     },
     {
       "id": "RAREUSDT:SHORT:1798848000000",
@@ -8967,12 +8901,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.00909,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.009,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837005+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:33.999387+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:41.898805+00:00"
     },
     {
       "id": "TAUSDT:SHORT:1798848000000",
@@ -9014,12 +8948,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.17232,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.17136,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837033+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:34.208480+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:42.037743+00:00"
     },
     {
       "id": "B2USDT:SHORT:1798848000000",
@@ -9061,12 +8995,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.03308,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.03303,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837040+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:34.443007+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:42.173893+00:00"
     },
     {
       "id": "LITUSDT:SHORT:1798848000000",
@@ -9084,12 +9018,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 2.3095,
-        "last_candle_close_time": 1798855199999
+        "last_close": 2.2699,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837044+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:34.639614+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:42.304649+00:00"
     },
     {
       "id": "JASMYUSDT:SHORT:1798848000000",
@@ -9107,12 +9041,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.002521,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.002499,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837046+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:34.851192+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:42.453623+00:00"
     },
     {
       "id": "MEMEUSDT:SHORT:1798848000000",
@@ -9130,12 +9064,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.0003704,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.0003684,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837051+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:35.049387+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:42.585158+00:00"
     },
     {
       "id": "SKYUSDT:SHORT:1798848000000",
@@ -9153,12 +9087,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.04287,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.04255,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837055+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:35.240505+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:42.720504+00:00"
     },
     {
       "id": "TRXUSDT:SHORT:1798848000000",
@@ -9176,12 +9110,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.28414,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.28406,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837058+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:35.432743+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:42.849608+00:00"
     },
     {
       "id": "GRVTUSDT:SHORT:1798848000000",
@@ -9199,12 +9133,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.12614,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1284,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837060+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:35.644761+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:42.977540+00:00"
     },
     {
       "id": "SYRUPUSDT:SHORT:1798848000000",
@@ -9222,12 +9156,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.06363,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.06344,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837063+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:35.828892+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:43.146520+00:00"
     },
     {
       "id": "TUSDT:SHORT:1798848000000",
@@ -9245,12 +9179,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.003298,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.003275,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837065+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:36.040732+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:43.289140+00:00"
     },
     {
       "id": "PARTIUSDT:SHORT:1798848000000",
@@ -9268,12 +9202,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.02808,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.02791,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837070+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:36.265396+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:43.416982+00:00"
     },
     {
       "id": "ZKPUSDT:SHORT:1798848000000",
@@ -9291,12 +9225,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.02264,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.02252,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837074+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:36.458821+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:43.543413+00:00"
     },
     {
       "id": "ZBTUSDT:SHORT:1798848000000",
@@ -9314,12 +9248,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.05292,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.05272,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837076+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:36.658522+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:43.677114+00:00"
     },
     {
       "id": "GMTUSDT:SHORT:1798848000000",
@@ -9337,12 +9271,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.004158,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.004133,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837078+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:36.862023+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:43.802934+00:00"
     },
     {
       "id": "COOKIEUSDT:SHORT:1798848000000",
@@ -9360,12 +9294,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.006189,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.00608,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837081+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:37.075564+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:43.930154+00:00"
     },
     {
       "id": "AIXBTUSDT:SHORT:1798848000000",
@@ -9383,12 +9317,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.01008,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.01,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837085+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:37.265602+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:44.062821+00:00"
     },
     {
       "id": "BIGTIMEUSDT:SHORT:1798848000000",
@@ -9406,12 +9340,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.003941,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.003922,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837087+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:37.468997+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:44.192661+00:00"
     },
     {
       "id": "LDOUSDT:SHORT:1798848000000",
@@ -9429,12 +9363,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.2113,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.2099,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837090+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:37.661045+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:44.321959+00:00"
     },
     {
       "id": "KAIAUSDT:SHORT:1798848000000",
@@ -9452,12 +9386,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.02404,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.02394,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837092+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:37.858688+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:44.452192+00:00"
     },
     {
       "id": "BILLUSDT:SHORT:1798848000000",
@@ -9475,12 +9409,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.003114,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.003087,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837094+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:38.052156+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:44.580440+00:00"
     },
     {
       "id": "WAXPUSDT:SHORT:1798848000000",
@@ -9498,12 +9432,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.002939,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.002922,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837097+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:38.337253+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:44.713245+00:00"
     },
     {
       "id": "TIAUSDT:SHORT:1798848000000",
@@ -9521,12 +9455,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.2361,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.2371,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837100+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:38.521995+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:44.837552+00:00"
     },
     {
       "id": "OPUSDT:SHORT:1798848000000",
@@ -9544,12 +9478,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.06028,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.05998,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:08:46.837103+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:38.722746+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:44.973555+00:00"
     },
     {
       "id": "OPGUSDT:SHORT:1798848000000",
@@ -9567,12 +9501,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.1335,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1329,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:14:12.400303+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:38.921138+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:45.106066+00:00"
     },
     {
       "id": "TNSRUSDT:SHORT:1798848000000",
@@ -9590,12 +9524,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.01205,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.01201,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:14:12.400326+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:39.144648+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:45.245156+00:00"
     },
     {
       "id": "XVGUSDT:SHORT:1798848000000",
@@ -9613,12 +9547,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.001324,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.001314,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:14:12.400330+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:39.352914+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:45.379775+00:00"
     },
     {
       "id": "AINUSDT:SHORT:1798848000000",
@@ -9660,12 +9594,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.01458,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.01447,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:14:12.400338+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:39.559627+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:45.510430+00:00"
     },
     {
       "id": "MOODENGUSDT:SHORT:1798848000000",
@@ -9683,12 +9617,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.02331,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.02321,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:14:12.400341+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:39.762565+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:45.643190+00:00"
     },
     {
       "id": "ACHUSDT:SHORT:1798848000000",
@@ -9706,12 +9640,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.002048,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.002055,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:14:12.400343+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:39.960629+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:45.792042+00:00"
     },
     {
       "id": "IOTAUSDT:SHORT:1798848000000",
@@ -9729,12 +9663,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.02201,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.02177,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:14:12.400345+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:40.151480+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:45.938277+00:00"
     },
     {
       "id": "PAXGUSDT:SHORT:1798848000000",
@@ -9749,15 +9683,16 @@
       "signal_data_source": "Bitget USDT-FUTURES 1h",
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
-        "status": "OPEN",
-        "result": "OPEN",
-        "tp1_touched": false,
-        "last_close": 3538.1,
-        "last_candle_close_time": 1798855199999
+        "status": "RESOLVED",
+        "result": "TP2",
+        "realized_r": 2.0,
+        "exit_time": 1798858799999,
+        "exit_price": 3532.2148214286,
+        "evaluation_note": "50% at 1.5R and 50% at 2.5R."
       },
       "created_at": "2027-01-02T01:14:12.400348+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:40.363851+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:46.079687+00:00"
     },
     {
       "id": "XAUTUSDT:SHORT:1798848000000",
@@ -9772,15 +9707,16 @@
       "signal_data_source": "Bitget USDT-FUTURES 1h",
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
-        "status": "OPEN",
-        "result": "OPEN",
-        "tp1_touched": false,
-        "last_close": 3546.62,
-        "last_candle_close_time": 1798855199999
+        "status": "RESOLVED",
+        "result": "TP2",
+        "realized_r": 2.0,
+        "exit_time": 1798858799999,
+        "exit_price": 3541.9971428571,
+        "evaluation_note": "50% at 1.5R and 50% at 2.5R."
       },
       "created_at": "2027-01-02T01:14:12.400350+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:40.570061+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:46.293685+00:00"
     },
     {
       "id": "HMSTRUSDT:SHORT:1798848000000",
@@ -9798,12 +9734,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 9.094e-05,
-        "last_candle_close_time": 1798855199999
+        "last_close": 9.06e-05,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:14:12.400352+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:40.769313+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:46.432254+00:00"
     },
     {
       "id": "UAIUSDT:SHORT:1798848000000",
@@ -9821,12 +9757,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.02582,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.02569,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:14:12.400354+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:40.980027+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:46.600804+00:00"
     },
     {
       "id": "USDCUSDT:SHORT:1798848000000",
@@ -9844,12 +9780,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 1.001031,
-        "last_candle_close_time": 1798855199999
+        "last_close": 1.00103,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:19:36.978243+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:41.168840+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:46.739130+00:00"
     },
     {
       "id": "USUALUSDT:SHORT:1798848000000",
@@ -9867,12 +9803,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.00945,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.00933,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:19:36.978277+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:41.416220+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:46.880071+00:00"
     },
     {
       "id": "GOATUSDT:SHORT:1798848000000",
@@ -9890,12 +9826,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.009951,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.009923,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:19:36.978286+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:42.089936+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:47.386962+00:00"
     },
     {
       "id": "THEUSDT:SHORT:1798848000000",
@@ -9913,12 +9849,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.01956,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.01963,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:19:36.978291+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:42.319640+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:47.598621+00:00"
     },
     {
       "id": "SANTOSUSDT:SHORT:1798848000000",
@@ -9936,12 +9872,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.2613,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.2587,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:19:36.978296+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:42.514315+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:47.742573+00:00"
     },
     {
       "id": "JELLYJELLYUSDT:LONG:1798848000000",
@@ -9959,12 +9895,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.03728,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.03679,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:25:16.082083+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:42.709661+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:47.876107+00:00"
     },
     {
       "id": "POPCATUSDT:LONG:1798848000000",
@@ -9979,15 +9915,16 @@
       "signal_data_source": "OKX USDT-SWAP 1h",
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
-        "status": "OPEN",
-        "result": "OPEN",
-        "tp1_touched": false,
-        "last_close": 0.03037,
-        "last_candle_close_time": 1798855199999
+        "status": "RESOLVED",
+        "result": "SL",
+        "realized_r": -1.0,
+        "exit_time": 1798858799999,
+        "exit_price": 0.0292254286,
+        "evaluation_note": "Stop-first on same-candle ambiguity."
       },
       "created_at": "2027-01-02T01:25:16.082111+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:43.061043+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:48.002148+00:00"
     },
     {
       "id": "BANUSDT:LONG:1798848000000",
@@ -10005,12 +9942,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.11778,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.1212,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:25:16.082118+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:43.274065+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:48.134556+00:00"
     },
     {
       "id": "MAGMAUSDT:LONG:1798848000000",
@@ -10028,12 +9965,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 3.55368,
-        "last_candle_close_time": 1798855199999
+        "last_close": 3.4878,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:25:16.082122+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:43.469166+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:48.277536+00:00"
     },
     {
       "id": "ONUSDT:SHORT:1798848000000",
@@ -10051,12 +9988,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 65.3,
-        "last_candle_close_time": 1798855199999
+        "last_close": 65.19,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:25:16.082130+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:43.794270+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:48.408529+00:00"
     },
     {
       "id": "HOMEUSDT:SHORT:1798848000000",
@@ -10074,12 +10011,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.00907,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.008859,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:30:56.715822+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:43.981317+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:48.535339+00:00"
     },
     {
       "id": "FFUSDT:SHORT:1798848000000",
@@ -10097,12 +10034,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.02182,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.02167,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:36:25.031012+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:44.186409+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:48.694632+00:00"
     },
     {
       "id": "CAPUSDT:SHORT:1798848000000",
@@ -10120,12 +10057,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.08889,
-        "last_candle_close_time": 1798855199999
+        "last_close": 0.08712,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:36:25.031034+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:44.380965+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:48.823220+00:00"
     },
     {
       "id": "FIGHTUSDT:SHORT:1798848000000",
@@ -10167,12 +10104,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 4.73e-05,
-        "last_candle_close_time": 1798855199999
+        "last_close": 4.746e-05,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T01:58:23.623698+00:00",
       "evaluation_source_note": "Same alternative venue",
-      "last_evaluated_at": "2027-01-02T02:58:44.606404+00:00"
+      "last_evaluated_at": "2027-01-02T03:03:48.969242+00:00"
     },
     {
       "id": "BTWUSDT:SHORT:1798851600000",
@@ -10188,10 +10125,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.2813,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:03:38.202609+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:49.098633+00:00"
     },
     {
       "id": "ZKPUSDT:SHORT:1798851600000",
@@ -10207,10 +10148,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.02252,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:09:22.756186+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:49.222507+00:00"
     },
     {
       "id": "AKEUSDT:SHORT:1798851600000",
@@ -10226,10 +10171,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.0003406,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:09:22.756211+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:49.361111+00:00"
     },
     {
       "id": "RECALLUSDT:SHORT:1798851600000",
@@ -10245,10 +10194,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.0159,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:09:22.756215+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:49.493134+00:00"
     },
     {
       "id": "AXLUSDT:SHORT:1798851600000",
@@ -10264,10 +10217,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.0237,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:09:22.756217+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:49.631282+00:00"
     },
     {
       "id": "GRIFFAINUSDT:SHORT:1798851600000",
@@ -10283,10 +10240,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.007748,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:09:22.756221+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:49.776343+00:00"
     },
     {
       "id": "JOEUSDT:SHORT:1798851600000",
@@ -10302,10 +10263,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.01609,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:09:22.756225+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:49.914933+00:00"
     },
     {
       "id": "LUMIAUSDT:SHORT:1798851600000",
@@ -10321,10 +10286,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.02945,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:09:22.756227+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:50.046302+00:00"
     },
     {
       "id": "BELUSDT:SHORT:1798851600000",
@@ -10340,10 +10309,14 @@
       "evaluation_source": "Gate USDT perpetual 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.06914,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:09:22.756231+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:50.575360+00:00"
     },
     {
       "id": "CELRUSDT:SHORT:1798851600000",
@@ -10359,10 +10332,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.001405,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:09:22.756234+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:50.923227+00:00"
     },
     {
       "id": "DOGSUSDT:SHORT:1798851600000",
@@ -10378,10 +10355,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 2.078e-05,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:09:22.756236+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:51.062159+00:00"
     },
     {
       "id": "GPSUSDT:SHORT:1798851600000",
@@ -10397,10 +10378,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.006302,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:09:22.756240+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:51.196772+00:00"
     },
     {
       "id": "SNXUSDT:SHORT:1798851600000",
@@ -10416,10 +10401,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.1072,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:09:22.756242+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:51.321181+00:00"
     },
     {
       "id": "TACUSDT:SHORT:1798851600000",
@@ -10435,10 +10424,14 @@
       "evaluation_source": "Gate USDT perpetual 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.000556,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:14:48.044664+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:51.834852+00:00"
     },
     {
       "id": "BABYUSDT:SHORT:1798851600000",
@@ -10454,10 +10447,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.004666,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:14:48.044690+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:51.962807+00:00"
     },
     {
       "id": "ACTUSDT:SHORT:1798851600000",
@@ -10473,10 +10470,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.006838,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:14:48.044698+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:52.088077+00:00"
     },
     {
       "id": "CVXUSDT:SHORT:1798851600000",
@@ -10492,10 +10493,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.7955,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:14:48.044702+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:52.221338+00:00"
     },
     {
       "id": "GENIUSUSDT:SHORT:1798851600000",
@@ -10511,10 +10516,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.1991,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:20:22.642570+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:52.361346+00:00"
     },
     {
       "id": "SLXUSDT:SHORT:1798851600000",
@@ -10530,10 +10539,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.02044,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:20:22.642595+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:52.494255+00:00"
     },
     {
       "id": "ALCHUSDT:SHORT:1798851600000",
@@ -10549,10 +10562,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.02077,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:20:22.642604+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:52.637385+00:00"
     },
     {
       "id": "WETUSDT:SHORT:1798851600000",
@@ -10568,10 +10585,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "TP1_TOUCHED",
+        "tp1_touched": true,
+        "last_close": 0.03463,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:20:22.642609+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:52.774758+00:00"
     },
     {
       "id": "FORMUSDT:SHORT:1798851600000",
@@ -10587,10 +10608,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.1098,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:20:22.642613+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:52.938506+00:00"
     },
     {
       "id": "IOSTUSDT:SHORT:1798851600000",
@@ -10606,10 +10631,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.0004853,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:20:22.642617+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:53.080048+00:00"
     },
     {
       "id": "TAIKOUSDT:SHORT:1798851600000",
@@ -10625,10 +10654,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.04231,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:20:22.642620+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:53.233578+00:00"
     },
     {
       "id": "IOTXUSDT:SHORT:1798851600000",
@@ -10644,10 +10677,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.002356,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:20:22.642623+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:53.367545+00:00"
     },
     {
       "id": "BRUSDT:SHORT:1798851600000",
@@ -10663,10 +10700,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.27955,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:25:46.480937+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:53.501568+00:00"
     },
     {
       "id": "HMSTRUSDT:SHORT:1798851600000",
@@ -10682,10 +10723,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 9.06e-05,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:30:58.554944+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:53.632722+00:00"
     },
     {
       "id": "TUSDT:SHORT:1798851600000",
@@ -10701,10 +10746,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.003275,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:30:58.554968+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:53.763381+00:00"
     },
     {
       "id": "DEXEUSDT:SHORT:1798851600000",
@@ -10720,10 +10769,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.796,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:30:58.554974+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:53.893533+00:00"
     },
     {
       "id": "HOTUSDT:SHORT:1798851600000",
@@ -10739,10 +10792,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.0002651,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:30:58.554981+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:54.027371+00:00"
     },
     {
       "id": "ZORAUSDT:SHORT:1798851600000",
@@ -10758,10 +10815,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.003424,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:30:58.554990+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:54.344917+00:00"
     },
     {
       "id": "GUNUSDT:SHORT:1798851600000",
@@ -10777,10 +10838,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.00107,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:30:58.554994+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:54.493658+00:00"
     },
     {
       "id": "TNSRUSDT:SHORT:1798851600000",
@@ -10796,10 +10861,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.01201,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:36:14.707264+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:54.635143+00:00"
     },
     {
       "id": "USUALUSDT:SHORT:1798851600000",
@@ -10815,10 +10884,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.00933,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:36:14.707301+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:54.770757+00:00"
     },
     {
       "id": "FOLKSUSDT:SHORT:1798851600000",
@@ -10834,10 +10907,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 2.5403,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:36:14.707312+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:54.919989+00:00"
     },
     {
       "id": "ZEREBROUSDT:SHORT:1798851600000",
@@ -10853,10 +10930,14 @@
       "evaluation_source": "Gate USDT perpetual 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.021036,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:36:14.707332+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:55.428251+00:00"
     },
     {
       "id": "AWEUSDT:SHORT:1798851600000",
@@ -10872,10 +10953,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.040767,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:36:14.707336+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:55.576700+00:00"
     },
     {
       "id": "ASRUSDT:SHORT:1798851600000",
@@ -10891,10 +10976,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.5103,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:36:14.707343+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:55.713502+00:00"
     },
     {
       "id": "LIGHTUSDT:LONG:1798851600000",
@@ -10910,10 +10999,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.2699,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:41:30.892888+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:55.846947+00:00"
     },
     {
       "id": "FOGOUSDT:SHORT:1798851600000",
@@ -10929,10 +11022,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.001209,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:41:30.892913+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:55.972388+00:00"
     },
     {
       "id": "GOATUSDT:SHORT:1798851600000",
@@ -10948,10 +11045,14 @@
       "evaluation_source": "Gate USDT perpetual 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.009923,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:41:30.892933+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:56.483782+00:00"
     },
     {
       "id": "UAIUSDT:SHORT:1798851600000",
@@ -10967,10 +11068,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.02569,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:41:30.892942+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:56.632803+00:00"
     },
     {
       "id": "ACHUSDT:SHORT:1798851600000",
@@ -10986,10 +11091,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.002055,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:41:30.892945+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:56.765950+00:00"
     },
     {
       "id": "BSVUSDT:SHORT:1798851600000",
@@ -11005,10 +11114,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 13.52,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:41:30.892948+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:56.901493+00:00"
     },
     {
       "id": "MEMEUSDT:SHORT:1798851600000",
@@ -11024,10 +11137,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.0003684,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:41:30.892952+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:57.028038+00:00"
     },
     {
       "id": "GUSDT:LONG:1798851600000",
@@ -11042,11 +11159,16 @@
       "signal_data_source": "Bitget USDT-FUTURES 1h",
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
-        "status": "OPEN",
-        "result": "OPEN"
+        "status": "RESOLVED",
+        "result": "SL",
+        "realized_r": -1.0,
+        "exit_time": 1798858799999,
+        "exit_price": 0.0024725286,
+        "evaluation_note": "Stop-first on same-candle ambiguity."
       },
       "created_at": "2027-01-02T02:46:46.856739+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:57.163858+00:00"
     },
     {
       "id": "ARXUSDT:LONG:1798851600000",
@@ -11062,10 +11184,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.2121,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:46:46.856763+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:57.295600+00:00"
     },
     {
       "id": "INITUSDT:LONG:1798851600000",
@@ -11081,10 +11207,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.18751,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:46:46.856769+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:57.431639+00:00"
     },
     {
       "id": "ESPORTSUSDT:SHORT:1798851600000",
@@ -11100,10 +11230,14 @@
       "evaluation_source": "Gate USDT perpetual 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.00652,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:46:46.856774+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:57.940117+00:00"
     },
     {
       "id": "CKBUSDT:SHORT:1798851600000",
@@ -11119,10 +11253,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.001223,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:46:46.856779+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:58.075525+00:00"
     },
     {
       "id": "SPACEUSDT:SHORT:1798851600000",
@@ -11138,10 +11276,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.002938,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:46:46.856785+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:58.206515+00:00"
     },
     {
       "id": "JASMYUSDT:SHORT:1798851600000",
@@ -11157,10 +11299,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.002499,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:46:46.856788+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:58.333485+00:00"
     },
     {
       "id": "SPKUSDT:SHORT:1798851600000",
@@ -11176,10 +11322,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.01447,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:46:46.856791+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:58.465354+00:00"
     },
     {
       "id": "SXTUSDT:SHORT:1798851600000",
@@ -11195,10 +11345,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.006117,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:46:46.856803+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:58.627629+00:00"
     },
     {
       "id": "YBUSDT:LONG:1798851600000",
@@ -11214,10 +11368,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.06718,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:52:16.489473+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:58.757008+00:00"
     },
     {
       "id": "RESOLVUSDT:SHORT:1798851600000",
@@ -11233,10 +11391,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.006417,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:52:16.489497+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:58.886896+00:00"
     },
     {
       "id": "JSTUSDT:SHORT:1798851600000",
@@ -11252,10 +11414,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.17136,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:52:16.489503+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:59.014387+00:00"
     },
     {
       "id": "KATUSDT:SHORT:1798851600000",
@@ -11271,10 +11437,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.00222,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:52:16.489506+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:59.153776+00:00"
     },
     {
       "id": "BIRBUSDT:SHORT:1798851600000",
@@ -11290,10 +11460,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.08135,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:52:16.489514+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:59.285390+00:00"
     },
     {
       "id": "TRXUSDT:SHORT:1798851600000",
@@ -11309,10 +11483,14 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.28406,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:52:16.489522+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:59.413303+00:00"
     },
     {
       "id": "OGUSDT:LONG:1798851600000",
@@ -11328,10 +11506,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 1.7297,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:57:50.259635+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:59.551190+00:00"
     },
     {
       "id": "TUTUSDT:SHORT:1798851600000",
@@ -11347,10 +11529,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.01011,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:57:50.259666+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:59.683827+00:00"
     },
     {
       "id": "KAVAUSDT:SHORT:1798851600000",
@@ -11366,10 +11552,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.02506,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:57:50.259671+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:59.825241+00:00"
     },
     {
       "id": "RAREUSDT:SHORT:1798851600000",
@@ -11385,10 +11575,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.009,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:57:50.259677+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:03:59.974387+00:00"
     },
     {
       "id": "DRIFTUSDT:SHORT:1798851600000",
@@ -11404,10 +11598,14 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.006171,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:57:50.259683+00:00",
-      "evaluation_source_note": "Same alternative venue"
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:04:00.112141+00:00"
     },
     {
       "id": "VELVETUSDT:SHORT:1798851600000",
@@ -11423,22 +11621,83 @@
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "OPEN",
+        "tp1_touched": false,
+        "last_close": 0.05219,
+        "last_candle_close_time": 1798858799999
       },
       "created_at": "2027-01-02T02:57:50.259688+00:00",
+      "evaluation_source_note": "Same alternative venue",
+      "last_evaluated_at": "2027-01-02T03:04:00.262983+00:00"
+    },
+    {
+      "id": "BANUSDT:LONG:1798855200000",
+      "symbol": "BANUSDT",
+      "direction": "LONG",
+      "signal_time": 1798858800000,
+      "signal_candle_open_time": 1798855200000,
+      "entry": 0.1212,
+      "stop_loss": 0.1113334286,
+      "take_profit_1": 0.1359998571,
+      "take_profit_2": 0.1458664286,
+      "signal_data_source": "Bitget USDT-FUTURES 1h",
+      "evaluation_source": "Bitget USDT-FUTURES 1h",
+      "outcome": {
+        "status": "OPEN",
+        "result": "OPEN"
+      },
+      "created_at": "2027-01-02T03:03:09.010379+00:00",
+      "evaluation_source_note": "Same alternative venue"
+    },
+    {
+      "id": "PRLUSDT:LONG:1798855200000",
+      "symbol": "PRLUSDT",
+      "direction": "LONG",
+      "signal_time": 1798858800000,
+      "signal_candle_open_time": 1798855200000,
+      "entry": 0.07,
+      "stop_loss": 0.0654771429,
+      "take_profit_1": 0.0767842857,
+      "take_profit_2": 0.0813071429,
+      "signal_data_source": "Bitget USDT-FUTURES 1h",
+      "evaluation_source": "Bitget USDT-FUTURES 1h",
+      "outcome": {
+        "status": "OPEN",
+        "result": "OPEN"
+      },
+      "created_at": "2027-01-02T03:03:09.010402+00:00",
+      "evaluation_source_note": "Same alternative venue"
+    },
+    {
+      "id": "HOMEUSDT:SHORT:1798855200000",
+      "symbol": "HOMEUSDT",
+      "direction": "SHORT",
+      "signal_time": 1798858800000,
+      "signal_candle_open_time": 1798855200000,
+      "entry": 0.008859,
+      "stop_loss": 0.0095139786,
+      "take_profit_1": 0.0078765321,
+      "take_profit_2": 0.0072215536,
+      "signal_data_source": "OKX USDT-SWAP 1h",
+      "evaluation_source": "OKX USDT-SWAP 1h",
+      "outcome": {
+        "status": "OPEN",
+        "result": "OPEN"
+      },
+      "created_at": "2027-01-02T03:03:09.010413+00:00",
       "evaluation_source_note": "Same alternative venue"
     }
   ],
   "summary": {
     "same_venue": {
       "candidates": 500,
-      "resolved": 190,
-      "open": 310,
-      "wins": 113,
-      "losses": 77,
-      "win_rate_pct": 59.5,
-      "average_r": 0.766,
-      "total_r": 145.5
+      "resolved": 197,
+      "open": 303,
+      "wins": 117,
+      "losses": 80,
+      "win_rate_pct": 59.4,
+      "average_r": 0.746,
+      "total_r": 147.0
     },
     "proxy": {
       "candidates": 0,
@@ -11452,24 +11711,24 @@
     },
     "by_direction": {
       "LONG": {
-        "candidates": 79,
-        "resolved": 63,
-        "open": 16,
-        "wins": 2,
-        "losses": 61,
-        "win_rate_pct": 3.2,
-        "average_r": -0.933,
-        "total_r": -58.75
+        "candidates": 81,
+        "resolved": 66,
+        "open": 15,
+        "wins": 3,
+        "losses": 63,
+        "win_rate_pct": 4.5,
+        "average_r": -0.917,
+        "total_r": -60.5
       },
       "SHORT": {
-        "candidates": 421,
-        "resolved": 127,
-        "open": 294,
-        "wins": 111,
-        "losses": 16,
-        "win_rate_pct": 87.4,
-        "average_r": 1.608,
-        "total_r": 204.25
+        "candidates": 419,
+        "resolved": 131,
+        "open": 288,
+        "wins": 114,
+        "losses": 17,
+        "win_rate_pct": 87.0,
+        "average_r": 1.584,
+        "total_r": 207.5
       }
     },
     "proxy_by_direction": {
@@ -11497,5 +11756,5 @@
     "performance_note": "Same-venue and external proxy outcomes are separate; LONG and SHORT are separate.",
     "outcome_model": "50% at TP1=1.5R, 50% at TP2=2.5R; SL=-1R; TP1 then SL=+0.25R; stop-first; 72h timeout."
   },
-  "updated_at": "2027-01-02T02:59:00.744253+00:00"
+  "updated_at": "2027-01-02T03:04:00.655541+00:00"
 }
