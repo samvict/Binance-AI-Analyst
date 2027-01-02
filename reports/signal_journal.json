@@ -3963,9 +3963,89 @@
       "lifecycle_updated_at": "2027-01-01T18:31:25.750729+00:00",
       "last_observed_price": 0.07,
       "last_observed_at": "2027-01-01T18:31:25.750727+00:00"
+    },
+    {
+      "id": "ACEUSDT:SHORT:1798864200000",
+      "symbol": "ACEUSDT",
+      "direction": "SHORT",
+      "signal": "SHORT",
+      "signal_time": 1798865100000,
+      "candle_15m_open_time": 1798864200000,
+      "entry_reference": 0.05657,
+      "stop_loss": 0.05772528,
+      "take_profit_1": 0.05541472,
+      "take_profit_2": 0.05425944,
+      "confidence_score": 87,
+      "base_technical_score": 79,
+      "adaptive_score_adjustments": {
+        "4h_confluence": 7,
+        "btc_regime": 0,
+        "market_breadth": 4,
+        "open_interest": 0,
+        "funding_positioning": 0,
+        "learned_factor_feedback": 0,
+        "historical_edge": -3
+      },
+      "historical_performance": {
+        "sample": 10,
+        "source": "market_direction",
+        "win_rate_pct": 30.0
+      },
+      "rsi_1h": 36.84,
+      "volume_vs_20h_avg": 1.12,
+      "reasons": [
+        "1h price/EMA structure bearish",
+        "1h MACD negative; RSI is not deeply oversold",
+        "15m candle currently moving downward"
+      ],
+      "evaluations": {},
+      "lifecycle": "ACTIVE",
+      "lifecycle_updated_at": "2027-01-02T04:47:46.193033+00:00",
+      "last_observed_price": 0.05657,
+      "last_observed_at": "2027-01-02T04:47:46.193168+00:00"
+    },
+    {
+      "id": "MONUSDT:SHORT:1798864200000",
+      "symbol": "MONUSDT",
+      "direction": "SHORT",
+      "signal": "SHORT",
+      "signal_time": 1798865100000,
+      "candle_15m_open_time": 1798864200000,
+      "entry_reference": 0.008814,
+      "stop_loss": 0.00893071,
+      "take_profit_1": 0.00869729,
+      "take_profit_2": 0.00858058,
+      "confidence_score": 81,
+      "base_technical_score": 80,
+      "adaptive_score_adjustments": {
+        "4h_confluence": 0,
+        "btc_regime": 0,
+        "market_breadth": 4,
+        "open_interest": 0,
+        "funding_positioning": 0,
+        "learned_factor_feedback": 0,
+        "historical_edge": -3
+      },
+      "historical_performance": {
+        "sample": 10,
+        "source": "market_direction",
+        "win_rate_pct": 30.0
+      },
+      "rsi_1h": 44.01,
+      "volume_vs_20h_avg": 0.88,
+      "reasons": [
+        "1h price/EMA structure bearish",
+        "1h MACD negative; RSI is not deeply oversold",
+        "15m candle currently moving downward"
+      ],
+      "evaluations": {},
+      "lifecycle": "ACTIVE",
+      "lifecycle_updated_at": "2027-01-02T04:47:46.193059+00:00",
+      "last_observed_price": 0.008814,
+      "last_observed_at": "2027-01-02T04:47:46.193173+00:00"
     }
   ],
-  "updated_at": "2027-01-02T04:43:37.250678+00:00",
+  "updated_at": "2027-01-02T04:47:57.494665+00:00",
   "summary": {
     "1h": {
       "evaluated": 37,

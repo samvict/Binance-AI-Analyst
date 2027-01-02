@@ -576,9 +576,9 @@
       "score": 82
     },
     "USD-M Futures:ZECUSDT:SHORT": {
-      "candle_close_time": 1798858379999,
-      "sent_at": 1798858458,
-      "score": 96
+      "candle_close_time": 1798865219999,
+      "sent_at": 1798865280,
+      "score": 86
     },
     "USD-M Futures:ZROUSDT:SHORT": {
       "candle_close_time": 1798854779999,
@@ -4006,9 +4006,9 @@
       "score": 98
     },
     "USD-M Futures:KATUSDT:SHORT": {
-      "candle_close_time": 1798714559999,
-      "sent_at": 1798714622,
-      "score": 92
+      "candle_close_time": 1798865219999,
+      "sent_at": 1798865280,
+      "score": 96
     },
     "USD-M Futures:TURBOUSDT:SHORT": {
       "candle_close_time": 1798837739999,
