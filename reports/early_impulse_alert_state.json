@@ -456,9 +456,9 @@
       "score": 85
     },
     "USD-M Futures:LTCUSDT:SHORT": {
-      "candle_close_time": 1798845299999,
-      "sent_at": 1798845372,
-      "score": 90
+      "candle_close_time": 1798867739999,
+      "sent_at": 1798867819,
+      "score": 93
     },
     "USD-M Futures:KITEUSDT:LONG": {
       "candle_close_time": 1798608899999,
@@ -4504,6 +4504,11 @@
       "candle_close_time": 1798862699999,
       "sent_at": 1798862730,
       "score": 94
+    },
+    "Spot:NXPCUSDT:SHORT": {
+      "candle_close_time": 1798867739999,
+      "sent_at": 1798867819,
+      "score": 85
     }
   }
 }
