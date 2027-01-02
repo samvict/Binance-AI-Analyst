@@ -3976,8 +3976,8 @@
       "score": 98
     },
     "USD-M Futures:MUSDT:SHORT": {
-      "candle_close_time": 1798887599999,
-      "sent_at": 1798887649,
+      "candle_close_time": 1798890779999,
+      "sent_at": 1798890834,
       "score": 96
     },
     "USD-M Futures:MINAUSDT:SHORT": {
@@ -4341,9 +4341,9 @@
       "score": 93
     },
     "USD-M Futures:BLESSUSDT:LONG": {
-      "candle_close_time": 1798820279999,
-      "sent_at": 1798820352,
-      "score": 90
+      "candle_close_time": 1798890779999,
+      "sent_at": 1798890834,
+      "score": 98
     },
     "USD-M Futures:USUSDT:SHORT": {
       "candle_close_time": 1798873319999,
