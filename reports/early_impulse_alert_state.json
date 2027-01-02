@@ -3191,8 +3191,8 @@
       "score": 58
     },
     "USD-M Futures:BSBUSDT:LONG": {
-      "candle_close_time": 1798706939999,
-      "sent_at": 1798707022,
+      "candle_close_time": 1798884419999,
+      "sent_at": 1798884447,
       "score": 86
     },
     "USD-M Futures:SENTUSDT:SHORT": {
@@ -4569,6 +4569,11 @@
       "candle_close_time": 1798883339999,
       "sent_at": 1798883427,
       "score": 93
+    },
+    "USD-M Futures:BREVUSDT:SHORT": {
+      "candle_close_time": 1798884419999,
+      "sent_at": 1798884447,
+      "score": 86
     }
   }
 }

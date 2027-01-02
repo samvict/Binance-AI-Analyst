@@ -209,12 +209,12 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.04435,
-        "last_candle_close_time": 1798880399999
+        "last_close": 0.04423,
+        "last_candle_close_time": 1798883999999
       },
       "created_at": "2026-12-30T19:08:12.433417+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-02T09:59:51.870028+00:00"
+      "last_evaluated_at": "2027-01-02T10:05:16.566313+00:00"
     },
     {
       "id": "CELRUSDT:SHORT:1798653600000",
@@ -1288,12 +1288,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 3.30859,
-        "last_candle_close_time": 1798880399999
+        "last_close": 3.26555,
+        "last_candle_close_time": 1798883999999
       },
       "created_at": "2027-01-01T15:05:34.929423+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-02T09:59:52.020525+00:00"
+      "last_evaluated_at": "2027-01-02T10:05:16.744808+00:00"
     },
     {
       "id": "POLYXUSDT:SHORT:1798815600000",
@@ -1503,12 +1503,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.006332,
-        "last_candle_close_time": 1798880399999
+        "last_close": 0.006226,
+        "last_candle_close_time": 1798883999999
       },
       "created_at": "2027-01-01T23:19:46.889060+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-02T09:59:52.515535+00:00"
+      "last_evaluated_at": "2027-01-02T10:05:17.311277+00:00"
     },
     {
       "id": "STBLUSDT:SHORT:1798840800000",
@@ -1550,12 +1550,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.001058,
-        "last_candle_close_time": 1798880399999
+        "last_close": 0.001041,
+        "last_candle_close_time": 1798883999999
       },
       "created_at": "2027-01-01T23:25:11.206862+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-02T09:59:52.665224+00:00"
+      "last_evaluated_at": "2027-01-02T10:05:17.489658+00:00"
     },
     {
       "id": "ALPINEUSDT:SHORT:1798840800000",
@@ -1642,15 +1642,16 @@
       "signal_data_source": "Bitget USDT-FUTURES 1h",
       "evaluation_source": "Bitget USDT-FUTURES 1h",
       "outcome": {
-        "status": "OPEN",
-        "result": "TP1_TOUCHED",
-        "tp1_touched": true,
-        "last_close": 0.006063,
-        "last_candle_close_time": 1798880399999
+        "status": "RESOLVED",
+        "result": "TP2",
+        "realized_r": 2.0,
+        "exit_time": 1798883999999,
+        "exit_price": 0.0060449464,
+        "evaluation_note": "50% exited at TP1 (1.5R), 50% at TP2 (2.5R)."
       },
       "created_at": "2027-01-01T23:40:40.000494+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-02T09:59:52.800845+00:00"
+      "last_evaluated_at": "2027-01-02T10:05:17.650119+00:00"
     },
     {
       "id": "THEUSDT:SHORT:1798848000000",
@@ -1668,12 +1669,12 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.01914,
-        "last_candle_close_time": 1798880399999
+        "last_close": 0.01902,
+        "last_candle_close_time": 1798883999999
       },
       "created_at": "2027-01-02T01:19:31.122137+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-02T09:59:52.949324+00:00"
+      "last_evaluated_at": "2027-01-02T10:05:17.806855+00:00"
     },
     {
       "id": "USUALUSDT:SHORT:1798848000000",
@@ -1691,23 +1692,23 @@
         "status": "OPEN",
         "result": "TP1_TOUCHED",
         "tp1_touched": true,
-        "last_close": 0.0095,
-        "last_candle_close_time": 1798880399999
+        "last_close": 0.00946,
+        "last_candle_close_time": 1798883999999
       },
       "created_at": "2027-01-02T01:19:31.122166+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-02T09:59:53.116452+00:00"
+      "last_evaluated_at": "2027-01-02T10:05:17.964003+00:00"
     }
   ],
   "summary": {
     "total_candidates": 71,
-    "resolved": 64,
-    "open": 7,
-    "wins": 29,
+    "resolved": 65,
+    "open": 6,
+    "wins": 30,
     "losses": 35,
-    "win_rate_pct": 45.3,
-    "average_r": 0.223,
-    "total_r": 14.25,
+    "win_rate_pct": 46.2,
+    "average_r": 0.25,
+    "total_r": 16.25,
     "proxy_total_candidates": 0,
     "proxy_resolved": 0,
     "proxy_open": 0,
@@ -1719,5 +1720,5 @@
     "performance_note": "Primary statistics include only same-venue outcomes. External venue proxy outcomes are reported separately and must not be combined.",
     "outcome_model": "50% at TP1=1.5R, 50% at TP2=2.5R; SL before TP1=-1R; TP1 then SL=+0.25R; stop-first for same-candle ambiguity; 72h timeout mark-to-market."
   },
-  "updated_at": "2027-01-02T09:59:53.116557+00:00"
+  "updated_at": "2027-01-02T10:05:17.964117+00:00"
 }

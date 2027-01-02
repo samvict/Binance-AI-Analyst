@@ -38,11 +38,11 @@
         "status": "OPEN",
         "result": "OPEN",
         "tp1_touched": false,
-        "last_close": 0.006187
+        "last_close": 0.006133
       },
       "created_at": "2027-01-02T07:58:09.267894+00:00",
       "evaluation_source_note": "External venue proxy; excluded from native/same-venue performance",
-      "last_evaluated_at": "2027-01-02T09:59:54.145179+00:00"
+      "last_evaluated_at": "2027-01-02T10:05:18.975394+00:00"
     },
     {
       "id": "SPKUSDT:LONG:1798873200000",
@@ -57,10 +57,13 @@
       "evaluation_source": "OKX USDT-SWAP 1h",
       "outcome": {
         "status": "OPEN",
-        "result": "OPEN"
+        "result": "TP1_TOUCHED",
+        "tp1_touched": true,
+        "last_close": 0.01487
       },
       "created_at": "2027-01-02T08:09:23.431419+00:00",
-      "evaluation_source_note": "External venue proxy; excluded from native/same-venue performance"
+      "evaluation_source_note": "External venue proxy; excluded from native/same-venue performance",
+      "last_evaluated_at": "2027-01-02T10:05:19.124530+00:00"
     }
   ],
   "summary": {
@@ -83,5 +86,5 @@
     "average_r": -1.0,
     "total_r": -1.0
   },
-  "updated_at": "2027-01-02T09:59:54.276607+00:00"
+  "updated_at": "2027-01-02T10:05:19.124570+00:00"
 }
