@@ -1036,8 +1036,8 @@
       "score": 85
     },
     "USD-M Futures:GRASSUSDT:LONG": {
-      "candle_close_time": 1798803179999,
-      "sent_at": 1798803238,
+      "candle_close_time": 1798874159999,
+      "sent_at": 1798874193,
       "score": 92
     },
     "USD-M Futures:CRMLUSDT:SHORT": {
@@ -1796,9 +1796,9 @@
       "score": 86
     },
     "Spot:BICOUSDT:LONG": {
-      "candle_close_time": 1798562819999,
-      "sent_at": 1798562863,
-      "score": 85
+      "candle_close_time": 1798874099999,
+      "sent_at": 1798874193,
+      "score": 90
     },
     "USD-M Futures:CETUSUSDT:SHORT": {
       "candle_close_time": 1798693979999,
@@ -3321,9 +3321,9 @@
       "score": 98
     },
     "USD-M Futures:ATHUSDT:LONG": {
-      "candle_close_time": 1798840799999,
-      "sent_at": 1798840872,
-      "score": 85
+      "candle_close_time": 1798874159999,
+      "sent_at": 1798874193,
+      "score": 98
     },
     "USD-M Futures:ZENUSDT:LONG": {
       "candle_close_time": 1798819979999,
