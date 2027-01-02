@@ -4346,9 +4346,9 @@
       "score": 90
     },
     "USD-M Futures:USUSDT:SHORT": {
-      "candle_close_time": 1798843079999,
-      "sent_at": 1798843126,
-      "score": 98
+      "candle_close_time": 1798856459999,
+      "sent_at": 1798856535,
+      "score": 86
     },
     "Spot:TURBOUSDT:LONG": {
       "candle_close_time": 1798821299999,
@@ -4459,6 +4459,11 @@
       "candle_close_time": 1798854479999,
       "sent_at": 1798854522,
       "score": 89
+    },
+    "USD-M Futures:MOVEUSDT:LONG": {
+      "candle_close_time": 1798856459999,
+      "sent_at": 1798856535,
+      "score": 96
     }
   }
 }
