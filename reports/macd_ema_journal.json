@@ -214,7 +214,7 @@
       },
       "created_at": "2026-12-30T19:08:12.433417+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-02T15:40:51.535908+00:00"
+      "last_evaluated_at": "2027-01-02T15:46:53.290162+00:00"
     },
     {
       "id": "CELRUSDT:SHORT:1798653600000",
@@ -1293,7 +1293,7 @@
       },
       "created_at": "2027-01-01T15:05:34.929423+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-02T15:40:51.712959+00:00"
+      "last_evaluated_at": "2027-01-02T15:46:53.475332+00:00"
     },
     {
       "id": "POLYXUSDT:SHORT:1798815600000",
@@ -1508,7 +1508,7 @@
       },
       "created_at": "2027-01-01T23:19:46.889060+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-02T15:40:52.410762+00:00"
+      "last_evaluated_at": "2027-01-02T15:46:54.236724+00:00"
     },
     {
       "id": "STBLUSDT:SHORT:1798840800000",
@@ -1555,7 +1555,7 @@
       },
       "created_at": "2027-01-01T23:25:11.206862+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-02T15:40:52.628915+00:00"
+      "last_evaluated_at": "2027-01-02T15:46:54.427772+00:00"
     },
     {
       "id": "ALPINEUSDT:SHORT:1798840800000",
@@ -1674,7 +1674,7 @@
       },
       "created_at": "2027-01-02T01:19:31.122137+00:00",
       "evaluation_source_note": "Same alternative venue as signal candles",
-      "last_evaluated_at": "2027-01-02T15:40:52.831401+00:00"
+      "last_evaluated_at": "2027-01-02T15:46:54.670405+00:00"
     },
     {
       "id": "USUALUSDT:SHORT:1798848000000",
@@ -1721,5 +1721,5 @@
     "performance_note": "Primary statistics include only same-venue outcomes. External venue proxy outcomes are reported separately and must not be combined.",
     "outcome_model": "50% at TP1=1.5R, 50% at TP2=2.5R; SL before TP1=-1R; TP1 then SL=+0.25R; stop-first for same-candle ambiguity; 72h timeout mark-to-market."
   },
-  "updated_at": "2027-01-02T15:40:52.831499+00:00"
+  "updated_at": "2027-01-02T15:46:54.670518+00:00"
 }
