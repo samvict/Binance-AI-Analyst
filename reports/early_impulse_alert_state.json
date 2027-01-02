@@ -581,9 +581,9 @@
       "score": 96
     },
     "USD-M Futures:ZROUSDT:SHORT": {
-      "candle_close_time": 1798654439999,
-      "sent_at": 1798654525,
-      "score": 86
+      "candle_close_time": 1798854779999,
+      "sent_at": 1798854879,
+      "score": 98
     },
     "Spot:OPGUSDT:SHORT": {
       "candle_close_time": 1798541219999,
@@ -4236,9 +4236,9 @@
       "score": 98
     },
     "USD-M Futures:ENSOUSDT:LONG": {
-      "candle_close_time": 1798816739999,
-      "sent_at": 1798816811,
-      "score": 88
+      "candle_close_time": 1798854839999,
+      "sent_at": 1798854879,
+      "score": 86
     },
     "USD-M Futures:MUSDT:LONG": {
       "candle_close_time": 1798810499999,
