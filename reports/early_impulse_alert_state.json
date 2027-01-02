@@ -416,8 +416,8 @@
       "score": 62
     },
     "Spot:STRAXUSDT:LONG": {
-      "candle_close_time": 1798539659999,
-      "sent_at": 1798539720,
+      "candle_close_time": 1798893239999,
+      "sent_at": 1798893321,
       "score": 90
     },
     "USD-M Futures:ROBOUSDT:SHORT": {
@@ -2951,9 +2951,9 @@
       "score": 98
     },
     "USD-M Futures:WLDUSDT:LONG": {
-      "candle_close_time": 1798861019999,
-      "sent_at": 1798861082,
-      "score": 88
+      "candle_close_time": 1798893239999,
+      "sent_at": 1798893321,
+      "score": 93
     },
     "USD-M Futures:NAVERUSDT:SHORT": {
       "candle_close_time": 1798602299999,
@@ -4486,8 +4486,8 @@
       "score": 85
     },
     "Spot:NEARUSDT:SHORT": {
-      "candle_close_time": 1798877759999,
-      "sent_at": 1798877846,
+      "candle_close_time": 1798893239999,
+      "sent_at": 1798893321,
       "score": 85
     },
     "USD-M Futures:SSVUSDT:SHORT": {
