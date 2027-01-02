@@ -1121,9 +1121,9 @@
       "score": 92
     },
     "USD-M Futures:BILLUSDT:SHORT": {
-      "candle_close_time": 1798848179999,
-      "sent_at": 1798848255,
-      "score": 98
+      "candle_close_time": 1798867379999,
+      "sent_at": 1798867423,
+      "score": 94
     },
     "USD-M Futures:BSPUSDT:SHORT": {
       "candle_close_time": 1798550459999,
@@ -1856,9 +1856,9 @@
       "score": 86
     },
     "USD-M Futures:GRAMUSDT:SHORT": {
-      "candle_close_time": 1798760819999,
-      "sent_at": 1798760859,
-      "score": 94
+      "candle_close_time": 1798867379999,
+      "sent_at": 1798867423,
+      "score": 86
     },
     "USD-M Futures:AGPUUSDT:SHORT": {
       "candle_close_time": 1798563779999,
@@ -3891,9 +3891,9 @@
       "score": 96
     },
     "USD-M Futures:BICOUSDT:LONG": {
-      "candle_close_time": 1798791359999,
-      "sent_at": 1798791432,
-      "score": 95
+      "candle_close_time": 1798867379999,
+      "sent_at": 1798867423,
+      "score": 85
     },
     "USD-M Futures:MINAUSDT:LONG": {
       "candle_close_time": 1798775099999,
