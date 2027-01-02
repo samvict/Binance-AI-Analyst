@@ -2376,9 +2376,9 @@
       "score": 74
     },
     "USD-M Futures:BASEDUSDT:SHORT": {
-      "candle_close_time": 1798859039999,
-      "sent_at": 1798859086,
-      "score": 93
+      "candle_close_time": 1798891559999,
+      "sent_at": 1798891582,
+      "score": 98
     },
     "USD-M Futures:AEROUSDT:LONG": {
       "candle_close_time": 1798802459999,
@@ -2851,9 +2851,9 @@
       "score": 98
     },
     "USD-M Futures:ENJUSDT:SHORT": {
-      "candle_close_time": 1798849559999,
-      "sent_at": 1798849608,
-      "score": 98
+      "candle_close_time": 1798891559999,
+      "sent_at": 1798891582,
+      "score": 85
     },
     "Spot:SOXSBUSDT:SHORT": {
       "candle_close_time": 1798590059999,
