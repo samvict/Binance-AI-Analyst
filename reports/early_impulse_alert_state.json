@@ -576,9 +576,9 @@
       "score": 82
     },
     "USD-M Futures:ZECUSDT:SHORT": {
-      "candle_close_time": 1798829999999,
-      "sent_at": 1798830042,
-      "score": 96
+      "candle_close_time": 1798856759999,
+      "sent_at": 1798856858,
+      "score": 98
     },
     "USD-M Futures:ZROUSDT:SHORT": {
       "candle_close_time": 1798854779999,
@@ -1766,9 +1766,9 @@
       "score": 63
     },
     "USD-M Futures:WIFUSDT:SHORT": {
-      "candle_close_time": 1798601039999,
-      "sent_at": 1798601118,
-      "score": 56
+      "candle_close_time": 1798856819999,
+      "sent_at": 1798856858,
+      "score": 92
     },
     "USD-M Futures:WCTUSDT:SHORT": {
       "candle_close_time": 1798847219999,
@@ -1826,9 +1826,9 @@
       "score": 93
     },
     "Spot:ZECUSDT:SHORT": {
-      "candle_close_time": 1798841459999,
-      "sent_at": 1798841525,
-      "score": 85
+      "candle_close_time": 1798856759999,
+      "sent_at": 1798856858,
+      "score": 90
     },
     "USD-M Futures:SAPIENUSDT:SHORT": {
       "candle_close_time": 1798704419999,
@@ -1986,8 +1986,8 @@
       "score": 98
     },
     "USD-M Futures:ARBUSDT:SHORT": {
-      "candle_close_time": 1798734659999,
-      "sent_at": 1798734693,
+      "candle_close_time": 1798856819999,
+      "sent_at": 1798856858,
       "score": 98
     },
     "USD-M Futures:AVAXUSDT:SHORT": {
@@ -2261,14 +2261,14 @@
       "score": 96
     },
     "USD-M Futures:BERAUSDT:SHORT": {
-      "candle_close_time": 1798591019999,
-      "sent_at": 1798591055,
-      "score": 68
+      "candle_close_time": 1798856819999,
+      "sent_at": 1798856858,
+      "score": 98
     },
     "USD-M Futures:XTZUSDT:SHORT": {
-      "candle_close_time": 1798686119999,
-      "sent_at": 1798686150,
-      "score": 90
+      "candle_close_time": 1798856819999,
+      "sent_at": 1798856858,
+      "score": 98
     },
     "USD-M Futures:LQTYUSDT:SHORT": {
       "candle_close_time": 1798681679999,
@@ -4464,6 +4464,16 @@
       "candle_close_time": 1798856459999,
       "sent_at": 1798856535,
       "score": 96
+    },
+    "Spot:TURBOUSDT:SHORT": {
+      "candle_close_time": 1798856759999,
+      "sent_at": 1798856858,
+      "score": 90
+    },
+    "Spot:TIAUSDT:SHORT": {
+      "candle_close_time": 1798856759999,
+      "sent_at": 1798856858,
+      "score": 90
     }
   }
 }
