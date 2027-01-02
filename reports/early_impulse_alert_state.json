@@ -4494,6 +4494,11 @@
       "candle_close_time": 1798861679999,
       "sent_at": 1798861745,
       "score": 93
+    },
+    "Spot:DODOUSDT:LONG": {
+      "candle_close_time": 1798861979999,
+      "sent_at": 1798862057,
+      "score": 90
     }
   }
 }
