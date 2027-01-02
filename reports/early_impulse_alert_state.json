@@ -16,9 +16,9 @@
       "score": 65
     },
     "Spot:BANANAUSDT:LONG": {
-      "candle_close_time": 1798901699999,
-      "sent_at": 1798901736,
-      "score": 90
+      "candle_close_time": 1798905599999,
+      "sent_at": 1798905635,
+      "score": 85
     },
     "Spot:SAHARAUSDT:LONG": {
       "candle_close_time": 1798538099999,
@@ -306,9 +306,9 @@
       "score": 90
     },
     "USD-M Futures:BANANAUSDT:LONG": {
-      "candle_close_time": 1798901699999,
-      "sent_at": 1798901736,
-      "score": 98
+      "candle_close_time": 1798905599999,
+      "sent_at": 1798905635,
+      "score": 92
     },
     "USD-M Futures:BARDUSDT:SHORT": {
       "candle_close_time": 1798896779999,
