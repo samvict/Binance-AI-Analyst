@@ -3965,7 +3965,7 @@
       "last_observed_at": "2027-01-01T18:31:25.750727+00:00"
     }
   ],
-  "updated_at": "2027-01-02T01:21:31.821946+00:00",
+  "updated_at": "2027-01-02T01:27:10.044303+00:00",
   "summary": {
     "1h": {
       "evaluated": 37,
@@ -4000,22 +4000,5 @@
       "win_rate_pct": 19.2
     }
   },
-  "lifecycle_changes": [
-    {
-      "id": "NAORISUSDT:LONG:1798785900000",
-      "symbol": "NAORISUSDT",
-      "direction": "LONG",
-      "from": "TP1_PRICE_TOUCHED",
-      "to": "SL_PRICE_TOUCHED",
-      "price": 0.01768
-    },
-    {
-      "id": "ZESTUSDT:SHORT:1798819200000",
-      "symbol": "ZESTUSDT",
-      "direction": "SHORT",
-      "from": "TP1_PRICE_TOUCHED",
-      "to": "TP2_PRICE_TOUCHED",
-      "price": 0.09934
-    }
-  ]
+  "lifecycle_changes": []
 }
