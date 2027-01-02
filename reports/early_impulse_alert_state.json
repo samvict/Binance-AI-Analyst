@@ -3976,9 +3976,9 @@
       "score": 98
     },
     "USD-M Futures:MUSDT:SHORT": {
-      "candle_close_time": 1798881659999,
-      "sent_at": 1798881690,
-      "score": 86
+      "candle_close_time": 1798885379999,
+      "sent_at": 1798885449,
+      "score": 96
     },
     "USD-M Futures:MINAUSDT:SHORT": {
       "candle_close_time": 1798780079999,
@@ -4266,9 +4266,9 @@
       "score": 85
     },
     "USD-M Futures:TURBOUSDT:LONG": {
-      "candle_close_time": 1798846859999,
-      "sent_at": 1798846923,
-      "score": 86
+      "candle_close_time": 1798885379999,
+      "sent_at": 1798885449,
+      "score": 90
     },
     "Spot:TURTLEUSDT:SHORT": {
       "candle_close_time": 1798776479999,
