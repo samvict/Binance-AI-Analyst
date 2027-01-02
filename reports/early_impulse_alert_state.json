@@ -296,9 +296,9 @@
       "score": 98
     },
     "USD-M Futures:AKEUSDT:SHORT": {
-      "candle_close_time": 1798673159999,
-      "sent_at": 1798673222,
-      "score": 86
+      "candle_close_time": 1798892879999,
+      "sent_at": 1798892936,
+      "score": 89
     },
     "USD-M Futures:AAVEUSDT:SHORT": {
       "candle_close_time": 1798864319999,
@@ -486,9 +486,9 @@
       "score": 98
     },
     "USD-M Futures:BTCUSDT:SHORT": {
-      "candle_close_time": 1798735919999,
-      "sent_at": 1798735994,
-      "score": 88
+      "candle_close_time": 1798892879999,
+      "sent_at": 1798892936,
+      "score": 87
     },
     "USD-M Futures:CCUSDT:LONG": {
       "candle_close_time": 1798758239999,
