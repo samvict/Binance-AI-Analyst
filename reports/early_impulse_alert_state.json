@@ -1981,8 +1981,8 @@
       "score": 89
     },
     "USD-M Futures:ATHUSDT:SHORT": {
-      "candle_close_time": 1798846559999,
-      "sent_at": 1798846618,
+      "candle_close_time": 1798861019999,
+      "sent_at": 1798861082,
       "score": 98
     },
     "USD-M Futures:ARBUSDT:SHORT": {
@@ -2951,9 +2951,9 @@
       "score": 98
     },
     "USD-M Futures:WLDUSDT:LONG": {
-      "candle_close_time": 1798817519999,
-      "sent_at": 1798817557,
-      "score": 90
+      "candle_close_time": 1798861019999,
+      "sent_at": 1798861082,
+      "score": 88
     },
     "USD-M Futures:NAVERUSDT:SHORT": {
       "candle_close_time": 1798602299999,
@@ -3916,9 +3916,9 @@
       "score": 92
     },
     "USD-M Futures:JELLYJELLYUSDT:LONG": {
-      "candle_close_time": 1798723619999,
-      "sent_at": 1798723666,
-      "score": 90
+      "candle_close_time": 1798861019999,
+      "sent_at": 1798861082,
+      "score": 88
     },
     "USD-M Futures:SYRUPUSDT:SHORT": {
       "candle_close_time": 1798828259999,
